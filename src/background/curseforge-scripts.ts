@@ -1,7 +1,7 @@
 import { browser } from 'wxt/browser'
 
 import { getSettings, watchSettings } from '../core/settings'
-import { CURSEFORGE_ORIGIN, CURSEFORGE_ORIGINS } from '../features/curseforge-integration/origins'
+import { CURSEFORGE_ORIGIN, CURSEFORGE_ORIGINS } from '../features/curseforge/constants'
 
 const SCRIPT_ID = 'curseforge'
 const BRIDGE_ID = 'curseforge-bridge'

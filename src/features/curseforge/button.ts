@@ -3,8 +3,8 @@ import { type App, createApp } from 'vue'
 import ModrinthButton from '../../components/curseforge/ModrinthButton.vue'
 import { installI18n } from '../../core/i18n/i18n'
 import { installErrorReporting } from '../../core/telemetry'
+import { EXTERNAL_UI_CLASS } from './constants'
 import { injectStyles } from './styles'
-import { EXTERNAL_UI_CLASS } from './ui-class'
 
 const TARGETS = {
 	sidebar: {

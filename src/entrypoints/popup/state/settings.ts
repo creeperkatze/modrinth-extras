@@ -10,7 +10,7 @@ import {
 } from '../../../core/settings'
 import { loadSettingsStore, useSettings } from '../../../core/settings-store'
 import { setTelemetryEnabled } from '../../../core/telemetry'
-import { CURSEFORGE_ORIGINS } from '../../../features/curseforge-integration/origins'
+import { CURSEFORGE_ORIGINS } from '../../../features/curseforge/constants'
 import {
 	type QuickActionProfile,
 	quickActionProfiles,

@@ -1,7 +1,7 @@
 import { detectBrowserLocale, i18n } from '../core/i18n/i18n'
 import { followSettingsChanges, loadSettingsStore, useSettings } from '../core/settings-store'
-import { hideModrinthButton, showModrinthButton } from '../features/curseforge-integration/button'
-import { findModrinthUrl } from '../features/curseforge-integration/match'
+import { hideModrinthButton, showModrinthButton } from '../features/curseforge/button'
+import { findModrinthUrl } from '../features/curseforge/match'
 import { parsePlatformPage } from '../features/platforms/pages'
 
 let lookupAttempt = 0

@@ -6,7 +6,7 @@ import type { Plugin } from 'vite'
 import svgLoader from 'vite-svg-loader'
 import { defineConfig } from 'wxt'
 
-import { CURSEFORGE_ORIGINS } from './src/features/curseforge-integration/origins'
+import { CURSEFORGE_ORIGINS } from './src/features/curseforge/constants'
 
 const { version } = createRequire(import.meta.url)('./package.json')
 

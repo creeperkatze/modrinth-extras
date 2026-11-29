@@ -1,6 +1,6 @@
 import type { Config } from 'tailwindcss'
 
-import { EXTERNAL_UI_CLASS } from './src/features/curseforge-integration/ui-class'
+import { EXTERNAL_UI_CLASS } from './src/features/curseforge/constants'
 
 // For UI injected into CurseForge, where Modrinth's CSS variables don't exist
 const config: Config = {
