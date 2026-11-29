@@ -12,7 +12,11 @@ import { initCurseForgeScripts } from '../background/curseforge-scripts'
 import { fetchDiscordInvite } from '../background/external/discord'
 import { fetchModdexReviews, hasModdexProject } from '../background/external/moddex'
 import { fetchModgradeProject } from '../background/external/modgrade'
-import { findPlatformProjects, findPlatformUsers } from '../background/external/platforms'
+import {
+	findModrinthMatch,
+	findPlatformProjects,
+	findPlatformUsers,
+} from '../background/external/platforms'
 import {
 	fetchCurseForgeComments,
 	hasCurseForgeComments,
@@ -23,7 +27,6 @@ import {
 	type SpigotReviewSort,
 } from '../background/external/platforms/spigot'
 import { fetchRepositoryStats } from '../background/external/repositories'
-import { findModrinthMatch } from '../background/modrinth-match'
 import { handleNotificationClick } from '../background/notifications'
 import {
 	analytics,
