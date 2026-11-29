@@ -447,7 +447,7 @@ const messages = defineMessages({
 	},
 	'feature.platformsSidebar.description': {
 		id: 'feature.platformsSidebar.description',
-		defaultMessage: 'Find the same project or author on CurseForge, Hangar, and SpigotMC.',
+		defaultMessage: 'Find the same project or author on CurseForge, Hangar, SpigotMC, and Smithed.',
 	},
 	'feature.modgradeSidebar.title': {
 		id: 'feature.modgradeSidebar.title',

@@ -1,6 +1,7 @@
 import type { MatchableProject, PlatformMatch } from '../../../features/platforms/matching'
 import { findCurseForgeProject, findCurseForgeUser } from './curseforge'
 import { findHangarProject, findHangarUser } from './hangar'
+import { findSmithedProject, findSmithedUser } from './smithed'
 import { findSpigotProject, findSpigotUser } from './spigot'
 
 // One platform being down or rate limited must not hide the others.
@@ -21,14 +22,24 @@ async function collect(
 
 export function findPlatformProjects(project: MatchableProject): Promise<PlatformMatch[]> {
 	return collect(
-		[findCurseForgeProject(project), findHangarProject(project), findSpigotProject(project)],
+		[
+			findCurseForgeProject(project),
+			findHangarProject(project),
+			findSpigotProject(project),
+			findSmithedProject(project),
+		],
 		`project "${project.name}"`,
 	)
 }
 
 export function findPlatformUsers(username: string): Promise<PlatformMatch[]> {
 	return collect(
-		[findCurseForgeUser(username), findHangarUser(username), findSpigotUser(username)],
+		[
+			findCurseForgeUser(username),
+			findHangarUser(username),
+			findSpigotUser(username),
+			findSmithedUser(username),
+		],
 		`user "${username}"`,
 	)
 }

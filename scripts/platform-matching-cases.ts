@@ -3,6 +3,8 @@ export interface Listings {
 	curseforge: string[]
 	hangar: string[]
 	spigot: number[]
+	// Smithed only hosts datapacks and resource packs, so leaving it out means none
+	smithed?: string[]
 }
 
 // Each entry was checked by hand or is backed by a shared source repository or author.
@@ -487,11 +489,37 @@ export const CASES: Record<string, Listings> = {
 	'cobblemon-additions': { curseforge: [], hangar: [], spigot: [] },
 	'dungeons-and-taverns': { curseforge: ['mc-mods/dungeon-and-taverns'], hangar: [], spigot: [] },
 	explorify: { curseforge: ['mc-mods/explorify'], hangar: [], spigot: [] },
+	florcraft: {
+		curseforge: ['mc-mods/florcraft'],
+		hangar: [],
+		spigot: [],
+		smithed: ['florcraft'],
+	},
 	geophilic: { curseforge: ['data-packs/geophilic', 'mc-mods/geophilic'], hangar: [], spigot: [] },
 	incendium: { curseforge: ['mc-mods/incendium'], hangar: [], spigot: [] },
+	myriad: { curseforge: [], hangar: [], spigot: [], smithed: ['myriad'] },
 	'navas-zamega': { curseforge: ['mc-mods/navas-za-megas'], hangar: [], spigot: [] },
+	'skyblock-advancements': {
+		curseforge: [],
+		hangar: [],
+		spigot: [],
+		smithed: ['skyblock-advancements'],
+	},
+	'skyblock-hardcore': { curseforge: [], hangar: [], spigot: [], smithed: ['skyblock-hardcore'] },
+	'standard-skyblock': { curseforge: [], hangar: [], spigot: [], smithed: ['standard-skyblock'] },
+	stellarity: {
+		curseforge: ['mc-mods/stellarity'],
+		hangar: [],
+		spigot: [],
+		smithed: ['stellarity'],
+	},
 	tectonic: { curseforge: ['data-packs/tectonic', 'mc-mods/tectonic'], hangar: [], spigot: [] },
-	terralith: { curseforge: ['mc-mods/terralith'], hangar: [], spigot: [] },
+	terralith: {
+		curseforge: ['mc-mods/terralith'],
+		hangar: [],
+		spigot: [],
+		smithed: ['terralith'],
+	},
 	'towns-and-towers': { curseforge: ['mc-mods/towns-and-towers'], hangar: [], spigot: [] },
 	trek: { curseforge: ['data-packs/trek', 'mc-mods/trek-mod'], hangar: [], spigot: [] },
 }

@@ -9,6 +9,7 @@ import {
 import type { ModrinthMatch, PlatformPage } from '../features/platforms/pages'
 import { getCurseForgeSource } from './external/platforms/curseforge'
 import { getHangarSource } from './external/platforms/hangar'
+import { getSmithedSource } from './external/platforms/smithed'
 import { getSpigotSource } from './external/platforms/spigot'
 import { backgroundQueries } from './query'
 
@@ -22,6 +23,8 @@ function getSource(page: PlatformPage): Promise<MatchableProject | null> {
 			return getHangarSource(page.owner, page.slug)
 		case 'spigot':
 			return getSpigotSource(page.id)
+		case 'smithed':
+			return getSmithedSource(page.id)
 	}
 }
 

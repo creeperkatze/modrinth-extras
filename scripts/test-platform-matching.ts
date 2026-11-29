@@ -14,6 +14,7 @@ Object.assign(globalThis, {
 const { findCurseForgeProject } = await import('../src/background/external/platforms/curseforge')
 const { findHangarProject } = await import('../src/background/external/platforms/hangar')
 const { findSpigotProject } = await import('../src/background/external/platforms/spigot')
+const { findSmithedProject } = await import('../src/background/external/platforms/smithed')
 const { getMatchableProject } = await import('../src/features/platforms/matching')
 
 const PLATFORMS = {
@@ -28,6 +29,10 @@ const PLATFORMS = {
 	spigot: {
 		find: findSpigotProject,
 		url: (id: string | number) => `https://www.spigotmc.org/resources/${id}/`,
+	},
+	smithed: {
+		find: findSmithedProject,
+		url: (id: string | number) => `https://smithed.net/packs/${id}`,
 	},
 }
 type Platform = keyof typeof PLATFORMS
@@ -67,7 +72,7 @@ async function attempt(slug: string, listings: Listings): Promise<(string | null
 	try {
 		const project = await getMatchableProject(await getProject(slug))
 		return await Promise.all(
-			platforms.map((platform) => check(project, platform, listings[platform])),
+			platforms.map((platform) => check(project, platform, listings[platform] ?? [])),
 		)
 	} catch (err) {
 		return platforms.map(() => describe(err))
@@ -99,3 +104,5 @@ if (failures.length) {
 	console.log(`\n${failures.join('\n')}`)
 	process.exit(1)
 }
+// The query cache's timers would keep the process alive for another five minutes
+process.exit(0)
