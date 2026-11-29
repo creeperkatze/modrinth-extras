@@ -135,10 +135,11 @@ function toComment(comment: RawComment, authorIds: Set<number>): CurseForgeComme
 }
 
 // Pages are counted from 0 there. Comments are public, so cookies are left out.
+// A User-Agent header would need a CORS preflight. That fails without host access.
 async function getCommentsPage(modId: number, page: number): Promise<RawCommentsResponse> {
 	const response = await boundFetch(
 		`https://www.curseforge.com/api/v1/mods/${modId}/comments?page=${page - 1}`,
-		{ headers: { 'User-Agent': USER_AGENT }, credentials: 'omit' },
+		{ credentials: 'omit' },
 	)
 	if (!response.ok) throw new Error(`CurseForge comments responded with ${response.status}`)
 	return (await response.json()) as RawCommentsResponse

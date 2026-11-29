@@ -10,6 +10,7 @@ import {
 } from '../../../core/settings'
 import { loadSettingsStore, useSettings } from '../../../core/settings-store'
 import { setTelemetryEnabled } from '../../../core/telemetry'
+import { CURSEFORGE_ORIGINS } from '../../../features/curseforge-integration/origins'
 import {
 	type QuickActionProfile,
 	quickActionProfiles,
@@ -47,6 +48,14 @@ export async function loadPopupSettings() {
 			await saveSettings(settings as ExtensionSettings)
 		}
 	}
+
+	if (loaded.curseforgeIntegration.enabled) {
+		const granted = await browser.permissions.contains({ origins: CURSEFORGE_ORIGINS })
+		if (!granted) {
+			settings.curseforgeIntegration.enabled = false
+			await saveSettings(settings as ExtensionSettings)
+		}
+	}
 }
 
 export async function updateEnabled(key: FeatureKey, enabled: boolean) {
@@ -54,6 +63,14 @@ export async function updateEnabled(key: FeatureKey, enabled: boolean) {
 	if (key === 'desktopNotifications' && enabled) {
 		const granted = await browser.permissions.request({ permissions: ['notifications'] })
 		if (!granted) return
+	}
+	if (key === 'curseforgeIntegration' && enabled) {
+		const request = browser.permissions.request({ origins: CURSEFORGE_ORIGINS })
+		// The prompt can close the popup before this resolves
+		settings[key].enabled = true
+		await saveSettings(settings as ExtensionSettings)
+		if (await request) return
+		enabled = false
 	}
 	settings[key].enabled = enabled
 	await saveSettings(settings as ExtensionSettings)

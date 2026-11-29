@@ -25,7 +25,7 @@ async function updateModrinthButton(): Promise<void> {
 }
 
 export default defineContentScript({
-	matches: ['https://www.curseforge.com/*', 'https://legacy.curseforge.com/*'],
+	registration: 'runtime',
 	cssInjectionMode: 'manual',
 	runAt: 'document_idle',
 

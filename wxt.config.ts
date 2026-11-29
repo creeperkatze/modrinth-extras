@@ -6,6 +6,8 @@ import type { Plugin } from 'vite'
 import svgLoader from 'vite-svg-loader'
 import { defineConfig } from 'wxt'
 
+import { CURSEFORGE_ORIGINS } from './src/features/curseforge-integration/origins'
+
 const { version } = createRequire(import.meta.url)('./package.json')
 
 const IMAGE_FILE = /\.(png|webp|jpe?g|gif|avif|svg)$/i
@@ -41,7 +43,7 @@ export default defineConfig({
 	outDir: '.output',
 	modules: ['@wxt-dev/module-vue'],
 	alias: { '#ui': fileURLToPath(new URL('./modrinth/packages/ui/src', import.meta.url)) },
-	manifest: {
+	manifest: ({ manifestVersion }) => ({
 		name: '__MSG_extName__',
 		description: '__MSG_extDescription__',
 		default_locale: 'en_US',
@@ -52,13 +54,11 @@ export default defineConfig({
 			48: '/icon-48.png',
 			128: '/icon-128.png',
 		},
-		permissions: ['cookies', 'storage', 'alarms', 'activeTab'],
-		optional_permissions: ['notifications'],
-		host_permissions: [
-			'https://modrinth.com/*',
-			'https://api.modrinth.com/*',
-			'https://www.curseforge.com/*',
-		],
+		permissions: ['cookies', 'storage', 'alarms', 'activeTab', 'scripting'],
+		// MV2 takes optional origins in optional_permissions
+		optional_permissions: ['notifications', ...(manifestVersion === 2 ? CURSEFORGE_ORIGINS : [])],
+		optional_host_permissions: CURSEFORGE_ORIGINS,
+		host_permissions: ['https://modrinth.com/*', 'https://api.modrinth.com/*'],
 
 		browser_specific_settings: {
 			gecko: {
@@ -69,7 +69,7 @@ export default defineConfig({
 				},
 			},
 		},
-	},
+	}),
 	zip: {
 		artifactTemplate: 'modrinth-extras-{{version}}-{{browser}}.zip',
 		sourcesTemplate: 'modrinth-extras-{{version}}-sources.zip',

@@ -8,6 +8,7 @@ import {
 	setNotificationsRead,
 	syncBadge,
 } from '../background/badge'
+import { initCurseForgeScripts } from '../background/curseforge-scripts'
 import { fetchDiscordInvite } from '../background/external/discord'
 import { fetchModdexReviews, hasModdexProject } from '../background/external/moddex'
 import { fetchModgradeProject } from '../background/external/modgrade'
@@ -42,6 +43,7 @@ const POLL_INTERVAL_MINUTES = 5
 
 export default defineBackground(() => {
 	void initTelemetry()
+	initCurseForgeScripts()
 
 	browser.storage.onChanged.addListener((changes, area) => {
 		if (!('settings' in changes)) return

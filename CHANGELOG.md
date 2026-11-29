@@ -6,6 +6,10 @@
 
 - The CurseForge integration now works on legacy.curseforge.com too, with an Open on Modrinth button next to the Download and Install buttons. The popup also finds legacy CurseForge pages on Modrinth.
 
+### Changed
+
+- The extension no longer has access to CurseForge by default. Turning on the CurseForge integration asks for access to curseforge.com instead. If you had it turned on, turn it on again in the settings to grant access.
+
 ## [2.2.0] - 2026-11-28
 
 ### Added

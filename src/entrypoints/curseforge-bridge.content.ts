@@ -1,5 +1,5 @@
 export default defineContentScript({
-	matches: ['https://www.curseforge.com/*'],
+	registration: 'runtime',
 	world: 'MAIN',
 	runAt: 'document_start',
 
