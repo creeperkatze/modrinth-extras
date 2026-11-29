@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- The CurseForge integration now works on legacy.curseforge.com too, with an Open on Modrinth button next to the Download and Install buttons. The popup also finds legacy CurseForge pages on Modrinth.
+
 ## [2.2.0] - 2026-11-28
 
 ### Added

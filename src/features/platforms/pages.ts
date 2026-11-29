@@ -39,7 +39,7 @@ export function parsePlatformPage(url: string): PlatformPage | null {
 	const parsed = parseUrl(url)
 	if (!parsed) return null
 
-	if (parsed.hostname === 'www.curseforge.com') {
+	if (parsed.hostname === 'www.curseforge.com' || parsed.hostname === 'legacy.curseforge.com') {
 		const [, category, slug] = parsed.pathname.match(CURSEFORGE_PATTERN) ?? []
 		return category && slug ? { platform: 'curseforge', category, slug } : null
 	}

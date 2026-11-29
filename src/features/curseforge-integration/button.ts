@@ -10,10 +10,17 @@ const TARGETS = {
 	sidebar: {
 		selector: '.project-details-box .preview-actions-group > .project-download-wrapper',
 		position: 'after',
+		legacy: false,
 	},
 	floating: {
 		selector: '.floating-header .preview-actions-group > .project-download-wrapper',
 		position: 'before',
+		legacy: false,
+	},
+	legacy: {
+		selector: '.px-1:has(> a[data-project-id][href$="/download"])',
+		position: 'before',
+		legacy: true,
 	},
 } as const
 
@@ -43,22 +50,28 @@ export function hideModrinthButton() {
 function mountButton(placement: Placement) {
 	if (mounted.get(placement)?.container.isConnected) return
 	unmountButton(placement)
-	const download = document.querySelector(TARGETS[placement].selector)
+	const target = TARGETS[placement]
+	const download = document.querySelector(target.selector)
 	if (!download) return
 
 	const el = document.createElement('div')
 	el.id = `modrinth-extras-curseforge-integration-${placement}`
-	el.className = `project-download-wrapper ${EXTERNAL_UI_CLASS}`
-	const splitButton = document.createElement('div')
-	splitButton.className = 'split-button'
-	el.appendChild(splitButton)
+	let mountPoint = el
+	if (target.legacy) {
+		el.className = `px-1 ${EXTERNAL_UI_CLASS}`
+	} else {
+		el.className = `project-download-wrapper ${EXTERNAL_UI_CLASS}`
+		mountPoint = document.createElement('div')
+		mountPoint.className = 'split-button'
+		el.appendChild(mountPoint)
+	}
 
-	const vueApp = createApp(ModrinthButton, { url: projectUrl })
+	const vueApp = createApp(ModrinthButton, { url: projectUrl, legacy: target.legacy })
 	installErrorReporting(vueApp)
 	installI18n(vueApp)
-	if (TARGETS[placement].position === 'before') download.before(el)
+	if (target.position === 'before') download.before(el)
 	else download.after(el)
-	vueApp.mount(splitButton)
+	vueApp.mount(mountPoint)
 	mounted.set(placement, { container: el, app: vueApp })
 }
 
