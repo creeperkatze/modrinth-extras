@@ -42,13 +42,13 @@
     "defaultMessage": "Добавляет кнопку «Открыть в Modrinth» на страницы проектов из CurseForge."
   },
   "feature.curseforgeIntegration.openIn": {
-    "defaultMessage": "Открывать в"
+    "defaultMessage": "Вкладка при открытии"
   },
   "feature.curseforgeIntegration.openIn.current": {
-    "defaultMessage": "Текущей вкладке"
+    "defaultMessage": "Текущая"
   },
   "feature.curseforgeIntegration.openIn.new": {
-    "defaultMessage": "Новой вкладке"
+    "defaultMessage": "Новая"
   },
   "feature.curseforgeIntegration.title": {
     "defaultMessage": "Интеграция с CurseForge"
@@ -117,7 +117,7 @@
     "defaultMessage": "Уведомления"
   },
   "feature.platformsSidebar.description": {
-    "defaultMessage": "Найти тот же проект или автора на CurseForge, Hangar и SpigotMC."
+    "defaultMessage": "Найти тот же проект или автора на CurseForge, Hangar, SpigotMC и Smithed."
   },
   "feature.platformsSidebar.title": {
     "defaultMessage": "Другие платформы"
@@ -378,7 +378,7 @@
     "defaultMessage": "Подписка на сервер отменена."
   },
   "popup.hosting.notice.medalEnded": {
-    "defaultMessage": "Ваш пробный сервер от Medal окончен и был остановлен. Приобретите улучшение для доступа к серверу."
+    "defaultMessage": "Пробный сервер от Medal заблокирован. Приобретите улучшение для доступа к серверу."
   },
   "popup.hosting.notice.moderated": {
     "defaultMessage": "Сервер заблокирован модераторами. Свяжитесь с поддержкой."

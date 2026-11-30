@@ -14,9 +14,6 @@
   "feature.notifications.title": {
     "defaultMessage": "通知"
   },
-  "feature.platformsSidebar.description": {
-    "defaultMessage": "CurseForge、Hangar、とSpigotMCで同じのプロジェクトや開発者を見つけます。"
-  },
   "feature.telemetry.disabledTooltip": {
     "defaultMessage": "Firefoxのデータ収集設定で制御しています"
   },
