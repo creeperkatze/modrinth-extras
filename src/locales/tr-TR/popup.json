@@ -113,9 +113,6 @@
   "feature.notifications.title": {
     "defaultMessage": "Bildirimler"
   },
-  "feature.platformsSidebar.description": {
-    "defaultMessage": "CurseForge, Hangar ve SpigotMC üzerinde aynı projeyi veya geliştiriciyi bulun."
-  },
   "feature.platformsSidebar.title": {
     "defaultMessage": "Diğer platformlar"
   },

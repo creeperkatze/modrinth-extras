@@ -116,9 +116,6 @@
   "feature.notifications.title": {
     "defaultMessage": "通知"
   },
-  "feature.platformsSidebar.description": {
-    "defaultMessage": "在CurseForge、Hangar和SpigotMC上找到同一个项目或作者。"
-  },
   "feature.platformsSidebar.title": {
     "defaultMessage": "其他平台"
   },

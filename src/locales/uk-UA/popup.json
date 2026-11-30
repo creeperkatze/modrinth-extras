@@ -113,9 +113,6 @@
   "feature.notifications.title": {
     "defaultMessage": "Повідомлення"
   },
-  "feature.platformsSidebar.description": {
-    "defaultMessage": "Знаходити цей самий проєкт або автора на CurseForge, Hangar та SpigotMC."
-  },
   "feature.platformsSidebar.title": {
     "defaultMessage": "Інші платформи"
   },
