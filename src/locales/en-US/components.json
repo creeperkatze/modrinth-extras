@@ -123,7 +123,7 @@
     "defaultMessage": "Edited"
   },
   "curseforgeComments.empty": {
-    "defaultMessage": "No comments yet."
+    "defaultMessage": "No comments yet"
   },
   "curseforgeComments.hideReplies": {
     "defaultMessage": "{count, plural, one {Hide # reply} other {Hide # replies}}"
@@ -336,7 +336,7 @@
     "defaultMessage": "Edited"
   },
   "moddexReviews.empty": {
-    "defaultMessage": "No written reviews yet. Be the first!"
+    "defaultMessage": "No written reviews yet"
   },
   "moddexReviews.gameplay": {
     "defaultMessage": "Gameplay"
@@ -585,10 +585,10 @@
     "defaultMessage": "Loading reviews…"
   },
   "projectReviews.notFoundDescription": {
-    "defaultMessage": "This project has no reviews on {sources}."
+    "defaultMessage": "This project could not be found on {sources}."
   },
   "projectReviews.notFoundTitle": {
-    "defaultMessage": "No reviews found"
+    "defaultMessage": "Not found on review sites"
   },
   "projectReviews.source": {
     "defaultMessage": "Review source"
@@ -696,7 +696,7 @@
     "defaultMessage": "Reviews from <link>SpigotMC</link>, written by its community."
   },
   "spigotReviews.empty": {
-    "defaultMessage": "No reviews yet."
+    "defaultMessage": "No reviews yet"
   },
   "spigotReviews.loadError": {
     "defaultMessage": "Failed to load reviews from SpigotMC"

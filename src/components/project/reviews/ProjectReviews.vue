@@ -16,18 +16,12 @@
 		<div v-show="active" id="modrinth-extras-reviews-panel" class="flex flex-col gap-3">
 			<ReviewSkeletons v-if="checking" :count="3" :label="formatMessage(messages.loading)" />
 
-			<div
+			<EmptyState
 				v-else-if="!currentSource"
-				class="flex flex-col items-center gap-2 rounded-2xl border border-solid border-surface-4 bg-surface-3 px-4 py-8 text-center"
-			>
-				<MessagesSquareIcon aria-hidden="true" class="size-8 text-secondary" />
-				<span class="text-lg font-semibold text-contrast">
-					{{ formatMessage(messages.notFoundTitle) }}
-				</span>
-				<span class="text-base text-secondary">
-					{{ formatMessage(messages.notFoundDescription, { sources: enabledSourceNames }) }}
-				</span>
-			</div>
+				type="no-messages"
+				:heading="formatMessage(messages.notFoundTitle)"
+				:description="formatMessage(messages.notFoundDescription, { sources: enabledSourceNames })"
+			/>
 
 			<template v-else>
 				<Tabs
@@ -54,8 +48,7 @@
 </template>
 
 <script setup lang="ts">
-import { MessagesSquareIcon } from '@modrinth/assets'
-import { defineMessages, Tabs, type TabsTab, useVIntl } from '@modrinth/ui'
+import { defineMessages, EmptyState, Tabs, type TabsTab, useVIntl } from '@modrinth/ui'
 import { type Component, computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { browser } from 'wxt/browser'
 
@@ -87,10 +80,13 @@ const messages = defineMessages({
 	tab: { id: 'projectReviews.tab', defaultMessage: 'Reviews' },
 	source: { id: 'projectReviews.source', defaultMessage: 'Review source' },
 	loading: { id: 'projectReviews.loading', defaultMessage: 'Loading reviews…' },
-	notFoundTitle: { id: 'projectReviews.notFoundTitle', defaultMessage: 'No reviews found' },
+	notFoundTitle: {
+		id: 'projectReviews.notFoundTitle',
+		defaultMessage: 'Not found on review sites',
+	},
 	notFoundDescription: {
 		id: 'projectReviews.notFoundDescription',
-		defaultMessage: 'This project has no reviews on {sources}.',
+		defaultMessage: 'This project could not be found on {sources}.',
 	},
 })
 

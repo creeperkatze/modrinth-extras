@@ -10,6 +10,7 @@
 ### Changed
 
 - The extension no longer has access to CurseForge by default. Turning on the CurseForge integration asks for access to curseforge.com instead. If you had it turned on, turn it on again in the settings to grant access.
+- The Reviews tab now shows a proper illustrated message when a project has no reviews, matching the rest of Modrinth.
 
 ## [2.2.0] - 2026-11-28
 

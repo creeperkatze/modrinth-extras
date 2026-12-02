@@ -84,12 +84,11 @@
 			/>
 
 			<template v-else-if="data">
-				<div
+				<EmptyState
 					v-if="!data.reviews.length"
-					class="rounded-2xl border border-solid border-surface-4 bg-surface-3 p-4 text-secondary"
-				>
-					{{ formatMessage(messages.empty) }}
-				</div>
+					type="no-messages"
+					:heading="formatMessage(messages.empty)"
+				/>
 
 				<article
 					v-for="{ review, version } in reviewsWithVersions"
@@ -188,6 +187,7 @@ import {
 	ButtonLink,
 	Combobox,
 	defineMessages,
+	EmptyState,
 	IntlFormatted,
 	PageHeaderMetadata,
 	PageHeaderMetadataItem,
@@ -239,7 +239,7 @@ const messages = defineMessages({
 		id: 'spigotReviews.ratingsCount',
 		defaultMessage: '{count, plural, one {# rating} other {# ratings}}',
 	},
-	empty: { id: 'spigotReviews.empty', defaultMessage: 'No reviews yet.' },
+	empty: { id: 'spigotReviews.empty', defaultMessage: 'No reviews yet' },
 	sortLabel: { id: 'spigotReviews.sortLabel', defaultMessage: 'Sort reviews' },
 	sortBy: { id: 'spigotReviews.sortBy', defaultMessage: 'Sort by:' },
 	sortNewest: { id: 'spigotReviews.sortNewest', defaultMessage: 'Newest' },

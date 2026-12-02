@@ -117,12 +117,11 @@
 			/>
 
 			<template v-else-if="data">
-				<div
+				<EmptyState
 					v-if="!data.reviews.length"
-					class="rounded-2xl border border-solid border-surface-4 bg-surface-3 p-4 text-secondary"
-				>
-					{{ formatMessage(messages.empty) }}
-				</div>
+					type="no-messages"
+					:heading="formatMessage(messages.empty)"
+				/>
 
 				<article
 					v-for="review in data.reviews"
@@ -289,6 +288,7 @@ import {
 	ButtonLink,
 	Combobox,
 	defineMessages,
+	EmptyState,
 	IntlFormatted,
 	PageHeaderMetadata,
 	PageHeaderMetadataItem,
@@ -354,7 +354,7 @@ const messages = defineMessages({
 		id: 'moddexReviews.notFound',
 		defaultMessage: 'This project could not be found on ModDex.',
 	},
-	empty: { id: 'moddexReviews.empty', defaultMessage: 'No written reviews yet. Be the first!' },
+	empty: { id: 'moddexReviews.empty', defaultMessage: 'No written reviews yet' },
 	sortLabel: { id: 'moddexReviews.sortLabel', defaultMessage: 'Sort reviews' },
 	sortBy: { id: 'moddexReviews.sortBy', defaultMessage: 'Sort by:' },
 	sortNewest: { id: 'moddexReviews.sortNewest', defaultMessage: 'Newest' },

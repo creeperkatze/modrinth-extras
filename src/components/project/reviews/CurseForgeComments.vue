@@ -62,12 +62,11 @@
 			/>
 
 			<template v-else-if="data">
-				<div
+				<EmptyState
 					v-if="!data.comments.length"
-					class="rounded-2xl border border-solid border-surface-4 bg-surface-3 p-4 text-secondary"
-				>
-					{{ formatMessage(messages.empty) }}
-				</div>
+					type="no-messages"
+					:heading="formatMessage(messages.empty)"
+				/>
 
 				<article
 					v-for="comment in data.comments"
@@ -88,7 +87,14 @@
 
 <script setup lang="ts">
 import { ExternalIcon, TriangleAlertIcon } from '@modrinth/assets'
-import { ButtonLink, defineMessages, IntlFormatted, Pagination, useVIntl } from '@modrinth/ui'
+import {
+	ButtonLink,
+	defineMessages,
+	EmptyState,
+	IntlFormatted,
+	Pagination,
+	useVIntl,
+} from '@modrinth/ui'
 import { browser } from 'wxt/browser'
 
 import type { CurseForgeCommentsResult } from '../../../background/external/platforms/curseforge'
@@ -122,7 +128,7 @@ const messages = defineMessages({
 		id: 'curseforgeComments.commentCount',
 		defaultMessage: '{count, plural, one {# comment} other {# comments}}',
 	},
-	empty: { id: 'curseforgeComments.empty', defaultMessage: 'No comments yet.' },
+	empty: { id: 'curseforgeComments.empty', defaultMessage: 'No comments yet' },
 })
 
 // The first page has not said its size yet, so CurseForge's usual size stands in.
