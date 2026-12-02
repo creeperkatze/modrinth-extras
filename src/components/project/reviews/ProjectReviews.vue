@@ -285,6 +285,15 @@ onUnmounted(() => {
 	display: none !important;
 }
 
+/* Unlayered, since the site's own markdown margins would beat a layered utility */
+#modrinth-extras-reviews-panel .markdown-body > :first-child {
+	margin-top: 0;
+}
+
+#modrinth-extras-reviews-panel .markdown-body > :last-child {
+	margin-bottom: 0;
+}
+
 .modrinth-extras-reviews-nav-active .tab-color {
 	color: var(--color-contrast) !important;
 }

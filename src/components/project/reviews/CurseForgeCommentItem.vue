@@ -40,13 +40,13 @@
 					>
 						{{ comment.authorName }}
 					</a>
-					<span
+					<CrownIcon
 						v-if="comment.isProjectAuthor"
-						class="inline-flex items-center gap-1 rounded-full bg-brand-highlight px-2 py-0.5 text-base font-semibold text-brand"
-					>
-						<ShieldCheckIcon aria-hidden="true" class="size-3.5" />
-						{{ formatMessage(messages.author) }}
-					</span>
+						v-tooltip="formatMessage(messages.author)"
+						role="img"
+						:aria-label="formatMessage(messages.author)"
+						class="size-4 shrink-0 text-brand-orange"
+					/>
 					<span
 						v-if="comment.pinned"
 						class="inline-flex items-center gap-1 rounded-full bg-surface-5 px-2 py-0.5 text-base font-semibold text-contrast"
@@ -104,7 +104,7 @@
 </template>
 
 <script setup lang="ts">
-import { ChevronDownIcon, ChevronUpIcon, PinIcon, ShieldCheckIcon } from '@modrinth/assets'
+import { ChevronDownIcon, ChevronUpIcon, CrownIcon, PinIcon } from '@modrinth/assets'
 import { defineMessages, useRelativeTime, useVIntl } from '@modrinth/ui'
 import { configuredXss } from '@modrinth/utils'
 import { computed, ref } from 'vue'
@@ -153,8 +153,20 @@ function resolveLink(href: string): string {
 	}
 }
 
+function isBlank(element: Element | null): element is Element {
+	return (
+		!!element &&
+		['P', 'BR'].includes(element.tagName) &&
+		!element.textContent?.trim() &&
+		!element.querySelector('img')
+	)
+}
+
 function renderComment(html: string): string {
 	const doc = new DOMParser().parseFromString(html, 'text/html')
+	// The editor often leaves empty paragraphs like <p>&nbsp;</p> around the text
+	while (isBlank(doc.body.firstElementChild)) doc.body.firstElementChild.remove()
+	while (isBlank(doc.body.lastElementChild)) doc.body.lastElementChild.remove()
 	for (const link of doc.querySelectorAll('a[href]')) {
 		link.setAttribute('href', resolveLink(link.getAttribute('href') ?? ''))
 		link.setAttribute('target', '_blank')

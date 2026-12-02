@@ -157,13 +157,13 @@
 								<span v-else class="truncate font-semibold text-contrast">{{
 									review.author.name
 								}}</span>
-								<span
+								<CrownIcon
 									v-if="review.is_verified_developer"
-									class="inline-flex items-center gap-1 rounded-full bg-brand-highlight px-2 py-0.5 text-base font-semibold text-brand"
-								>
-									<ShieldCheckIcon aria-hidden="true" class="size-3.5" />
-									{{ formatMessage(messages.developer) }}
-								</span>
+									v-tooltip="formatMessage(messages.developer)"
+									role="img"
+									:aria-label="formatMessage(messages.developer)"
+									class="size-4 shrink-0 text-brand-orange"
+								/>
 							</div>
 							<div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-base text-secondary">
 								<span v-if="review.created_at" :title="formatDate(review.created_at)">
@@ -277,13 +277,7 @@
 </template>
 
 <script setup lang="ts">
-import {
-	ClockIcon,
-	ExternalIcon,
-	HeartIcon,
-	ShieldCheckIcon,
-	TriangleAlertIcon,
-} from '@modrinth/assets'
+import { ClockIcon, CrownIcon, ExternalIcon, HeartIcon, TriangleAlertIcon } from '@modrinth/assets'
 import {
 	ButtonLink,
 	Combobox,
