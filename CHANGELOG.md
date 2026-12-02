@@ -6,8 +6,8 @@
 
 ### Added
 
-- The CurseForge integration now works on legacy.curseforge.com too, with an Open on Modrinth button next to the Download and Install buttons. The popup also finds legacy CurseForge pages on Modrinth.
-- Smithed in the Other platforms card, for datapacks and resource packs also published there, and for authors with a Smithed profile. The popup also finds Smithed packs on Modrinth.
+- The CurseForge integration now works on legacy.curseforge.com too, with an Open on Modrinth button next to the Download and Install buttons.
+- Smithed in the Other platforms card, for datapacks and resource packs also published there, and for authors with a Smithed profile.
 
 ### Changed
 

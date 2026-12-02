@@ -115,16 +115,6 @@ export async function findSmithedProject(project: MatchableProject): Promise<Pla
 	}
 }
 
-export async function getSmithedSource(id: string): Promise<MatchableProject | null> {
-	const path = `/packs/${encodeURIComponent(id)}`
-	const [pack, meta] = await Promise.all([
-		get<Pick<SmithedPack['data'], 'id' | 'display'>>(path),
-		get<SmithedPackMeta>(`${path}/meta`),
-	])
-	if (!pack || !meta) return null
-	return { name: pack.display.name, slug: pack.id.trim(), authors: await authorNames(meta) }
-}
-
 // Users can be looked up by their clean name, which is the one in their profile URL
 export async function findSmithedUser(username: string): Promise<PlatformMatch | null> {
 	const user = await getUser(username)

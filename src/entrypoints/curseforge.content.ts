@@ -2,7 +2,7 @@ import { detectBrowserLocale, i18n } from '../core/i18n/i18n'
 import { followSettingsChanges, loadSettingsStore, useSettings } from '../core/settings-store'
 import { hideModrinthButton, showModrinthButton } from '../features/curseforge/button'
 import { findModrinthUrl } from '../features/curseforge/match'
-import { parsePlatformPage } from '../features/platforms/pages'
+import { parseCurseForgePage } from '../features/platforms/pages'
 
 let lookupAttempt = 0
 
@@ -14,8 +14,8 @@ async function updateModrinthButton(): Promise<void> {
 	const settings = await loadSettingsStore()
 	if (attempt !== lookupAttempt || !settings.curseforgeIntegration.enabled) return
 
-	const page = parsePlatformPage(pageUrl)
-	if (page?.platform !== 'curseforge') return
+	const page = parseCurseForgePage(pageUrl)
+	if (!page) return
 
 	const url = await findModrinthUrl(page)
 	if (attempt !== lookupAttempt || window.location.href !== pageUrl || !url) return

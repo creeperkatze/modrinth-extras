@@ -311,12 +311,6 @@
   "popup.footer.updateAvailable": {
     "defaultMessage": "Update available"
   },
-  "popup.found.looking": {
-    "defaultMessage": "Looking for this project on Modrinth..."
-  },
-  "popup.found.title": {
-    "defaultMessage": "Also on Modrinth"
-  },
   "popup.group.extension": {
     "defaultMessage": "Extension"
   },

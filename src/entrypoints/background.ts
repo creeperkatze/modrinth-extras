@@ -36,7 +36,7 @@ import {
 } from '../core/telemetry'
 import { refreshAccount } from '../features/account/account'
 import type { MatchableProject } from '../features/platforms/matching'
-import type { PlatformPage } from '../features/platforms/pages'
+import type { CurseForgePage } from '../features/platforms/pages'
 import { movePromptsToSync, saveInstallDate } from '../features/prompts/state'
 import type { RepositoryPlatform } from '../features/repository/links'
 import { markExtensionUpdated } from '../features/tour/state'
@@ -133,7 +133,7 @@ export default defineBackground(() => {
 			return true
 		}
 		if (message.type === 'modrinth-match') {
-			findModrinthMatch(message.page as PlatformPage)
+			findModrinthMatch(message.page as CurseForgePage)
 				.then((match) => sendResponse({ ok: true, match }))
 				.catch((err) => {
 					console.error('[Modrinth Extras] Failed to find the project on Modrinth:', err)
