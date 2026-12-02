@@ -12,6 +12,7 @@
 - The extension no longer has access to CurseForge by default. Turning on the CurseForge integration asks for access to curseforge.com instead. If you had it turned on, turn it on again in the settings to grant access.
 - The Reviews tab now shows a proper illustrated message when a project has no reviews, matching the rest of Modrinth.
 - Project authors in the Reviews tab are marked with a crown next to their name, like owners on Modrinth.
+- The Reviews tab stays open when you reload the page or come back to it.
 
 ### Fixed
 

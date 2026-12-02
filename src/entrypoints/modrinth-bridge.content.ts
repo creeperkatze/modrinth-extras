@@ -51,6 +51,15 @@ export default defineContentScript({
 			}
 		})
 
+		// Only the URL changes, so the page stays and the router keeps its history state
+		window.addEventListener('message', (e: MessageEvent) => {
+			if (e.origin !== window.location.origin) return
+			if (e.data?.type !== 'modrinth-extras:set-hash') return
+			const url = new URL(window.location.href)
+			url.hash = e.data.hash
+			if (url.href !== window.location.href) history.replaceState(history.state, '', url)
+		})
+
 		type VNode = {
 			component?: { provides: Record<symbol, unknown>; subTree?: VNode } | null
 			suspense?: { activeBranch?: VNode | null } | null

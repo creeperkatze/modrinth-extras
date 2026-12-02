@@ -3,6 +3,11 @@ export function resolveLink(link: string): string {
 	return window.location.origin + link
 }
 
+// Replaces the current history entry, so it adds no back step. An empty hash removes it.
+export function setHash(hash: string): void {
+	window.postMessage({ type: 'modrinth-extras:set-hash', hash }, window.location.origin)
+}
+
 // Goes through the MAIN world bridge with postMessage, since Firefox strips CustomEvent details
 export function navigate(path: string): void {
 	if (path.startsWith('http')) {

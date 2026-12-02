@@ -56,6 +56,7 @@ import { modrinthClient } from '../../../api/client'
 import CurseForgeIcon from '../../../assets/icons/curseforge.svg?component'
 import ModdexLogo from '../../../assets/icons/moddex.svg?component'
 import SpigotIcon from '../../../assets/icons/spigot.svg?component'
+import { setHash } from '../../../content/page-router'
 import { i18n } from '../../../core/i18n/i18n'
 import { useSettings } from '../../../core/settings-store'
 import { getMatchableProject, type MatchableProject } from '../../../features/platforms/matching'
@@ -138,8 +139,15 @@ function getNav(): HTMLElement | null {
 }
 
 const tabEl = ref<HTMLElement | null>(null)
-let savedSliderStyle: string | null = null
 let resizeObserver: ResizeObserver | undefined
+let navObserver: MutationObserver | undefined
+
+const SIDES = ['left', 'top', 'right', 'bottom'] as const
+type Side = (typeof SIDES)[number]
+
+// What NavTabs last wrote to each side, kept per slider since it can be recreated.
+let savedSlider: HTMLElement | null = null
+let savedSides: Partial<Record<Side, string>> = {}
 
 function getSlider(): HTMLElement | null {
 	return getNav()?.querySelector<HTMLElement>(':scope > .pointer-events-none.absolute') ?? null
@@ -151,17 +159,37 @@ function moveSliderToTab() {
 	const slider = getSlider()
 	const tab = tabEl.value
 	if (!nav || !slider || !tab) return
-	slider.style.left = `${tab.offsetLeft}px`
-	slider.style.top = `${tab.offsetTop}px`
-	slider.style.right = `${nav.clientWidth - tab.offsetLeft - tab.offsetWidth}px`
-	slider.style.bottom = `${nav.clientHeight - tab.offsetTop - tab.offsetHeight}px`
+	if (slider !== savedSlider) {
+		savedSlider = slider
+		savedSides = {}
+	}
+	const target: Record<Side, string> = {
+		left: `${tab.offsetLeft}px`,
+		top: `${tab.offsetTop}px`,
+		right: `${nav.clientWidth - tab.offsetLeft - tab.offsetWidth}px`,
+		bottom: `${nav.clientHeight - tab.offsetTop - tab.offsetHeight}px`,
+	}
+	for (const side of SIDES) {
+		if (slider.style[side] === target[side]) continue
+		savedSides[side] = slider.style[side]
+		slider.style[side] = target[side]
+	}
 }
 
-// Vue only patches changed style values, so the original must be put back before it navigates.
+// Vue only patches changed style values, so its own ones must be put back before it navigates.
 function restoreSlider() {
 	const slider = getSlider()
-	if (slider && savedSliderStyle !== null) slider.style.cssText = savedSliderStyle
-	savedSliderStyle = null
+	if (slider && slider === savedSlider) Object.assign(slider.style, savedSides)
+	savedSlider = null
+	savedSides = {}
+}
+
+// NavTabs creates its slider late and rewrites it on resize, and Vue can reset the nav's classes.
+function onNavMutation() {
+	const nav = getNav()
+	// Adding a class that is already there still counts as a mutation, which would loop
+	if (nav && !nav.classList.contains(ACTIVE_NAV_CLASS)) nav.classList.add(ACTIVE_NAV_CLASS)
+	moveSliderToTab()
 }
 
 function setActive(value: boolean) {
@@ -172,32 +200,47 @@ function setActive(value: boolean) {
 	nav?.classList.toggle(ACTIVE_NAV_CLASS, value)
 
 	resizeObserver?.disconnect()
+	navObserver?.disconnect()
 	if (value) {
-		const slider = getSlider()
-		if (slider && savedSliderStyle === null) savedSliderStyle = slider.style.cssText
 		moveSliderToTab()
 		if (nav) {
 			resizeObserver = new ResizeObserver(moveSliderToTab)
 			resizeObserver.observe(nav)
+			navObserver = new MutationObserver(onNavMutation)
+			navObserver.observe(nav, {
+				attributes: true,
+				attributeFilter: ['class', 'style'],
+				childList: true,
+				subtree: true,
+			})
 		}
 	} else {
 		restoreSlider()
 	}
 }
 
+// The hash keeps the tab open across reloads and when going back to the page
+const HASH = '#reviews'
+
 function activate() {
 	setActive(true)
+	setHash(HASH)
 }
 
 function deactivate() {
 	if (active.value) setActive(false)
 }
 
+function restoreFromHash() {
+	if (!active.value && window.location.hash === HASH) setActive(true)
+}
+
 // Clicking a native tab, even the current one, must hand the page back to Modrinth.
 function onNavClick(event: MouseEvent) {
 	const link = (event.target as HTMLElement).closest('a')
-	if (link && link.getAttribute('href') !== '#reviews' && link.closest('nav') === getNav()) {
+	if (link && link.getAttribute('href') !== HASH && link.closest('nav') === getNav()) {
 		deactivate()
+		if (window.location.hash === HASH) setHash('')
 	}
 }
 
@@ -270,11 +313,14 @@ watch(
 onMounted(() => {
 	document.addEventListener('click', onNavClick, true)
 	window.addEventListener('modrinth-extras:before-navigate', deactivate)
+	window.addEventListener('modrinth-extras:after-navigate', restoreFromHash)
+	restoreFromHash()
 })
 
 onUnmounted(() => {
 	document.removeEventListener('click', onNavClick, true)
 	window.removeEventListener('modrinth-extras:before-navigate', deactivate)
+	window.removeEventListener('modrinth-extras:after-navigate', restoreFromHash)
 	resizeObserver?.disconnect()
 	setActive(false)
 })
