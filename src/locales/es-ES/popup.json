@@ -65,9 +65,6 @@
   "feature.notifications.title": {
     "defaultMessage": "Notificaciones"
   },
-  "feature.platformsSidebar.description": {
-    "defaultMessage": "Encuentre el mismo proyecto o autor en CurseForge, Hangar y SpigotMC."
-  },
   "feature.quickSearch.description": {
     "defaultMessage": "Ctrl+K o / para buscar el estilo de la paleta de comandos con etiquetas de versiones, categorías y tipos."
   },
