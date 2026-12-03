@@ -130,6 +130,10 @@ const messages = defineMessages({
 		id: 'themes.section.classics',
 		defaultMessage: 'Classics',
 	},
+	'themes.section.cursed': {
+		id: 'themes.section.cursed',
+		defaultMessage: 'Cursed',
+	},
 	'themes.section.custom': { id: 'themes.section.custom', defaultMessage: 'Custom' },
 	'themes.create': { id: 'themes.create', defaultMessage: 'Create theme' },
 	'themes.import': { id: 'themes.import', defaultMessage: 'Import' },
@@ -180,6 +184,7 @@ const full = computed(() => customThemes.value.length >= MAX_CUSTOM_THEMES)
 const categoryMessages: Partial<Record<string, (typeof messages)[keyof typeof messages]>> = {
 	minecraft: messages['themes.section.minecraft'],
 	classics: messages['themes.section.classics'],
+	cursed: messages['themes.section.cursed'],
 }
 
 function categoryTitle(category: ThemeCategory): string {

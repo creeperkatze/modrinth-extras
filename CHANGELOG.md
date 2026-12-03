@@ -5,6 +5,8 @@
 ### Added
 
 - Review time estimate on the Moderation tab of projects waiting for review, based on how long recently approved projects of the same type waited. Off by default, turn it on in the settings.
+- More classic themes: Monokai, Night Owl, Ayu Mirage, GitHub Dark and GitHub Light.
+- A new Cursed theme section for the brave: CurseForge, Hot Dog Stand, Windows 98, Hackerman and Pantone 448 C.
 - An About page in the popup, opened with the info button next to settings. It shows the version and update status, and links to the website, Discord, changelog, bug reports, translations, store reviews and the privacy policy.
 
 ### Changed

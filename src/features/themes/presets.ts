@@ -175,6 +175,61 @@ const CLASSIC_THEMES: NamedTheme[] = [
 		accentContrast: '#262335',
 		colors: { red: '#fe4450', orange: '#ff8b39', blue: '#36f9f6', purple: '#b893ce' },
 	},
+	{
+		id: 'monokai',
+		name: 'Monokai',
+		base: 'dark',
+		surfaces: ['#1a1b17', '#1d1e1a', '#1e1f1c', '#22231f', '#272822', '#34352f', '#414339'],
+		text: { primary: '#f8f8f2', default: '#cfcfc2', tertiary: '#a59f85' },
+		divider: '#75715e',
+		accent: '#a6e22e',
+		accentContrast: '#272822',
+		colors: { red: '#f92672', orange: '#fd971f', blue: '#66d9ef', purple: '#ae81ff' },
+	},
+	{
+		id: 'night-owl',
+		name: 'Night Owl',
+		base: 'dark',
+		surfaces: ['#010e1a', '#01111f', '#011627', '#03192c', '#0b2942', '#13344f', '#1d3b53'],
+		text: { primary: '#d6deeb', default: '#c5cfdd', tertiary: '#8ba3bb' },
+		divider: '#5f7e97',
+		accent: '#82aaff',
+		accentContrast: '#011627',
+		colors: { red: '#ef5350', orange: '#f78c6c', blue: '#7fdbca', purple: '#c792ea' },
+	},
+	{
+		id: 'ayu-mirage',
+		name: 'Ayu Mirage',
+		base: 'dark',
+		surfaces: ['#171b24', '#1a1f29', '#1f2430', '#222733', '#242936', '#2d3240', '#3a4050'],
+		text: { primary: '#f0ede4', default: '#cccac2', tertiary: '#9da1a8' },
+		divider: '#5c6773',
+		accent: '#ffcc66',
+		accentContrast: '#1f2430',
+		colors: { red: '#f28779', orange: '#ffa659', blue: '#73d0ff', purple: '#d4bfff' },
+	},
+	{
+		id: 'github-dark',
+		name: 'GitHub Dark',
+		base: 'dark',
+		surfaces: ['#010409', '#05080d', '#0d1117', '#11161c', '#161b22', '#21262d', '#30363d'],
+		text: { primary: '#f0f6fc', default: '#c9d1d9', tertiary: '#8b949e' },
+		divider: '#484f58',
+		accent: '#4493f8',
+		accentContrast: '#ffffff',
+		colors: { red: '#f85149', orange: '#db6d28', blue: '#58a6ff', purple: '#a371f7' },
+	},
+	{
+		id: 'github-light',
+		name: 'GitHub Light',
+		base: 'light',
+		surfaces: ['#eff2f5', '#f1f3f6', '#f6f8fa', '#f3f5f8', '#ffffff', '#ffffff', '#d1d9e0'],
+		text: { primary: '#1f2328', default: '#2f353d', tertiary: '#59636e' },
+		divider: '#d1d9e0',
+		accent: '#0969da',
+		accentContrast: '#ffffff',
+		colors: { red: '#cf222e', orange: '#bc4c00', blue: '#0550ae', purple: '#8250df' },
+	},
 ]
 
 const CATPPUCCIN_THEMES: NamedTheme[] = [
@@ -371,6 +426,66 @@ const SOLARIZED_THEMES: NamedTheme[] = [
 	},
 ]
 
+// Deliberately questionable
+const CURSED_THEMES: NamedTheme[] = [
+	{
+		id: 'cursed-curseforge',
+		name: 'CurseForge',
+		base: 'dark',
+		surfaces: ['#0f0f0f', '#121212', '#161616', '#191919', '#1d1d1d', '#2a2a2a', '#383838'],
+		text: { primary: '#ffffff', default: '#c2c2c2', tertiary: '#999999' },
+		divider: '#4d4d4d',
+		accent: '#f16436',
+		accentContrast: '#ffffff',
+		colors: { red: '#e5484d', orange: '#f5a524', blue: '#3e9bff', purple: '#a77bf3' },
+	},
+	{
+		id: 'cursed-hot-dog-stand',
+		name: 'Hot Dog Stand',
+		base: 'light',
+		surfaces: ['#ff0000', '#ff1a1a', '#ffff00', '#ffff00', '#ffff00', '#ffffff', '#e0e000'],
+		text: { primary: '#000000', default: '#000000', tertiary: '#400000' },
+		divider: '#000000',
+		accent: '#000000',
+		accentContrast: '#ffff00',
+		colors: { red: '#c00000', orange: '#ff8000', blue: '#0000ff', purple: '#800080' },
+	},
+	{
+		id: 'cursed-windows-98',
+		name: 'Windows 98',
+		base: 'light',
+		surfaces: ['#008080', '#008080', '#c0c0c0', '#c0c0c0', '#c0c0c0', '#dfdfdf', '#808080'],
+		text: { primary: '#000000', default: '#000000', tertiary: '#202020' },
+		divider: '#808080',
+		accent: '#000080',
+		accentContrast: '#ffffff',
+		colors: { red: '#c00000', orange: '#c06000', blue: '#0000c0', purple: '#800080' },
+	},
+	{
+		id: 'cursed-hackerman',
+		name: 'Hackerman',
+		base: 'dark',
+		surfaces: ['#000000', '#020402', '#040804', '#060b06', '#081008', '#0f1f0f', '#173017'],
+		text: { primary: '#33ff33', default: '#22cc22', tertiary: '#169916' },
+		divider: '#0f5f0f',
+		accent: '#33ff33',
+		accentContrast: '#000000',
+		colors: { red: '#ff3333', orange: '#ffb000', blue: '#33ccff', purple: '#cc66ff' },
+	},
+	{
+		// Often called the ugliest color in the world
+		id: 'cursed-pantone-448c',
+		name: 'Pantone 448 C',
+		base: 'dark',
+		surfaces: ['#2b2618', '#2f2a1b', '#342e1e', '#383220', '#3d3623', '#4a412a', '#5a5034'],
+		text: { primary: '#e8e0c4', default: '#c9bf9c', tertiary: '#a39878' },
+		divider: '#6b5f3e',
+		accent: '#a4b82d',
+		accentContrast: '#2b2618',
+		colors: { red: '#c2553a', orange: '#c98a2e', blue: '#6f8a8a', purple: '#8a6a7a' },
+	},
+]
+
 export const THEME_CATEGORIES: ThemeCategory[] = [
 	{ id: 'classics', name: 'Classics', themes: CLASSIC_THEMES },
 	{ id: 'catppuccin', name: 'Catppuccin', themes: CATPPUCCIN_THEMES },
@@ -380,6 +495,7 @@ export const THEME_CATEGORIES: ThemeCategory[] = [
 	{ id: 'everforest', name: 'Everforest', themes: EVERFOREST_THEMES },
 	{ id: 'solarized', name: 'Solarized', themes: SOLARIZED_THEMES },
 	{ id: 'minecraft', name: 'Minecraft', themes: MINECRAFT_THEMES },
+	{ id: 'cursed', name: 'Cursed', themes: CURSED_THEMES },
 ]
 
 export const PRESET_THEMES: NamedTheme[] = THEME_CATEGORIES.flatMap((category) => category.themes)

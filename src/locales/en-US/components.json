@@ -797,6 +797,9 @@
   "themes.section.classics": {
     "defaultMessage": "Classics"
   },
+  "themes.section.cursed": {
+    "defaultMessage": "Cursed"
+  },
   "themes.section.custom": {
     "defaultMessage": "Custom"
   },
