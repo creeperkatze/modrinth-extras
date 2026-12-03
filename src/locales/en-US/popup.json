@@ -221,6 +221,12 @@
   "feature.translateDescription.title": {
     "defaultMessage": "Translate description"
   },
+  "popup.about.bug": {
+    "defaultMessage": "Report a bug"
+  },
+  "popup.about.bug.description": {
+    "defaultMessage": "Something not working as it should"
+  },
   "popup.about.changelog": {
     "defaultMessage": "Changelog"
   },
@@ -239,11 +245,11 @@
   "popup.about.donate": {
     "defaultMessage": "Donate"
   },
-  "popup.about.issues": {
-    "defaultMessage": "Report a bug"
+  "popup.about.feature": {
+    "defaultMessage": "Request a feature"
   },
-  "popup.about.issues.description": {
-    "defaultMessage": "Or suggest a feature on GitHub"
+  "popup.about.feature.description": {
+    "defaultMessage": "Suggest an idea for the extension"
   },
   "popup.about.license": {
     "defaultMessage": "License"

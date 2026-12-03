@@ -132,15 +132,16 @@
 </template>
 
 <script setup lang="ts">
+import { WormIcon } from '@lucide/vue'
 import {
 	ArrowUpRightIcon,
-	BugIcon,
 	CheckCircleIcon,
 	DiscordIcon,
 	DownloadIcon,
 	GlobeIcon,
 	HeartIcon,
 	LanguagesIcon,
+	LightBulbIcon,
 	LoaderCircleIcon,
 	NewspaperIcon,
 	StarIcon,
@@ -186,10 +187,15 @@ const messages = defineMessages({
 		id: 'popup.about.changelog.description',
 		defaultMessage: "See what's new in every version",
 	},
-	'popup.about.issues': { id: 'popup.about.issues', defaultMessage: 'Report a bug' },
-	'popup.about.issues.description': {
-		id: 'popup.about.issues.description',
-		defaultMessage: 'Or suggest a feature on GitHub',
+	'popup.about.bug': { id: 'popup.about.bug', defaultMessage: 'Report a bug' },
+	'popup.about.bug.description': {
+		id: 'popup.about.bug.description',
+		defaultMessage: 'Something not working as it should',
+	},
+	'popup.about.feature': { id: 'popup.about.feature', defaultMessage: 'Request a feature' },
+	'popup.about.feature.description': {
+		id: 'popup.about.feature.description',
+		defaultMessage: 'Suggest an idea for the extension',
 	},
 	'popup.about.translate': { id: 'popup.about.translate', defaultMessage: 'Help translate' },
 	'popup.about.translate.description': {
@@ -226,7 +232,8 @@ const WEBSITE = 'https://modrinth-extras.creeperkatze.dev'
 const LINKS = {
 	repository: REPOSITORY,
 	releases: `${REPOSITORY}/releases`,
-	issues: `${REPOSITORY}/issues`,
+	bugReport: `${REPOSITORY}/issues/new?template=1-bug_report.yml`,
+	featureRequest: `${REPOSITORY}/issues/new?template=2-feature_request.yml`,
 	author: 'https://github.com/creeperkatze',
 	donate: 'https://ko-fi.com/creeperkatze',
 	website: WEBSITE,
@@ -295,10 +302,16 @@ const links = computed<AboutLink[]>(() => [
 		description: formatMessage(messages['popup.about.changelog.description']),
 	},
 	{
-		href: LINKS.issues,
-		icon: BugIcon,
-		title: formatMessage(messages['popup.about.issues']),
-		description: formatMessage(messages['popup.about.issues.description']),
+		href: LINKS.bugReport,
+		icon: WormIcon,
+		title: formatMessage(messages['popup.about.bug']),
+		description: formatMessage(messages['popup.about.bug.description']),
+	},
+	{
+		href: LINKS.featureRequest,
+		icon: LightBulbIcon,
+		title: formatMessage(messages['popup.about.feature']),
+		description: formatMessage(messages['popup.about.feature.description']),
 	},
 	{
 		href: LINKS.crowdin,
