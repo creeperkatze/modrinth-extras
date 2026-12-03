@@ -80,7 +80,7 @@
 						:href="link.href"
 						target="_blank"
 						rel="noopener"
-						class="about-link group flex items-center gap-3 px-3 py-2.5 text-primary no-underline transition-colors hover:bg-surface-4"
+						class="about-link flex items-center gap-3 px-3 py-2.5 text-primary no-underline transition-colors hover:bg-surface-4"
 					>
 						<component
 							:is="link.icon"
@@ -92,10 +92,7 @@
 							<span class="block text-sm font-semibold text-contrast">{{ link.title }}</span>
 							<span class="block truncate text-xs text-secondary">{{ link.description }}</span>
 						</span>
-						<ArrowUpRightIcon
-							class="!size-4 shrink-0 text-secondary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-							aria-hidden="true"
-						/>
+						<ArrowUpRightIcon class="!size-4 shrink-0 text-secondary" aria-hidden="true" />
 					</a>
 				</nav>
 
