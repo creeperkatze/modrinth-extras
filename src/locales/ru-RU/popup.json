@@ -149,6 +149,12 @@
   "feature.quickSearch.title": {
     "defaultMessage": "Быстрый поиск"
   },
+  "feature.reviewEstimate.description": {
+    "defaultMessage": "Оценивать, как долго проект будет на рассмотрении на основе недавно одобренных проектов."
+  },
+  "feature.reviewEstimate.title": {
+    "defaultMessage": "Примерное время проверки"
+  },
   "feature.reviews.curseforge": {
     "defaultMessage": "Комментарии CurseForge"
   },
@@ -214,6 +220,78 @@
   },
   "feature.translateDescription.title": {
     "defaultMessage": "Перевод описания"
+  },
+  "popup.about.bug": {
+    "defaultMessage": "Сообщить об ошибке"
+  },
+  "popup.about.bug.description": {
+    "defaultMessage": "Что-то работает не так, как надо"
+  },
+  "popup.about.changelog": {
+    "defaultMessage": "Изменения"
+  },
+  "popup.about.changelog.description": {
+    "defaultMessage": "Узнайте, что нового в каждой версии"
+  },
+  "popup.about.checking": {
+    "defaultMessage": "Проверка обновлений"
+  },
+  "popup.about.discord": {
+    "defaultMessage": "Discord"
+  },
+  "popup.about.discord.description": {
+    "defaultMessage": "Задавать вопросы, делиться мнением и следить за разработкой"
+  },
+  "popup.about.donate": {
+    "defaultMessage": "Поддержать"
+  },
+  "popup.about.feature": {
+    "defaultMessage": "Предложить функцию"
+  },
+  "popup.about.feature.description": {
+    "defaultMessage": "Предложить идею для расширения"
+  },
+  "popup.about.license": {
+    "defaultMessage": "Лицензия"
+  },
+  "popup.about.love": {
+    "defaultMessage": "любовью"
+  },
+  "popup.about.madeBy": {
+    "defaultMessage": "Создал <author>Creeperkatze</author> с {heart}"
+  },
+  "popup.about.notAffiliated": {
+    "defaultMessage": "Не связано с Modrinth"
+  },
+  "popup.about.privacy": {
+    "defaultMessage": "Конфиденциальность"
+  },
+  "popup.about.review": {
+    "defaultMessage": "Оставить отзыв"
+  },
+  "popup.about.review.description": {
+    "defaultMessage": "Оценить расширение в {store}"
+  },
+  "popup.about.star": {
+    "defaultMessage": "Звезда на GitHub"
+  },
+  "popup.about.translate": {
+    "defaultMessage": "Помочь с переводом"
+  },
+  "popup.about.translate.description": {
+    "defaultMessage": "Переводить расширение на свой язык на Crowdin"
+  },
+  "popup.about.upToDate": {
+    "defaultMessage": "Актуальность"
+  },
+  "popup.about.updateAvailable": {
+    "defaultMessage": "Доступа версия {version}"
+  },
+  "popup.about.website": {
+    "defaultMessage": "Сайт"
+  },
+  "popup.about.website.description": {
+    "defaultMessage": "Подробнее о Modrinth Extras"
   },
   "popup.creator.analytics": {
     "defaultMessage": "Аналитика"
@@ -295,21 +373,6 @@
   },
   "popup.donatePrompt.title": {
     "defaultMessage": "Поддержите расширение"
-  },
-  "popup.footer.checking": {
-    "defaultMessage": "Проверка"
-  },
-  "popup.footer.donate": {
-    "defaultMessage": "Поддержать"
-  },
-  "popup.footer.latestVersion": {
-    "defaultMessage": "Обновлений нет"
-  },
-  "popup.footer.starOnGitHub": {
-    "defaultMessage": "На GitHub"
-  },
-  "popup.footer.updateAvailable": {
-    "defaultMessage": "Обновить"
   },
   "popup.group.extension": {
     "defaultMessage": "Браузер"
@@ -460,6 +523,9 @@
   },
   "popup.introductionTour.skip": {
     "defaultMessage": "Пропустить"
+  },
+  "popup.nav.about": {
+    "defaultMessage": "О расширении"
   },
   "popup.nav.back": {
     "defaultMessage": "Назад"

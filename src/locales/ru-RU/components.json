@@ -668,8 +668,26 @@
   "reviewEstimate.days": {
     "defaultMessage": "{count, plural, one {# день} few {# дня} other {# дней}}"
   },
+  "reviewEstimate.disclaimer": {
+    "defaultMessage": "Учтите, что сроки приблизительны. Реальное время варьируется от проекта к проекту и зависит от загруженности модераторов."
+  },
+  "reviewEstimate.estimate": {
+    "defaultMessage": "Недавно одобренные проекты, подобные вашему, прождали примерно <emphasis>{typical}</emphasis>, большинство — от {low} до {high}."
+  },
+  "reviewEstimate.estimateNoRange": {
+    "defaultMessage": "Недавно одобренные проекты, подобные вашему, прождали примерно <emphasis>{typical}</emphasis>."
+  },
+  "reviewEstimate.expected": {
+    "defaultMessage": "Такими темпами, ваш рассмотрят <emphasis>{expected}</emphasis>."
+  },
   "reviewEstimate.hours": {
     "defaultMessage": "{count, plural, one {# час} few {# часа} other {# часов}}"
+  },
+  "reviewEstimate.soon": {
+    "defaultMessage": "Такими темпами, ваш рассмотрят <emphasis>в ближайшее время</emphasis>."
+  },
+  "reviewEstimate.title": {
+    "defaultMessage": "Примерное время проверки"
   },
   "reviewStars.rating": {
     "defaultMessage": "Оценка: {rating}/5"
@@ -778,6 +796,9 @@
   },
   "themes.section.classics": {
     "defaultMessage": "Классические"
+  },
+  "themes.section.cursed": {
+    "defaultMessage": "Странные"
   },
   "themes.section.custom": {
     "defaultMessage": "Свои"

@@ -290,21 +290,6 @@
   "popup.donatePrompt.title": {
     "defaultMessage": "Підтримати розширення"
   },
-  "popup.footer.checking": {
-    "defaultMessage": "Перевірка"
-  },
-  "popup.footer.donate": {
-    "defaultMessage": "Підтримка"
-  },
-  "popup.footer.latestVersion": {
-    "defaultMessage": "Остання версія"
-  },
-  "popup.footer.starOnGitHub": {
-    "defaultMessage": "На GitHub"
-  },
-  "popup.footer.updateAvailable": {
-    "defaultMessage": "Доступне оновлення"
-  },
   "popup.group.extension": {
     "defaultMessage": "Розширення"
   },

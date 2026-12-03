@@ -65,21 +65,6 @@
   "popup.donatePrompt.title": {
     "defaultMessage": "ادعم الملحق"
   },
-  "popup.footer.checking": {
-    "defaultMessage": "جار الفحص"
-  },
-  "popup.footer.donate": {
-    "defaultMessage": "تبرع"
-  },
-  "popup.footer.latestVersion": {
-    "defaultMessage": "أحدث إصدار"
-  },
-  "popup.footer.starOnGitHub": {
-    "defaultMessage": "على GitHub"
-  },
-  "popup.footer.updateAvailable": {
-    "defaultMessage": "يوجد تحديث متوفر"
-  },
   "popup.group.extension": {
     "defaultMessage": "ملحق"
   },

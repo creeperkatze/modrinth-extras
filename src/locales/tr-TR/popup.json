@@ -296,21 +296,6 @@
   "popup.donatePrompt.title": {
     "defaultMessage": "Bu uzantıyı destekleyin"
   },
-  "popup.footer.checking": {
-    "defaultMessage": "Kontrol ediliyor"
-  },
-  "popup.footer.donate": {
-    "defaultMessage": "Bağış"
-  },
-  "popup.footer.latestVersion": {
-    "defaultMessage": "Son sürüm"
-  },
-  "popup.footer.starOnGitHub": {
-    "defaultMessage": "GitHub'da Görüntüle"
-  },
-  "popup.footer.updateAvailable": {
-    "defaultMessage": "Güncelleme mevcut"
-  },
   "popup.group.extension": {
     "defaultMessage": "Uzantı"
   },

@@ -35,15 +35,6 @@
   "feature.telemetry.title": {
     "defaultMessage": "Telemetria"
   },
-  "popup.footer.checking": {
-    "defaultMessage": "Controllo in corso"
-  },
-  "popup.footer.latestVersion": {
-    "defaultMessage": "Ultima versione"
-  },
-  "popup.footer.updateAvailable": {
-    "defaultMessage": "Aggiornamento disponibile"
-  },
   "popup.group.extension": {
     "defaultMessage": "Estensione"
   },

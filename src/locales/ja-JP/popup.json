@@ -26,9 +26,6 @@
   "popup.discordPrompt.title": {
     "defaultMessage": "Discordを参加する"
   },
-  "popup.footer.updateAvailable": {
-    "defaultMessage": "更新が利用可能です"
-  },
   "popup.group.general": {
     "defaultMessage": "一般"
   },

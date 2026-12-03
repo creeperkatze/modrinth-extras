@@ -8,21 +8,6 @@
   "popup.donatePrompt.dismiss": {
     "defaultMessage": "Odrzuć"
   },
-  "popup.footer.checking": {
-    "defaultMessage": "Sprawdzanie"
-  },
-  "popup.footer.donate": {
-    "defaultMessage": "Wspomóż"
-  },
-  "popup.footer.latestVersion": {
-    "defaultMessage": "Najnowsza wersja"
-  },
-  "popup.footer.starOnGitHub": {
-    "defaultMessage": "Na GitHub"
-  },
-  "popup.footer.updateAvailable": {
-    "defaultMessage": "Dostępna aktualizacja"
-  },
   "popup.group.extension": {
     "defaultMessage": "Rozszerzenie"
   },
