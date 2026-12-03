@@ -258,7 +258,7 @@
     "defaultMessage": "Liebe"
   },
   "popup.about.madeBy": {
-    "defaultMessage": "Mit {heart} gemacht von <author>Creeperkatze</author>"
+    "defaultMessage": "Mit {heart} erstellt von <author>Creeperkatze</author>"
   },
   "popup.about.notAffiliated": {
     "defaultMessage": "Nicht mit Modrinth verbunden"
@@ -273,7 +273,7 @@
     "defaultMessage": "Bewerte die Erweiterung auf {store}"
   },
   "popup.about.star": {
-    "defaultMessage": "Auf GitHub mit einem Stern markieren"
+    "defaultMessage": "Auf GitHub Stern geben"
   },
   "popup.about.translate": {
     "defaultMessage": "Beim Übersetzen helfen"
