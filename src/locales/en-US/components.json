@@ -683,9 +683,6 @@
   "reviewEstimate.hours": {
     "defaultMessage": "{count, plural, one {# hour} other {# hours}}"
   },
-  "reviewEstimate.overdue": {
-    "defaultMessage": "Yours has been waiting longer than most."
-  },
   "reviewEstimate.soon": {
     "defaultMessage": "At that pace, yours should be reviewed <emphasis>soon</emphasis>."
   },

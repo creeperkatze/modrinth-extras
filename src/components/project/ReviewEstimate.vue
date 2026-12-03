@@ -58,10 +58,6 @@ const messages = defineMessages({
 		id: 'reviewEstimate.soon',
 		defaultMessage: 'At that pace, yours should be reviewed <emphasis>soon</emphasis>.',
 	},
-	overdue: {
-		id: 'reviewEstimate.overdue',
-		defaultMessage: 'Yours has been waiting longer than most.',
-	},
 	disclaimer: {
 		id: 'reviewEstimate.disclaimer',
 		defaultMessage:
@@ -102,7 +98,7 @@ const outlook = computed(() => {
 	const waited = Date.now() - queued.value
 	if (waited < estimate.value.typicalMs) return messages.expected
 	if (waited < estimate.value.highMs) return messages.soon
-	return messages.overdue
+	return null
 })
 
 onMounted(async () => {
