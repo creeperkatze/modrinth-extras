@@ -3,6 +3,7 @@ import CompareVersionsButton from '../../components/project/CompareVersionsButto
 import CompareVersionsLink from '../../components/project/CompareVersionsLink.vue'
 import GalleryBackground from '../../components/project/GalleryBackground.vue'
 import MonetizationBadge from '../../components/project/MonetizationBadge.vue'
+import ReviewEstimate from '../../components/project/ReviewEstimate.vue'
 import ProjectReviews from '../../components/project/reviews/ProjectReviews.vue'
 import TranslateDescription from '../../components/project/TranslateDescription.vue'
 import { isTranslationSupported } from '../../features/translation/translator'
@@ -16,6 +17,9 @@ import { PROJECT_TYPE_PATTERN } from '../page'
 
 const VERSION_PAGE_PATTERN =
 	/^\/(mod|plugin|datapack|shader|resourcepack|modpack)\/([^/?#]+)\/version\/([^/?#]+)/
+
+const MODERATION_PAGE_PATTERN =
+	/^\/(mod|plugin|datapack|shader|resourcepack|modpack|map)\/([^/?#]+)\/moderation\/?$/
 
 function linkedVersion(target: HTMLElement): { projectSlug: string; version: string } | null {
 	const href = target.querySelector<HTMLAnchorElement>('a[href*="/version/"]')?.getAttribute('href')
@@ -155,6 +159,32 @@ export function projectInjections(settings: SettingsGetter) {
 		},
 	})
 
+	const reviewEstimate = createInjection({
+		id: 'modrinth-extras-review-estimate',
+		isEnabled: () => settings().reviewEstimate.enabled,
+		persistent: false,
+		projectScoped: true,
+		scopeKey: () => window.location.pathname,
+		attach(container) {
+			if (!MODERATION_PAGE_PATTERN.test(window.location.pathname)) return false
+			const admonitions = document.querySelectorAll<HTMLElement>(
+				'.normal-page__content > .grid.rounded-2xl.border-solid',
+			)
+			const last = admonitions[admonitions.length - 1]
+			if (!last) return false
+			container.style.display = 'contents'
+			last.after(container)
+			return document.contains(container)
+		},
+		createApp() {
+			const [, type, slug] = window.location.pathname.match(MODERATION_PAGE_PATTERN) ?? []
+			return createExtensionApp(ReviewEstimate, {
+				projectSlug: slug ?? '',
+				projectType: type ?? '',
+			})
+		},
+	})
+
 	const compareVersions = createInjection({
 		id: 'modrinth-extras-compare-versions',
 		isEnabled: () => settings().compareVersions.enabled,
@@ -212,6 +242,7 @@ export function projectInjections(settings: SettingsGetter) {
 		monetizationBadge,
 		translateDescription,
 		projectReviews,
+		reviewEstimate,
 		compareVersions,
 		compareVersionRows,
 		compareChangelogEntries,

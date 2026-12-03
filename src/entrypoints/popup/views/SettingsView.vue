@@ -218,6 +218,7 @@ import {
 	SearchIcon,
 	StarIcon,
 	TagCategoryZapIcon,
+	TimerIcon,
 	WrenchIcon,
 } from '@modrinth/assets'
 import {
@@ -485,6 +486,15 @@ const messages = defineMessages({
 	'feature.translateDescription.disabledTooltip': {
 		id: 'feature.translateDescription.disabledTooltip',
 		defaultMessage: 'Requires APIs not supported in this browser',
+	},
+	'feature.reviewEstimate.title': {
+		id: 'feature.reviewEstimate.title',
+		defaultMessage: 'Review time estimate',
+	},
+	'feature.reviewEstimate.description': {
+		id: 'feature.reviewEstimate.description',
+		defaultMessage:
+			'Estimate how long your project will wait for review, based on how long recently approved projects took.',
 	},
 	'feature.reviews.title': {
 		id: 'feature.reviews.title',
@@ -806,6 +816,12 @@ const contentPageFeatures = computed<FeatureDef[]>(() => [
 		description: formatMessage(messages['feature.translateDescription.description']),
 		disabled: () => !translationSupported,
 		disabledTooltip: formatMessage(messages['feature.translateDescription.disabledTooltip']),
+	},
+	{
+		key: 'reviewEstimate',
+		icon: TimerIcon,
+		title: formatMessage(messages['feature.reviewEstimate.title']),
+		description: formatMessage(messages['feature.reviewEstimate.description']),
 	},
 ])
 

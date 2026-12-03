@@ -149,6 +149,12 @@
   "feature.quickSearch.title": {
     "defaultMessage": "Quick search"
   },
+  "feature.reviewEstimate.description": {
+    "defaultMessage": "Estimate how long your project will wait for review, based on how long recently approved projects took."
+  },
+  "feature.reviewEstimate.title": {
+    "defaultMessage": "Review time estimate"
+  },
   "feature.reviews.curseforge": {
     "defaultMessage": "CurseForge comments"
   },

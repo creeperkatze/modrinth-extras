@@ -54,6 +54,7 @@ export interface ExtensionSettings {
 	galleryBackground: { enabled: boolean }
 	monetizationBadge: { enabled: boolean }
 	translateDescription: { enabled: boolean }
+	reviewEstimate: { enabled: boolean }
 	reviews: { enabled: boolean; moddex: boolean; curseforge: boolean; spigot: boolean }
 	notificationBadge: { enabled: boolean }
 	desktopNotifications: { enabled: boolean }
@@ -89,6 +90,7 @@ export const DEFAULTS: ExtensionSettings = {
 	galleryBackground: { enabled: true },
 	monetizationBadge: { enabled: true },
 	translateDescription: { enabled: false },
+	reviewEstimate: { enabled: false },
 	reviews: { enabled: true, moddex: true, curseforge: true, spigot: true },
 	notificationBadge: { enabled: true },
 	desktopNotifications: { enabled: false },

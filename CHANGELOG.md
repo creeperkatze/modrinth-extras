@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Review time estimate on the Moderation tab of projects waiting for review, based on how long recently approved projects of the same type waited. Off by default, turn it on in the settings.
+
 ## [2.3.0] - 2026-12-02
 
 ### Added

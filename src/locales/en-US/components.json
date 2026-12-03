@@ -665,6 +665,33 @@
   "repositorySidebar.title": {
     "defaultMessage": "Repository"
   },
+  "reviewEstimate.days": {
+    "defaultMessage": "{count, plural, one {# day} other {# days}}"
+  },
+  "reviewEstimate.disclaimer": {
+    "defaultMessage": "Keep in mind this is only an estimate. Actual review times vary from project to project and depend on how busy the moderators are."
+  },
+  "reviewEstimate.estimate": {
+    "defaultMessage": "Recently approved projects like yours waited about <emphasis>{typical}</emphasis> for review, most between {low} and {high}."
+  },
+  "reviewEstimate.estimateNoRange": {
+    "defaultMessage": "Recently approved projects like yours waited about <emphasis>{typical}</emphasis> for review."
+  },
+  "reviewEstimate.expected": {
+    "defaultMessage": "At that pace, yours should be reviewed <emphasis>{expected}</emphasis>."
+  },
+  "reviewEstimate.hours": {
+    "defaultMessage": "{count, plural, one {# hour} other {# hours}}"
+  },
+  "reviewEstimate.overdue": {
+    "defaultMessage": "Yours has been waiting longer than most."
+  },
+  "reviewEstimate.soon": {
+    "defaultMessage": "At that pace, yours should be reviewed <emphasis>soon</emphasis>."
+  },
+  "reviewEstimate.title": {
+    "defaultMessage": "Estimated review time"
+  },
   "reviewStars.rating": {
     "defaultMessage": "Rated {rating} out of 5"
   },
