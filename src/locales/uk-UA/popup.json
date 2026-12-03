@@ -305,12 +305,6 @@
   "popup.footer.updateAvailable": {
     "defaultMessage": "Доступне оновлення"
   },
-  "popup.found.looking": {
-    "defaultMessage": "Шукаємо цей проєкт на Modrinth…"
-  },
-  "popup.found.title": {
-    "defaultMessage": "Також на Modrinth"
-  },
   "popup.group.extension": {
     "defaultMessage": "Розширення"
   },

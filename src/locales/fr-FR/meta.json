@@ -1,7 +1,4 @@
 {
-  "meta.summary": {
-    "defaultMessage": "Une extension de navigateur qui améliore Modrinth sur le site web et au-delà."
-  },
   "meta.description.footer": {
     "defaultMessage": "Toutes les fonctionnalités sont facultatives et peuvent être activées ou désactivées individuellement depuis la fenêtre contextuelle de l'extension.\n\nModrinth Extras est <link>open source</link>."
   },

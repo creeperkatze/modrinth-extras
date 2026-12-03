@@ -311,12 +311,6 @@
   "popup.footer.updateAvailable": {
     "defaultMessage": "Обновить"
   },
-  "popup.found.looking": {
-    "defaultMessage": "Поиск проекта на Modrinth..."
-  },
-  "popup.found.title": {
-    "defaultMessage": "Также на Modrinth"
-  },
   "popup.group.extension": {
     "defaultMessage": "Браузер"
   },
@@ -378,7 +372,7 @@
     "defaultMessage": "Подписка на сервер отменена."
   },
   "popup.hosting.notice.medalEnded": {
-    "defaultMessage": "Пробный период сервера от Medal закончился, и сервер заблокирован. Приобретите улучшение для доступа к серверу."
+    "defaultMessage": "Пробный сервер от Medal заблокирован. Приобретите улучшение для доступа к серверу."
   },
   "popup.hosting.notice.moderated": {
     "defaultMessage": "Сервер заблокирован модераторами. Свяжитесь с поддержкой."

@@ -1,7 +1,4 @@
 {
-  "meta.summary": {
-    "defaultMessage": "一款浏览器扩展程序，旨在增强网站上及网站之外的 Modrinth 功能。"
-  },
   "meta.description.more": {
     "defaultMessage": "此外还有许多其他功能，恕不在此一一列举。"
   },

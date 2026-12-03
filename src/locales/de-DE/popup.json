@@ -116,6 +116,9 @@
   "feature.notifications.title": {
     "defaultMessage": "Benachrichtigungen"
   },
+  "feature.platformsSidebar.description": {
+    "defaultMessage": "Finde dasselbe Projekt oder denselben Autor auf CurseForge, Hangar, SpigotMC und Smithed."
+  },
   "feature.platformsSidebar.title": {
     "defaultMessage": "Andere Plattformen"
   },
@@ -145,6 +148,12 @@
   },
   "feature.quickSearch.title": {
     "defaultMessage": "Schnellsuche"
+  },
+  "feature.reviewEstimate.description": {
+    "defaultMessage": "Schätzt, wie lange dein Projekt auf die Überprüfung warten muss, basierend darauf, wie lange kürzlich genehmigte Projekte gebraucht haben."
+  },
+  "feature.reviewEstimate.title": {
+    "defaultMessage": "Geschätzte Überprüfungsdauer"
   },
   "feature.reviews.curseforge": {
     "defaultMessage": "Kommentare von CurseForge"
@@ -307,12 +316,6 @@
   },
   "popup.footer.updateAvailable": {
     "defaultMessage": "Aktualisierung verfügbar"
-  },
-  "popup.found.looking": {
-    "defaultMessage": "Dieses Projekt wird auf Modrinth gesucht..."
-  },
-  "popup.found.title": {
-    "defaultMessage": "Auch auf Modrinth"
   },
   "popup.group.extension": {
     "defaultMessage": "Erweiterung"

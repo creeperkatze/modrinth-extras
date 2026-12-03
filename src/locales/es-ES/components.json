@@ -80,9 +80,6 @@
   "moddexReviews.edited": {
     "defaultMessage": "Editado"
   },
-  "moddexReviews.empty": {
-    "defaultMessage": "Aún no hay reseñas escritas. ¡Sé el primero!"
-  },
   "moddexReviews.gameplay": {
     "defaultMessage": "Jugabilidad"
   },
@@ -241,9 +238,6 @@
   },
   "spigotReviews.authorResponse": {
     "defaultMessage": "Respuesta del autor:"
-  },
-  "spigotReviews.empty": {
-    "defaultMessage": "Aun no hay reseñas."
   },
   "spigotReviews.loadError": {
     "defaultMessage": "Error al cargar las reseñas de SpigotMC"

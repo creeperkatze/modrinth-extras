@@ -14,9 +14,6 @@
   "curseforgeComments.edited": {
     "defaultMessage": "Edytowane"
   },
-  "curseforgeComments.empty": {
-    "defaultMessage": "Nie ma jeszcze komentarzy."
-  },
   "curseforgeComments.loadError": {
     "defaultMessage": "Nie udało się załadować komentarzy z CurseForge"
   },
@@ -115,9 +112,6 @@
   },
   "moddexReviews.edited": {
     "defaultMessage": "Edytowane"
-  },
-  "moddexReviews.empty": {
-    "defaultMessage": "Brak recenzji. Napisz pierwszą!"
   },
   "moddexReviews.gameplay": {
     "defaultMessage": "Rozgrywka"
@@ -287,12 +281,6 @@
   "projectReviews.loading": {
     "defaultMessage": "Ładowanie recenzji…"
   },
-  "projectReviews.notFoundDescription": {
-    "defaultMessage": "Ten projekt nie ma recenzji na {sources}."
-  },
-  "projectReviews.notFoundTitle": {
-    "defaultMessage": "Nie znaleziono recenzji"
-  },
   "projectReviews.source": {
     "defaultMessage": "Źródło recenzji"
   },
@@ -334,9 +322,6 @@
   },
   "spigotReviews.authorResponse": {
     "defaultMessage": "Odpowiedź autora:"
-  },
-  "spigotReviews.empty": {
-    "defaultMessage": "Brak recenzji."
   },
   "spigotReviews.loadError": {
     "defaultMessage": "Nie udało się załadować recenzji ze SpigotMC"

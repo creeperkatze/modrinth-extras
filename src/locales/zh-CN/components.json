@@ -122,9 +122,6 @@
   "curseforgeComments.edited": {
     "defaultMessage": "已编辑"
   },
-  "curseforgeComments.empty": {
-    "defaultMessage": "暂无评论。"
-  },
   "curseforgeComments.hideReplies": {
     "defaultMessage": "{count, plural, other {隐藏 # 条回复}}"
   },
@@ -334,9 +331,6 @@
   },
   "moddexReviews.edited": {
     "defaultMessage": "已编辑"
-  },
-  "moddexReviews.empty": {
-    "defaultMessage": "暂无评论。快来写一个吧！"
   },
   "moddexReviews.gameplay": {
     "defaultMessage": "玩法"
@@ -584,12 +578,6 @@
   "projectReviews.loading": {
     "defaultMessage": "正在加载评论……"
   },
-  "projectReviews.notFoundDescription": {
-    "defaultMessage": "该项目在 {sources} 上尚无评论。"
-  },
-  "projectReviews.notFoundTitle": {
-    "defaultMessage": "还没有评论"
-  },
   "projectReviews.source": {
     "defaultMessage": "评论来源"
   },
@@ -694,9 +682,6 @@
   },
   "spigotReviews.credit": {
     "defaultMessage": "评论来自 <link>SpigotMC</link>，由其用户撰写。"
-  },
-  "spigotReviews.empty": {
-    "defaultMessage": "暂无评论。"
   },
   "spigotReviews.loadError": {
     "defaultMessage": "无法从 SpigotMC 加载评论"
