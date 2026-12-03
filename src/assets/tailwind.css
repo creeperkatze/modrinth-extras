@@ -1,3 +1,7 @@
 @layer modrinth-extras {
 	@tailwind utilities;
 }
+
+.slider-value input[type='number'] {
+	appearance: textfield !important;
+}

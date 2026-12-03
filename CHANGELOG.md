@@ -17,6 +17,7 @@
 ### Fixed
 
 - The reply lines in CurseForge comments no longer run into the reply's avatar or the Show replies button.
+- The depth number in the Dependency Explorer is no longer covered by up and down arrows in Firefox.
 
 ## [2.3.0] - 2026-12-02
 
