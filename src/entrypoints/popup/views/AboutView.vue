@@ -47,13 +47,13 @@
 						</a>
 					</div>
 
-					<div class="mt-4 grid w-full grid-cols-2 gap-2">
+					<div class="mt-4 flex w-full flex-wrap gap-2">
 						<ButtonLink
 							:href="LINKS.donate"
 							target="_blank"
 							rel="noopener"
 							type="colored"
-							class="w-full justify-center no-underline"
+							class="min-w-max flex-1 justify-center no-underline"
 							style="--button-color: #ff5e5b"
 						>
 							<KofiIcon aria-hidden="true" />
@@ -64,7 +64,7 @@
 							target="_blank"
 							rel="noopener"
 							type="colored"
-							class="w-full justify-center no-underline"
+							class="min-w-max flex-1 justify-center no-underline"
 							style="--button-color: var(--color-yellow)"
 						>
 							<StarIcon aria-hidden="true" />
