@@ -3,7 +3,7 @@
 		<div
 			v-if="!root"
 			aria-hidden="true"
-			class="absolute left-[calc(-1*var(--thread-x))] top-0 h-[calc(1rem+1px)] w-[var(--thread-x)] rounded-bl-xl border-0 border-b-2 border-l-2 border-solid border-surface-5"
+			class="absolute left-[calc(-1*var(--thread-x))] top-0 h-[calc(1rem+1px)] w-[calc(var(--thread-x)-0.5rem)] rounded-bl-xl border-0 border-b-2 border-l-2 border-solid border-surface-5"
 		/>
 
 		<div class="flex shrink-0 flex-col items-center">
@@ -82,7 +82,7 @@
 				<div class="relative flex h-6 items-center">
 					<div
 						aria-hidden="true"
-						class="absolute left-[calc(-1*var(--thread-x))] top-0 h-3 w-[var(--thread-x)] rounded-bl-xl border-0 border-b-2 border-l-2 border-solid border-surface-5"
+						class="absolute left-[calc(-1*var(--thread-x))] top-0 h-3 w-[calc(var(--thread-x)-0.5rem)] rounded-bl-xl border-0 border-b-2 border-l-2 border-solid border-surface-5"
 					/>
 					<button
 						type="button"

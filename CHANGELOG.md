@@ -11,6 +11,10 @@
 
 - The small footer at the bottom of the popup is gone. Its links and update status moved to the new About page.
 
+### Fixed
+
+- The reply lines in CurseForge comments no longer run into the reply's avatar or the Show replies button.
+
 ## [2.3.0] - 2026-12-02
 
 ### Added
