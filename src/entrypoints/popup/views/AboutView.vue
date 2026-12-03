@@ -177,7 +177,7 @@ const messages = defineMessages({
 	'popup.about.website': { id: 'popup.about.website', defaultMessage: 'Website' },
 	'popup.about.website.description': {
 		id: 'popup.about.website.description',
-		defaultMessage: 'Every feature at a glance',
+		defaultMessage: 'Learn more about Modrinth Extras',
 	},
 	'popup.about.discord': { id: 'popup.about.discord', defaultMessage: 'Discord server' },
 	'popup.about.discord.description': {
