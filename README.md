@@ -1,6 +1,6 @@
 # <img src=".github/assets/logo.svg" alt="Modrinth Extras" height="100">
 
-A browser extension that enhances Modrinth on the website and beyond.
+Extra features for Modrinth players and creators, on the website and beyond.
 
 ![GitHub Branch Check Runs](https://img.shields.io/github/check-runs/creeperkatze/modrinth-extras/main)
 ![GitHub Issues](https://img.shields.io/github/issues/creeperkatze/modrinth-extras)
