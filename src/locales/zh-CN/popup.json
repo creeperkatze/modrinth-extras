@@ -293,21 +293,6 @@
   "popup.donatePrompt.title": {
     "defaultMessage": "支持此扩展程序"
   },
-  "popup.footer.checking": {
-    "defaultMessage": "正在检查"
-  },
-  "popup.footer.donate": {
-    "defaultMessage": "捐赠"
-  },
-  "popup.footer.latestVersion": {
-    "defaultMessage": "最新版本"
-  },
-  "popup.footer.starOnGitHub": {
-    "defaultMessage": "在 GitHub 上"
-  },
-  "popup.footer.updateAvailable": {
-    "defaultMessage": "有可用更新"
-  },
   "popup.group.extension": {
     "defaultMessage": "扩展"
   },

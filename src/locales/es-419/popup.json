@@ -65,21 +65,6 @@
   "popup.donatePrompt.title": {
     "defaultMessage": "Apoya la extensión"
   },
-  "popup.footer.checking": {
-    "defaultMessage": "Verificando"
-  },
-  "popup.footer.donate": {
-    "defaultMessage": "Donar"
-  },
-  "popup.footer.latestVersion": {
-    "defaultMessage": "Última versión"
-  },
-  "popup.footer.starOnGitHub": {
-    "defaultMessage": "En GitHub"
-  },
-  "popup.footer.updateAvailable": {
-    "defaultMessage": "Hay una actualización disponible"
-  },
   "popup.group.extension": {
     "defaultMessage": "Extensión"
   },

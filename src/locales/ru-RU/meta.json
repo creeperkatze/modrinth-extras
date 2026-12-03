@@ -1,4 +1,7 @@
 {
+  "meta.summary": {
+    "defaultMessage": "Дополнительные функции для игроков и авторов на Modrinth — как на сайте, так и вне его."
+  },
   "meta.description.more": {
     "defaultMessage": "И множество других функций — всё не перечислить."
   },

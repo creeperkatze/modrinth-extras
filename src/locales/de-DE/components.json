@@ -797,6 +797,9 @@
   "themes.section.classics": {
     "defaultMessage": "Klassiker"
   },
+  "themes.section.cursed": {
+    "defaultMessage": "Verflucht"
+  },
   "themes.section.custom": {
     "defaultMessage": "Benutzerdefiniert"
   },

@@ -221,6 +221,78 @@
   "feature.translateDescription.title": {
     "defaultMessage": "Beschreibung übersetzen"
   },
+  "popup.about.bug": {
+    "defaultMessage": "Fehler melden"
+  },
+  "popup.about.bug.description": {
+    "defaultMessage": "Etwas funktioniert nicht wie erwartet"
+  },
+  "popup.about.changelog": {
+    "defaultMessage": "Changelog"
+  },
+  "popup.about.changelog.description": {
+    "defaultMessage": "Sieh dir an, was in jeder Version neu ist"
+  },
+  "popup.about.checking": {
+    "defaultMessage": "Suche nach Updates"
+  },
+  "popup.about.discord": {
+    "defaultMessage": "Discord-Server"
+  },
+  "popup.about.discord.description": {
+    "defaultMessage": "Hol dir Hilfe, gib Feedback und verfolge Updates"
+  },
+  "popup.about.donate": {
+    "defaultMessage": "Spenden"
+  },
+  "popup.about.feature": {
+    "defaultMessage": "Funktion vorschlagen"
+  },
+  "popup.about.feature.description": {
+    "defaultMessage": "Schlage eine Idee für die Erweiterung vor"
+  },
+  "popup.about.license": {
+    "defaultMessage": "Lizenz"
+  },
+  "popup.about.love": {
+    "defaultMessage": "Liebe"
+  },
+  "popup.about.madeBy": {
+    "defaultMessage": "Mit {heart} gemacht von <author>Creeperkatze</author>"
+  },
+  "popup.about.notAffiliated": {
+    "defaultMessage": "Nicht mit Modrinth verbunden"
+  },
+  "popup.about.privacy": {
+    "defaultMessage": "Datenschutz"
+  },
+  "popup.about.review": {
+    "defaultMessage": "Bewertung abgeben"
+  },
+  "popup.about.review.description": {
+    "defaultMessage": "Bewerte die Erweiterung auf {store}"
+  },
+  "popup.about.star": {
+    "defaultMessage": "Auf GitHub mit einem Stern markieren"
+  },
+  "popup.about.translate": {
+    "defaultMessage": "Beim Übersetzen helfen"
+  },
+  "popup.about.translate.description": {
+    "defaultMessage": "Übersetze die Erweiterung auf Crowdin in deine Sprache"
+  },
+  "popup.about.upToDate": {
+    "defaultMessage": "Auf dem neuesten Stand"
+  },
+  "popup.about.updateAvailable": {
+    "defaultMessage": "v{version} verfügbar"
+  },
+  "popup.about.website": {
+    "defaultMessage": "Website"
+  },
+  "popup.about.website.description": {
+    "defaultMessage": "Erfahre mehr über Modrinth Extras"
+  },
   "popup.creator.analytics": {
     "defaultMessage": "Analysen"
   },
@@ -301,21 +373,6 @@
   },
   "popup.donatePrompt.title": {
     "defaultMessage": "Unterstütze die Erweiterung"
-  },
-  "popup.footer.checking": {
-    "defaultMessage": "Wird überprüft"
-  },
-  "popup.footer.donate": {
-    "defaultMessage": "Spenden"
-  },
-  "popup.footer.latestVersion": {
-    "defaultMessage": "Neueste Version"
-  },
-  "popup.footer.starOnGitHub": {
-    "defaultMessage": "Auf GitHub"
-  },
-  "popup.footer.updateAvailable": {
-    "defaultMessage": "Aktualisierung verfügbar"
   },
   "popup.group.extension": {
     "defaultMessage": "Erweiterung"
@@ -466,6 +523,9 @@
   },
   "popup.introductionTour.skip": {
     "defaultMessage": "Überspringen"
+  },
+  "popup.nav.about": {
+    "defaultMessage": "Über"
   },
   "popup.nav.back": {
     "defaultMessage": "Zurück"

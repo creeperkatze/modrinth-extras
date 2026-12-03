@@ -8,12 +8,6 @@
   "popup.donatePrompt.dismiss": {
     "defaultMessage": "ไม่สนใจ"
   },
-  "popup.footer.donate": {
-    "defaultMessage": "สนับสนุน"
-  },
-  "popup.footer.starOnGitHub": {
-    "defaultMessage": "บน GitHub"
-  },
   "popup.group.extension": {
     "defaultMessage": "ส่วนเสริม"
   },
