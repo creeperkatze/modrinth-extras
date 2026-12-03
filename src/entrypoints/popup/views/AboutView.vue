@@ -25,7 +25,7 @@
 						</span>
 						<a
 							v-else-if="update.status === 'latest'"
-							:href="LINKS.releases"
+							:href="LINKS.latestRelease"
 							target="_blank"
 							rel="noopener"
 							class="flex items-center gap-1 rounded-full bg-highlight-green px-2.5 py-1 text-green no-underline"
@@ -35,7 +35,7 @@
 						</a>
 						<a
 							v-else-if="update.status === 'available'"
-							:href="LINKS.releases"
+							:href="LINKS.latestRelease"
 							target="_blank"
 							rel="noopener"
 							class="update-pill flex items-center gap-1 rounded-full px-2.5 py-1 text-yellow no-underline transition-[filter] hover:brightness-125"
@@ -232,6 +232,7 @@ const WEBSITE = 'https://modrinth-extras.creeperkatze.dev'
 const LINKS = {
 	repository: REPOSITORY,
 	releases: `${REPOSITORY}/releases`,
+	latestRelease: `${REPOSITORY}/releases/latest`,
 	bugReport: `${REPOSITORY}/issues/new?template=1-bug_report.yml`,
 	featureRequest: `${REPOSITORY}/issues/new?template=2-feature_request.yml`,
 	author: 'https://github.com/creeperkatze',
