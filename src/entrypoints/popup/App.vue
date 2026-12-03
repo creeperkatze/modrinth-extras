@@ -10,22 +10,30 @@
 				<Logo role="img" aria-label="Modrinth Extras" class="!h-10 !w-auto text-brand" />
 			</a>
 			<IconButton
-				ref="settingsButton"
-				v-tooltip="
-					view === 'settings'
-						? formatMessage(messages['popup.nav.back'])
-						: formatMessage(messages['popup.nav.settings'])
-				"
-				:label="
-					view === 'settings'
-						? formatMessage(messages['popup.nav.back'])
-						: formatMessage(messages['popup.nav.settings'])
-				"
-				@click="toggleSettings"
+				v-if="!isMainTab(view)"
+				v-tooltip="formatMessage(messages['popup.nav.back'])"
+				:label="formatMessage(messages['popup.nav.back'])"
+				@click="view = lastTab"
 			>
-				<LeftArrowIcon v-if="view === 'settings'" aria-hidden="true" />
-				<SettingsIcon v-else aria-hidden="true" />
+				<LeftArrowIcon aria-hidden="true" />
 			</IconButton>
+			<template v-else>
+				<IconButton
+					v-tooltip="formatMessage(messages['popup.nav.about'])"
+					:label="formatMessage(messages['popup.nav.about'])"
+					@click="view = 'about'"
+				>
+					<InfoIcon aria-hidden="true" />
+				</IconButton>
+				<IconButton
+					ref="settingsButton"
+					v-tooltip="formatMessage(messages['popup.nav.settings'])"
+					:label="formatMessage(messages['popup.nav.settings'])"
+					@click="view = 'settings'"
+				>
+					<SettingsIcon aria-hidden="true" />
+				</IconButton>
+			</template>
 			<ButtonLink
 				href="https://modrinth.com"
 				target="_blank"
@@ -42,6 +50,7 @@
 
 		<template v-if="settingsLoaded">
 			<SettingsView v-if="view === 'settings'" />
+			<AboutView v-else-if="view === 'about'" />
 			<template v-else>
 				<div class="flex shrink-0 flex-col gap-2 px-3 pt-3 empty:hidden">
 					<DiscordCard />
@@ -72,12 +81,8 @@
 		</template>
 		<div v-else class="min-h-0 flex-1" />
 
-		<HorizontalRule class="shrink-0" />
-
-		<PopupFooter />
-
 		<IntroductionTour
-			:active="settingsLoaded && view !== 'settings'"
+			:active="settingsLoaded && isMainTab(view)"
 			:resolve-target="introductionTourTarget"
 		/>
 	</div>
@@ -88,6 +93,7 @@ import {
 	ArrowUpRightIcon,
 	BellIcon,
 	DashboardIcon,
+	InfoIcon,
 	LeftArrowIcon,
 	SearchIcon,
 	ServerStackIcon,
@@ -110,9 +116,9 @@ import Logo from '../../public/logo.svg?component'
 import DiscordCard from './components/DiscordCard.vue'
 import DonateCard from './components/DonateCard.vue'
 import IntroductionTour, { type IntroductionTourTarget } from './components/IntroductionTour.vue'
-import PopupFooter from './components/PopupFooter.vue'
 import { loadAccount } from './state/account'
 import { loadPopupSettings, settings, settingsLoaded } from './state/settings'
+import AboutView from './views/AboutView.vue'
 import CreatorView from './views/CreatorView.vue'
 import HostingView from './views/HostingView.vue'
 import NotificationsView from './views/NotificationsView.vue'
@@ -130,11 +136,12 @@ const messages = defineMessages({
 	'popup.nav.creator': { id: 'popup.nav.creator', defaultMessage: 'Creator' },
 	'popup.nav.hosting': { id: 'popup.nav.hosting', defaultMessage: 'Hosting' },
 	'popup.nav.settings': { id: 'popup.nav.settings', defaultMessage: 'Settings' },
+	'popup.nav.about': { id: 'popup.nav.about', defaultMessage: 'About' },
 	'popup.nav.back': { id: 'popup.nav.back', defaultMessage: 'Back' },
 })
 
 type MainTab = 'search' | 'notifications' | 'creator' | 'hosting'
-type PopupView = MainTab | 'settings'
+type PopupView = MainTab | 'settings' | 'about'
 
 const MAIN_TABS: MainTab[] = ['search', 'notifications', 'creator', 'hosting']
 const VIEW_STORAGE_KEY = 'popup-view'
@@ -150,16 +157,20 @@ const tabs = computed(() => [
 	{ value: 'hosting', label: formatMessage(messages['popup.nav.hosting']), icon: ServerStackIcon },
 ])
 
+function isMainTab(value: unknown): value is MainTab {
+	return MAIN_TABS.includes(value as MainTab)
+}
+
 function savedTab(): MainTab {
 	try {
 		const saved = localStorage.getItem(VIEW_STORAGE_KEY)
-		return MAIN_TABS.includes(saved as MainTab) ? (saved as MainTab) : 'search'
+		return isMainTab(saved) ? saved : 'search'
 	} catch {
 		return 'search'
 	}
 }
 
-// Reopens on the tab that was open last, settings are always one click away
+// Reopens on the tab that was open last, settings and about are always one click away
 const lastTab = ref<MainTab>(savedTab())
 const view = ref<PopupView>(lastTab.value)
 
@@ -223,14 +234,10 @@ function introductionTourTarget(target: IntroductionTourTarget): HTMLElement | n
 }
 
 function selectTab(value: string | number) {
-	if (!MAIN_TABS.includes(value as MainTab)) return
-	lastTab.value = value as MainTab
+	if (!isMainTab(value)) return
+	lastTab.value = value
 	view.value = lastTab.value
 	if (scroller.value) scroller.value.scrollTop = 0
-}
-
-function toggleSettings() {
-	view.value = view.value === 'settings' ? lastTab.value : 'settings'
 }
 
 watch(

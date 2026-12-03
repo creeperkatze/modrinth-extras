@@ -221,6 +221,72 @@
   "feature.translateDescription.title": {
     "defaultMessage": "Translate description"
   },
+  "popup.about.changelog": {
+    "defaultMessage": "Changelog"
+  },
+  "popup.about.changelog.description": {
+    "defaultMessage": "See what's new in every version"
+  },
+  "popup.about.checking": {
+    "defaultMessage": "Checking for updates"
+  },
+  "popup.about.discord": {
+    "defaultMessage": "Discord server"
+  },
+  "popup.about.discord.description": {
+    "defaultMessage": "Get help, share feedback, and follow updates"
+  },
+  "popup.about.donate": {
+    "defaultMessage": "Donate"
+  },
+  "popup.about.issues": {
+    "defaultMessage": "Report a bug"
+  },
+  "popup.about.issues.description": {
+    "defaultMessage": "Or suggest a feature on GitHub"
+  },
+  "popup.about.license": {
+    "defaultMessage": "License"
+  },
+  "popup.about.love": {
+    "defaultMessage": "love"
+  },
+  "popup.about.madeBy": {
+    "defaultMessage": "Made with {heart} by <author>Creeperkatze</author>"
+  },
+  "popup.about.notAffiliated": {
+    "defaultMessage": "Not affiliated with Modrinth"
+  },
+  "popup.about.privacy": {
+    "defaultMessage": "Privacy"
+  },
+  "popup.about.review": {
+    "defaultMessage": "Leave a review"
+  },
+  "popup.about.review.description": {
+    "defaultMessage": "Rate the extension on {store}"
+  },
+  "popup.about.star": {
+    "defaultMessage": "Star on GitHub"
+  },
+  "popup.about.translate": {
+    "defaultMessage": "Help translate"
+  },
+  "popup.about.translate.description": {
+    "defaultMessage": "Bring the extension to your language on Crowdin"
+  },
+  "popup.about.upToDate": {
+    "defaultMessage": "Up to date"
+  },
+  "popup.about.updateAvailable": {
+    "defaultMessage": "v{version} available"
+  },
+  "popup.about.website": {
+    "defaultMessage": "Website"
+  },
+  "popup.about.website.description": {
+    "defaultMessage": "Every feature at a glance"
+  },
   "popup.creator.analytics": {
     "defaultMessage": "Analytics"
   },
@@ -301,21 +367,6 @@
   },
   "popup.donatePrompt.title": {
     "defaultMessage": "Support the extension"
-  },
-  "popup.footer.checking": {
-    "defaultMessage": "Checking"
-  },
-  "popup.footer.donate": {
-    "defaultMessage": "Donate"
-  },
-  "popup.footer.latestVersion": {
-    "defaultMessage": "Latest version"
-  },
-  "popup.footer.starOnGitHub": {
-    "defaultMessage": "On GitHub"
-  },
-  "popup.footer.updateAvailable": {
-    "defaultMessage": "Update available"
   },
   "popup.group.extension": {
     "defaultMessage": "Extension"
@@ -466,6 +517,9 @@
   },
   "popup.introductionTour.skip": {
     "defaultMessage": "Skip"
+  },
+  "popup.nav.about": {
+    "defaultMessage": "About"
   },
   "popup.nav.back": {
     "defaultMessage": "Back"
