@@ -138,6 +138,15 @@ export default defineContentScript({
 		domObserver.observe(document.documentElement, { childList: true, subtree: true })
 		ctx.onInvalidated(() => domObserver.disconnect())
 
+		// Modrinth swaps the favicon by changing its href, like on settings pages
+		const faviconObserver = new MutationObserver(() => recolorBrandImages())
+		faviconObserver.observe(document.head, {
+			attributes: true,
+			attributeFilter: ['href'],
+			subtree: true,
+		})
+		ctx.onInvalidated(() => faviconObserver.disconnect())
+
 		// A newer copy of this script took over, like after an update, so our UI is removed
 		ctx.onInvalidated(() => {
 			for (const inj of injections) inj.unmount()

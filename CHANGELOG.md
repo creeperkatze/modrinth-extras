@@ -10,6 +10,7 @@
 ### Changed
 
 - The small footer at the bottom of the popup is gone. Its links and update status moved to the new About page.
+- The Modrinth tab icon now matches your accent color.
 
 ### Fixed
 

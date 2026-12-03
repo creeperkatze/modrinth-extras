@@ -6,6 +6,7 @@ interface BrandImage {
 	match: string
 	exclude?: Rect
 	hue?: { center: number; range: number }
+	format?: string
 }
 
 const BRAND_IMAGES: BrandImage[] = [
@@ -17,10 +18,21 @@ const BRAND_IMAGES: BrandImage[] = [
 	{ match: '/app-landing/mr-app-icon.', hue: { center: 150, range: 30 } },
 ]
 
+// Covers both the dark and the darker light theme green
+const FAVICON: BrandImage = {
+	match: '/favicon',
+	hue: { center: 150, range: 30 },
+	format: 'image/png',
+}
+
 const SELECTOR = [
 	...BRAND_IMAGES.map((image) => `img[src*="${image.match}"]`),
+	`link[rel="icon"][href*="${FAVICON.match}"]`,
 	'img[data-modrinth-extras-src]',
+	'link[data-modrinth-extras-src]',
 ].join(', ')
+
+type Recolorable = HTMLImageElement | HTMLLinkElement
 
 // Centered between the real brand green and the slightly shifted one in the screenshots
 const GREEN_HUE = 138
@@ -32,6 +44,7 @@ let accent: string | null = null
 let pendingAccent: ReturnType<typeof setTimeout> | undefined
 const sources = new Map<string, Promise<ImageData>>()
 const results = new Map<string, { color: string; url: Promise<string> }>()
+const pending = new WeakMap<Recolorable, string>()
 
 function loadSource(src: string) {
 	let source = sources.get(src)
@@ -100,7 +113,7 @@ function recolor(source: ImageData, color: Colord, image: BrandImage) {
 	canvas.width = width
 	canvas.height = height
 	canvas.getContext('2d')!.putImageData(new ImageData(data, width, height), 0, 0)
-	return canvas.toDataURL('image/webp', 0.92)
+	return canvas.toDataURL(image.format ?? 'image/webp', 0.92)
 }
 
 function recoloredUrl(src: string, image: BrandImage, color: string) {
@@ -111,33 +124,52 @@ function recoloredUrl(src: string, image: BrandImage, color: string) {
 	return url
 }
 
-function restore(img: HTMLImageElement) {
-	const original = img.dataset.modrinthExtrasSrc
-	delete img.dataset.modrinthExtrasAccent
-	if (!original) return
-	delete img.dataset.modrinthExtrasSrc
-	img.src = original
+function urlOf(el: Recolorable) {
+	return el instanceof HTMLLinkElement ? el.href : el.src
+}
+
+function setUrl(el: Recolorable, url: string) {
+	if (el instanceof HTMLLinkElement) el.href = url
+	else el.src = url
+}
+
+function brandImageFor(el: Recolorable, src: string) {
+	if (el instanceof HTMLLinkElement) return src.includes(FAVICON.match) ? FAVICON : undefined
+	return BRAND_IMAGES.find((candidate) => src.includes(candidate.match))
+}
+
+function forget(el: Recolorable) {
+	pending.delete(el)
+	delete el.dataset.modrinthExtrasSrc
+	delete el.dataset.modrinthExtrasAccent
 }
 
 export function recolorBrandImages() {
-	for (const img of document.querySelectorAll<HTMLImageElement>(SELECTOR)) {
-		const original = img.dataset.modrinthExtrasSrc ?? img.src
-		const image = BRAND_IMAGES.find((candidate) => original.includes(candidate.match))
-		if (!image) continue
+	for (const el of document.querySelectorAll<Recolorable>(SELECTOR)) {
+		const current = urlOf(el)
+		const recolored = current.startsWith('data:') && !!el.dataset.modrinthExtrasSrc
+		// The page may have set its own URL again since, like Modrinth does with the favicon
+		const original = recolored ? el.dataset.modrinthExtrasSrc! : current
+		const image = brandImageFor(el, original)
 
-		if (!accent) {
-			restore(img)
+		if (!image || !accent) {
+			if (recolored) setUrl(el, original)
+			forget(el)
 			continue
 		}
 
 		const color = accent
-		if (img.dataset.modrinthExtrasAccent === color) continue
-		img.dataset.modrinthExtrasAccent = color
+		if (recolored && el.dataset.modrinthExtrasAccent === color) continue
+		const key = `${color} ${original}`
+		if (pending.get(el) === key) continue
+		pending.set(el, key)
 		recoloredUrl(original, image, color)
 			.then((url) => {
-				if (img.dataset.modrinthExtrasAccent !== color) return
-				img.dataset.modrinthExtrasSrc = original
-				img.src = url
+				if (pending.get(el) !== key) return
+				pending.delete(el)
+				el.dataset.modrinthExtrasSrc = original
+				el.dataset.modrinthExtrasAccent = color
+				setUrl(el, url)
 			})
 			.catch((err) => console.error('[Modrinth Extras] Failed to recolor image:', err))
 	}
