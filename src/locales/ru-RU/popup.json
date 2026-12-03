@@ -273,7 +273,7 @@
     "defaultMessage": "Оценить расширение в {store}"
   },
   "popup.about.star": {
-    "defaultMessage": "Звезда на GitHub"
+    "defaultMessage": "Поставить звезду на GitHub"
   },
   "popup.about.translate": {
     "defaultMessage": "Помочь с переводом"
