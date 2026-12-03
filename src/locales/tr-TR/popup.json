@@ -38,6 +38,9 @@
   "feature.compareVersions.title": {
     "defaultMessage": "Sürümleri karşılaştır"
   },
+  "feature.curseforgeIntegration.description": {
+    "defaultMessage": "CurseForge proje sayfalarına “Modrinth’te Aç” butonu ekler."
+  },
   "feature.curseforgeIntegration.openIn": {
     "defaultMessage": "Bununla aç"
   },
@@ -112,6 +115,9 @@
   },
   "feature.notifications.title": {
     "defaultMessage": "Bildirimler"
+  },
+  "feature.platformsSidebar.description": {
+    "defaultMessage": "Aynı proje geliştiricisini CurseForge, Hangar, SpigotMC ve Smithed'de bulun."
   },
   "feature.platformsSidebar.title": {
     "defaultMessage": "Diğer platformlar"
@@ -305,12 +311,6 @@
   "popup.footer.updateAvailable": {
     "defaultMessage": "Güncelleme mevcut"
   },
-  "popup.found.looking": {
-    "defaultMessage": "Modrinth'te bu projey aranıyor..."
-  },
-  "popup.found.title": {
-    "defaultMessage": "Ayrıca Modrinth'te"
-  },
   "popup.group.extension": {
     "defaultMessage": "Uzantı"
   },
@@ -320,11 +320,119 @@
   "popup.group.sidebar": {
     "defaultMessage": "Kenar Çubuğu"
   },
+  "popup.hosting.actionFailed": {
+    "defaultMessage": "Sunucu {action, select, Start {başlatılamadı} Stop {durdurulamadı} other {yeniden başlatılamadı}}."
+  },
+  "popup.hosting.allServers": {
+    "defaultMessage": "Bütün sunucuları aç"
+  },
+  "popup.hosting.broken": {
+    "defaultMessage": "Bu sunucuda bir şeyler yanlış gitti. Nedenini görmek için kontrol panelini açın."
+  },
+  "popup.hosting.connectionFailed": {
+    "defaultMessage": "Canlı durum yüklenemedi."
+  },
+  "popup.hosting.copyAddress": {
+    "defaultMessage": "Adresi kopyala"
+  },
+  "popup.hosting.cpu": {
+    "defaultMessage": "CPU"
+  },
+  "popup.hosting.crashed": {
+    "defaultMessage": "Sunucu çöktü. Nedenini görmek için kontrol panelini açın."
+  },
+  "popup.hosting.emptyDescription": {
+    "defaultMessage": "Bir Modrinth Hosting sunucunuz olduğunda, durumu ve kontrolleri burada görünür."
+  },
+  "popup.hosting.emptyTitle": {
+    "defaultMessage": "Henüz sunucu yok"
+  },
+  "popup.hosting.failed": {
+    "defaultMessage": "Sunucularınız yüklenemedi"
+  },
+  "popup.hosting.getServer": {
+    "defaultMessage": "Bir sunucu alın"
+  },
+  "popup.hosting.installing": {
+    "defaultMessage": "Yükleniyor..."
+  },
+  "popup.hosting.loading": {
+    "defaultMessage": "Sunucularınız yükleniyor..."
+  },
+  "popup.hosting.manageBilling": {
+    "defaultMessage": "Faturalandırmayı yönet"
+  },
+  "popup.hosting.memory": {
+    "defaultMessage": "Hafıza"
+  },
+  "popup.hosting.noPermission": {
+    "defaultMessage": "Bunu yapmak için yetkiniz yok"
+  },
+  "popup.hosting.notice.cancelled": {
+    "defaultMessage": "Bu sunucunun aboneliği iptal edildi."
+  },
+  "popup.hosting.notice.medalEnded": {
+    "defaultMessage": "Medal sunucunuzun deneme süresi sona erdi ve sunucunuz askıya alındı. Sunucunuzu kullanmaya devam etmek için lütfen bir üst plana geçin."
+  },
+  "popup.hosting.notice.moderated": {
+    "defaultMessage": "Bu sunucu moderatörler tarafından askıya alındı. Daha fazla bilgi için destekle iletişime geçin."
+  },
+  "popup.hosting.notice.other": {
+    "defaultMessage": "Bu sunucu askıya alındı."
+  },
+  "popup.hosting.notice.paymentfailed": {
+    "defaultMessage": "Bu sunucunun aboneliği, bir ödeme başarısız olduğu için iptal edildi."
+  },
+  "popup.hosting.notice.upgrading": {
+    "defaultMessage": "Bu sunucunun donanımı değiştiriliyor ve az sonra tekrar hizmet verecektir."
+  },
+  "popup.hosting.resourceUsage": {
+    "defaultMessage": "{resource}: {total} / {used}"
+  },
+  "popup.hosting.resourceValue": {
+    "defaultMessage": "{resource}: {value}"
+  },
+  "popup.hosting.restart": {
+    "defaultMessage": "Yeniden başlat"
+  },
+  "popup.hosting.servers": {
+    "defaultMessage": "Sunucular"
+  },
+  "popup.hosting.signIn": {
+    "defaultMessage": "Modrinth Hosting sunucularınızı burada görmek için oturum açın."
+  },
+  "popup.hosting.start": {
+    "defaultMessage": "Başlat"
+  },
+  "popup.hosting.startingServer": {
+    "defaultMessage": "Sunucu başlatılıyor..."
+  },
+  "popup.hosting.stop": {
+    "defaultMessage": "Durdur"
+  },
+  "popup.hosting.stopping": {
+    "defaultMessage": "Durduruluyor"
+  },
+  "popup.hosting.storage": {
+    "defaultMessage": "Depolama"
+  },
+  "popup.hosting.upgrade": {
+    "defaultMessage": "Yükselt"
+  },
+  "popup.hosting.uptime": {
+    "defaultMessage": "Çevrim içi süresi: {duration}"
+  },
   "popup.introductionTour.creator.description": {
     "defaultMessage": "Projelerinizin görüntülenme sayılarını, indirme sayılarını ve gelirlerini takip edin."
   },
   "popup.introductionTour.creator.title": {
     "defaultMessage": "Yapımcı"
+  },
+  "popup.introductionTour.hosting.description": {
+    "defaultMessage": "Modrinth Hosting sunucularınızı kontrol edin ve başlatın, durdurun veya yeniden başlatın."
+  },
+  "popup.introductionTour.hosting.title": {
+    "defaultMessage": "Hosting"
   },
   "popup.introductionTour.notifications.description": {
     "defaultMessage": "Bildirimlerinizi buradan okuyun ve davetleri buradan kabul edin."
@@ -358,6 +466,9 @@
   },
   "popup.nav.creator": {
     "defaultMessage": "Yapımcı"
+  },
+  "popup.nav.hosting": {
+    "defaultMessage": "Hosting"
   },
   "popup.nav.notifications": {
     "defaultMessage": "Bildirimler"

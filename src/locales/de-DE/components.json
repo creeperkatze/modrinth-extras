@@ -123,7 +123,7 @@
     "defaultMessage": "Bearbeitet"
   },
   "curseforgeComments.empty": {
-    "defaultMessage": "Noch keine Kommentare."
+    "defaultMessage": "Noch keine Kommentare"
   },
   "curseforgeComments.hideReplies": {
     "defaultMessage": "{count, plural, one {# Antwort ausblenden} other {# Antworten ausblenden}}"
@@ -336,7 +336,7 @@
     "defaultMessage": "Bearbeitet"
   },
   "moddexReviews.empty": {
-    "defaultMessage": "Noch keine geschriebenen Bewertungen. Sei der Erste!"
+    "defaultMessage": "Noch keine geschriebenen Bewertungen"
   },
   "moddexReviews.gameplay": {
     "defaultMessage": "Gameplay"
@@ -585,10 +585,10 @@
     "defaultMessage": "Bewertungen werden geladen…"
   },
   "projectReviews.notFoundDescription": {
-    "defaultMessage": "Dieses Projekt hat keine Bewertungen auf {sources}."
+    "defaultMessage": "Dieses Projekt wurde auf {sources} nicht gefunden."
   },
   "projectReviews.notFoundTitle": {
-    "defaultMessage": "Keine Bewertungen gefunden"
+    "defaultMessage": "Nicht auf Bewertungsseiten gefunden"
   },
   "projectReviews.source": {
     "defaultMessage": "Quelle der Bewertungen"
@@ -665,6 +665,30 @@
   "repositorySidebar.title": {
     "defaultMessage": "Repository"
   },
+  "reviewEstimate.days": {
+    "defaultMessage": "{count, plural, one {# Tag} other {# Tage}}"
+  },
+  "reviewEstimate.disclaimer": {
+    "defaultMessage": "Beachte, dass dies nur eine Schätzung ist. Die tatsächliche Dauer der Überprüfung ist von Projekt zu Projekt unterschiedlich und hängt davon ab, wie ausgelastet die Moderatoren sind."
+  },
+  "reviewEstimate.estimate": {
+    "defaultMessage": "Kürzlich genehmigte Projekte wie deins haben etwa <emphasis>{typical}</emphasis> auf die Überprüfung gewartet, die meisten {low} bis {high}."
+  },
+  "reviewEstimate.estimateNoRange": {
+    "defaultMessage": "Kürzlich genehmigte Projekte wie deins haben etwa <emphasis>{typical}</emphasis> auf die Überprüfung gewartet."
+  },
+  "reviewEstimate.expected": {
+    "defaultMessage": "Bei diesem Tempo sollte dein Projekt <emphasis>{expected}</emphasis> überprüft werden."
+  },
+  "reviewEstimate.hours": {
+    "defaultMessage": "{count, plural, one {# Stunde} other {# Stunden}}"
+  },
+  "reviewEstimate.soon": {
+    "defaultMessage": "Bei diesem Tempo sollte dein Projekt <emphasis>bald</emphasis> überprüft werden."
+  },
+  "reviewEstimate.title": {
+    "defaultMessage": "Geschätzte Dauer der Überprüfung"
+  },
   "reviewStars.rating": {
     "defaultMessage": "Mit {rating} von 5 bewertet"
   },
@@ -696,7 +720,7 @@
     "defaultMessage": "Bewertungen von <link>SpigotMC</link>, verfasst von der Community."
   },
   "spigotReviews.empty": {
-    "defaultMessage": "Noch keine Bewertungen."
+    "defaultMessage": "Noch keine Bewertungen"
   },
   "spigotReviews.loadError": {
     "defaultMessage": "Bewertungen von SpigotMC konnten nicht geladen werden"

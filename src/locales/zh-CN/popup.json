@@ -308,12 +308,6 @@
   "popup.footer.updateAvailable": {
     "defaultMessage": "有可用更新"
   },
-  "popup.found.looking": {
-    "defaultMessage": "在Modrinth上寻找这个项目……"
-  },
-  "popup.found.title": {
-    "defaultMessage": "也在 Modrinth 上"
-  },
   "popup.group.extension": {
     "defaultMessage": "扩展"
   },

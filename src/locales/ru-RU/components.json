@@ -123,7 +123,7 @@
     "defaultMessage": "Изменено"
   },
   "curseforgeComments.empty": {
-    "defaultMessage": "Комментариев ещё нет."
+    "defaultMessage": "Комментариев пока нет"
   },
   "curseforgeComments.hideReplies": {
     "defaultMessage": "Скрыть {count, plural, one {# ответ} few {# ответа} other {# ответов}}"
@@ -336,7 +336,7 @@
     "defaultMessage": "Изменено"
   },
   "moddexReviews.empty": {
-    "defaultMessage": "Отзывов пока нет. Напишите первый!"
+    "defaultMessage": "Отзывов пока нет"
   },
   "moddexReviews.gameplay": {
     "defaultMessage": "Геймплей"
@@ -585,10 +585,10 @@
     "defaultMessage": "Загрузка отзывов..."
   },
   "projectReviews.notFoundDescription": {
-    "defaultMessage": "У этого проекта нет отзывов на {sources}."
+    "defaultMessage": "Этот проект не найден на {sources}."
   },
   "projectReviews.notFoundTitle": {
-    "defaultMessage": "Отзывы не найдены"
+    "defaultMessage": "Не найдено на сайтах с отзывами"
   },
   "projectReviews.source": {
     "defaultMessage": "Источник отзывов"
@@ -665,6 +665,12 @@
   "repositorySidebar.title": {
     "defaultMessage": "Репозиторий"
   },
+  "reviewEstimate.days": {
+    "defaultMessage": "{count, plural, one {# день} few {# дня} other {# дней}}"
+  },
+  "reviewEstimate.hours": {
+    "defaultMessage": "{count, plural, one {# час} few {# часа} other {# часов}}"
+  },
   "reviewStars.rating": {
     "defaultMessage": "Оценка: {rating}/5"
   },
@@ -696,7 +702,7 @@
     "defaultMessage": "Отзывы из <link>SpigotMC</link>, написанные его сообществом."
   },
   "spigotReviews.empty": {
-    "defaultMessage": "Отзывов пока нет."
+    "defaultMessage": "Отзывов пока нет"
   },
   "spigotReviews.loadError": {
     "defaultMessage": "Не удалось загрузить отзывы из SpigotMC"
