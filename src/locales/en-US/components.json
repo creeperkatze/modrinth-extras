@@ -713,6 +713,18 @@
   "sidebarLayout.show": {
     "defaultMessage": "Show"
   },
+  "snow.hat.label": {
+    "defaultMessage": "Let it snow"
+  },
+  "snow.started.text": {
+    "defaultMessage": "Brush the snow off with your cursor, or click something to shake it off. Type snow again to make it stop."
+  },
+  "snow.started.title": {
+    "defaultMessage": "Let it snow!"
+  },
+  "snow.stopped.title": {
+    "defaultMessage": "The snow has stopped"
+  },
   "spigotReviews.authorResponse": {
     "defaultMessage": "Author response:"
   },

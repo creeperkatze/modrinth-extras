@@ -1,5 +1,6 @@
 import NotificationsIndicator from '../../components/header/NotificationsIndicator.vue'
 import QuickSearch from '../../components/header/QuickSearch.vue'
+import SnowHat from '../../components/header/SnowHat.vue'
 import { createExtensionApp, createInjection, type SettingsGetter } from '../injection'
 
 export function headerInjections(settings: SettingsGetter) {
@@ -44,5 +45,30 @@ export function headerInjections(settings: SettingsGetter) {
 		createApp: () => createExtensionApp(QuickSearch),
 	})
 
-	return [notifications, quickSearch]
+	// Worn by the logo while the snow easter egg is on
+	const snowHat = createInjection({
+		id: 'modrinth-extras-snow-hat',
+		isEnabled: () => settings().snow.enabled,
+		persistent: true,
+		attach(container) {
+			const logo = document.querySelector<SVGElement>('header a[href="/"] svg')
+			const wrapper = logo?.closest('a')?.parentElement
+			if (!logo || !wrapper) return false
+
+			const logoRect = logo.getBoundingClientRect()
+			const wrapperRect = wrapper.getBoundingClientRect()
+			wrapper.style.position = 'relative'
+			container.style.position = 'absolute'
+			container.style.zIndex = '1'
+			// Sits on the round icon at the start of the logo, with the brim over its top
+			container.style.left = `${logoRect.left - wrapperRect.left + 1}px`
+			container.style.top = `${logoRect.top - wrapperRect.top - 14}px`
+			container.style.pointerEvents = 'none'
+			wrapper.appendChild(container)
+			return true
+		},
+		createApp: () => createExtensionApp(SnowHat),
+	})
+
+	return [notifications, quickSearch, snowHat]
 }

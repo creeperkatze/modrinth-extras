@@ -1,0 +1,825 @@
+import { colord } from 'colord'
+
+import { prefersReducedMotion } from '../../utils/dom'
+
+// Width in pixels of one column of settled snow
+const COLUMN = 3
+// Only the nearer flakes settle, the rest drift past
+const SETTLE_DEPTH = 0.45
+const SURFACE_SELECTOR = [
+	'.card',
+	'.universal-card',
+	'.btn',
+	'button',
+	'.bg-bg-raised',
+	'.bg-raised',
+	'.bg-button-bg',
+	'.bg-surface-2',
+	'.bg-surface-3',
+	'.bg-surface-4',
+	'.bg-surface-5',
+	'footer',
+].join(',')
+// Menus and dialogs that stay inside the page, teleported ones are found as body children
+const FLOATING_SELECTOR = [
+	'[role="menu"]',
+	'[role="listbox"]',
+	'[role="dialog"]',
+	'[role="alertdialog"]',
+	'[role="tooltip"]',
+].join(',')
+const MAX_SURFACES = 200
+const DISCOVER_INTERVAL = 700
+const QUICK_DISCOVER_INTERVAL = 100
+// Screens above and below the view whose elements get piles ahead of time
+const LOOKAHEAD = 2
+// Pixels between the points checked for what covers an element's top edge
+const MASK_STEP = 24
+const MASK_INTERVAL = 50
+// Round buttons have no flat top for snow to settle on
+const MIN_FLAT_TOP = 12
+// Seconds an empty pile takes to fill up on its own
+const FILL_SECONDS = 90
+const STARTING_FILL = 0.35
+const GROWTH_STEP = 0.25
+const FOOTER_HEIGHT = 18
+const BRUSH_RADIUS = 14
+const MAX_PUFFS = 400
+const FADE_SECONDS = 2.5
+const DEPOSIT_KERNEL = [0.05, 0.12, 0.2, 0.26, 0.2, 0.12, 0.05]
+const MAX_SLOPE = 1.2
+// Thinner snow isn't drawn, so cleared spots leave nothing behind
+const MIN_VISIBLE_DEPTH = 0.35
+
+// Top left and top right corner radius
+type Radii = [number, number]
+
+interface Flake {
+	x: number
+	y: number
+	depth: number
+	size: number
+	speed: number
+	phase: number
+	sway: number
+}
+
+interface Puff {
+	x: number
+	y: number
+	vx: number
+	vy: number
+	size: number
+	life: number
+}
+
+interface Pile {
+	heights: Float32Array
+	ceiling: Float32Array
+	width: number
+	// Room the pile's canvas leaves above the element
+	peak: number
+	// Kept so the lumps stay put when the element resizes
+	waves: [number, number]
+}
+
+interface Surface {
+	el: HTMLElement
+	pile: Pile
+	// Columns of the top edge that nothing else on the page covers
+	mask: Uint8Array
+	left: number
+	top: number
+	radii: Radii
+	exposed: boolean
+	canvas: HTMLCanvasElement
+	placed: string
+	dirty: boolean
+}
+
+interface Floating {
+	el: Element
+	rect: DOMRect
+	radius: number
+}
+
+interface Palette {
+	flake: string
+	snow: string
+	shade: string
+	outline: string | null
+}
+
+const DARK: Palette = {
+	flake: '255, 255, 255',
+	snow: 'rgba(246, 250, 255, 0.97)',
+	shade: 'rgba(165, 195, 230, 0.6)',
+	outline: null,
+}
+
+const LIGHT: Palette = {
+	flake: '150, 178, 210',
+	snow: '#ffffff',
+	shade: 'rgba(125, 155, 195, 0.5)',
+	outline: 'rgba(130, 160, 200, 0.6)',
+}
+
+export interface Snowfall {
+	stop: () => Promise<void>
+	destroy: () => void
+}
+
+function clamp(value: number, min: number, max: number): number {
+	return Math.min(max, Math.max(min, value))
+}
+
+// How far a rounded corner dips below the top edge at this x
+function cornerDrop(x: number, width: number, [left, right]: Radii): number {
+	const radius = x < width / 2 ? left : right
+	const edge = Math.min(x, width - x)
+	if (edge >= radius) return 0
+	const c = radius - edge
+	return radius - Math.sqrt(radius * radius - c * c)
+}
+
+function createPile(
+	width: number,
+	maxHeight: number,
+	radii: Radii,
+	fill: number,
+	waves: [number, number] = [Math.random() * Math.PI * 2, Math.random() * Math.PI * 2],
+): Pile {
+	const count = Math.max(2, Math.ceil(width / COLUMN))
+	const heights = new Float32Array(count)
+	const ceiling = new Float32Array(count)
+	for (let i = 0; i < count; i++) {
+		const x = (i + 0.5) * COLUMN
+		const taper = Math.min(1, x / (radii[0] + 6), (width - x) / (radii[1] + 6)) ** 0.7
+		const lumps = 0.8 + 0.12 * Math.sin(x / 23 + waves[0]) + 0.08 * Math.sin(x / 9 + waves[1])
+		ceiling[i] = maxHeight * taper * lumps
+		heights[i] = ceiling[i]! * fill
+	}
+	const peak = Math.ceil(Math.max(...ceiling)) + 3
+	return { heights, ceiling, width, peak, waves }
+}
+
+function resizePile(pile: Pile, width: number, maxHeight: number, radii: Radii): Pile {
+	const next = createPile(width, maxHeight, radii, 0, pile.waves)
+	const ratio = pile.heights.length / next.heights.length
+	for (let i = 0; i < next.heights.length; i++) {
+		const source = Math.min(pile.heights.length - 1, Math.floor(i * ratio))
+		next.heights[i] = Math.min(next.ceiling[i]!, pile.heights[source]!)
+	}
+	return next
+}
+
+function maxHeightFor(el: HTMLElement, rect: DOMRect): number {
+	if (el.tagName === 'FOOTER') return FOOTER_HEIGHT
+	return clamp(Math.min(rect.width * 0.06, rect.height * 0.4), 3, 14)
+}
+
+function paintsBox(style: CSSStyleDeclaration, minAlpha: number): boolean {
+	if (style.backgroundImage !== 'none') return true
+	if (colord(style.backgroundColor).alpha() > minAlpha) return true
+	return (
+		parseFloat(style.borderTopWidth) > 0 &&
+		style.borderTopStyle !== 'none' &&
+		colord(style.borderTopColor).alpha() > minAlpha
+	)
+}
+
+function isLightPage(): boolean {
+	for (const el of [document.body, document.documentElement]) {
+		const color = colord(getComputedStyle(el).backgroundColor)
+		if (color.alpha() > 0.5) return color.brightness() > 0.6
+	}
+	return document.documentElement.classList.contains('light-mode')
+}
+
+function createSprite(rgb: string): HTMLCanvasElement {
+	const sprite = document.createElement('canvas')
+	sprite.width = sprite.height = 32
+	const ctx = sprite.getContext('2d')!
+	const gradient = ctx.createRadialGradient(16, 16, 0, 16, 16, 16)
+	gradient.addColorStop(0, `rgba(${rgb}, 1)`)
+	gradient.addColorStop(0.45, `rgba(${rgb}, 0.8)`)
+	gradient.addColorStop(1, `rgba(${rgb}, 0)`)
+	ctx.fillStyle = gradient
+	ctx.fillRect(0, 0, 32, 32)
+	return sprite
+}
+
+export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
+	const ctx = canvas.getContext('2d')!
+	const reducedMotion = prefersReducedMotion()
+	const speedScale = reducedMotion ? 0.6 : 1
+	const startedAt = performance.now()
+
+	let width = window.innerWidth
+	let height = window.innerHeight
+	let ratio = window.devicePixelRatio || 1
+	let palette = isLightPage() ? LIGHT : DARK
+	let sprite = createSprite(palette.flake)
+
+	// Piles live on canvases in a layer that scrolls with the page, so they never trail behind
+	const layer = document.createElement('div')
+	layer.setAttribute('aria-hidden', 'true')
+	layer.style.cssText =
+		'position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;z-index:2147482999'
+	document.body.append(layer)
+
+	const piles = new WeakMap<HTMLElement, Pile>()
+	let surfaces: Surface[] = []
+	let floating: Floating[] = []
+	let floatingKey = ''
+	const flakes: Flake[] = []
+	const puffs: Puff[] = []
+	let pointer: { x: number; y: number; vx: number; time: number } | null = null
+	let layoutChanged = true
+	let discoverSoon = false
+	let pageChanged = false
+	let lastDiscover = 0
+	let lastMaskCheck = 0
+	let growthTime = 0
+	let fade = 1
+	let stopping = false
+	let finish: (() => void) | null = null
+	let frame = 0
+	let lastTime = performance.now()
+
+	function resize() {
+		width = window.innerWidth
+		height = window.innerHeight
+		ratio = window.devicePixelRatio || 1
+		canvas.width = Math.round(width * ratio)
+		canvas.height = Math.round(height * ratio)
+		ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+		layoutChanged = true
+		for (const surface of surfaces) surface.dirty = true
+		const target = Math.round(clamp((width * height) / 9000, 60, 220) * (reducedMotion ? 0.4 : 1))
+		while (flakes.length < target) flakes.push(spawnFlake(true))
+		flakes.length = target
+	}
+
+	function spawnFlake(initial: boolean): Flake {
+		const depth = Math.random() ** 1.4
+		return {
+			x: Math.random() * width,
+			y: initial ? -Math.random() * height : -10 - Math.random() * 40,
+			depth,
+			size: 1 + depth * 3.2,
+			speed: 18 + depth * 52 + Math.random() * 10,
+			phase: Math.random() * Math.PI * 2,
+			sway: 0.6 + Math.random() * 1.2,
+		}
+	}
+
+	function spawnPuff(x: number, y: number, push: number) {
+		if (puffs.length >= MAX_PUFFS) return
+		puffs.push({
+			x,
+			y,
+			vx: push * 0.3 + (Math.random() - 0.5) * 70,
+			vy: -25 - Math.random() * 70,
+			size: 0.8 + Math.random() * 1.8,
+			life: 1,
+		})
+	}
+
+	// Wrappers without a box, like a toast stack, are searched for the boxes inside
+	function collectFloating(el: Element, depth: number, found: Floating[]) {
+		if (el.id === '__nuxt' || el === layer) return
+		if (found.some((f) => f.el.contains(el))) return
+		const style = getComputedStyle(el)
+		if (style.display === 'none' || style.visibility === 'hidden') return
+		if (Number(style.opacity) < 0.1) return
+		const rect = el.getBoundingClientRect()
+		// A full screen backdrop would hide all snow
+		const fullScreen = rect.width >= width * 0.95 && rect.height >= height * 0.95
+		if (!fullScreen && rect.width > 1 && rect.height > 1 && paintsBox(style, 0.1)) {
+			found.push({ el, rect, radius: parseFloat(style.borderTopLeftRadius) || 0 })
+			return
+		}
+		if (depth >= 3) return
+		for (const child of el.children) collectFloating(child, depth + 1, found)
+	}
+
+	function findFloating() {
+		const found: Floating[] = []
+		for (const child of document.body.children) collectFloating(child, 0, found)
+		for (const el of document.querySelectorAll(FLOATING_SELECTOR)) collectFloating(el, 0, found)
+		floating = found
+	}
+
+	function isFloatingAt(x: number, y: number): boolean {
+		return floating.some(
+			({ rect }) => x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom,
+		)
+	}
+
+	function isOwnHit(el: HTMLElement, hit: Element | null): boolean {
+		if (!hit) return false
+		if (el.contains(hit)) return true
+		// Project cards are covered by their own link
+		if (hit.closest('.smart-clickable')?.contains(el)) return true
+		// Floating layers are cut out of the snow instead
+		return floating.some((f) => f.el.contains(hit))
+	}
+
+	function updateMask(surface: Surface, rect: DOMRect) {
+		const { mask } = surface
+		if (rect.top + 2 < 0 || rect.top + 2 > height) return
+		const samples = Math.max(2, Math.ceil(rect.width / MASK_STEP) + 1)
+		const span = Math.max(1, rect.width - 6)
+		const visible: boolean[] = []
+		for (let s = 0; s < samples; s++) {
+			const x = 3 + (span * s) / (samples - 1)
+			// Follows the corner curve, since hit testing skips the cut off corners
+			const y = rect.top + cornerDrop(x, rect.width, surface.radii) + 2
+			visible.push(isOwnHit(surface.el, document.elementFromPoint(rect.left + x, y)))
+		}
+		let any = false
+		for (let i = 0; i < mask.length; i++) {
+			const s = Math.round((((i + 0.5) * COLUMN - 3) / span) * (samples - 1))
+			const shown = visible[clamp(s, 0, samples - 1)] ? 1 : 0
+			if (mask[i] !== shown) surface.dirty = true
+			mask[i] = shown
+			any ||= !!shown
+		}
+		if (surface.exposed !== any) surface.dirty = true
+		surface.exposed = any
+	}
+
+	function createSurface(el: HTMLElement, rect: DOMRect, radii: Radii, pile: Pile): Surface {
+		const pileCanvas = document.createElement('canvas')
+		pileCanvas.style.cssText = 'position:absolute;top:0;left:0;display:none'
+		layer.append(pileCanvas)
+		return {
+			el,
+			pile,
+			// Assumed uncovered until checked, so new piles don't flicker on
+			mask: new Uint8Array(pile.heights.length).fill(1),
+			left: rect.left,
+			top: rect.top,
+			radii,
+			exposed: true,
+			canvas: pileCanvas,
+			placed: '',
+			dirty: true,
+		}
+	}
+
+	function discover() {
+		lastDiscover = performance.now()
+		discoverSoon = false
+		pageChanged = false
+		layoutChanged = true
+		const nextPalette = isLightPage() ? LIGHT : DARK
+		if (nextPalette !== palette) {
+			palette = nextPalette
+			sprite = createSprite(palette.flake)
+		}
+
+		const candidates: { el: HTMLElement; rect: DOMRect; distance: number }[] = []
+		for (const el of document.querySelectorAll<HTMLElement>(SURFACE_SELECTOR)) {
+			const rect = el.getBoundingClientRect()
+			if (rect.top < -height * LOOKAHEAD || rect.top > height * (LOOKAHEAD + 1)) continue
+			if (rect.width < 24 || rect.height < 16) continue
+			// Page-sized containers aren't ledges
+			const pageSized = rect.width > width * 0.9 && rect.height > height * 0.5
+			if (pageSized && el.tagName !== 'FOOTER') continue
+			const distance = rect.top < 0 ? -rect.top : Math.max(0, rect.top - height)
+			candidates.push({ el, rect, distance })
+		}
+		// Closest first, and the stable sort keeps wrappers before their children
+		candidates.sort((a, b) => a.distance - b.distance)
+
+		const known = new Map(surfaces.map((surface) => [surface.el, surface]))
+		const elapsed = (lastDiscover - startedAt) / 1000
+		const found: Surface[] = []
+		for (const { el, rect } of candidates) {
+			if (found.length >= MAX_SURFACES) break
+			// Wrappers and their button often share a top edge
+			if (found.some((s) => s.el.contains(el) && Math.abs(s.top - rect.top) < 4)) continue
+			const previous = known.get(el)
+			if (previous) {
+				found.push(previous)
+				continue
+			}
+			const style = getComputedStyle(el)
+			if (style.visibility === 'hidden' || Number(style.opacity) < 0.5) continue
+			if (!paintsBox(style, 0.25)) continue
+			const limit = Math.min(rect.height, rect.width) / 2
+			const radii: Radii = [
+				Math.min(parseFloat(style.borderTopLeftRadius) || 0, limit),
+				Math.min(parseFloat(style.borderTopRightRadius) || 0, limit),
+			]
+			if (rect.width - radii[0] - radii[1] < MIN_FLAT_TOP) continue
+
+			let pile = piles.get(el)
+			if (!pile) {
+				const fill =
+					Math.min(0.9, STARTING_FILL + elapsed / FILL_SECONDS) * (0.6 + Math.random() * 0.4)
+				pile = createPile(rect.width, maxHeightFor(el, rect), radii, fill)
+				piles.set(el, pile)
+			}
+			found.push(createSurface(el, rect, radii, pile))
+		}
+		for (const surface of surfaces) {
+			if (!found.includes(surface)) surface.canvas.remove()
+		}
+		surfaces = found
+	}
+
+	function track(surface: Surface, checkMask: boolean) {
+		const { el } = surface
+		if (!el.isConnected || floating.some((f) => f.el.contains(el))) {
+			if (surface.exposed) surface.dirty = true
+			surface.exposed = false
+			return
+		}
+		const rect = el.getBoundingClientRect()
+		surface.left = rect.left
+		surface.top = rect.top
+		if (Math.abs(rect.width - surface.pile.width) > 1) {
+			surface.pile = resizePile(surface.pile, rect.width, maxHeightFor(el, rect), surface.radii)
+			surface.mask = new Uint8Array(surface.pile.heights.length).fill(1)
+			piles.set(el, surface.pile)
+			surface.dirty = true
+			checkMask = true
+		}
+		if (checkMask) updateMask(surface, rect)
+	}
+
+	// Steep spots slide into their neighbours so piles stay rounded
+	function settle(pile: Pile, center: number) {
+		const { heights, ceiling } = pile
+		const from = Math.max(1, center - 5)
+		const to = Math.min(heights.length - 2, center + 5)
+		for (let pass = 0; pass < 2; pass++) {
+			for (let i = from; i <= to; i++) {
+				for (const j of [i - 1, i + 1]) {
+					const excess = heights[i]! - heights[j]! - MAX_SLOPE
+					if (excess <= 0) continue
+					const move = Math.min(excess / 2, ceiling[j]! - heights[j]!)
+					if (move <= 0) continue
+					heights[i]! -= move
+					heights[j]! += move
+				}
+			}
+		}
+	}
+
+	function trySettle(flake: Flake, previousY: number): boolean {
+		for (const surface of surfaces) {
+			if (!surface.exposed) continue
+			const { heights, ceiling, width: pileWidth } = surface.pile
+			const x = flake.x - surface.left
+			if (x < 0 || x >= pileWidth) continue
+			const index = Math.min(heights.length - 1, Math.floor(x / COLUMN))
+			if (!surface.mask[index]) continue
+			const top = surface.top + cornerDrop(x, pileWidth, surface.radii) - heights[index]!
+			if (previousY >= top || flake.y < top) continue
+
+			const offset = Math.floor(DEPOSIT_KERNEL.length / 2)
+			for (let k = 0; k < DEPOSIT_KERNEL.length; k++) {
+				const i = index + k - offset
+				if (i < 0 || i >= heights.length) continue
+				heights[i] = Math.min(ceiling[i]!, heights[i]! + flake.size * 1.4 * DEPOSIT_KERNEL[k]!)
+			}
+			settle(surface.pile, index)
+			surface.dirty = true
+			return true
+		}
+		return false
+	}
+
+	function brush(x: number, y: number, push: number) {
+		if (isFloatingAt(x, y)) return
+		for (const surface of surfaces) {
+			if (!surface.exposed) continue
+			if (y < surface.top - 22 || y > surface.top + 6) continue
+			const relative = x - surface.left
+			const { heights, width: pileWidth } = surface.pile
+			if (relative < -BRUSH_RADIUS || relative > pileWidth + BRUSH_RADIUS) continue
+			const from = Math.max(0, Math.floor((relative - BRUSH_RADIUS) / COLUMN))
+			const to = Math.min(heights.length - 1, Math.ceil((relative + BRUSH_RADIUS) / COLUMN))
+			for (let i = from; i <= to; i++) {
+				if (!surface.mask[i]) continue
+				const distance = Math.abs((i + 0.5) * COLUMN - relative) / BRUSH_RADIUS
+				if (distance > 1) continue
+				const removed = heights[i]! * (1 - distance * distance)
+				if (removed < 0.05) continue
+				heights[i]! -= removed
+				surface.dirty = true
+				if (Math.random() < removed * 0.5) {
+					spawnPuff(
+						surface.left + (i + 0.5) * COLUMN,
+						surface.top - heights[i]! - removed / 2,
+						push,
+					)
+				}
+			}
+		}
+	}
+
+	// A click shakes all the snow off the smallest thing under the cursor
+	function shake(x: number, y: number) {
+		if (isFloatingAt(x, y)) return
+		let target: Surface | null = null
+		for (const surface of surfaces) {
+			if (!surface.exposed) continue
+			const rect = surface.el.getBoundingClientRect()
+			if (x < rect.left || x > rect.right || y < rect.top - 16 || y > rect.bottom) continue
+			if (!target || rect.width < target.pile.width) target = surface
+		}
+		if (!target) return
+		const { heights } = target.pile
+		for (let i = 0; i < heights.length; i++) {
+			if (heights[i]! > MIN_VISIBLE_DEPTH && target.mask[i] && i % 2 === 0) {
+				spawnPuff(target.left + (i + 0.5) * COLUMN, target.top - heights[i]! / 2, 0)
+			}
+			heights[i] = 0
+		}
+		target.dirty = true
+	}
+
+	function onPointerMove(event: PointerEvent) {
+		const now = performance.now()
+		const vx = pointer ? ((event.clientX - pointer.x) / Math.max(1, now - pointer.time)) * 1000 : 0
+		pointer = { x: event.clientX, y: event.clientY, vx, time: now }
+		if (!stopping) brush(event.clientX, event.clientY, vx)
+	}
+
+	function onPointerDown(event: PointerEvent) {
+		if (!stopping) shake(event.clientX, event.clientY)
+	}
+
+	function onPointerLeave() {
+		pointer = null
+	}
+
+	function onScroll() {
+		layoutChanged = true
+		discoverSoon = true
+	}
+
+	function update(dt: number, time: number) {
+		const wind = reducedMotion ? 4 : Math.sin(time * 0.11) * 14 + Math.sin(time * 0.37 + 1) * 6
+		for (let i = flakes.length - 1; i >= 0; i--) {
+			const flake = flakes[i]!
+			const previousY = flake.y
+			flake.y += flake.speed * speedScale * dt
+			flake.x +=
+				(wind * (0.4 + flake.depth) +
+					Math.sin(time * flake.sway + flake.phase) * 14 * (0.5 + flake.depth)) *
+				speedScale *
+				dt
+			if (pointer) {
+				const dx = flake.x - pointer.x
+				const dy = flake.y - pointer.y
+				const distanceSquared = dx * dx + dy * dy
+				if (distanceSquared < 4900 && distanceSquared > 1) {
+					const distance = Math.sqrt(distanceSquared)
+					const push = ((70 - distance) / 70) * 60 * flake.depth * dt
+					flake.x += (dx / distance) * push
+					flake.y += (dy / distance) * push * 0.5
+				}
+			}
+			if (flake.x < -10) flake.x += width + 20
+			else if (flake.x > width + 10) flake.x -= width + 20
+
+			const settled = flake.depth >= SETTLE_DEPTH && !stopping && trySettle(flake, previousY)
+			if (settled || flake.y > height + 10) flakes[i] = spawnFlake(false)
+		}
+
+		for (let i = puffs.length - 1; i >= 0; i--) {
+			const puff = puffs[i]!
+			puff.vy += 260 * dt
+			puff.vx *= 0.98
+			puff.x += puff.vx * dt
+			puff.y += puff.vy * dt
+			puff.life -= dt * 0.8
+			if (puff.life <= 0 || puff.y > height + 10) puffs.splice(i, 1)
+		}
+
+		if (stopping) return
+		// Snow too fine to see still builds up, in steps so piles don't repaint every frame
+		growthTime += dt
+		if (growthTime < GROWTH_STEP) return
+		const growth = growthTime / FILL_SECONDS
+		growthTime = 0
+		for (const surface of surfaces) {
+			if (!surface.exposed) continue
+			const { heights, ceiling } = surface.pile
+			for (let i = 0; i < heights.length; i++) {
+				if (heights[i]! >= ceiling[i]!) continue
+				heights[i] = Math.min(ceiling[i]!, heights[i]! + ceiling[i]! * growth)
+				surface.dirty = true
+			}
+		}
+	}
+
+	// Each stretch of visible snow is its own shape, so bare spots stay bare
+	function paintPile(target: CanvasRenderingContext2D, surface: Surface, originY: number) {
+		const fill = new Path2D()
+		const edge = new Path2D()
+		const contour = new Path2D()
+		const { heights, width: pileWidth } = surface.pile
+		const count = heights.length
+		const base = (x: number) => originY + cornerDrop(x, pileWidth, surface.radii) + 1
+		const columnX = (i: number) => 1 + Math.min(pileWidth, (i + 0.5) * COLUMN)
+		const depthAt = (i: number) =>
+			((heights[Math.max(0, i - 1)]! + heights[i]! * 2 + heights[Math.min(count - 1, i + 1)]!) /
+				4) *
+			fade
+		const shown = (i: number) => !!surface.mask[i] && depthAt(i) > MIN_VISIBLE_DEPTH
+
+		let i = 0
+		while (i < count) {
+			if (!shown(i)) {
+				i++
+				continue
+			}
+			const start = i
+			while (i < count && shown(i)) i++
+			const end = i - 1
+			const left = 1 + start * COLUMN
+			const right = 1 + Math.min(pileWidth, (end + 1) * COLUMN)
+
+			fill.moveTo(left, base(left - 1))
+			contour.moveTo(left, base(left - 1))
+			for (let j = start; j <= end; j++) {
+				const x = columnX(j)
+				const y = base(x - 1) - depthAt(j)
+				fill.lineTo(x, y)
+				contour.lineTo(x, y)
+			}
+			fill.lineTo(right, base(right - 1))
+			contour.lineTo(right, base(right - 1))
+			edge.moveTo(right, base(right - 1) + 0.5)
+			for (let j = end; j >= start; j--) {
+				const x = columnX(j)
+				fill.lineTo(x, base(x - 1) + 0.5)
+				edge.lineTo(x, base(x - 1) + 0.5)
+			}
+			fill.lineTo(left, base(left - 1) + 0.5)
+			edge.lineTo(left, base(left - 1) + 0.5)
+			fill.closePath()
+		}
+
+		target.globalAlpha = fade
+		target.fillStyle = palette.snow
+		target.fill(fill)
+		target.lineWidth = 1.5
+		target.strokeStyle = palette.shade
+		target.stroke(edge)
+		if (palette.outline) {
+			target.lineWidth = 1
+			target.strokeStyle = palette.outline
+			target.stroke(contour)
+		}
+		target.globalAlpha = 1
+	}
+
+	function cutOutFloating(target: CanvasRenderingContext2D, offsetX: number, offsetY: number) {
+		if (floating.length === 0) return
+		const cutout = new Path2D()
+		for (const { rect, radius } of floating) {
+			cutout.roundRect(rect.left - offsetX, rect.top - offsetY, rect.width, rect.height, radius)
+		}
+		target.globalCompositeOperation = 'destination-out'
+		target.fill(cutout)
+		target.globalCompositeOperation = 'source-over'
+	}
+
+	// Only moves the canvas when its element moves on the page, never for a plain scroll
+	function placePile(surface: Surface, layerRect: DOMRect) {
+		const { canvas: pileCanvas, pile } = surface
+		if (!surface.exposed) {
+			pileCanvas.style.display = 'none'
+			return
+		}
+		const x = Math.round((surface.left - layerRect.left - 1) * ratio) / ratio
+		const y = Math.round((surface.top - layerRect.top - pile.peak) * ratio) / ratio
+		const placed = `translate(${x}px, ${y}px)`
+		if (placed !== surface.placed) {
+			pileCanvas.style.transform = placed
+			surface.placed = placed
+		}
+		pileCanvas.style.display = ''
+		if (!surface.dirty) return
+		surface.dirty = false
+
+		const canvasWidth = Math.ceil(pile.width) + 2
+		const canvasHeight = pile.peak + Math.ceil(Math.max(...surface.radii)) + 3
+		if (pileCanvas.width !== Math.round(canvasWidth * ratio)) {
+			pileCanvas.width = Math.round(canvasWidth * ratio)
+			pileCanvas.style.width = `${canvasWidth}px`
+		}
+		if (pileCanvas.height !== Math.round(canvasHeight * ratio)) {
+			pileCanvas.height = Math.round(canvasHeight * ratio)
+			pileCanvas.style.height = `${canvasHeight}px`
+		}
+		const pileCtx = pileCanvas.getContext('2d')!
+		pileCtx.setTransform(ratio, 0, 0, ratio, 0, 0)
+		pileCtx.clearRect(0, 0, canvasWidth, canvasHeight)
+		paintPile(pileCtx, surface, pile.peak)
+		cutOutFloating(pileCtx, surface.left - 1, surface.top - pile.peak)
+	}
+
+	function draw() {
+		ctx.clearRect(0, 0, width, height)
+		for (const flake of flakes) {
+			const size = flake.size * 2.6
+			ctx.globalAlpha = (0.35 + flake.depth * 0.6) * fade
+			ctx.drawImage(sprite, flake.x - size / 2, flake.y - size / 2, size, size)
+		}
+		for (const puff of puffs) {
+			const size = puff.size * 2.6
+			ctx.globalAlpha = puff.life * fade
+			ctx.drawImage(sprite, puff.x - size / 2, puff.y - size / 2, size, size)
+		}
+		ctx.globalAlpha = 1
+		cutOutFloating(ctx, 0, 0)
+
+		// Floating layers stay put while piles scroll, so a scroll redoes the cutouts too
+		const layerRect = layer.getBoundingClientRect()
+		const key = floating.length
+			? [layerRect, ...floating.map((f) => f.rect)]
+					.map((rect) => `${rect.left},${rect.top},${rect.width},${rect.height}`)
+					.join('|')
+			: ''
+		const floatingMoved = key !== floatingKey
+		floatingKey = key
+		for (const surface of surfaces) {
+			if (floatingMoved || stopping) surface.dirty = true
+			placePile(surface, layerRect)
+		}
+	}
+
+	function tick(now: number) {
+		// Capped so a tab coming back from the background doesn't jump
+		const dt = Math.min(0.05, (now - lastTime) / 1000)
+		lastTime = now
+		// New page content is picked up in the frame before it's painted, so snow shows with it
+		const interval = discoverSoon ? QUICK_DISCOVER_INTERVAL : DISCOVER_INTERVAL
+		if (pageChanged || now - lastDiscover >= interval) discover()
+		findFloating()
+		// Checking what covers each element is costly, so it only runs after the layout changed
+		const checkMasks = layoutChanged && now - lastMaskCheck >= MASK_INTERVAL
+		if (checkMasks) {
+			layoutChanged = false
+			lastMaskCheck = now
+		}
+		for (const surface of surfaces) track(surface, checkMasks)
+		update(dt, now / 1000)
+		if (stopping) {
+			fade = Math.max(0, fade - dt / FADE_SECONDS)
+			if (fade === 0) {
+				destroy()
+				return
+			}
+		}
+		draw()
+		frame = requestAnimationFrame(tick)
+	}
+
+	const pageObserver = new MutationObserver((records) => {
+		if (records.some((record) => !layer.contains(record.target))) pageChanged = true
+	})
+	pageObserver.observe(document.body, { childList: true, subtree: true })
+	window.addEventListener('resize', resize)
+	window.addEventListener('scroll', onScroll, { capture: true, passive: true })
+	window.addEventListener('pointermove', onPointerMove, { passive: true })
+	window.addEventListener('pointerdown', onPointerDown, { capture: true, passive: true })
+	document.documentElement.addEventListener('pointerleave', onPointerLeave)
+
+	resize()
+	discover()
+	frame = requestAnimationFrame(tick)
+	console.log('[Modrinth Extras] Started snowfall')
+
+	function destroy() {
+		cancelAnimationFrame(frame)
+		pageObserver.disconnect()
+		window.removeEventListener('resize', resize)
+		window.removeEventListener('scroll', onScroll, { capture: true })
+		window.removeEventListener('pointermove', onPointerMove)
+		window.removeEventListener('pointerdown', onPointerDown, { capture: true })
+		document.documentElement.removeEventListener('pointerleave', onPointerLeave)
+		ctx.clearRect(0, 0, width, height)
+		layer.remove()
+		finish?.()
+		finish = null
+	}
+
+	function stop(): Promise<void> {
+		stopping = true
+		return new Promise((resolve) => {
+			finish = resolve
+		})
+	}
+
+	return { stop, destroy }
+}

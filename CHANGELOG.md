@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- A little winter surprise is hidden somewhere on Modrinth. Try typing "snow" on any page.
+
 ## [2.4.0] - 2026-12-03
 
 ### Added

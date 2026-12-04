@@ -1,5 +1,6 @@
 import ErrorNotice from '../../components/site/ErrorNotice.vue'
 import FooterBadge from '../../components/site/FooterBadge.vue'
+import Snowfall from '../../components/site/Snowfall.vue'
 import { createExtensionApp, createInjection } from '../injection'
 
 function getErrorStatusCode(errorBox: Element): number | null {
@@ -53,5 +54,17 @@ export function siteInjections() {
 		createApp: () => createExtensionApp(FooterBadge),
 	})
 
-	return [errorNotice, footerBadge]
+	// Always mounted to listen for the easter egg, it only draws while snow is on
+	const snowfall = createInjection({
+		id: 'modrinth-extras-snowfall',
+		isEnabled: () => true,
+		persistent: true,
+		attach(container) {
+			document.body.appendChild(container)
+			return true
+		},
+		createApp: () => createExtensionApp(Snowfall),
+	})
+
+	return [errorNotice, footerBadge, snowfall]
 }
