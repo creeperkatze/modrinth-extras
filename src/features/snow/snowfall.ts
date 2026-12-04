@@ -96,6 +96,8 @@ interface Surface {
 	canvas: HTMLCanvasElement
 	placed: string
 	dirty: boolean
+	// Whether a floating layer was cut out of the last paint
+	cut: boolean
 }
 
 interface Floating {
@@ -223,14 +225,17 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	let sprite = createSprite(palette.flake)
 
 	// Piles live on canvases in a layer that scrolls with the page, so they never trail behind
+	// Clipped sideways so piles on full width elements can't make the page wider
 	const layer = document.createElement('div')
 	layer.setAttribute('aria-hidden', 'true')
 	layer.style.cssText =
-		'position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;z-index:2147482999'
+		'position:absolute;top:0;left:0;width:100%;height:0;overflow-x:clip;pointer-events:none;z-index:2147482999'
 	document.body.append(layer)
 
 	const piles = new WeakMap<HTMLElement, Pile>()
 	let surfaces: Surface[] = []
+	// Fixed bars of the page itself, like the mobile navbar, which cover the page like menus do
+	let pinned: HTMLElement[] = []
 	let floating: Floating[] = []
 	let floatingKey = ''
 	const flakes: Flake[] = []
@@ -306,8 +311,9 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		// A full screen backdrop would hide all snow
 		const fullScreen = rect.width >= width * 0.95 && rect.height >= height * 0.95
 		if (!fullScreen && rect.width > 1 && rect.height > 1 && paintsBox(style, 0.1)) {
+			const onScreen = rect.bottom > 0 && rect.top < height
 			// Closing menus stop taking clicks before they finish fading, so they stay cut out
-			if (floating.some((f) => f.el === el) || isInFront(el, rect)) {
+			if (onScreen && (floating.some((f) => f.el === el) || isInFront(el, rect))) {
 				found.push({ el, rect, radius: parseFloat(style.borderTopLeftRadius) || 0 })
 			}
 			return
@@ -320,7 +326,22 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		const found: Floating[] = []
 		for (const child of document.body.children) collectFloating(child, 0, found)
 		for (const el of document.querySelectorAll(FLOATING_SELECTOR)) collectFloating(el, 0, found)
+		for (const el of pinned) {
+			if (el.isConnected) collectFloating(el, 0, found)
+		}
 		floating = found
+	}
+
+	function overlapsFloating(surface: Surface): boolean {
+		const { left, top, pile } = surface
+		const bottom = top + Math.max(...surface.radii) + 3
+		return floating.some(
+			({ rect }) =>
+				rect.left < left + pile.width + 1 &&
+				rect.right > left - 1 &&
+				rect.top < bottom &&
+				rect.bottom > top - pile.peak,
+		)
 	}
 
 	function isFloatingAt(x: number, y: number): boolean {
@@ -385,6 +406,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			canvas: pileCanvas,
 			placed: '',
 			dirty: true,
+			cut: false,
 		}
 	}
 
@@ -399,6 +421,18 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			sprite = createSprite(palette.flake)
 		}
 
+		const fixedCache = new Map<Element, HTMLElement | null>()
+		const fixedAncestor = (node: Element | null): HTMLElement | null => {
+			if (!node || node === document.body) return null
+			let found = fixedCache.get(node)
+			if (found !== undefined) return found
+			const fixed = node instanceof HTMLElement && getComputedStyle(node).position === 'fixed'
+			found = fixed ? node : fixedAncestor(node.parentElement)
+			fixedCache.set(node, found)
+			return found
+		}
+		const nextPinned = new Set<HTMLElement>()
+
 		const candidates: { el: HTMLElement; rect: DOMRect; distance: number }[] = []
 		for (const el of document.querySelectorAll<HTMLElement>(SURFACE_SELECTOR)) {
 			const rect = el.getBoundingClientRect()
@@ -408,6 +442,12 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			const pageSized = rect.width > width * 0.9 && rect.height > height * 0.5
 			if (pageSized && el.tagName !== 'FOOTER') continue
 			if (isFloatingUi(el)) continue
+			// Fixed parts don't scroll with the layer, and hidden ones can sit past the end of the page
+			const bar = fixedAncestor(el)
+			if (bar) {
+				nextPinned.add(bar)
+				continue
+			}
 			const distance = rect.top < 0 ? -rect.top : Math.max(0, rect.top - height)
 			candidates.push({ el, rect, distance })
 		}
@@ -449,6 +489,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			if (!found.includes(surface)) surface.canvas.remove()
 		}
 		surfaces = found
+		pinned = [...nextPinned]
 	}
 
 	function track(surface: Surface, checkMask: boolean) {
@@ -745,7 +786,8 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		pileCtx.setTransform(ratio, 0, 0, ratio, 0, 0)
 		pileCtx.clearRect(0, 0, canvasWidth, canvasHeight)
 		paintPile(pileCtx, surface, pile.peak)
-		cutOutFloating(pileCtx, surface.left - 1, surface.top - pile.peak)
+		surface.cut = overlapsFloating(surface)
+		if (surface.cut) cutOutFloating(pileCtx, surface.left - 1, surface.top - pile.peak)
 	}
 
 	function draw() {
@@ -773,7 +815,10 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		const floatingMoved = key !== floatingKey
 		floatingKey = key
 		for (const surface of surfaces) {
-			if (floatingMoved || stopping) surface.dirty = true
+			// Only piles a floating layer covers, or used to cover, need their cutouts redone
+			if (stopping || (floatingMoved && (surface.cut || overlapsFloating(surface)))) {
+				surface.dirty = true
+			}
 			placePile(surface, layerRect)
 		}
 	}
