@@ -11,6 +11,7 @@ const SURFACE_SELECTOR = [
 	'.universal-card',
 	'.btn',
 	'button',
+	'a',
 	'.bg-bg-raised',
 	'.bg-raised',
 	'.bg-button-bg',
@@ -286,6 +287,14 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		})
 	}
 
+	// Background layers also have boxes, but only something the cursor can reach is in front
+	function isInFront(el: Element, rect: DOMRect): boolean {
+		const x = clamp(rect.left + rect.width / 2, 0, width - 1)
+		const y = clamp(rect.top + rect.height / 2, 0, height - 1)
+		const hit = document.elementFromPoint(x, y)
+		return !!hit && el.contains(hit)
+	}
+
 	// Wrappers without a box, like a toast stack, are searched for the boxes inside
 	function collectFloating(el: Element, depth: number, found: Floating[]) {
 		if (el.id === '__nuxt' || el === layer) return
@@ -297,7 +306,10 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		// A full screen backdrop would hide all snow
 		const fullScreen = rect.width >= width * 0.95 && rect.height >= height * 0.95
 		if (!fullScreen && rect.width > 1 && rect.height > 1 && paintsBox(style, 0.1)) {
-			found.push({ el, rect, radius: parseFloat(style.borderTopLeftRadius) || 0 })
+			// Closing menus stop taking clicks before they finish fading, so they stay cut out
+			if (floating.some((f) => f.el === el) || isInFront(el, rect)) {
+				found.push({ el, rect, radius: parseFloat(style.borderTopLeftRadius) || 0 })
+			}
 			return
 		}
 		if (depth >= 3) return
@@ -315,6 +327,13 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		return floating.some(
 			({ rect }) => x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom,
 		)
+	}
+
+	// Menus and overlays never get snow, even while they animate open or closed
+	function isFloatingUi(el: HTMLElement): boolean {
+		if (el.closest(FLOATING_SELECTOR)) return true
+		const app = document.getElementById('__nuxt')
+		return !!app && !app.contains(el)
 	}
 
 	function isOwnHit(el: HTMLElement, hit: Element | null): boolean {
@@ -388,6 +407,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			// Page-sized containers aren't ledges
 			const pageSized = rect.width > width * 0.9 && rect.height > height * 0.5
 			if (pageSized && el.tagName !== 'FOOTER') continue
+			if (isFloatingUi(el)) continue
 			const distance = rect.top < 0 ? -rect.top : Math.max(0, rect.top - height)
 			candidates.push({ el, rect, distance })
 		}
@@ -433,7 +453,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 
 	function track(surface: Surface, checkMask: boolean) {
 		const { el } = surface
-		if (!el.isConnected || floating.some((f) => f.el.contains(el))) {
+		if (!el.isConnected) {
 			if (surface.exposed) surface.dirty = true
 			surface.exposed = false
 			return
