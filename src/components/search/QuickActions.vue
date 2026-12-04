@@ -1,8 +1,22 @@
 <template>
-	<span ref="downloadAction" v-tooltip="downloadTooltip" class="download-action">
-		<Button
+	<span v-tooltip="downloadTooltip" class="download-action">
+		<IconButton
+			v-if="small"
 			type="colored"
 			color="brand"
+			:size="buttonSize"
+			:label="formatMessage(messages['quickActions.download'])"
+			:disabled="downloadDisabled"
+			:loading="downloadLoading || downloadAvailabilityLoading"
+			@click.stop="handleDownload"
+		>
+			<DownloadIcon />
+		</IconButton>
+		<Button
+			v-else
+			type="colored"
+			color="brand"
+			:size="buttonSize"
 			:disabled="downloadDisabled"
 			:loading="downloadLoading || downloadAvailabilityLoading"
 			@click.stop="handleDownload"
@@ -19,6 +33,7 @@
 		"
 		:color="isFollowed ? 'brand' : undefined"
 		:loading="followLoading"
+		:size="buttonSize"
 		:label="
 			isFollowed
 				? formatMessage(messages['quickActions.unfollow'])
@@ -29,17 +44,19 @@
 		<HeartIcon :fill="isFollowed ? 'currentColor' : 'none'" />
 	</IconButton>
 	<IconButton
-		v-if="!isLoggedIn"
+		v-if="!loggedIn"
 		v-tooltip="formatMessage(messages['quickActions.save'])"
 		:color="isSaved ? 'brand' : undefined"
+		:size="buttonSize"
 		:label="formatMessage(messages['quickActions.save'])"
-		@click.stop="navigate('/auth/sign-in')"
+		@click.stop="emit('navigate', '/auth/sign-in')"
 	>
 		<BookmarkIcon fill="none" aria-hidden="true" />
 	</IconButton>
 	<span v-else class="save-action" @click.stop>
 		<TeleportPopoutMenu
 			icon-only
+			:size="buttonSize"
 			:tooltip="
 				isSaved
 					? formatMessage(messages['quickActions.saved'])
@@ -101,6 +118,7 @@
 				: formatMessage(messages['quickActions.copyLink'])
 		"
 		type="quiet"
+		:size="buttonSize"
 		:label="
 			copied
 				? formatMessage(messages['quickActions.copied'])
@@ -135,12 +153,8 @@ import {
 } from '@modrinth/ui'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
-import { getAuthToken } from '../../api/client'
-import { pageState } from '../../content/injection'
-import { navigate } from '../../content/page-router'
 import type { QuickDownloadSettings } from '../../core/settings'
 import { useSettings } from '../../core/settings-store'
-import { fitCardTags } from '../../features/quick-actions/card-tags'
 import {
 	collections,
 	initCollections,
@@ -195,6 +209,15 @@ const messages = defineMessages({
 const props = defineProps<{
 	projectSlug: string
 	projectType: string
+	loggedIn: boolean
+	small?: boolean
+}>()
+
+const buttonSize = computed(() => (props.small ? 'xs' : 'md'))
+
+// The website and the popup each open Modrinth pages their own way
+const emit = defineEmits<{
+	navigate: [path: string]
 }>()
 
 const settings = useSettings()
@@ -204,7 +227,6 @@ const downloadSettings = computed<QuickDownloadSettings>(() => {
 	return download
 })
 
-const isLoggedIn = !!getAuthToken()
 const isFollowed = computed(() => followedSlugs.value?.has(props.projectSlug) ?? false)
 const isSaved = computed(
 	() =>
@@ -240,7 +262,8 @@ const downloadTooltip = computed(() => {
 			version: downloadSettings.value.gameVersion,
 		})
 	}
-	return undefined
+	// The small variant has no text on the button
+	return props.small ? formatMessage(messages['quickActions.download']) : undefined
 })
 
 function getSelectedLoader(): string {
@@ -265,18 +288,15 @@ const filteredCollections = computed(() => {
 	return sorted.filter((c) => c.name.toLowerCase().includes(q))
 })
 
-const downloadAction = ref<HTMLElement | null>(null)
-let releaseTags: ((restore: boolean) => void) | null = null
+onMounted(() => void refreshDownloadAvailability())
 
-onMounted(() => {
-	if (isLoggedIn) initCollections()
-	void refreshDownloadAvailability()
-	const card = downloadAction.value?.closest<HTMLElement>('.grid-project-card-list')
-	if (card) releaseTags = fitCardTags(card)
-})
-
-// Navigating away unmounts us while the old page still shows, and its cards leave with it
-onBeforeUnmount(() => releaseTags?.(!pageState.navigating))
+watch(
+	() => props.loggedIn,
+	(loggedIn) => {
+		if (loggedIn) void initCollections()
+	},
+	{ immediate: true },
+)
 
 watch(
 	() => [
@@ -356,7 +376,7 @@ async function refreshDownloadAvailability() {
 onBeforeUnmount(() => availabilityController?.abort())
 
 async function handleFollow() {
-	if (!isLoggedIn) return navigate('/auth/sign-in')
+	if (!props.loggedIn) return emit('navigate', '/auth/sign-in')
 	if (followLoading.value) return
 	followLoading.value = true
 	try {
@@ -378,7 +398,7 @@ async function handleToggleCollection(col: Labrinth.Collections.Collection) {
 }
 
 function handleNewCollection() {
-	navigate('/dashboard/collections')
+	emit('navigate', '/dashboard/collections')
 }
 
 async function handleCopyLink() {

@@ -1,4 +1,4 @@
-import QuickActions from '../../components/search/QuickActions.vue'
+import ProjectCardQuickActions from '../../components/search/ProjectCardQuickActions.vue'
 import { initFollowState } from '../../features/quick-actions/follow'
 import { createDynamicInjection, createExtensionApp, type SettingsGetter } from '../injection'
 import { PROJECT_TYPE_PATTERN } from '../page'
@@ -52,7 +52,7 @@ export function searchInjections(settings: SettingsGetter) {
 		attach: attachQuickActions,
 		createApp(target) {
 			const [, projectType, projectSlug] = getCardHref(target).match(PROJECT_TYPE_PATTERN) ?? []
-			return createExtensionApp(QuickActions, {
+			return createExtensionApp(ProjectCardQuickActions, {
 				projectSlug: projectSlug ?? '',
 				projectType: projectType ?? '',
 			})

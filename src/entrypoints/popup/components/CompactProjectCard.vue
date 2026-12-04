@@ -1,6 +1,4 @@
 <template>
-	<!-- Built like the website's ProjectCard, so hover, focus and press behave the same -->
-	<!-- SmartClickable's grid column grows with its content unless capped to the card width -->
 	<div class="[&>.smart-clickable]:grid-cols-[minmax(0,1fr)]">
 		<SmartClickable>
 			<template #clickable>
@@ -18,13 +16,14 @@
 				<Avatar :src="iconUrl" :alt="name" size="3rem" no-shadow class="ease-brightness shrink-0" />
 				<div class="flex min-w-0 flex-1 flex-col gap-1.5">
 					<div class="flex min-w-0 flex-col gap-0.5">
+						<!-- The author gets cut before the name -->
 						<div class="flex min-w-0 items-baseline gap-1.5">
 							<span
-								class="truncate text-[15px] font-semibold text-contrast smart-clickable:underline-on-hover"
+								class="max-w-full shrink-0 truncate text-[15px] font-semibold text-contrast smart-clickable:underline-on-hover"
 							>
 								{{ name }}
 							</span>
-							<span v-if="author" class="shrink-0 truncate text-[13px] text-secondary">
+							<span v-if="author" class="min-w-0 truncate text-[13px] text-secondary">
 								{{ formatMessage(messages.by, { author }) }}
 							</span>
 						</div>
@@ -51,6 +50,13 @@
 					</div>
 				</div>
 				<div class="flex shrink-0 flex-col items-end gap-2 text-sm empty:hidden">
+					<!-- Top right like on the website's project cards -->
+					<div
+						v-if="$slots.actions"
+						class="flex items-center gap-1 smart-clickable:allow-pointer-events"
+					>
+						<slot name="actions" />
+					</div>
 					<template v-if="serverOnlinePlayers !== undefined">
 						<ServerOnlinePlayers
 							:online="serverOnlinePlayers"

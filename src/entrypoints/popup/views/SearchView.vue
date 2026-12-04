@@ -59,7 +59,17 @@
 				:environment="hit.project_loader_fields?.environment?.[0]"
 				:selected="index === selectedIndex"
 				class="scroll-mt-16"
-			/>
+			>
+				<template v-if="showQuickActions(hit)" #actions>
+					<QuickActions
+						:project-slug="hit.slug ?? hit.project_id"
+						:project-type="hitType(hit, projectType).id"
+						:logged-in="!!account"
+						small
+						@navigate="openModrinth"
+					/>
+				</template>
+			</CompactProjectCard>
 			<div v-if="pageCount > 1 && results.length > 0" class="flex justify-end">
 				<Pagination :page="page" :count="pageCount" @switch-page="goToPage" />
 			</div>
@@ -73,10 +83,14 @@ import { RefreshCwIcon, SearchIcon, SpinnerIcon } from '@modrinth/assets'
 import { Button, commonMessages, defineMessages, Input, Pagination, useVIntl } from '@modrinth/ui'
 import { computed, nextTick, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
 
+import QuickActions from '../../../components/search/QuickActions.vue'
+import { initFollowState } from '../../../features/quick-actions/follow'
 import CompactProjectCard from '../components/CompactProjectCard.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { type ProjectType, SERVER_TYPE } from '../search/project-types'
 import { hitPath, hitType, searchPageUrl, searchProjects } from '../search/search'
+import { account } from '../state/account'
+import { settings } from '../state/settings'
 import { openModrinth } from '../utils/tabs'
 import ProjectTypeSelect from './search/ProjectTypeSelect.vue'
 
@@ -191,6 +205,19 @@ function serverStats(hit: Labrinth.Search.v3.ResultSearchProject) {
 		serverRecentPlays: server?.verified_plays_2w ?? 0,
 	}
 }
+
+// Same projects as on the website, which has no actions on server cards
+function showQuickActions(hit: Labrinth.Search.v3.ResultSearchProject) {
+	return settings.projectCardActions.enabled && hitType(hit, projectType.value) !== SERVER_TYPE
+}
+
+watch(
+	() => !!account.value && settings.projectCardActions.enabled,
+	(needed) => {
+		if (needed) void initFollowState()
+	},
+	{ immediate: true },
+)
 
 function openSearchPage() {
 	void openModrinth(searchPageUrl(trimmedQuery.value, projectType.value))

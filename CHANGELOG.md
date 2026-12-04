@@ -5,6 +5,7 @@
 ### Added
 
 - It snows on Modrinth during the holidays. Snow piles up on buttons and cards, and you can brush it off with your cursor. Click the hat on the logo to make it stop, or turn off Seasonal snow in the settings. Any other time of year, type "snow" on any page.
+- Quick actions in the popup's project search. Download, follow, save to a collection or copy the link without opening the project.
 
 ## [2.4.0] - 2026-12-03
 
