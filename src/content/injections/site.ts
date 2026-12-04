@@ -1,6 +1,8 @@
+import SnowHat from '../../components/header/SnowHat.vue'
 import ErrorNotice from '../../components/site/ErrorNotice.vue'
 import FooterBadge from '../../components/site/FooterBadge.vue'
 import Snowfall from '../../components/site/Snowfall.vue'
+import { isSettingsStoreLoaded } from '../../core/settings-store'
 import { createExtensionApp, createInjection } from '../injection'
 
 function getErrorStatusCode(errorBox: Element): number | null {
@@ -66,5 +68,27 @@ export function siteInjections() {
 		createApp: () => createExtensionApp(Snowfall),
 	})
 
-	return [errorNotice, footerBadge, snowfall]
+	// Worn by the big logo on the homepage, mounts once settings load like the header hat
+	const homeSnowHat = createInjection({
+		id: 'modrinth-extras-home-snow-hat',
+		isEnabled: isSettingsStoreLoaded,
+		persistent: false,
+		attach(container) {
+			const icon = document.querySelector<SVGElement>('.landing-hero > .modrinth-icon')
+			if (!icon) return false
+
+			// A zero size anchor at the icon's top center keeps the hat on it at every breakpoint
+			container.style.position = 'relative'
+			container.style.alignSelf = 'center'
+			container.style.width = '0'
+			container.style.height = '0'
+			container.style.zIndex = '1'
+			container.style.pointerEvents = 'none'
+			icon.before(container)
+			return true
+		},
+		createApp: () => createExtensionApp(SnowHat, { size: 150, offset: { left: -112, top: -90 } }),
+	})
+
+	return [errorNotice, footerBadge, snowfall, homeSnowHat]
 }

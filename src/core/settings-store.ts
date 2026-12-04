@@ -4,6 +4,7 @@ import { DEFAULTS, type ExtensionSettings, getSettings, watchSettings } from './
 
 // One copy per context, so components follow changes without being remounted
 const store = reactive(structuredClone(DEFAULTS)) as ExtensionSettings
+let loaded = false
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
 	return value != null && typeof value === 'object' && !Array.isArray(value)
@@ -25,7 +26,13 @@ export function useSettings(): ExtensionSettings {
 
 export async function loadSettingsStore(): Promise<ExtensionSettings> {
 	assignChanged(store, await getSettings())
+	loaded = true
 	return store
+}
+
+// False while the store still holds the defaults
+export function isSettingsStoreLoaded(): boolean {
+	return loaded
 }
 
 export function followSettingsChanges(onChange: () => void): () => void {
