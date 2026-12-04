@@ -197,7 +197,7 @@
 </template>
 
 <script setup lang="ts">
-import { GitBranch, Network, Snowflake } from '@lucide/vue'
+import { GitBranch, Network } from '@lucide/vue'
 import {
 	BellIcon,
 	BellRingIcon,
@@ -317,15 +317,6 @@ const messages = defineMessages({
 	'feature.quickActions.downloadDependencies': {
 		id: 'feature.quickActions.downloadDependencies',
 		defaultMessage: 'Download dependencies',
-	},
-	'feature.seasonalSnow.title': {
-		id: 'feature.seasonalSnow.title',
-		defaultMessage: 'Seasonal snow',
-	},
-	'feature.seasonalSnow.description': {
-		id: 'feature.seasonalSnow.description',
-		defaultMessage:
-			'Lets it snow on Modrinth once each December. Click the hat on the logo to stop it.',
 	},
 	'feature.themes.title': {
 		id: 'feature.themes.title',
@@ -752,12 +743,6 @@ const generalFeatures = computed<FeatureDef[]>(() => [
 				visible: () => settings.themes.customAccent,
 			},
 		],
-	},
-	{
-		key: 'seasonalSnow',
-		icon: Snowflake,
-		title: formatMessage(messages['feature.seasonalSnow.title']),
-		description: formatMessage(messages['feature.seasonalSnow.description']),
 	},
 ])
 

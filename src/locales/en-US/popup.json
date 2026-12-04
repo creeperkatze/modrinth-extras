@@ -170,12 +170,6 @@
   "feature.reviews.title": {
     "defaultMessage": "Reviews"
   },
-  "feature.seasonalSnow.description": {
-    "defaultMessage": "Lets it snow on Modrinth once each December. Click the hat on the logo to stop it."
-  },
-  "feature.seasonalSnow.title": {
-    "defaultMessage": "Seasonal snow"
-  },
   "feature.telemetry.description": {
     "defaultMessage": "Help improve the extension by anonymously sharing statistics like the extension version and which features are enabled. No Modrinth data, activity, or personal information is ever collected."
   },
