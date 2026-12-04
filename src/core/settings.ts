@@ -61,7 +61,12 @@ export interface ExtensionSettings {
 	curseforgeIntegration: { enabled: boolean; openIn: 'current' | 'new' }
 	themes: { enabled: boolean; presets: boolean; customAccent: boolean; accentColor: string }
 	telemetry: { enabled: boolean }
-	snow: { enabled: boolean }
+	seasonalSnow: { enabled: boolean }
+	snow: {
+		enabled: boolean
+		season: number
+		seasonal: boolean
+	}
 }
 
 export const DEFAULTS: ExtensionSettings = {
@@ -98,7 +103,8 @@ export const DEFAULTS: ExtensionSettings = {
 	curseforgeIntegration: { enabled: false, openIn: 'current' },
 	themes: { enabled: true, presets: true, customAccent: false, accentColor: '#1bd96a' },
 	telemetry: { enabled: true },
-	snow: { enabled: false },
+	seasonalSnow: { enabled: true },
+	snow: { enabled: false, season: 0, seasonal: false },
 }
 
 type SettingKeys = { [K in keyof ExtensionSettings]?: (keyof ExtensionSettings[K])[] }

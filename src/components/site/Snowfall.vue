@@ -21,7 +21,12 @@ import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from
 import { showNotification } from '../../content/notifications'
 import { useSettings } from '../../core/settings-store'
 import { type Snowfall, startSnowfall } from '../../features/snow/snowfall'
-import { TOGGLE_SNOW_EVENT, toggleSnow } from '../../features/snow/toggle'
+import {
+	stopSeasonalSnow,
+	TOGGLE_SNOW_EVENT,
+	toggleSnow,
+	updateSeasonalSnow,
+} from '../../features/snow/toggle'
 
 const PHRASE = 'snow'
 
@@ -37,6 +42,15 @@ const messages = defineMessages({
 		id: 'snow.started.text',
 		defaultMessage:
 			'Brush the snow off with your cursor, or click something to shake it off. Type snow again to make it stop.',
+	},
+	seasonTitle: {
+		id: 'snow.season.title',
+		defaultMessage: "It's snowing on Modrinth!",
+	},
+	seasonText: {
+		id: 'snow.season.text',
+		defaultMessage:
+			'Click the hat on the logo or type snow to make it stop. You can turn off seasonal snow in the extension settings.',
 	},
 	stoppedTitle: {
 		id: 'snow.stopped.title',
@@ -75,6 +89,29 @@ watch(
 	(enabled) => (enabled ? letItSnow() : stopSnow()),
 	{ immediate: true },
 )
+
+watch(
+	() => settings.seasonalSnow.enabled,
+	(enabled) => {
+		if (enabled) return
+		stopSeasonalSnow().catch((err) =>
+			console.error('[Modrinth Extras] Failed to stop seasonal snow:', err),
+		)
+	},
+)
+
+async function startSeason() {
+	try {
+		if ((await updateSeasonalSnow()) !== 'started') return
+		showNotification({
+			type: 'success',
+			title: formatMessage(messages.seasonTitle),
+			text: formatMessage(messages.seasonText),
+		})
+	} catch (err) {
+		console.error('[Modrinth Extras] Failed to start seasonal snow:', err)
+	}
+}
 
 async function toggle() {
 	try {
@@ -118,6 +155,7 @@ function onKeydown(event: KeyboardEvent) {
 onMounted(() => {
 	window.addEventListener('keydown', onKeydown)
 	window.addEventListener(TOGGLE_SNOW_EVENT, toggle)
+	void startSeason()
 })
 
 onBeforeUnmount(() => {

@@ -29,6 +29,8 @@ const FLOATING_SELECTOR = [
 	'[role="alertdialog"]',
 	'[role="tooltip"]',
 ].join(',')
+// Just below the falling flakes
+const TOP_LAYER = 2147482999
 const MAX_SURFACES = 200
 const DISCOVER_INTERVAL = 700
 const QUICK_DISCOVER_INTERVAL = 100
@@ -229,7 +231,8 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	const layer = document.createElement('div')
 	layer.setAttribute('aria-hidden', 'true')
 	layer.style.cssText =
-		'position:absolute;top:0;left:0;width:100%;height:0;overflow-x:clip;pointer-events:none;z-index:2147482999'
+		'position:absolute;top:0;left:0;width:100%;height:0;overflow-x:clip;pointer-events:none'
+	layer.style.zIndex = String(TOP_LAYER)
 	document.body.append(layer)
 
 	const piles = new WeakMap<HTMLElement, Pile>()
@@ -330,6 +333,21 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			if (el.isConnected) collectFloating(el, 0, found)
 		}
 		floating = found
+
+		// Cutouts lag a frame behind a scroll, so piles sit below floating layers where they can
+		const levels = found.map(({ el }) => stackLevel(el)).filter((level) => level > 1)
+		const zIndex = String(levels.length ? Math.min(...levels) - 1 : TOP_LAYER)
+		if (layer.style.zIndex !== zIndex) layer.style.zIndex = zIndex
+	}
+
+	// The z-index an element is drawn at among the page's top level layers
+	function stackLevel(el: Element): number {
+		let level = 0
+		for (let node: Element | null = el; node && node !== document.body; node = node.parentElement) {
+			const style = getComputedStyle(node)
+			if (style.position !== 'static' && style.zIndex !== 'auto') level = Number(style.zIndex) || 0
+		}
+		return level
 	}
 
 	function overlapsFloating(surface: Surface): boolean {

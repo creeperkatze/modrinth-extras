@@ -716,6 +716,12 @@
   "snow.hat.label": {
     "defaultMessage": "Let it snow"
   },
+  "snow.season.text": {
+    "defaultMessage": "Click the hat on the logo or type snow to make it stop. You can turn off seasonal snow in the extension settings."
+  },
+  "snow.season.title": {
+    "defaultMessage": "It's snowing on Modrinth!"
+  },
   "snow.started.text": {
     "defaultMessage": "Brush the snow off with your cursor, or click something to shake it off. Type snow again to make it stop."
   },

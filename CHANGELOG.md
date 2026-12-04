@@ -4,7 +4,7 @@
 
 ### Added
 
-- A little winter surprise is hidden somewhere on Modrinth. Try typing "snow" on any page.
+- It snows on Modrinth during the holidays. Snow piles up on buttons and cards, and you can brush it off with your cursor. Click the hat on the logo to make it stop, or turn off Seasonal snow in the settings. Any other time of year, type "snow" on any page.
 
 ## [2.4.0] - 2026-12-03
 
