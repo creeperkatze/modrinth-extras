@@ -38,6 +38,9 @@
   "feature.compareVersions.title": {
     "defaultMessage": "Порівняти версії"
   },
+  "feature.curseforgeIntegration.description": {
+    "defaultMessage": "Додає кнопку «Відкрити на Modrinth» на сторінки проєктів CurseForge."
+  },
   "feature.curseforgeIntegration.openIn": {
     "defaultMessage": "Відкривати у"
   },
@@ -113,6 +116,9 @@
   "feature.notifications.title": {
     "defaultMessage": "Повідомлення"
   },
+  "feature.platformsSidebar.description": {
+    "defaultMessage": "Знаходити цей самий проєкт або автора на CurseForge, Hangar, SpigotMC та Smithed."
+  },
   "feature.platformsSidebar.title": {
     "defaultMessage": "Інші платформи"
   },
@@ -142,6 +148,12 @@
   },
   "feature.quickSearch.title": {
     "defaultMessage": "Швидкий пошук"
+  },
+  "feature.reviewEstimate.description": {
+    "defaultMessage": "Оцініть, скільки часу ваш проєкт пробуде на розгляді, виходячи з того, скільки часу зайняло розгляд нещодавно затверджених проєктів."
+  },
+  "feature.reviewEstimate.title": {
+    "defaultMessage": "Оцінка часу на огляд"
   },
   "feature.reviews.curseforge": {
     "defaultMessage": "Коментарі CurseForge"
@@ -208,6 +220,78 @@
   },
   "feature.translateDescription.title": {
     "defaultMessage": "Перекласти опис"
+  },
+  "popup.about.bug": {
+    "defaultMessage": "Повідомити про помилку"
+  },
+  "popup.about.bug.description": {
+    "defaultMessage": "Щось працює не так, як слід"
+  },
+  "popup.about.changelog": {
+    "defaultMessage": "Журнал змін"
+  },
+  "popup.about.changelog.description": {
+    "defaultMessage": "Дізнайтеся, що нового в кожній версії"
+  },
+  "popup.about.checking": {
+    "defaultMessage": "Перевірка оновлень"
+  },
+  "popup.about.discord": {
+    "defaultMessage": "Сервер Discord"
+  },
+  "popup.about.discord.description": {
+    "defaultMessage": "Отримуйте допомогу, діліться відгуками та стежте за оновленнями"
+  },
+  "popup.about.donate": {
+    "defaultMessage": "Підтримка"
+  },
+  "popup.about.feature": {
+    "defaultMessage": "Запропонувати функцію"
+  },
+  "popup.about.feature.description": {
+    "defaultMessage": "Запропонувати ідею щодо розширення"
+  },
+  "popup.about.license": {
+    "defaultMessage": "Ліцензія"
+  },
+  "popup.about.love": {
+    "defaultMessage": "любов’ю"
+  },
+  "popup.about.madeBy": {
+    "defaultMessage": "Створено з {heart} <author>Creeperkatze</author>"
+  },
+  "popup.about.notAffiliated": {
+    "defaultMessage": "Не пов'язано з Modrinth"
+  },
+  "popup.about.privacy": {
+    "defaultMessage": "Конфіденційність"
+  },
+  "popup.about.review": {
+    "defaultMessage": "Залишити відгук"
+  },
+  "popup.about.review.description": {
+    "defaultMessage": "Оцініть розширення на {store}"
+  },
+  "popup.about.star": {
+    "defaultMessage": "Поставте зірочку на GitHub"
+  },
+  "popup.about.translate": {
+    "defaultMessage": "Допоможіть з перекладом"
+  },
+  "popup.about.translate.description": {
+    "defaultMessage": "Внесіть у розширення вашу мову на Crowdin"
+  },
+  "popup.about.upToDate": {
+    "defaultMessage": "Актуальна"
+  },
+  "popup.about.updateAvailable": {
+    "defaultMessage": "Доступна версія {version}"
+  },
+  "popup.about.website": {
+    "defaultMessage": "Сайт"
+  },
+  "popup.about.website.description": {
+    "defaultMessage": "Дізнайтеся більше про Modrinth Extras"
   },
   "popup.creator.analytics": {
     "defaultMessage": "Аналітика"
@@ -299,11 +383,119 @@
   "popup.group.sidebar": {
     "defaultMessage": "Бічна панель"
   },
+  "popup.hosting.actionFailed": {
+    "defaultMessage": "Сервер не вдалося {action, select, Start {запустити} Stop {зупинити} other {перезапустити}}."
+  },
+  "popup.hosting.allServers": {
+    "defaultMessage": "Відкрити всі сервери"
+  },
+  "popup.hosting.broken": {
+    "defaultMessage": "На цьому сервері сталася помилка. Відкрийте панель управління, щоб дізнатися, у чому справа."
+  },
+  "popup.hosting.connectionFailed": {
+    "defaultMessage": "Не вдалося завантажити інформацію про поточний стан."
+  },
+  "popup.hosting.copyAddress": {
+    "defaultMessage": "Копіювати адресу"
+  },
+  "popup.hosting.cpu": {
+    "defaultMessage": "CPU"
+  },
+  "popup.hosting.crashed": {
+    "defaultMessage": "Сервер вийшов з ладу. Відкрийте панель управління, щоб з’ясувати причину."
+  },
+  "popup.hosting.emptyDescription": {
+    "defaultMessage": "Після того як ви отримаєте сервер Modrinth Hosting, його стан та елементи керування з’являться саме тут."
+  },
+  "popup.hosting.emptyTitle": {
+    "defaultMessage": "Поки що немає серверів"
+  },
+  "popup.hosting.failed": {
+    "defaultMessage": "Не вдалося завантажити ваші сервери"
+  },
+  "popup.hosting.getServer": {
+    "defaultMessage": "Отримати сервер"
+  },
+  "popup.hosting.installing": {
+    "defaultMessage": "Встановлення…"
+  },
+  "popup.hosting.loading": {
+    "defaultMessage": "Завантаження ваших серверів…"
+  },
+  "popup.hosting.manageBilling": {
+    "defaultMessage": "Управління рахунками"
+  },
+  "popup.hosting.memory": {
+    "defaultMessage": "Пам’ять"
+  },
+  "popup.hosting.noPermission": {
+    "defaultMessage": "У вас немає дозволу на це"
+  },
+  "popup.hosting.notice.cancelled": {
+    "defaultMessage": "Підписка на цей сервер була скасована."
+  },
+  "popup.hosting.notice.medalEnded": {
+    "defaultMessage": "Термін пробного використання сервера Medal закінчився, і ваш сервер було призупинено. Щоб продовжити користуватися сервером, будь ласка, перейдіть на платну версію."
+  },
+  "popup.hosting.notice.moderated": {
+    "defaultMessage": "Цей сервер був заблокований модераторами. Зверніться до служби підтримки, щоб дізнатися більше."
+  },
+  "popup.hosting.notice.other": {
+    "defaultMessage": "Цей сервер тимчасово вимкнено."
+  },
+  "popup.hosting.notice.paymentfailed": {
+    "defaultMessage": "Підписка на цей сервер була скасована через те, що платіж не пройшов."
+  },
+  "popup.hosting.notice.upgrading": {
+    "defaultMessage": "Апаратне забезпечення цього сервера наразі модернізується, і він незабаром знову запрацює."
+  },
+  "popup.hosting.resourceUsage": {
+    "defaultMessage": "{resource}: {used} з {total}"
+  },
+  "popup.hosting.resourceValue": {
+    "defaultMessage": "{resource}: {value}"
+  },
+  "popup.hosting.restart": {
+    "defaultMessage": "Перезапустити"
+  },
+  "popup.hosting.servers": {
+    "defaultMessage": "Сервери"
+  },
+  "popup.hosting.signIn": {
+    "defaultMessage": "Увійдіть, щоб переглянути тут свої сервери Modrinth Hosting."
+  },
+  "popup.hosting.start": {
+    "defaultMessage": "Запустити"
+  },
+  "popup.hosting.startingServer": {
+    "defaultMessage": "Запуск сервера…"
+  },
+  "popup.hosting.stop": {
+    "defaultMessage": "Зупинити"
+  },
+  "popup.hosting.stopping": {
+    "defaultMessage": "Зупинка"
+  },
+  "popup.hosting.storage": {
+    "defaultMessage": "Пам’ять"
+  },
+  "popup.hosting.upgrade": {
+    "defaultMessage": "Покращити"
+  },
+  "popup.hosting.uptime": {
+    "defaultMessage": "Онлайн {duration}"
+  },
   "popup.introductionTour.creator.description": {
     "defaultMessage": "Слідкуйте за переглядами, завантаженнями та доходами від ваших проєктів."
   },
   "popup.introductionTour.creator.title": {
     "defaultMessage": "Творець"
+  },
+  "popup.introductionTour.hosting.description": {
+    "defaultMessage": "Перевіряйте стан своїх серверів Modrinth Hosting та запускайте, зупиняйте або перезапускайте їх."
+  },
+  "popup.introductionTour.hosting.title": {
+    "defaultMessage": "Хостинг"
   },
   "popup.introductionTour.notifications.description": {
     "defaultMessage": "Переглядайте свої сповіщення та приймайте запрошення прямо звідси."
@@ -332,11 +524,17 @@
   "popup.introductionTour.skip": {
     "defaultMessage": "Пропустити"
   },
+  "popup.nav.about": {
+    "defaultMessage": "Про розширення"
+  },
   "popup.nav.back": {
     "defaultMessage": "Назад"
   },
   "popup.nav.creator": {
     "defaultMessage": "Творець"
+  },
+  "popup.nav.hosting": {
+    "defaultMessage": "Хостинг"
   },
   "popup.nav.notifications": {
     "defaultMessage": "Повідомлення"
