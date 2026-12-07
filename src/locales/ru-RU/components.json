@@ -713,6 +713,18 @@
   "sidebarLayout.show": {
     "defaultMessage": "Показать"
   },
+  "snow.hat.label": {
+    "defaultMessage": "Пусть снег идёт"
+  },
+  "snow.started.text": {
+    "defaultMessage": "Смахните снег курсором или стряхните его кликом. Введите «snow» заново, чтобы его не было."
+  },
+  "snow.started.title": {
+    "defaultMessage": "Пусть снег идёт!"
+  },
+  "snow.stopped.title": {
+    "defaultMessage": "Снегопад остановлен"
+  },
   "spigotReviews.authorResponse": {
     "defaultMessage": "Ответ автора:"
   },

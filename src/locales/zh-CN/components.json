@@ -122,6 +122,9 @@
   "curseforgeComments.edited": {
     "defaultMessage": "已编辑"
   },
+  "curseforgeComments.empty": {
+    "defaultMessage": "暂无评论"
+  },
   "curseforgeComments.hideReplies": {
     "defaultMessage": "{count, plural, other {隐藏 # 条回复}}"
   },
@@ -331,6 +334,9 @@
   },
   "moddexReviews.edited": {
     "defaultMessage": "已编辑"
+  },
+  "moddexReviews.empty": {
+    "defaultMessage": "暂无评论"
   },
   "moddexReviews.gameplay": {
     "defaultMessage": "玩法"
@@ -578,6 +584,12 @@
   "projectReviews.loading": {
     "defaultMessage": "正在加载评论……"
   },
+  "projectReviews.notFoundDescription": {
+    "defaultMessage": "在 {sources} 上找不到该项目。"
+  },
+  "projectReviews.notFoundTitle": {
+    "defaultMessage": "在评论网站上未找到"
+  },
   "projectReviews.source": {
     "defaultMessage": "评论来源"
   },
@@ -653,6 +665,30 @@
   "repositorySidebar.title": {
     "defaultMessage": "仓库"
   },
+  "reviewEstimate.days": {
+    "defaultMessage": "{count, plural, one {# 天} other {# 天}}"
+  },
+  "reviewEstimate.disclaimer": {
+    "defaultMessage": "请注意，这只是一个估计值。实际审核时间因项目而异，并取决于审核员的工作繁忙程度。"
+  },
+  "reviewEstimate.estimate": {
+    "defaultMessage": "近期获批的像您这样的项目审核时间大约为<emphasis>{typical}</emphasis>，其中大多数审核时间在 {low} 和 {high} 之间。"
+  },
+  "reviewEstimate.estimateNoRange": {
+    "defaultMessage": "近期获批的像您这样的项目审核时间大约为<emphasis>{typical}</emphasis>。"
+  },
+  "reviewEstimate.expected": {
+    "defaultMessage": "照这个进度，你的应该已经审核完毕了 <emphasis>{expected}</emphasis>。"
+  },
+  "reviewEstimate.hours": {
+    "defaultMessage": "{count, plural, one {# 小时} other {# 小时}}"
+  },
+  "reviewEstimate.soon": {
+    "defaultMessage": "照这个进度，你的应该很快就会被审核 <emphasis></emphasis>。"
+  },
+  "reviewEstimate.title": {
+    "defaultMessage": "预计审核时间"
+  },
   "reviewStars.rating": {
     "defaultMessage": "评分： {rating}，满分5分"
   },
@@ -677,11 +713,26 @@
   "sidebarLayout.show": {
     "defaultMessage": "显示"
   },
+  "snow.hat.label": {
+    "defaultMessage": "下雪吧"
+  },
+  "snow.started.text": {
+    "defaultMessage": "用光标拂去雪花，或者点击某个地方将其抖落。再次输入“snow”即可停止下雪。"
+  },
+  "snow.started.title": {
+    "defaultMessage": "下雪吧！"
+  },
+  "snow.stopped.title": {
+    "defaultMessage": "雪停了"
+  },
   "spigotReviews.authorResponse": {
     "defaultMessage": "作者回复："
   },
   "spigotReviews.credit": {
     "defaultMessage": "评论来自 <link>SpigotMC</link>，由其用户撰写。"
+  },
+  "spigotReviews.empty": {
+    "defaultMessage": "暂无评论"
   },
   "spigotReviews.loadError": {
     "defaultMessage": "无法从 SpigotMC 加载评论"
@@ -757,6 +808,9 @@
   },
   "themes.section.classics": {
     "defaultMessage": "经典"
+  },
+  "themes.section.cursed": {
+    "defaultMessage": "Cursed"
   },
   "themes.section.custom": {
     "defaultMessage": "自定义"

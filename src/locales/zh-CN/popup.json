@@ -116,6 +116,9 @@
   "feature.notifications.title": {
     "defaultMessage": "通知"
   },
+  "feature.platformsSidebar.description": {
+    "defaultMessage": "在CurseForge、Hangar、SpigotMC 和 Smithed 上找到同一个项目或作者。"
+  },
   "feature.platformsSidebar.title": {
     "defaultMessage": "其他平台"
   },
@@ -145,6 +148,12 @@
   },
   "feature.quickSearch.title": {
     "defaultMessage": "快速搜索"
+  },
+  "feature.reviewEstimate.description": {
+    "defaultMessage": "根据近期获批的项目所耗时间，估算您的项目需要等待审核多长时间。"
+  },
+  "feature.reviewEstimate.title": {
+    "defaultMessage": "审核时间预估"
   },
   "feature.reviews.curseforge": {
     "defaultMessage": "CurseForge 评论"
@@ -211,6 +220,78 @@
   },
   "feature.translateDescription.title": {
     "defaultMessage": "翻译项目简介"
+  },
+  "popup.about.bug": {
+    "defaultMessage": "报告问题"
+  },
+  "popup.about.bug.description": {
+    "defaultMessage": "某些功能没有正常运行"
+  },
+  "popup.about.changelog": {
+    "defaultMessage": "更新日志"
+  },
+  "popup.about.changelog.description": {
+    "defaultMessage": "查看每个版本的新功能"
+  },
+  "popup.about.checking": {
+    "defaultMessage": "正在检查更新"
+  },
+  "popup.about.discord": {
+    "defaultMessage": "Discord 服务器"
+  },
+  "popup.about.discord.description": {
+    "defaultMessage": "获取帮助、分享反馈并关注更新"
+  },
+  "popup.about.donate": {
+    "defaultMessage": "捐赠"
+  },
+  "popup.about.feature": {
+    "defaultMessage": "请求新功能"
+  },
+  "popup.about.feature.description": {
+    "defaultMessage": "为扩展提建议"
+  },
+  "popup.about.license": {
+    "defaultMessage": "许可协议"
+  },
+  "popup.about.love": {
+    "defaultMessage": "爱"
+  },
+  "popup.about.madeBy": {
+    "defaultMessage": "由 <author>Creeperkatze</author> 用 {heart} 制作"
+  },
+  "popup.about.notAffiliated": {
+    "defaultMessage": "与 Modrinth 无关联"
+  },
+  "popup.about.privacy": {
+    "defaultMessage": "隐私政策"
+  },
+  "popup.about.review": {
+    "defaultMessage": "撰写评价"
+  },
+  "popup.about.review.description": {
+    "defaultMessage": "在 {store} 上为此扩展评分"
+  },
+  "popup.about.star": {
+    "defaultMessage": "在 GitHub 上点个 Star"
+  },
+  "popup.about.translate": {
+    "defaultMessage": "帮忙翻译"
+  },
+  "popup.about.translate.description": {
+    "defaultMessage": "在 Crowdin 上将此扩展翻译为您的语言"
+  },
+  "popup.about.upToDate": {
+    "defaultMessage": "已是最新"
+  },
+  "popup.about.updateAvailable": {
+    "defaultMessage": "v{version} 可用"
+  },
+  "popup.about.website": {
+    "defaultMessage": "网站"
+  },
+  "popup.about.website.description": {
+    "defaultMessage": "了解有关 Modrinth Extras 的更多信息"
   },
   "popup.creator.analytics": {
     "defaultMessage": "分析"
@@ -353,6 +434,9 @@
   "popup.hosting.notice.cancelled": {
     "defaultMessage": "此服务器的订阅已取消。"
   },
+  "popup.hosting.notice.medalEnded": {
+    "defaultMessage": "你的 Medal 服务器试用期已结束，服务器已被停用。请升级以继续使用你的服务器。"
+  },
   "popup.hosting.notice.moderated": {
     "defaultMessage": "该服务器已被版主暂停。请联系客服以了解更多信息。"
   },
@@ -395,6 +479,9 @@
   "popup.hosting.storage": {
     "defaultMessage": "存储空间"
   },
+  "popup.hosting.upgrade": {
+    "defaultMessage": "升级"
+  },
   "popup.hosting.uptime": {
     "defaultMessage": "在线时间： {duration}"
   },
@@ -436,6 +523,9 @@
   },
   "popup.introductionTour.skip": {
     "defaultMessage": "跳过"
+  },
+  "popup.nav.about": {
+    "defaultMessage": "关于"
   },
   "popup.nav.back": {
     "defaultMessage": "返回"

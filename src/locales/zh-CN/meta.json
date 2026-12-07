@@ -1,4 +1,7 @@
 {
+  "meta.summary": {
+    "defaultMessage": "为 Modrinth 玩家和创作者提供额外功能，涵盖网站及更多领域。"
+  },
   "meta.description.more": {
     "defaultMessage": "此外还有许多其他功能，恕不在此一一列举。"
   },

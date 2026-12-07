@@ -231,7 +231,7 @@
     "defaultMessage": "Изменения"
   },
   "popup.about.changelog.description": {
-    "defaultMessage": "Узнайте, что нового в каждой версии"
+    "defaultMessage": "Узнать, что нового в каждой версии"
   },
   "popup.about.checking": {
     "defaultMessage": "Проверка обновлений"
@@ -240,7 +240,7 @@
     "defaultMessage": "Discord"
   },
   "popup.about.discord.description": {
-    "defaultMessage": "Задавать вопросы, делиться мнением и следить за разработкой"
+    "defaultMessage": "Помощь, обратная связь и новости по разработке"
   },
   "popup.about.donate": {
     "defaultMessage": "Поддержать"
@@ -282,10 +282,10 @@
     "defaultMessage": "Переводить расширение на свой язык на Crowdin"
   },
   "popup.about.upToDate": {
-    "defaultMessage": "Актуальность"
+    "defaultMessage": "Последняя версия"
   },
   "popup.about.updateAvailable": {
-    "defaultMessage": "Доступа версия {version}"
+    "defaultMessage": "Доступна версия {version}"
   },
   "popup.about.website": {
     "defaultMessage": "Сайт"
@@ -648,7 +648,7 @@
     "defaultMessage": "Поиск..."
   },
   "popup.search.type.all": {
-    "defaultMessage": "Все"
+    "defaultMessage": "Всё"
   },
   "popup.search.type.datapack": {
     "defaultMessage": "Наборы данных"
