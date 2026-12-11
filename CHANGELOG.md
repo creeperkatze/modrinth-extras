@@ -4,7 +4,7 @@
 
 ### Added
 
-- A little winter surprise is hidden somewhere on Modrinth. Try typing "snow" on any page.
+- A little winter surprise is hidden somewhere on Modrinth. Try typing "snow" on any page, or ring the bells on the Modrinth logo.
 - Quick actions in the popup's project search. Download, follow, save to a collection or copy the link without opening the project.
 - A banner at the top of Modrinth after a feature update of the extension, with a link to what's new. Turn it off from the banner or in the settings under Update notice.
 

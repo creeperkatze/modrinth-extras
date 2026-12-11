@@ -20,6 +20,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from
 
 import { showNotification } from '../../content/notifications'
 import { useSettings } from '../../core/settings-store'
+import { createJingleListener } from '../../features/snow/jingle'
 import { type Snowfall, startSnowfall } from '../../features/snow/snowfall'
 import { TOGGLE_SNOW_EVENT, toggleSnow } from '../../features/snow/toggle'
 
@@ -115,13 +116,32 @@ function onKeydown(event: KeyboardEvent) {
 	void toggle()
 }
 
+const jingle = createJingleListener(() => void toggle())
+
+// Modrinth also counts clicks on the footer one for its developer mode
+function isLogo(target: Element): boolean {
+	const footerButton = target.closest('footer button')
+	if (footerButton?.querySelector('.text-logo')) return true
+	const homeLink = target.closest('a[href="/"]')
+	return (
+		!!homeLink?.querySelector('svg') &&
+		!!document.querySelector('.layout > header')?.contains(homeLink)
+	)
+}
+
+function onClick(event: MouseEvent) {
+	if (event.target instanceof Element && isLogo(event.target)) jingle(event.timeStamp)
+}
+
 onMounted(() => {
 	window.addEventListener('keydown', onKeydown)
+	window.addEventListener('click', onClick, true)
 	window.addEventListener(TOGGLE_SNOW_EVENT, toggle)
 })
 
 onBeforeUnmount(() => {
 	window.removeEventListener('keydown', onKeydown)
+	window.removeEventListener('click', onClick, true)
 	window.removeEventListener(TOGGLE_SNOW_EVENT, toggle)
 	running?.destroy()
 	fading?.destroy()
