@@ -46,7 +46,7 @@ const settings = useSettings()
 
 const buttonStyle = computed(() => ({
 	'--hat-size': `${size}px`,
-	...(offset && { position: 'absolute', left: `${offset.left}px`, top: `${offset.top}px` }),
+	...(offset && { position: 'absolute' as const, left: `${offset.left}px`, top: `${offset.top}px` }),
 }))
 
 const messages = defineMessages({
