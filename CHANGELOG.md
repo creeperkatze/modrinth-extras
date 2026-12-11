@@ -7,6 +7,10 @@
 - A little winter surprise is hidden somewhere on Modrinth. Try typing "snow" on any page.
 - Quick actions in the popup's project search. Download, follow, save to a collection or copy the link without opening the project.
 
+### Fixed
+
+- The Smithed icon in the Other platforms card is now one solid color, like the other platform icons.
+
 ## [2.4.0] - 2026-12-03
 
 ### Added
