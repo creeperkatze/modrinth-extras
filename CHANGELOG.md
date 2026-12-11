@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+The winter release. Happy holidays!
+
 ### Added
 
 - A little winter surprise is hidden somewhere on Modrinth. Try typing "snow" on any page, or tap a certain rhythm on the Modrinth logo.
