@@ -12,18 +12,21 @@
 				viewBox="0 0 32 28"
 				class="block"
 				:style="{ width: `${size}px`, height: `${(size * 28) / 32}px`, overflow: 'visible' }"
+				stroke="var(--color-red-900, #841738)"
+				stroke-linecap="round"
+				stroke-linejoin="round"
 				aria-hidden="true"
 			>
-				<path d="M6 21C7 12 12 5 20 4.5c5-.3 8.5 3 9.5 8.5L26 21Z" fill="#d6293b" />
 				<path
-					d="M20 4.5c5-.3 8.5 3 9.5 8.5L26 21h-5c2-6 2.5-12-1-16.5Z"
-					fill="#a51c2b"
-					opacity="0.6"
+					d="M6.5 20.5C6.5 11 10.5 3.5 17.5 3C23 2.6 27.5 6.5 28.8 14.5C26.8 15 24.4 16.8 23.6 20.5Z"
+					fill="var(--color-red, #cb2245)"
 				/>
-				<circle cx="29.2" cy="14" r="3.3" fill="#ffffff" />
-				<circle cx="30" cy="15" r="1.8" fill="#e3eaf2" />
-				<rect x="3" y="19.5" width="26" height="7" rx="3.5" fill="#ffffff" />
-				<path d="M3 23h26a3.5 3.5 0 0 1-3.5 3.5h-19A3.5 3.5 0 0 1 3 23Z" fill="#dbe4ee" />
+				<path d="M18.5 6Q24.6 9.4 26.4 15.4" fill="none" />
+				<path
+					d="M5.2 19.6A3.2 3.2 0 0 1 10.4 19.6A3.2 3.2 0 0 1 15.6 19.6A3.2 3.2 0 0 1 20.8 19.6A3.2 3.2 0 0 1 26 19.6A3.2 3.2 0 0 1 26 26A3.2 3.2 0 0 1 20.8 26A3.2 3.2 0 0 1 15.6 26A3.2 3.2 0 0 1 10.4 26A3.2 3.2 0 0 1 5.2 26A3.2 3.2 0 0 1 5.2 19.6Z"
+					fill="#ffffff"
+				/>
+				<circle cx="28.6" cy="16.2" r="3.4" fill="#ffffff" />
 			</svg>
 		</button>
 	</Transition>
@@ -65,7 +68,11 @@ const messages = defineMessages({
 .snow-hat {
 	transform: rotate(-14deg);
 	transform-origin: 50% 80%;
-	filter: drop-shadow(0 calc(var(--hat-size) / 32) calc(var(--hat-size) / 32) rgb(0 0 0 / 0.3));
+}
+
+.snow-hat svg * {
+	vector-effect: non-scaling-stroke;
+	stroke-width: max(1px, calc(var(--hat-size) / 40));
 }
 
 .snow-hat:active {
