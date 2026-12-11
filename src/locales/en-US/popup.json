@@ -221,6 +221,12 @@
   "feature.translateDescription.title": {
     "defaultMessage": "Translate description"
   },
+  "feature.updateNotice.description": {
+    "defaultMessage": "Shows a banner on Modrinth after the extension updates, with a link to what changed."
+  },
+  "feature.updateNotice.title": {
+    "defaultMessage": "Update notice"
+  },
   "popup.about.bug": {
     "defaultMessage": "Report a bug"
   },

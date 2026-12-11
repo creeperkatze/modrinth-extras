@@ -40,6 +40,7 @@ import type { CurseForgePage } from '../features/platforms/pages'
 import { movePromptsToSync, saveInstallDate } from '../features/prompts/state'
 import type { RepositoryPlatform } from '../features/repository/links'
 import { markExtensionUpdated } from '../features/tour/state'
+import { isNoticeworthyUpdate, saveExtensionUpdate } from '../features/update-notice/state'
 
 const ALARM_NAME = 'modrinth-extras-poll'
 const POLL_INTERVAL_MINUTES = 5
@@ -231,6 +232,12 @@ export default defineBackground(() => {
 			markExtensionUpdated().catch((err) =>
 				console.error('[Modrinth Extras] Failed to save the extension update:', err),
 			)
+			const { version } = browser.runtime.getManifest()
+			if (isNoticeworthyUpdate(details.previousVersion, version)) {
+				saveExtensionUpdate(version).catch((err) =>
+					console.error('[Modrinth Extras] Failed to save the update notice:', err),
+				)
+			}
 			movePromptsToSync().catch((err) =>
 				console.error('[Modrinth Extras] Failed to move the prompts to sync:', err),
 			)

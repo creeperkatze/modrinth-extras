@@ -2,8 +2,9 @@ import SnowHat from '../../components/header/SnowHat.vue'
 import ErrorNotice from '../../components/site/ErrorNotice.vue'
 import FooterBadge from '../../components/site/FooterBadge.vue'
 import Snowfall from '../../components/site/Snowfall.vue'
+import UpdateNotice from '../../components/site/UpdateNotice.vue'
 import { isSettingsStoreLoaded } from '../../core/settings-store'
-import { createExtensionApp, createInjection } from '../injection'
+import { createExtensionApp, createInjection, type SettingsGetter } from '../injection'
 
 function getErrorStatusCode(errorBox: Element): number | null {
 	const details = errorBox.querySelector<HTMLElement>('.error-box__details')
@@ -18,7 +19,7 @@ function shouldShowErrorNotice(errorBox: Element): boolean {
 	return statusCode === 1000 || statusCode >= 500
 }
 
-export function siteInjections() {
+export function siteInjections(settings: SettingsGetter) {
 	const errorNotice = createInjection({
 		id: 'modrinth-extras-error-notice',
 		isEnabled: () => true,
@@ -90,5 +91,20 @@ export function siteInjections() {
 		createApp: () => createExtensionApp(SnowHat, { size: 150, offset: { left: -112, top: -90 } }),
 	})
 
-	return [errorNotice, footerBadge, snowfall, homeSnowHat]
+	// Sits below Modrinth's own banners above the header, like one of them
+	const updateNotice = createInjection({
+		id: 'modrinth-extras-update-notice',
+		isEnabled: () => isSettingsStoreLoaded() && settings().updateNotice.enabled,
+		persistent: true,
+		attach(container) {
+			const header = document.querySelector('.layout > header')
+			if (!header) return false
+
+			header.before(container)
+			return true
+		},
+		createApp: () => createExtensionApp(UpdateNotice),
+	})
+
+	return [errorNotice, footerBadge, snowfall, homeSnowHat, updateNotice]
 }

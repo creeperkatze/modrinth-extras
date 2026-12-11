@@ -38,7 +38,7 @@ export default defineContentScript({
 			...headerInjections(getCurrentSettings),
 			...sidebarInjections(getCurrentSettings),
 			...projectInjections(getCurrentSettings),
-			...siteInjections(),
+			...siteInjections(getCurrentSettings),
 			...searchInjections(getCurrentSettings),
 			...settingsInjections(getCurrentSettings),
 			...collectionInjections(getCurrentSettings),

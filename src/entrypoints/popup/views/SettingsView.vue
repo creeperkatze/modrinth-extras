@@ -211,6 +211,7 @@ import {
 	GitGraphIcon,
 	ImageIcon,
 	LanguagesIcon,
+	MegaphoneIcon,
 	MonitorIcon,
 	PackageIcon,
 	PaintbrushIcon,
@@ -544,6 +545,15 @@ const messages = defineMessages({
 	'feature.browserNotifications.sendTest': {
 		id: 'feature.browserNotifications.sendTest',
 		defaultMessage: 'Send test',
+	},
+	'feature.updateNotice.title': {
+		id: 'feature.updateNotice.title',
+		defaultMessage: 'Update notice',
+	},
+	'feature.updateNotice.description': {
+		id: 'feature.updateNotice.description',
+		defaultMessage:
+			'Shows a banner on Modrinth after the extension updates, with a link to what changed.',
 	},
 	'feature.curseforgeIntegration.title': {
 		id: 'feature.curseforgeIntegration.title',
@@ -950,6 +960,12 @@ const extensionFeatures = computed<FeatureDef[]>(() => [
 				message: formatMessage(messages['feature.browserNotifications.exampleMessage']),
 			})
 		},
+	},
+	{
+		key: 'updateNotice',
+		icon: MegaphoneIcon,
+		title: formatMessage(messages['feature.updateNotice.title']),
+		description: formatMessage(messages['feature.updateNotice.description']),
 	},
 	{
 		key: 'curseforgeIntegration',

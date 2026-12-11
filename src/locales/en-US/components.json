@@ -841,5 +841,17 @@
   },
   "translateDescription.translating": {
     "defaultMessage": "Translating…"
+  },
+  "updateNotice.description": {
+    "defaultMessage": "See what changed in this version."
+  },
+  "updateNotice.title": {
+    "defaultMessage": "Modrinth Extras was updated to v{version}"
+  },
+  "updateNotice.turnOff": {
+    "defaultMessage": "Don't show update notices"
+  },
+  "updateNotice.whatsNew": {
+    "defaultMessage": "What's new"
   }
 }
