@@ -149,6 +149,12 @@
   "feature.quickSearch.title": {
     "defaultMessage": "Hızlı Arama"
   },
+  "feature.reviewEstimate.description": {
+    "defaultMessage": "Son zamanlarda onaylanan projelerin ne kadar sürdüğüne dayanarak, projenizin inceleme için ne kadar süre bekleyeceğini tahmin edin."
+  },
+  "feature.reviewEstimate.title": {
+    "defaultMessage": "Tahmini inceleme süresi"
+  },
   "feature.reviews.curseforge": {
     "defaultMessage": "CurseForge yorumları"
   },
@@ -214,6 +220,78 @@
   },
   "feature.translateDescription.title": {
     "defaultMessage": "Açıklamayı çevir"
+  },
+  "popup.about.bug": {
+    "defaultMessage": "Bir hata bildir"
+  },
+  "popup.about.bug.description": {
+    "defaultMessage": "Bir şey olması gerektiği gibi çalışmıyor"
+  },
+  "popup.about.changelog": {
+    "defaultMessage": "Değişiklik Notları"
+  },
+  "popup.about.changelog.description": {
+    "defaultMessage": "Her sürümde nelerin yeni olduğunu görün"
+  },
+  "popup.about.checking": {
+    "defaultMessage": "Güncellemeler denetleniyor"
+  },
+  "popup.about.discord": {
+    "defaultMessage": "Discord sunucusu"
+  },
+  "popup.about.discord.description": {
+    "defaultMessage": "Yardım alın, görüşlerinizi paylaşın ve güncellemeleri takip edin"
+  },
+  "popup.about.donate": {
+    "defaultMessage": "Bağış yap"
+  },
+  "popup.about.feature": {
+    "defaultMessage": "Bir istekte bulun"
+  },
+  "popup.about.feature.description": {
+    "defaultMessage": "Eklenti için bir fikir önerin"
+  },
+  "popup.about.license": {
+    "defaultMessage": "Lisans"
+  },
+  "popup.about.love": {
+    "defaultMessage": "sevgi"
+  },
+  "popup.about.madeBy": {
+    "defaultMessage": "<author>Creeperkatze</author> tarafından {heart} ile yapılmıştır"
+  },
+  "popup.about.notAffiliated": {
+    "defaultMessage": "Modrinth ile bir bağlantısı yoktur"
+  },
+  "popup.about.privacy": {
+    "defaultMessage": "Gizlilik"
+  },
+  "popup.about.review": {
+    "defaultMessage": "Bir değerlendirme bırak"
+  },
+  "popup.about.review.description": {
+    "defaultMessage": "{store}'de eklentiyi değerlendir"
+  },
+  "popup.about.star": {
+    "defaultMessage": "GitHub'da yıldızla"
+  },
+  "popup.about.translate": {
+    "defaultMessage": "Çevirmemize yardım et"
+  },
+  "popup.about.translate.description": {
+    "defaultMessage": "Crowdin'de eklentiyi kendi dilinize çevirin"
+  },
+  "popup.about.upToDate": {
+    "defaultMessage": "Güncel"
+  },
+  "popup.about.updateAvailable": {
+    "defaultMessage": "v{version} mevcuttur"
+  },
+  "popup.about.website": {
+    "defaultMessage": "Website"
+  },
+  "popup.about.website.description": {
+    "defaultMessage": "Modrinth Extras hakkında daha fazla bilgi edinin"
   },
   "popup.creator.analytics": {
     "defaultMessage": "İstatistikler"
@@ -445,6 +523,9 @@
   },
   "popup.introductionTour.skip": {
     "defaultMessage": "Atla"
+  },
+  "popup.nav.about": {
+    "defaultMessage": "Hakkında"
   },
   "popup.nav.back": {
     "defaultMessage": "Geri"

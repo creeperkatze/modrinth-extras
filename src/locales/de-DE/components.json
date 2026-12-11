@@ -713,6 +713,18 @@
   "sidebarLayout.show": {
     "defaultMessage": "Anzeigen"
   },
+  "snow.hat.label": {
+    "defaultMessage": "Lass es schneien"
+  },
+  "snow.started.text": {
+    "defaultMessage": "Wische den Schnee mit dem Cursor weg oder klicke auf etwas, um ihn abzuschütteln. Gib erneut „snow“ ein, damit es aufhört."
+  },
+  "snow.started.title": {
+    "defaultMessage": "Lass es schneien!"
+  },
+  "snow.stopped.title": {
+    "defaultMessage": "Es hat aufgehört zu schneien"
+  },
   "spigotReviews.authorResponse": {
     "defaultMessage": "Antwort des Autors:"
   },
@@ -829,6 +841,18 @@
   },
   "translateDescription.translating": {
     "defaultMessage": "Wird übersetzt…"
+  },
+  "updateNotice.description": {
+    "defaultMessage": "Sieh dir an, was sich in dieser Version geändert hat."
+  },
+  "updateNotice.title": {
+    "defaultMessage": "Modrinth Extras wurde auf v{version} aktualisiert"
+  },
+  "updateNotice.turnOff": {
+    "defaultMessage": "Keine Update-Hinweise anzeigen"
+  },
+  "updateNotice.whatsNew": {
+    "defaultMessage": "Neuigkeiten"
   }
 }
 
