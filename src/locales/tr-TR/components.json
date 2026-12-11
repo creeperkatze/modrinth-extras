@@ -122,6 +122,9 @@
   "curseforgeComments.edited": {
     "defaultMessage": "Düzenlendi"
   },
+  "curseforgeComments.empty": {
+    "defaultMessage": "Henüz yorum yok"
+  },
   "curseforgeComments.hideReplies": {
     "defaultMessage": "{count, plural, one {# yanıtı gizle} other {# yanıtı gizle}}"
   },
@@ -331,6 +334,9 @@
   },
   "moddexReviews.edited": {
     "defaultMessage": "Düzenlendi"
+  },
+  "moddexReviews.empty": {
+    "defaultMessage": "Henüz değerlendirme yok"
   },
   "moddexReviews.gameplay": {
     "defaultMessage": "Oynanış"
@@ -578,6 +584,12 @@
   "projectReviews.loading": {
     "defaultMessage": "Değerlendirmeler yükleniyor…"
   },
+  "projectReviews.notFoundDescription": {
+    "defaultMessage": "Bu proje {sources}'de bulunamadı."
+  },
+  "projectReviews.notFoundTitle": {
+    "defaultMessage": "Değerlendirme sitelerinde bulunamadı"
+  },
   "projectReviews.source": {
     "defaultMessage": "Değerlendirme Kaynağı"
   },
@@ -653,6 +665,30 @@
   "repositorySidebar.title": {
     "defaultMessage": "Depo"
   },
+  "reviewEstimate.days": {
+    "defaultMessage": "{count, plural, one {# gün} other {# gün}}"
+  },
+  "reviewEstimate.disclaimer": {
+    "defaultMessage": "Bunun sadece bir tahmin olduğunu unutmayın. Gerçek inceleme süreleri projeden projeye değişiklik gösterir ve moderatörlerin iş yüküne bağlıdır."
+  },
+  "reviewEstimate.estimate": {
+    "defaultMessage": "Sizinki gibi yakın zamanda onaylanmış projelerinceleme için yaklaşık <emphasis>{typical}</emphasis> kadar bekledi. Çoğunlukla {low} ile {high} arasında."
+  },
+  "reviewEstimate.estimateNoRange": {
+    "defaultMessage": "Sizinki gibi yakın zamanda onaylanmış projelerinceleme için yaklaşık <emphasis>{typical}</emphasis> kadar bekledi."
+  },
+  "reviewEstimate.expected": {
+    "defaultMessage": "Bu hıza göre, sizinki <emphasis>{expected}</emphasis> sürede incelemeye girmeli."
+  },
+  "reviewEstimate.hours": {
+    "defaultMessage": "{count, plural, one {# saat} other {# saat}}"
+  },
+  "reviewEstimate.soon": {
+    "defaultMessage": "Bu hıza göre, sizinki <emphasis>yakın</emphasis> sürede incelemeye girmeli."
+  },
+  "reviewEstimate.title": {
+    "defaultMessage": "Tahmini inceleme süresi"
+  },
   "reviewStars.rating": {
     "defaultMessage": "5 üzerinden {rating} puan verildi"
   },
@@ -677,11 +713,26 @@
   "sidebarLayout.show": {
     "defaultMessage": "Göster"
   },
+  "snow.hat.label": {
+    "defaultMessage": "Bırakın kar yağsın"
+  },
+  "snow.started.text": {
+    "defaultMessage": "Karı imlecinizden sürükleyip atın, ya da üzerinizden atacak bir şeye tıklayın. Durdurmak için tekrar kar yazın."
+  },
+  "snow.started.title": {
+    "defaultMessage": "Bırakın kar yağsın!"
+  },
+  "snow.stopped.title": {
+    "defaultMessage": "Kar durdu"
+  },
   "spigotReviews.authorResponse": {
     "defaultMessage": "Geliştirici Yanıtı:"
   },
   "spigotReviews.credit": {
     "defaultMessage": "<link>SpigotMC</link> topluluğu tarafından yazılan incelemeler."
+  },
+  "spigotReviews.empty": {
+    "defaultMessage": "Henüz değerlendirme yok"
   },
   "spigotReviews.loadError": {
     "defaultMessage": "SpigotMC üzerindeki değerlendirmeler yüklenemedi"
@@ -757,6 +808,9 @@
   },
   "themes.section.classics": {
     "defaultMessage": "Klasikler"
+  },
+  "themes.section.cursed": {
+    "defaultMessage": "Lanetli"
   },
   "themes.section.custom": {
     "defaultMessage": "Özelleştirilmiş"

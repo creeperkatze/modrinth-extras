@@ -1,4 +1,7 @@
 {
+  "meta.summary": {
+    "defaultMessage": "Modrinth oyuncuları ve oluşturucuları için ekstra özellikler, website ve ötesinde."
+  },
   "meta.description.more": {
     "defaultMessage": "Ve burada hepsini listeleyemeyecek kadar çok daha fazla özellik."
   },

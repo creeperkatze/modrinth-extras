@@ -105,7 +105,7 @@
     "defaultMessage": "Значок монетизации"
   },
   "feature.notificationBadge.description": {
-    "defaultMessage": "Актуальное число непрочитанных уведомлений на значке расширения."
+    "defaultMessage": "Актуальное число непрочитанных уведомлений на иконке расширения."
   },
   "feature.notificationBadge.title": {
     "defaultMessage": "Значок уведомлений"
@@ -324,7 +324,7 @@
     "defaultMessage": "Загрузка проектов..."
   },
   "popup.creator.noProjectsDescription": {
-    "defaultMessage": "После публикации проекта здесь отобразятся его просмотры, скачивания и доход."
+    "defaultMessage": "После публикации проекта здесь появятся его просмотры, скачивания и доход."
   },
   "popup.creator.noProjectsTitle": {
     "defaultMessage": "Проектов пока нет"
@@ -498,7 +498,7 @@
     "defaultMessage": "Hosting"
   },
   "popup.introductionTour.notifications.description": {
-    "defaultMessage": "Читайте уведомления, и принимайте приглашения прямо отсюда."
+    "defaultMessage": "Читайте уведомления и принимайте приглашения прямо отсюда."
   },
   "popup.introductionTour.notifications.title": {
     "defaultMessage": "Уведомления"
