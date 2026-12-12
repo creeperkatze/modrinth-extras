@@ -208,6 +208,7 @@ import {
 	CurseForgeIcon,
 	DiscordIcon,
 	getLoaderIcon,
+	GiftIcon,
 	GitGraphIcon,
 	ImageIcon,
 	LanguagesIcon,
@@ -554,6 +555,15 @@ const messages = defineMessages({
 		id: 'feature.updateNotice.description',
 		defaultMessage:
 			'Shows a banner on Modrinth after the extension updates, with a link to what changed.',
+	},
+	'feature.wrapped.title': {
+		id: 'feature.wrapped.title',
+		defaultMessage: 'Wrapped',
+	},
+	'feature.wrapped.description': {
+		id: 'feature.wrapped.description',
+		defaultMessage:
+			'Your year as a creator in a few slides, with a card to share. Open it from your dashboard projects or the Creator tab in December and January.',
 	},
 	'feature.curseforgeIntegration.title': {
 		id: 'feature.curseforgeIntegration.title',
@@ -966,6 +976,12 @@ const extensionFeatures = computed<FeatureDef[]>(() => [
 		icon: MegaphoneIcon,
 		title: formatMessage(messages['feature.updateNotice.title']),
 		description: formatMessage(messages['feature.updateNotice.description']),
+	},
+	{
+		key: 'wrapped',
+		icon: GiftIcon,
+		title: formatMessage(messages['feature.wrapped.title']),
+		description: formatMessage(messages['feature.wrapped.description']),
 	},
 	{
 		key: 'curseforgeIntegration',

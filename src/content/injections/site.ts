@@ -3,6 +3,8 @@ import ErrorNotice from '../../components/site/ErrorNotice.vue'
 import FooterBadge from '../../components/site/FooterBadge.vue'
 import Snowfall from '../../components/site/Snowfall.vue'
 import UpdateNotice from '../../components/site/UpdateNotice.vue'
+import DashboardWrappedCard from '../../components/wrapped/DashboardWrappedCard.vue'
+import WrappedOverlay from '../../components/wrapped/WrappedOverlay.vue'
 import { isSettingsStoreLoaded } from '../../core/settings-store'
 import { createExtensionApp, createInjection, type SettingsGetter } from '../injection'
 
@@ -106,5 +108,42 @@ export function siteInjections(settings: SettingsGetter) {
 		createApp: () => createExtensionApp(UpdateNotice),
 	})
 
-	return [errorNotice, footerBadge, snowfall, homeSnowHat, updateNotice]
+	const wrappedEnabled = () => isSettingsStoreLoaded() && settings().wrapped.enabled
+
+	// Above the project list, where creators already look at their projects
+	const wrappedCard = createInjection({
+		id: 'modrinth-extras-wrapped-card',
+		isEnabled: wrappedEnabled,
+		persistent: false,
+		attach(container) {
+			if (window.location.pathname !== '/dashboard/projects') return false
+			const content = document.querySelector('.normal-page__content')
+			if (!content) return false
+
+			content.prepend(container)
+			return true
+		},
+		createApp: () => createExtensionApp(DashboardWrappedCard),
+	})
+
+	const wrappedOverlay = createInjection({
+		id: 'modrinth-extras-wrapped-overlay',
+		isEnabled: wrappedEnabled,
+		persistent: true,
+		attach(container) {
+			document.body.appendChild(container)
+			return true
+		},
+		createApp: () => createExtensionApp(WrappedOverlay),
+	})
+
+	return [
+		errorNotice,
+		footerBadge,
+		snowfall,
+		homeSnowHat,
+		updateNotice,
+		wrappedCard,
+		wrappedOverlay,
+	]
 }

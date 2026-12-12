@@ -87,6 +87,13 @@ export default defineBackground(() => {
 			)
 			return
 		}
+		if (message.type === 'track-event') {
+			void analytics.track(
+				message.event as string,
+				message.properties as Record<string, string> | undefined,
+			)
+			return
+		}
 		if (message.type === 'refresh-notifications') {
 			refreshNotifications(message.maxAge as number)
 				.then(() => sendResponse({ ok: true }))

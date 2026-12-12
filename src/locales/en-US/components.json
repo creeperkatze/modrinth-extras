@@ -853,5 +853,290 @@
   },
   "updateNotice.whatsNew": {
     "defaultMessage": "What's new"
+  },
+  "wrapped.archetype.builder.description": {
+    "defaultMessage": "{downloads} downloads, earned one update at a time. Steady work, block by block."
+  },
+  "wrapped.archetype.builder.fact": {
+    "defaultMessage": "{downloads} downloads, block by block"
+  },
+  "wrapped.archetype.builder.title": {
+    "defaultMessage": "The Builder"
+  },
+  "wrapped.archetype.eyebrow": {
+    "defaultMessage": "This year you were"
+  },
+  "wrapped.archetype.globetrotter.description": {
+    "defaultMessage": "Even your top country was only {percent}% of your downloads. Players all over the world found you."
+  },
+  "wrapped.archetype.globetrotter.fact": {
+    "defaultMessage": "Players from all over the world"
+  },
+  "wrapped.archetype.globetrotter.title": {
+    "defaultMessage": "The Globetrotter"
+  },
+  "wrapped.archetype.loyalist.description": {
+    "defaultMessage": "{percent}% of your downloads were for {loader}. You know exactly who you are building for."
+  },
+  "wrapped.archetype.loyalist.fact": {
+    "defaultMessage": "{percent}% of downloads for {loader}"
+  },
+  "wrapped.archetype.loyalist.title": {
+    "defaultMessage": "The Loyalist"
+  },
+  "wrapped.archetype.modpack.description": {
+    "defaultMessage": "{percent}% of your downloads came from modpacks. Pack makers keep reaching for your work."
+  },
+  "wrapped.archetype.modpack.fact": {
+    "defaultMessage": "{percent}% of downloads came from modpacks"
+  },
+  "wrapped.archetype.modpack.title": {
+    "defaultMessage": "The Modpack Essential"
+  },
+  "wrapped.archetype.rising.description": {
+    "defaultMessage": "From July on you got {times}x the monthly downloads of the first half. You are on your way up."
+  },
+  "wrapped.archetype.rising.fact": {
+    "defaultMessage": "{times}x the monthly downloads since July"
+  },
+  "wrapped.archetype.rising.title": {
+    "defaultMessage": "The Rising Star"
+  },
+  "wrapped.archetype.specialist.description": {
+    "defaultMessage": "{project} brought in {percent}% of your downloads. One project, done really well."
+  },
+  "wrapped.archetype.specialist.fact": {
+    "defaultMessage": "{project} brought in {percent}% of downloads"
+  },
+  "wrapped.archetype.specialist.title": {
+    "defaultMessage": "The Specialist"
+  },
+  "wrapped.archetype.viral.description": {
+    "defaultMessage": "On {date} you got {times}x your usual daily downloads. Something you made took off."
+  },
+  "wrapped.archetype.viral.fact": {
+    "defaultMessage": "{times}x the usual downloads on {date}"
+  },
+  "wrapped.archetype.viral.title": {
+    "defaultMessage": "The Overnight Hit"
+  },
+  "wrapped.archetype.workshop.description": {
+    "defaultMessage": "{count} projects and no single one carries the rest. Players come for your whole catalog."
+  },
+  "wrapped.archetype.workshop.fact": {
+    "defaultMessage": "{count} projects sharing the spotlight"
+  },
+  "wrapped.archetype.workshop.title": {
+    "defaultMessage": "The Workshop"
+  },
+  "wrapped.bestDay.caption": {
+    "defaultMessage": "downloads in a single day. That is {times}× your daily average."
+  },
+  "wrapped.bestDay.eyebrow": {
+    "defaultMessage": "Your biggest day was {date}"
+  },
+  "wrapped.card.archetype": {
+    "defaultMessage": "This year I was"
+  },
+  "wrapped.card.country": {
+    "defaultMessage": "Top country"
+  },
+  "wrapped.card.downloads": {
+    "defaultMessage": "Downloads in {year}"
+  },
+  "wrapped.card.modpacks": {
+    "defaultMessage": "Downloads from modpacks"
+  },
+  "wrapped.card.name": {
+    "defaultMessage": "Wrapped"
+  },
+  "wrapped.card.playtime": {
+    "defaultMessage": "Hours played"
+  },
+  "wrapped.card.topProject": {
+    "defaultMessage": "Top project"
+  },
+  "wrapped.card.views": {
+    "defaultMessage": "Page views"
+  },
+  "wrapped.countries.caption": {
+    "defaultMessage": "{percent}% of your downloads. Your projects traveled the world:"
+  },
+  "wrapped.countries.eyebrow": {
+    "defaultMessage": "Most of your downloads came from"
+  },
+  "wrapped.done": {
+    "defaultMessage": "Done"
+  },
+  "wrapped.downloads.caption": {
+    "defaultMessage": "times across {count, plural, one {# project} other {# projects}}, and viewed {views} times."
+  },
+  "wrapped.downloads.eyebrow": {
+    "defaultMessage": "In {year}, your projects were downloaded"
+  },
+  "wrapped.downloads.monthTooltip": {
+    "defaultMessage": "{month}: {downloads} downloads"
+  },
+  "wrapped.empty.description": {
+    "defaultMessage": "Wrapped is for creators. Publish a project and come back next December!"
+  },
+  "wrapped.empty.title": {
+    "defaultMessage": "No downloads yet this year"
+  },
+  "wrapped.failed.description": {
+    "defaultMessage": "Modrinth may be busy right now. Try again in a moment."
+  },
+  "wrapped.failed.title": {
+    "defaultMessage": "Your year could not be loaded"
+  },
+  "wrapped.gameVersions.caption": {
+    "defaultMessage": "{percent}% of your downloads were for this Minecraft version."
+  },
+  "wrapped.gameVersions.eyebrow": {
+    "defaultMessage": "The version everyone played"
+  },
+  "wrapped.goTo": {
+    "defaultMessage": "Go to slide {number}"
+  },
+  "wrapped.intro.description": {
+    "defaultMessage": "Let's look back at everything your projects did in {year}."
+  },
+  "wrapped.intro.greeting": {
+    "defaultMessage": "Welcome back"
+  },
+  "wrapped.intro.heading": {
+    "defaultMessage": "Wrapped"
+  },
+  "wrapped.loaders.caption": {
+    "defaultMessage": "{percent}% of your downloads were for this loader."
+  },
+  "wrapped.loaders.eyebrow": {
+    "defaultMessage": "Your players loved"
+  },
+  "wrapped.loading": {
+    "defaultMessage": "Wrapping up your year..."
+  },
+  "wrapped.modpacks.caption": {
+    "defaultMessage": "downloads from players installing a modpack with your work in it."
+  },
+  "wrapped.modpacks.captionWithList": {
+    "defaultMessage": "downloads from modpacks. Your work is in {count, plural, one {# public modpack} other {# public modpacks}}, like these:"
+  },
+  "wrapped.modpacks.eyebrow": {
+    "defaultMessage": "Modpacks brought you"
+  },
+  "wrapped.modpacks.includedCaption": {
+    "defaultMessage": "{count, plural, one {public modpack. Here it is:} other {public modpacks. These are the biggest:}}"
+  },
+  "wrapped.modpacks.includedEyebrow": {
+    "defaultMessage": "Your work is in"
+  },
+  "wrapped.next": {
+    "defaultMessage": "Next"
+  },
+  "wrapped.playtime.caption": {
+    "defaultMessage": "hours in the Modrinth App with your projects. That is over {days} days."
+  },
+  "wrapped.playtime.eyebrow": {
+    "defaultMessage": "Players spent"
+  },
+  "wrapped.previous": {
+    "defaultMessage": "Back"
+  },
+  "wrapped.promo.description": {
+    "defaultMessage": "Look back on your year as a creator: downloads, your top projects, where your players come from and more."
+  },
+  "wrapped.promo.open": {
+    "defaultMessage": "Open my Wrapped"
+  },
+  "wrapped.promo.pageDescription": {
+    "defaultMessage": "Modrinth Extras looked back on your year as a creator: downloads, your top projects, where your players come from and more."
+  },
+  "wrapped.promo.title": {
+    "defaultMessage": "Your Wrapped {year} is here"
+  },
+  "wrapped.retry": {
+    "defaultMessage": "Try again"
+  },
+  "wrapped.revenue.caption": {
+    "defaultMessage": "from ads on your project pages."
+  },
+  "wrapped.revenue.coffee": {
+    "defaultMessage": "{count, plural, one {cup of coffee to fuel the next update} other {cups of coffee to fuel the next update}}"
+  },
+  "wrapped.revenue.coffeeShare": {
+    "defaultMessage": "of a cup of coffee. Every sip counts."
+  },
+  "wrapped.revenue.eyebrow": {
+    "defaultMessage": "Your projects earned"
+  },
+  "wrapped.revenue.gpu": {
+    "defaultMessage": "{count, plural, one {top end graphics card for your shaders} other {top end graphics cards for your shaders}}"
+  },
+  "wrapped.revenue.keyboard": {
+    "defaultMessage": "{count, plural, one {very clicky mechanical keyboard} other {very clicky mechanical keyboards}}"
+  },
+  "wrapped.revenue.minecraft": {
+    "defaultMessage": "{count, plural, one {copy of Minecraft for a friend} other {copies of Minecraft for your friends}}"
+  },
+  "wrapped.revenue.pc": {
+    "defaultMessage": "{count, plural, one {gaming PC to test your mods on} other {gaming PCs to test your mods on}}"
+  },
+  "wrapped.revenue.realms": {
+    "defaultMessage": "{count, plural, one {month of Minecraft Realms} other {months of Minecraft Realms}}"
+  },
+  "wrapped.revenue.reveal": {
+    "defaultMessage": "Show my revenue"
+  },
+  "wrapped.share.copied": {
+    "defaultMessage": "Copied"
+  },
+  "wrapped.share.copy": {
+    "defaultMessage": "Copy image"
+  },
+  "wrapped.share.copyFailed": {
+    "defaultMessage": "Copying failed, so the image was downloaded instead."
+  },
+  "wrapped.share.download": {
+    "defaultMessage": "Download"
+  },
+  "wrapped.share.more": {
+    "defaultMessage": "More"
+  },
+  "wrapped.share.pasteHint": {
+    "defaultMessage": "The image is copied, paste it into your post."
+  },
+  "wrapped.share.postOn": {
+    "defaultMessage": "Post it on"
+  },
+  "wrapped.share.postText": {
+    "defaultMessage": "My {year} on Modrinth: {downloads} downloads across {count, plural, one {# project} other {# projects}}. Get your own Wrapped with Modrinth Extras:"
+  },
+  "wrapped.share.previewAlt": {
+    "defaultMessage": "Your Wrapped card"
+  },
+  "wrapped.share.title": {
+    "defaultMessage": "Share your year"
+  },
+  "wrapped.signedOut.description": {
+    "defaultMessage": "Wrapped shows how your projects did, so sign in to Modrinth first."
+  },
+  "wrapped.signedOut.title": {
+    "defaultMessage": "Sign in to see your year"
+  },
+  "wrapped.start": {
+    "defaultMessage": "Let's go"
+  },
+  "wrapped.title": {
+    "defaultMessage": "Wrapped"
+  },
+  "wrapped.topProjects.caption": {
+    "defaultMessage": "It brought in {percent}% of all your downloads this year."
+  },
+  "wrapped.topProjects.eyebrow": {
+    "defaultMessage": "Your most downloaded project"
+  },
+  "wrapped.topProjects.only": {
+    "defaultMessage": "Downloaded {downloads} times this year."
   }
 }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" fill="none" viewBox="0 0 100 100">
+<g transform="translate(50 50) scale(0.78) translate(-50 -50) ">
+<path d="M10 70L26 62L42 70V86L26 94L10 86Z" fill="url(#archetype-builder-rim)" stroke="url(#archetype-builder-rim)" stroke-width="28" stroke-linejoin="round"/>
+<path d="M45 36H55V88A5 5 0 0 1 45 88Z" fill="url(#archetype-builder-rim)" stroke="url(#archetype-builder-rim)" stroke-width="28" stroke-linejoin="round" transform="translate(50 50) scale(0.9) translate(-50 -50) rotate(28 50 56) translate(4 0)"/>
+<path d="M24 14H72C78 14 82 18 82 24V30C82 34 78 38 74 38H24C21 38 20 36 20 33V19C20 16 21 14 24 14Z" fill="url(#archetype-builder-rim)" stroke="url(#archetype-builder-rim)" stroke-width="28" stroke-linejoin="round" transform="translate(50 50) scale(0.9) translate(-50 -50) rotate(28 50 56) translate(4 0)"/>
+<path d="M10 70L26 62L42 70V86L26 94L10 86Z" fill="url(#archetype-builder-outline)" stroke="url(#archetype-builder-outline)" stroke-width="14" stroke-linejoin="round"/>
+<path d="M45 36H55V88A5 5 0 0 1 45 88Z" fill="url(#archetype-builder-outline)" stroke="url(#archetype-builder-outline)" stroke-width="14" stroke-linejoin="round" transform="translate(50 50) scale(0.9) translate(-50 -50) rotate(28 50 56) translate(4 0)"/>
+<path d="M24 14H72C78 14 82 18 82 24V30C82 34 78 38 74 38H24C21 38 20 36 20 33V19C20 16 21 14 24 14Z" fill="url(#archetype-builder-outline)" stroke="url(#archetype-builder-outline)" stroke-width="14" stroke-linejoin="round" transform="translate(50 50) scale(0.9) translate(-50 -50) rotate(28 50 56) translate(4 0)"/>
+<path d="M10 70L26 62L42 70V86L26 94L10 86Z" fill="url(#archetype-builder-main)" stroke="url(#archetype-builder-outline)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M10 70L26 62L42 70L26 78Z" fill="url(#archetype-builder-rim)" stroke="url(#archetype-builder-outline)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M26 78V94" stroke="url(#archetype-builder-outline)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 36H55V88A5 5 0 0 1 45 88Z" fill="url(#archetype-builder-rim)" stroke="url(#archetype-builder-outline)" stroke-width="5" stroke-linejoin="round" transform="translate(50 50) scale(0.9) translate(-50 -50) rotate(28 50 56) translate(4 0)"/>
+<path d="M24 14H72C78 14 82 18 82 24V30C82 34 78 38 74 38H24C21 38 20 36 20 33V19C20 16 21 14 24 14Z" fill="url(#archetype-builder-main)" stroke="url(#archetype-builder-outline)" stroke-width="5" stroke-linejoin="round" transform="translate(50 50) scale(0.9) translate(-50 -50) rotate(28 50 56) translate(4 0)"/>
+</g>
+<defs><linearGradient id="archetype-builder-rim" x1="20" y1="0" x2="80" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#ecc8ff"/><stop offset="1" stop-color="#c27bff"/></linearGradient><linearGradient id="archetype-builder-outline" x1="20" y1="0" x2="80" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#33085e"/><stop offset="1" stop-color="#470d85"/></linearGradient><linearGradient id="archetype-builder-main" x1="20" y1="0" x2="80" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#c04dff"/><stop offset="1" stop-color="#7a1fe0"/></linearGradient></defs>
+</svg>

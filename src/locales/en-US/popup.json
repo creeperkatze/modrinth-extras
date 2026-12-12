@@ -227,6 +227,12 @@
   "feature.updateNotice.title": {
     "defaultMessage": "Update notice"
   },
+  "feature.wrapped.description": {
+    "defaultMessage": "Your year as a creator in a few slides, with a card to share. Open it from your dashboard projects or the Creator tab in December and January."
+  },
+  "feature.wrapped.title": {
+    "defaultMessage": "Wrapped"
+  },
   "popup.about.bug": {
     "defaultMessage": "Report a bug"
   },
