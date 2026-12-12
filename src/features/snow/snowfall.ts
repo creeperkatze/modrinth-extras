@@ -42,7 +42,10 @@ const QUICK_DISCOVER_INTERVAL = 100
 const LOOKAHEAD = 2
 // Pixels between the points checked for what covers an element's top edge
 const MASK_STEP = 24
-const MASK_INTERVAL = 50
+// Hit testing is the costliest part, so it gets a few milliseconds a frame
+const MASK_BUDGET = 3
+// Covers that appear without anything moving are still noticed after this many milliseconds
+const MASK_REFRESH = 3000
 // Round buttons have no flat top for snow to settle on
 const MIN_FLAT_TOP = 12
 // Seconds an empty pile takes to fill up on its own
@@ -95,6 +98,10 @@ interface Surface {
 	pile: Pile
 	// Columns of the top edge that nothing else on the page covers
 	mask: Uint8Array
+	// When and where on the page the mask was last checked, 0 when it needs a check
+	maskedAt: number
+	maskedX: number
+	maskedY: number
 	left: number
 	top: number
 	height: number
@@ -138,6 +145,9 @@ const LIGHT: Palette = {
 	shade: 'rgba(125, 155, 195, 0.5)',
 	outline: 'rgba(130, 160, 200, 0.6)',
 }
+
+// Holds the piles, whose canvases come and go all the time
+export const SNOW_LAYER_ID = 'modrinth-extras-snow-layer'
 
 export interface Snowfall {
 	stop: () => Promise<void>
@@ -242,6 +252,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	// Piles live on canvases in a layer that scrolls with the page, so they never trail behind
 	// Clipped sideways so piles on full width elements can't make the page wider
 	const layer = document.createElement('div')
+	layer.id = SNOW_LAYER_ID
 	layer.setAttribute('aria-hidden', 'true')
 	layer.style.cssText =
 		'position:absolute;top:0;left:0;width:100%;height:0;overflow-x:clip;pointer-events:none'
@@ -261,11 +272,9 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	const flakes: Flake[] = []
 	const puffs: Puff[] = []
 	let pointer: { x: number; y: number; vx: number; time: number } | null = null
-	let layoutChanged = true
 	let discoverSoon = false
 	let pageChanged = false
 	let lastDiscover = 0
-	let lastMaskCheck = 0
 	let growthTime = 0
 	let fade = 1
 	let stopping = false
@@ -280,8 +289,10 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		canvas.width = Math.round(width * ratio)
 		canvas.height = Math.round(height * ratio)
 		ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-		layoutChanged = true
-		for (const surface of surfaces) surface.dirty = true
+		for (const surface of surfaces) {
+			surface.maskedAt = 0
+			surface.dirty = true
+		}
 		const target = Math.round(clamp((width * height) / 9000, 60, 220) * (reducedMotion ? 0.4 : 1))
 		while (flakes.length < target) flakes.push(spawnFlake(true))
 		flakes.length = target
@@ -428,20 +439,48 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		return true
 	}
 
-	function updateMask(surface: Surface, rect: DOMRect) {
+	function isNearFloating({ left, top, pile }: Surface): boolean {
+		return floating.some(
+			({ rect }) =>
+				rect.left < left + pile.width &&
+				rect.right > left &&
+				rect.top < top + 8 &&
+				rect.bottom > top - pile.peak - 8,
+		)
+	}
+
+	// Scrolling alone doesn't change what covers page content, so only moved, new or overlapped edges need a check
+	function needsMask(surface: Surface, now: number): boolean {
+		if (surface.top + 2 < 0 || surface.top + 2 > height) return false
+		if (now - surface.maskedAt > MASK_REFRESH) return true
+		const moved =
+			Math.abs(surface.left + window.scrollX - surface.maskedX) > 1 ||
+			Math.abs(surface.top + window.scrollY - surface.maskedY) > 1
+		return moved || isNearFloating(surface)
+	}
+
+	function updateMask(surface: Surface, rect: DOMRect, now: number) {
 		const { mask } = surface
-		if (rect.top + 2 < 0 || rect.top + 2 > height) return
-		const samples = Math.max(2, Math.ceil(rect.width / MASK_STEP) + 1)
+		surface.maskedAt = now
+		surface.maskedX = rect.left + window.scrollX
+		surface.maskedY = rect.top + window.scrollY
 		const span = Math.max(1, rect.width - 6)
-		const visible: boolean[] = []
-		for (let s = 0; s < samples; s++) {
-			const x = 3 + (span * s) / (samples - 1)
-			// Follows the corner curve, since hit testing skips the cut off corners
-			const y = rect.top + cornerDrop(x, rect.width, surface.radii) + 2
-			visible.push(
-				isOwnHit(surface.el, document.elementFromPoint(rect.left + x, y)) &&
-					isOpenAbove(surface.el, rect.left + x, y - 5),
-			)
+		const check = (count: number) =>
+			Array.from({ length: count }, (_, s) => {
+				const x = 3 + (span * s) / (count - 1)
+				// Follows the corner curve, since hit testing skips the cut off corners
+				const y = rect.top + cornerDrop(x, rect.width, surface.radii) + 2
+				return (
+					isOwnHit(surface.el, document.elementFromPoint(rect.left + x, y)) &&
+					isOpenAbove(surface.el, rect.left + x, y - 5)
+				)
+			})
+		// Most edges are open or covered all along, so only edges the ends and middle disagree on get the full check
+		let samples = 3
+		let visible = check(samples)
+		if (visible.some((shown) => shown !== visible[0])) {
+			samples = Math.max(2, Math.ceil(rect.width / MASK_STEP) + 1)
+			visible = check(samples)
 		}
 		let any = false
 		for (let i = 0; i < mask.length; i++) {
@@ -464,6 +503,9 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			pile,
 			// Assumed uncovered until checked, so new piles don't flicker on
 			mask: new Uint8Array(pile.heights.length).fill(1),
+			maskedAt: 0,
+			maskedX: 0,
+			maskedY: 0,
 			left: rect.left,
 			top: rect.top,
 			height: rect.height,
@@ -480,7 +522,6 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		lastDiscover = performance.now()
 		discoverSoon = false
 		pageChanged = false
-		layoutChanged = true
 		const nextPalette = isLightPage() ? LIGHT : DARK
 		if (nextPalette !== palette) {
 			palette = nextPalette
@@ -604,12 +645,13 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		covers = nextCovers
 	}
 
-	function track(surface: Surface, checkMask: boolean) {
+	// Returns the element's box when it's still on the page
+	function track(surface: Surface): DOMRect | null {
 		const { el } = surface
 		if (!el.isConnected) {
 			if (surface.exposed) surface.dirty = true
 			surface.exposed = false
-			return
+			return null
 		}
 		const rect = el.getBoundingClientRect()
 		surface.left = rect.left
@@ -618,11 +660,26 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		if (Math.abs(rect.width - surface.pile.width) > 1) {
 			surface.pile = resizePile(surface.pile, rect.width, maxHeightFor(el, rect), surface.radii)
 			surface.mask = new Uint8Array(surface.pile.heights.length).fill(1)
+			surface.maskedAt = 0
 			piles.set(el, surface.pile)
 			surface.dirty = true
-			checkMask = true
 		}
-		if (checkMask) updateMask(surface, rect)
+		return rect
+	}
+
+	function trackAll(now: number) {
+		const due: { surface: Surface; rect: DOMRect }[] = []
+		for (const surface of surfaces) {
+			const rect = track(surface)
+			if (rect && needsMask(surface, now)) due.push({ surface, rect })
+		}
+		// Longest unchecked first, so a busy frame picks up where the last one stopped
+		due.sort((a, b) => a.surface.maskedAt - b.surface.maskedAt)
+		const start = performance.now()
+		for (const { surface, rect } of due) {
+			updateMask(surface, rect, now)
+			if (performance.now() - start > MASK_BUDGET) break
+		}
 	}
 
 	// Steep spots slide into their neighbours so piles stay rounded
@@ -734,7 +791,6 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	}
 
 	function onScroll() {
-		layoutChanged = true
 		discoverSoon = true
 	}
 
@@ -962,13 +1018,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		const interval = discoverSoon ? QUICK_DISCOVER_INTERVAL : DISCOVER_INTERVAL
 		if (pageChanged || now - lastDiscover >= interval) discover()
 		findFloating()
-		// Checking what covers each element is costly, so it only runs after the layout changed
-		const checkMasks = layoutChanged && now - lastMaskCheck >= MASK_INTERVAL
-		if (checkMasks) {
-			layoutChanged = false
-			lastMaskCheck = now
-		}
-		for (const surface of surfaces) track(surface, checkMasks)
+		trackAll(now)
 		update(dt, now / 1000)
 		if (stopping) {
 			fade = Math.max(0, fade - dt / FADE_SECONDS)
