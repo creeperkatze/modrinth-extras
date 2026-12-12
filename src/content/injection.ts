@@ -150,7 +150,7 @@ export function createDynamicInjection(config: DynamicInjectionConfig) {
 		}
 	}
 
-	// Unmounting a card far off screen also cancels its pending requests
+	// Mounted targets stay mounted off screen, so what they already loaded doesn't pop in again
 	function onIntersect(entries: IntersectionObserverEntry[]): void {
 		for (const entry of entries) {
 			const target = entry.target as HTMLElement
@@ -159,7 +159,6 @@ export function createDynamicInjection(config: DynamicInjectionConfig) {
 				if (pageState.hydrated && config.isEnabled()) mountTarget(target)
 			} else {
 				nearViewport.delete(target)
-				unmountTarget(target)
 			}
 		}
 	}
