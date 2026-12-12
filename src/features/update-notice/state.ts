@@ -14,15 +14,20 @@ export const releaseUrl = (version: string) =>
 
 const minorVersion = (version: string) => version.split('.').slice(0, 2).join('.')
 
-// Patch releases are only fixes, so they get no notice
+// Patch releases only hold fixes, so the notice is for the release that started the minor version
+export const noticeVersion = (version: string) => `${minorVersion(version)}.0`
+
+export const isSameNotice = (a: string, b: string) => minorVersion(a) === minorVersion(b)
+
 export function isNoticeworthyUpdate(previousVersion: string | undefined, version: string) {
-	return !previousVersion || minorVersion(previousVersion) !== minorVersion(version)
+	return !previousVersion || !isSameNotice(previousVersion, version)
 }
 
-// Another browser may already have dismissed this version
+// Another browser may already have dismissed this notice
 export async function saveExtensionUpdate(version: string) {
 	const state = await updateNoticeItem.getValue()
-	if (state?.version !== version) await updateNoticeItem.setValue({ version, dismissed: false })
+	if (state && isSameNotice(state.version, version)) return
+	await updateNoticeItem.setValue({ version: noticeVersion(version), dismissed: false })
 }
 
 export async function dismissUpdateNotice(version: string) {

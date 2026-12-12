@@ -56,6 +56,8 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 import {
 	dismissUpdateNotice,
+	isSameNotice,
+	noticeVersion,
 	releaseUrl,
 	turnOffUpdateNotices,
 	updateNoticeItem,
@@ -82,11 +84,14 @@ const messages = defineMessages({
 	},
 })
 
-const version = browser.runtime.getManifest().version
+const installed = browser.runtime.getManifest().version
+const version = noticeVersion(installed)
 const state = ref<{ version: string; dismissed: boolean } | null>(null)
 
 // Only the version this browser runs, since another one may have saved a newer update
-const visible = computed(() => state.value?.version === version && !state.value.dismissed)
+const visible = computed(
+	() => !!state.value && isSameNotice(state.value.version, installed) && !state.value.dismissed,
+)
 
 let unwatch: (() => void) | undefined
 

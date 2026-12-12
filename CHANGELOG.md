@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The update banner no longer disappears when a small fix update arrives before you close it, and it always links to what's new in that feature update.
+
 ## [2.5.1] - 2026-12-12
 
 ### Fixed
