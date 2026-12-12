@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Falling snow now stays in the background instead of covering cards, buttons, images and the footer.
+- Snow no longer settles on table rows and other things inside cards, or on buttons only while you hover or click them. Buttons in the top navigation bar now always get snow.
+- Snow now also settles on project cards, the search filters and other cards that had none.
+
 ## [2.5.0] - 2026-12-11
 
 The winter release. Happy holidays!

@@ -8,6 +8,7 @@ const COLUMN = 3
 const SETTLE_DEPTH = 0.45
 const SURFACE_SELECTOR = [
 	'.card',
+	'.card-surface',
 	'.universal-card',
 	'.btn',
 	'button',
@@ -21,6 +22,9 @@ const SURFACE_SELECTOR = [
 	'.bg-surface-5',
 	'footer',
 ].join(',')
+const BUTTON_SELECTOR = 'a, button, .btn'
+// Navbar buttons only paint on hover but always get snow, apart from the logo
+const NAVBAR_ITEM_SELECTOR = '.layout > header :is(button, a[href]:not([href="/"]))'
 // Menus and dialogs that stay inside the page, teleported ones are found as body children
 const FLOATING_SELECTOR = [
 	'[role="menu"]',
@@ -93,6 +97,7 @@ interface Surface {
 	mask: Uint8Array
 	left: number
 	top: number
+	height: number
 	radii: Radii
 	exposed: boolean
 	canvas: HTMLCanvasElement
@@ -100,6 +105,11 @@ interface Surface {
 	dirty: boolean
 	// Whether a floating layer was cut out of the last paint
 	cut: boolean
+}
+
+interface Cover {
+	el: HTMLElement
+	radius: number
 }
 
 interface Floating {
@@ -183,9 +193,12 @@ function maxHeightFor(el: HTMLElement, rect: DOMRect): number {
 	return clamp(Math.min(rect.width * 0.06, rect.height * 0.4), 3, 14)
 }
 
+function paintsBackground(style: CSSStyleDeclaration, minAlpha: number): boolean {
+	return style.backgroundImage !== 'none' || colord(style.backgroundColor).alpha() > minAlpha
+}
+
 function paintsBox(style: CSSStyleDeclaration, minAlpha: number): boolean {
-	if (style.backgroundImage !== 'none') return true
-	if (colord(style.backgroundColor).alpha() > minAlpha) return true
+	if (paintsBackground(style, minAlpha)) return true
 	return (
 		parseFloat(style.borderTopWidth) > 0 &&
 		style.borderTopStyle !== 'none' &&
@@ -239,6 +252,10 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	let surfaces: Surface[] = []
 	// Fixed bars of the page itself, like the mobile navbar, which cover the page like menus do
 	let pinned: HTMLElement[] = []
+	// Things snow doesn't settle on that falling flakes still stay behind, like the footer and images
+	let covers: Cover[] = []
+	// Whether an element is a box that hides the background, checked again on each discover
+	const boxes = new Map<Element, boolean>()
 	let floating: Floating[] = []
 	let floatingKey = ''
 	const flakes: Flake[] = []
@@ -384,6 +401,31 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		return floating.some((f) => f.el.contains(hit))
 	}
 
+	// Full width sections, like the homepage hero, are background, everything else is a box
+	function isBox(node: HTMLElement): boolean {
+		let box = boxes.get(node)
+		if (box !== undefined) return box
+		if (node.tagName === 'FOOTER') box = true
+		else if (!paintsBox(getComputedStyle(node), 0.25)) box = false
+		else box = node.matches(SURFACE_SELECTOR) || node.getBoundingClientRect().width < width * 0.9
+		boxes.set(node, box)
+		return box
+	}
+
+	// Snow only settles where the spot just above an edge is background, so stacked rows get none
+	function isOpenAbove(x: number, y: number): boolean {
+		const hit = document.elementFromPoint(x, y)
+		if (!hit || floating.some((f) => f.el.contains(hit))) return true
+		for (
+			let node: Element | null = hit;
+			node && node !== document.body;
+			node = node.parentElement
+		) {
+			if (node instanceof HTMLElement && isBox(node)) return false
+		}
+		return true
+	}
+
 	function updateMask(surface: Surface, rect: DOMRect) {
 		const { mask } = surface
 		if (rect.top + 2 < 0 || rect.top + 2 > height) return
@@ -394,7 +436,10 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			const x = 3 + (span * s) / (samples - 1)
 			// Follows the corner curve, since hit testing skips the cut off corners
 			const y = rect.top + cornerDrop(x, rect.width, surface.radii) + 2
-			visible.push(isOwnHit(surface.el, document.elementFromPoint(rect.left + x, y)))
+			visible.push(
+				isOwnHit(surface.el, document.elementFromPoint(rect.left + x, y)) &&
+					isOpenAbove(rect.left + x, y - 5),
+			)
 		}
 		let any = false
 		for (let i = 0; i < mask.length; i++) {
@@ -419,6 +464,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			mask: new Uint8Array(pile.heights.length).fill(1),
 			left: rect.left,
 			top: rect.top,
+			height: rect.height,
 			radii,
 			exposed: true,
 			canvas: pileCanvas,
@@ -450,16 +496,34 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			return found
 		}
 		const nextPinned = new Set<HTMLElement>()
+		const nextCovers: Cover[] = []
+		boxes.clear()
+
+		// Snow on something inside a box, like a table row in a card, would sit in front of the box
+		const insideBox = (el: HTMLElement, rect: DOMRect): boolean => {
+			for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
+				// A box sharing the top edge still leaves room above it for the snow
+				if (isBox(node) && node.getBoundingClientRect().top < rect.top - 1) return true
+			}
+			return false
+		}
 
 		const candidates: { el: HTMLElement; rect: DOMRect; distance: number }[] = []
 		for (const el of document.querySelectorAll<HTMLElement>(SURFACE_SELECTOR)) {
 			const rect = el.getBoundingClientRect()
 			if (rect.top < -height * LOOKAHEAD || rect.top > height * (LOOKAHEAD + 1)) continue
 			if (rect.width < 24 || rect.height < 16) continue
+			if (isFloatingUi(el)) continue
+			if (el.tagName === 'FOOTER') nextCovers.push({ el, radius: 0 })
 			// Page-sized containers aren't ledges
 			const pageSized = rect.width > width * 0.9 && rect.height > height * 0.5
-			if (pageSized && el.tagName !== 'FOOTER') continue
-			if (isFloatingUi(el)) continue
+			if (pageSized && el.tagName !== 'FOOTER') {
+				const style = getComputedStyle(el)
+				if (paintsBackground(style, 0.25)) {
+					nextCovers.push({ el, radius: parseFloat(style.borderTopLeftRadius) || 0 })
+				}
+				continue
+			}
 			// Fixed parts don't scroll with the layer, and hidden ones can sit past the end of the page
 			const bar = fixedAncestor(el)
 			if (bar) {
@@ -472,6 +536,21 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		// Closest first, and the stable sort keeps wrappers before their children
 		candidates.sort((a, b) => a.distance - b.distance)
 
+		for (const el of document.querySelectorAll<HTMLElement>('img, video')) {
+			const rect = el.getBoundingClientRect()
+			if (rect.width < 8 || rect.height < 8) continue
+			if (rect.bottom < -height * LOOKAHEAD || rect.top > height * (LOOKAHEAD + 1)) continue
+			// Pictures filling the page are its background
+			if (rect.width > width * 0.9 && rect.height > height * 0.9) continue
+			if (isFloatingUi(el) || fixedAncestor(el)) continue
+			// Pictures in a box are already covered by the box
+			if (insideBox(el, rect)) continue
+			const style = getComputedStyle(el)
+			// Faded decorations are part of the background too
+			if (style.visibility === 'hidden' || Number(style.opacity) < 0.75) continue
+			nextCovers.push({ el, radius: parseFloat(style.borderTopLeftRadius) || 0 })
+		}
+
 		const known = new Map(surfaces.map((surface) => [surface.el, surface]))
 		const elapsed = (lastDiscover - startedAt) / 1000
 		const found: Surface[] = []
@@ -480,13 +559,25 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			// Wrappers and their button often share a top edge
 			if (found.some((s) => s.el.contains(el) && Math.abs(s.top - rect.top) < 4)) continue
 			const previous = known.get(el)
-			if (previous) {
+			const navbarItem = el.matches(NAVBAR_ITEM_SELECTOR)
+			const button = !navbarItem && el.matches(BUTTON_SELECTOR)
+			// Hover and press styles come and go, so buttons are only judged at rest
+			if (button && el.matches(':hover, :active, :focus-visible')) {
+				if (previous) found.push(previous)
+				continue
+			}
+			if (previous && !button) {
 				found.push(previous)
 				continue
 			}
 			const style = getComputedStyle(el)
 			if (style.visibility === 'hidden' || Number(style.opacity) < 0.5) continue
-			if (!paintsBox(style, 0.25)) continue
+			if (!navbarItem && !paintsBox(style, 0.25)) continue
+			if (previous) {
+				found.push(previous)
+				continue
+			}
+			if (insideBox(el, rect)) continue
 			const limit = Math.min(rect.height, rect.width) / 2
 			const radii: Radii = [
 				Math.min(parseFloat(style.borderTopLeftRadius) || 0, limit),
@@ -508,6 +599,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		}
 		surfaces = found
 		pinned = [...nextPinned]
+		covers = nextCovers
 	}
 
 	function track(surface: Surface, checkMask: boolean) {
@@ -520,6 +612,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		const rect = el.getBoundingClientRect()
 		surface.left = rect.left
 		surface.top = rect.top
+		surface.height = rect.height
 		if (Math.abs(rect.width - surface.pile.width) > 1) {
 			surface.pile = resizePile(surface.pile, rect.width, maxHeightFor(el, rect), surface.radii)
 			surface.mask = new Uint8Array(surface.pile.heights.length).fill(1)
@@ -772,6 +865,23 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		target.globalCompositeOperation = 'source-over'
 	}
 
+	// Falling snow stays in the background, so it never covers the boxes it settles on
+	function cutOutContent() {
+		const cutout = new Path2D()
+		for (const { el, left, top, height: boxHeight, pile, radii } of surfaces) {
+			if (!el.isConnected || top > height || top + boxHeight < 0) continue
+			cutout.roundRect(left, top, pile.width, boxHeight, [radii[0], radii[1], radii[1], radii[0]])
+		}
+		for (const { el, radius } of covers) {
+			const rect = el.getBoundingClientRect()
+			if (rect.top > height || rect.bottom < 0) continue
+			cutout.roundRect(rect.left, rect.top, rect.width, rect.height, radius)
+		}
+		ctx.globalCompositeOperation = 'destination-out'
+		ctx.fill(cutout)
+		ctx.globalCompositeOperation = 'source-over'
+	}
+
 	// Only moves the canvas when its element moves on the page, never for a plain scroll
 	function placePile(surface: Surface, layerRect: DOMRect) {
 		const { canvas: pileCanvas, pile } = surface
@@ -821,6 +931,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			ctx.drawImage(sprite, puff.x - size / 2, puff.y - size / 2, size, size)
 		}
 		ctx.globalAlpha = 1
+		cutOutContent()
 		cutOutFloating(ctx, 0, 0)
 
 		// Floating layers stay put while piles scroll, so a scroll redoes the cutouts too
