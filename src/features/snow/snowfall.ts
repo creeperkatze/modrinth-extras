@@ -413,9 +413,11 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	}
 
 	// Snow only settles where the spot just above an edge is background, so stacked rows get none
-	function isOpenAbove(x: number, y: number): boolean {
+	function isOpenAbove(el: HTMLElement, x: number, y: number): boolean {
 		const hit = document.elementFromPoint(x, y)
 		if (!hit || floating.some((f) => f.el.contains(hit))) return true
+		// Square children can poke out of a rounded corner, but they don't cover their own parent
+		if (el.contains(hit)) return true
 		for (
 			let node: Element | null = hit;
 			node && node !== document.body;
@@ -438,7 +440,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			const y = rect.top + cornerDrop(x, rect.width, surface.radii) + 2
 			visible.push(
 				isOwnHit(surface.el, document.elementFromPoint(rect.left + x, y)) &&
-					isOpenAbove(rect.left + x, y - 5),
+					isOpenAbove(surface.el, rect.left + x, y - 5),
 			)
 		}
 		let any = false
