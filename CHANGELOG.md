@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-12
+
 ### Fixed
 
 - Quick actions on project cards no longer disappear and load again when you scroll back to a card.
@@ -771,7 +773,8 @@ Thanks for using Modrinth Extras, and a big thank you to everyone helping transl
 
 Initial release
 
-[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.5.0...HEAD
+[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.5.1...HEAD
+[2.5.1]: https://github.com/creeperkatze/modrinth-extras/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/creeperkatze/modrinth-extras/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/creeperkatze/modrinth-extras/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/creeperkatze/modrinth-extras/compare/v2.2.0...v2.3.0
