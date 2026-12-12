@@ -841,6 +841,18 @@
   },
   "translateDescription.translating": {
     "defaultMessage": "Перевод..."
+  },
+  "updateNotice.description": {
+    "defaultMessage": "Узнайте, что нового в этой версии."
+  },
+  "updateNotice.title": {
+    "defaultMessage": "Modrinth Extras обновлён до версии {version}"
+  },
+  "updateNotice.turnOff": {
+    "defaultMessage": "Не показывать оповещения об обновлениях"
+  },
+  "updateNotice.whatsNew": {
+    "defaultMessage": "Что нового"
   }
 }
 

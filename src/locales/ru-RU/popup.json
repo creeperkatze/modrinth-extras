@@ -221,6 +221,12 @@
   "feature.translateDescription.title": {
     "defaultMessage": "Перевод описания"
   },
+  "feature.updateNotice.description": {
+    "defaultMessage": "Показывать баннер на Modrinth после обновления расширения со ссылкой на изменения."
+  },
+  "feature.updateNotice.title": {
+    "defaultMessage": "Оповещения об обновлениях"
+  },
   "popup.about.bug": {
     "defaultMessage": "Сообщить об ошибке"
   },
