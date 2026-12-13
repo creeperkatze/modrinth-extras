@@ -102,7 +102,6 @@ import {
 	UpdatedIcon,
 	Volume2Icon,
 	VolumeXIcon,
-	XIcon,
 } from '@modrinth/assets'
 import { Button, defineMessages, IconButton, NewModal, useVIntl } from '@modrinth/ui'
 import {
@@ -368,7 +367,12 @@ const slides = computed<Slide[]>(() => {
 
 const currentSlide = computed(() => slides.value[index.value])
 
+let loading = false
+
+// Closing and opening again while it loads would fetch everything twice
 async function load() {
+	if (loading) return
+	loading = true
 	state.value = 'loading'
 	try {
 		account.value = await accountItem.getValue()
@@ -381,6 +385,8 @@ async function load() {
 	} catch (err) {
 		console.error('[Modrinth Extras] Failed to load Wrapped:', err)
 		state.value = 'failed'
+	} finally {
+		loading = false
 	}
 }
 
@@ -431,24 +437,29 @@ function toggleMusic() {
 	else if (wrappedOpen.value) void startWrappedMusic()
 }
 
-watch(wrappedOpen, (open) => {
-	if (!open) {
-		modal.value?.hide()
-		stopWrappedMusic()
-		return
-	}
+function show() {
 	index.value = 0
 	modal.value?.show()
 	if (state.value !== 'ready') void load()
 	void mutedLoaded.then(() => {
 		if (wrappedOpen.value && !muted.value) void startWrappedMusic()
 	})
+}
+
+watch(wrappedOpen, (open) => {
+	if (open) {
+		show()
+		return
+	}
+	modal.value?.hide()
+	stopWrappedMusic()
 })
 
 onMounted(() => {
 	window.addEventListener('keydown', onKeydown)
 	window.addEventListener('hashchange', openFromHash)
 	window.addEventListener('modrinth-extras:after-navigate', openFromHash)
+	if (wrappedOpen.value) show()
 	openFromHash()
 })
 

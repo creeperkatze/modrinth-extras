@@ -342,8 +342,11 @@ async function post(network: Network) {
 	const tab = window.open('about:blank', '_blank')
 	if (await copyImage()) hint.value = formatMessage(messages.pasteHint)
 	const url = network.url(`${postText()} ${WEBSITE_URL}`, WEBSITE_URL)
-	if (tab) tab.location.href = url
-	else window.open(url, '_blank', 'noopener')
+	if (tab) {
+		// So the site it opens can't redirect the Modrinth tab
+		tab.opener = null
+		tab.location.href = url
+	} else window.open(url, '_blank', 'noopener')
 	trackWrapped('wrapped_shared', { method: network.id })
 }
 
