@@ -1,16 +1,14 @@
 import { storage, type StorageItemKey, type WxtStorageItem } from '@wxt-dev/storage'
 import { onScopeDispose, type Ref, shallowRef } from 'vue'
 
-// What the extension remembers about the user, like a closed card. A choice in the settings page is a setting
 export interface Flags {
-	// Starts the wait before the donate and Discord cards
 	installedAt: number | null
 	dismissedDonatePrompt: boolean
 	dismissedDiscordPrompt: boolean
-	// Updated from a version before the tour, so it explains what moved
+	// Updated instead of freshly installed, so the tour explains what moved
 	extensionUpdated: boolean
 	seenTourSteps: string[]
-	// The feature update whose notice is waiting, and the last one closed
+	// The feature update whose notice is waiting
 	updateNoticeVersion: string | null
 	dismissedUpdateNotice: string | null
 	// The year they were closed for, so they come back next December

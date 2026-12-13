@@ -86,7 +86,7 @@ const messages = defineMessages({
 const year = wrappedYear()
 const dismissed = useFlag('dismissedWrappedPopupCard')
 const closed = ref(false)
-// Only the popup card closes, the one on the dashboard stays for the whole season
+// The dashboard card never closes, so Wrapped always has a place to open from
 const popupVisible = computed(
 	() => !!year && !closed.value && dismissed.value !== undefined && dismissed.value !== year,
 )

@@ -22,12 +22,10 @@ export function wrappedYear(now = new Date()): number | null {
 	return null
 }
 
-// The dashboard card can't be closed, so Wrapped always has a place to open from
 export async function dismissWrappedPopupCard(year: number): Promise<void> {
 	await setFlag('dismissedWrappedPopupCard', year)
 }
 
-// The banner across the site, closed once per year on its own so the popup card stays
 export async function dismissWrappedBanner(year: number): Promise<void> {
 	await setFlag('dismissedWrappedBanner', year)
 }

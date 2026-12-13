@@ -1,6 +1,5 @@
 import { getFlag, setFlag } from '../../core/flags'
 
-// Writing only once keeps the steps another browser saved
 export async function markExtensionUpdated() {
 	if (!(await getFlag('extensionUpdated'))) await setFlag('extensionUpdated', true)
 }

@@ -228,7 +228,6 @@ export default defineBackground(() => {
 		await pollNotifications()
 	}
 
-	// The old keys move first, so the flags saved here start from what they held
 	async function saveExtensionUpdateFlags(previousVersion: string | undefined) {
 		await moveToFlags().catch((err) =>
 			console.error('[Modrinth Extras] Failed to move the old flags:', err),

@@ -15,7 +15,6 @@ export function isNoticeworthyUpdate(previousVersion: string | undefined, versio
 	return !previousVersion || !isSameNotice(previousVersion, version)
 }
 
-// Another browser may already have saved this notice
 export async function saveExtensionUpdate(version: string) {
 	const waiting = await getFlag('updateNoticeVersion')
 	if (waiting && isSameNotice(waiting, version)) return

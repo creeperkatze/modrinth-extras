@@ -76,7 +76,6 @@ const shown = computed(
 const isCreator = ref(false)
 const visible = computed(() => shown.value && isCreator.value)
 
-// Only asked once the flags allow the banner, since it costs a request
 const stopCheck = watch(shown, async (value) => {
 	if (!value) return
 	stopCheck()
