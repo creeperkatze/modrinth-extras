@@ -13,11 +13,12 @@
 				class="wrapped-rise flex items-center gap-4"
 				:style="{ animationDelay: `${450 + index * 150}ms` }"
 			>
-				<div
-					class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-highlight text-brand"
-				>
-					<component :is="fact.icon" class="size-6" aria-hidden="true" />
-				</div>
+				<component
+					:is="fact.icon"
+					class="shrink-0 text-brand"
+					style="width: 2rem; height: 2rem"
+					aria-hidden="true"
+				/>
 				<div class="flex min-w-0 flex-col">
 					<span class="text-2xl font-extrabold text-contrast">{{ fact.value }}</span>
 					<span class="text-secondary">{{ fact.label }}</span>
