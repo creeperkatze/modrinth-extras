@@ -863,17 +863,17 @@
   "wrapped.archetype.builder.title": {
     "defaultMessage": "The Builder"
   },
-  "wrapped.archetype.eyebrow": {
-    "defaultMessage": "This year you were"
-  },
-  "wrapped.archetype.globetrotter.description": {
+  "wrapped.archetype.explorer.description": {
     "defaultMessage": "Even your top country was only {percent}% of your downloads. The rest came from just about everywhere."
   },
-  "wrapped.archetype.globetrotter.fact": {
+  "wrapped.archetype.explorer.fact": {
     "defaultMessage": "Downloads from all over the world"
   },
-  "wrapped.archetype.globetrotter.title": {
-    "defaultMessage": "The Globetrotter"
+  "wrapped.archetype.explorer.title": {
+    "defaultMessage": "The Explorer"
+  },
+  "wrapped.archetype.eyebrow": {
+    "defaultMessage": "This year you were"
   },
   "wrapped.archetype.loyalist.description": {
     "defaultMessage": "{percent}% of your downloads were for {loader}. You clearly have a favorite."

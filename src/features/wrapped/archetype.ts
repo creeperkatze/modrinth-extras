@@ -6,7 +6,7 @@ export type ArchetypeId =
 	| 'rising'
 	| 'specialist'
 	| 'workshop'
-	| 'globetrotter'
+	| 'explorer'
 	| 'loyalist'
 	| 'builder'
 
@@ -75,7 +75,7 @@ export function pickArchetype(stats: WrappedStats): Archetype {
 	const topCountry = stats.countries[0]
 	if (topCountry) {
 		candidates.push({
-			id: 'globetrotter',
+			id: 'explorer',
 			score: 0.2 / Math.max(0.01, topCountry.downloads / total),
 			values: { percent: percent(topCountry.downloads, total) },
 		})

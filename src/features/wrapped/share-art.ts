@@ -1,5 +1,5 @@
 import builder from '../../assets/illustrations/wrapped/archetype/builder.svg?raw'
-import globetrotter from '../../assets/illustrations/wrapped/archetype/globetrotter.svg?raw'
+import explorer from '../../assets/illustrations/wrapped/archetype/explorer.svg?raw'
 import loyalist from '../../assets/illustrations/wrapped/archetype/loyalist.svg?raw'
 import modpack from '../../assets/illustrations/wrapped/archetype/modpack.svg?raw'
 import rising from '../../assets/illustrations/wrapped/archetype/rising.svg?raw'
@@ -12,7 +12,7 @@ import type { ArchetypeId } from './archetype'
 
 const ILLUSTRATIONS: Record<ArchetypeId, string> = {
 	builder,
-	globetrotter,
+	explorer,
 	loyalist,
 	modpack,
 	rising,

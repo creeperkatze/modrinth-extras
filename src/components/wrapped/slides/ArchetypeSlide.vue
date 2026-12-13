@@ -37,7 +37,7 @@ export const archetypeTitles = defineMessages({
 	rising: { id: 'wrapped.archetype.rising.title', defaultMessage: 'The Rising Star' },
 	specialist: { id: 'wrapped.archetype.specialist.title', defaultMessage: 'The Specialist' },
 	workshop: { id: 'wrapped.archetype.workshop.title', defaultMessage: 'The Workshop' },
-	globetrotter: { id: 'wrapped.archetype.globetrotter.title', defaultMessage: 'The Globetrotter' },
+	explorer: { id: 'wrapped.archetype.explorer.title', defaultMessage: 'The Explorer' },
 	loyalist: { id: 'wrapped.archetype.loyalist.title', defaultMessage: 'The Loyalist' },
 	builder: { id: 'wrapped.archetype.builder.title', defaultMessage: 'The Builder' },
 } satisfies Record<ArchetypeId, unknown>)
@@ -64,8 +64,8 @@ export const archetypeFacts = defineMessages({
 		id: 'wrapped.archetype.workshop.fact',
 		defaultMessage: 'Downloads spread across {count} projects',
 	},
-	globetrotter: {
-		id: 'wrapped.archetype.globetrotter.fact',
+	explorer: {
+		id: 'wrapped.archetype.explorer.fact',
 		defaultMessage: 'Downloads from all over the world',
 	},
 	loyalist: {
@@ -99,7 +99,7 @@ import { useFormatNumber, useVIntl } from '@modrinth/ui'
 import { type Component, computed } from 'vue'
 
 import BuilderIllustration from '../../../assets/illustrations/wrapped/archetype/builder.svg?component'
-import GlobetrotterIllustration from '../../../assets/illustrations/wrapped/archetype/globetrotter.svg?component'
+import ExplorerIllustration from '../../../assets/illustrations/wrapped/archetype/explorer.svg?component'
 import LoyalistIllustration from '../../../assets/illustrations/wrapped/archetype/loyalist.svg?component'
 import ModpackIllustration from '../../../assets/illustrations/wrapped/archetype/modpack.svg?component'
 import RisingIllustration from '../../../assets/illustrations/wrapped/archetype/rising.svg?component'
@@ -121,7 +121,7 @@ const ARCHETYPE_ILLUSTRATIONS: Record<ArchetypeId, Component> = {
 	rising: RisingIllustration,
 	specialist: SpecialistIllustration,
 	workshop: WorkshopIllustration,
-	globetrotter: GlobetrotterIllustration,
+	explorer: ExplorerIllustration,
 	loyalist: LoyalistIllustration,
 	builder: BuilderIllustration,
 }
@@ -153,8 +153,8 @@ const messages = defineMessages({
 		defaultMessage:
 			'Your downloads were spread across {count} projects, with no single one carrying the rest.',
 	},
-	globetrotter: {
-		id: 'wrapped.archetype.globetrotter.description',
+	explorer: {
+		id: 'wrapped.archetype.explorer.description',
 		defaultMessage:
 			'Even your top country was only {percent}% of your downloads. The rest came from just about everywhere.',
 	},
