@@ -1,19 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" fill="none" viewBox="0 0 100 100">
-<g transform="translate(50 50) scale(0.78) translate(-50 -50) translate(50 50) scale(1.1) translate(-50 -50) rotate(40 50 50)">
-<path d="M50 8C63 19 67 38 62 62H38C33 38 37 19 50 8Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-rim)" stroke-width="28" stroke-linejoin="round"/>
-<path d="M38 46L25 62C24 64 25 66 27 66H38Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-rim)" stroke-width="28" stroke-linejoin="round"/>
-<path d="M62 46L75 62C76 64 75 66 73 66H62Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-rim)" stroke-width="28" stroke-linejoin="round"/>
-<path d="M38 66C38 79 44 88 50 97C56 88 62 79 62 66Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-rim)" stroke-width="28" stroke-linejoin="round"/>
-<path d="M50 8C63 19 67 38 62 62H38C33 38 37 19 50 8Z" fill="url(#archetype-viral-outline)" stroke="url(#archetype-viral-outline)" stroke-width="14" stroke-linejoin="round"/>
-<path d="M38 46L25 62C24 64 25 66 27 66H38Z" fill="url(#archetype-viral-outline)" stroke="url(#archetype-viral-outline)" stroke-width="14" stroke-linejoin="round"/>
-<path d="M62 46L75 62C76 64 75 66 73 66H62Z" fill="url(#archetype-viral-outline)" stroke="url(#archetype-viral-outline)" stroke-width="14" stroke-linejoin="round"/>
-<path d="M38 66C38 79 44 88 50 97C56 88 62 79 62 66Z" fill="url(#archetype-viral-outline)" stroke="url(#archetype-viral-outline)" stroke-width="14" stroke-linejoin="round"/>
-<path d="M38 66C38 79 44 88 50 97C56 88 62 79 62 66Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-outline)" stroke-width="5" stroke-linejoin="round"/>
-<path d="M38 46L25 62C24 64 25 66 27 66H38Z" fill="url(#archetype-viral-main)" stroke="url(#archetype-viral-outline)" stroke-width="5" stroke-linejoin="round"/>
-<path d="M62 46L75 62C76 64 75 66 73 66H62Z" fill="url(#archetype-viral-main)" stroke="url(#archetype-viral-outline)" stroke-width="5" stroke-linejoin="round"/>
-<path d="M50 8C63 19 67 38 62 62H38C33 38 37 19 50 8Z" fill="url(#archetype-viral-main)" stroke="url(#archetype-viral-outline)" stroke-width="5" stroke-linejoin="round"/>
-<path d="M40 62H60" stroke="url(#archetype-viral-outline)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="50" cy="38" r="8" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-outline)" stroke-width="5"/>
+<g transform="translate(50 50) scale(0.88) translate(-50 -50) translate(50 50) scale(1.1) translate(-50 -50) rotate(40 50 50)">
+<path d="M50 8C63 19 67 38 62 62H38C33 38 37 19 50 8Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-rim)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M38 46L25 62C24 64 25 66 27 66H38Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-rim)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M62 46L75 62C76 64 75 66 73 66H62Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-rim)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M38 62C38 77 44 87 50 97C56 87 62 77 62 62Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-rim)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M50 8C63 19 67 38 62 62H38C33 38 37 19 50 8Z" fill="url(#archetype-viral-outline)" stroke="url(#archetype-viral-outline)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M38 46L25 62C24 64 25 66 27 66H38Z" fill="url(#archetype-viral-outline)" stroke="url(#archetype-viral-outline)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M62 46L75 62C76 64 75 66 73 66H62Z" fill="url(#archetype-viral-outline)" stroke="url(#archetype-viral-outline)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M38 62C38 77 44 87 50 97C56 87 62 77 62 62Z" fill="url(#archetype-viral-outline)" stroke="url(#archetype-viral-outline)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M38 62C38 77 44 87 50 97C56 87 62 77 62 62Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-outline)" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M38 46L25 62C24 64 25 66 27 66H38Z" fill="url(#archetype-viral-main)" stroke="url(#archetype-viral-outline)" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M62 46L75 62C76 64 75 66 73 66H62Z" fill="url(#archetype-viral-main)" stroke="url(#archetype-viral-outline)" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M50 8C63 19 67 38 62 62H38C33 38 37 19 50 8Z" fill="url(#archetype-viral-main)" stroke="url(#archetype-viral-outline)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="50" cy="38" r="8" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-outline)" stroke-width="3.5"/>
 </g>
 <defs><linearGradient id="archetype-viral-rim" x1="20" y1="0" x2="80" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd9a8"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient><linearGradient id="archetype-viral-outline" x1="20" y1="0" x2="80" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#5c1f04"/><stop offset="1" stop-color="#6e2a05"/></linearGradient><linearGradient id="archetype-viral-main" x1="20" y1="0" x2="80" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#ffb03a"/><stop offset="1" stop-color="#f2541b"/></linearGradient></defs>
 </svg>

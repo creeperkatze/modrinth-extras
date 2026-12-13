@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" fill="none" viewBox="0 0 100 100">
-<g transform="translate(50 50) scale(0.78) translate(-50 -50) translate(0 2)">
-<path d="M18 70L13 32L33 48L50 18L67 48L87 32L82 70Z" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-rim)" stroke-width="28" stroke-linejoin="round"/>
-<path d="M18 66H82V80C82 82 80 84 78 84H22C20 84 18 82 18 80Z" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-rim)" stroke-width="28" stroke-linejoin="round"/>
-<path d="M8 30a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-rim)" stroke-width="28" stroke-linejoin="round"/>
-<path d="M45 16a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-rim)" stroke-width="28" stroke-linejoin="round"/>
-<path d="M82 30a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-rim)" stroke-width="28" stroke-linejoin="round"/>
-<path d="M18 70L13 32L33 48L50 18L67 48L87 32L82 70Z" fill="url(#archetype-specialist-outline)" stroke="url(#archetype-specialist-outline)" stroke-width="14" stroke-linejoin="round"/>
-<path d="M18 66H82V80C82 82 80 84 78 84H22C20 84 18 82 18 80Z" fill="url(#archetype-specialist-outline)" stroke="url(#archetype-specialist-outline)" stroke-width="14" stroke-linejoin="round"/>
-<path d="M8 30a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="url(#archetype-specialist-outline)" stroke="url(#archetype-specialist-outline)" stroke-width="14" stroke-linejoin="round"/>
-<path d="M45 16a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="url(#archetype-specialist-outline)" stroke="url(#archetype-specialist-outline)" stroke-width="14" stroke-linejoin="round"/>
-<path d="M82 30a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="url(#archetype-specialist-outline)" stroke="url(#archetype-specialist-outline)" stroke-width="14" stroke-linejoin="round"/>
-<path d="M18 70L13 32L33 48L50 18L67 48L87 32L82 70Z" fill="url(#archetype-specialist-main)" stroke="url(#archetype-specialist-outline)" stroke-width="5" stroke-linejoin="round"/>
-<path d="M18 66H82V80C82 82 80 84 78 84H22C20 84 18 82 18 80Z" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-outline)" stroke-width="5" stroke-linejoin="round"/>
-<circle cx="13" cy="30" r="5" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-outline)" stroke-width="5"/>
-<circle cx="50" cy="16" r="5" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-outline)" stroke-width="5"/>
-<circle cx="87" cy="30" r="5" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-outline)" stroke-width="5"/>
+<g transform="translate(50 50) scale(0.88) translate(-50 -50) translate(0 2)">
+<path d="M18 70L13 32L33 48L50 18L67 48L87 32L82 70Z" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-rim)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M18 66H82V80C82 82 80 84 78 84H22C20 84 18 82 18 80Z" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-rim)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M8 30a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-rim)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M45 16a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-rim)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M82 30a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-rim)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M18 70L13 32L33 48L50 18L67 48L87 32L82 70Z" fill="url(#archetype-specialist-outline)" stroke="url(#archetype-specialist-outline)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M18 66H82V80C82 82 80 84 78 84H22C20 84 18 82 18 80Z" fill="url(#archetype-specialist-outline)" stroke="url(#archetype-specialist-outline)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M8 30a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="url(#archetype-specialist-outline)" stroke="url(#archetype-specialist-outline)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M45 16a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="url(#archetype-specialist-outline)" stroke="url(#archetype-specialist-outline)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M82 30a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="url(#archetype-specialist-outline)" stroke="url(#archetype-specialist-outline)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M18 70L13 32L33 48L50 18L67 48L87 32L82 70Z" fill="url(#archetype-specialist-main)" stroke="url(#archetype-specialist-outline)" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M18 66H82V80C82 82 80 84 78 84H22C20 84 18 82 18 80Z" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-outline)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="13" cy="30" r="5" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-outline)" stroke-width="3.5"/>
+<circle cx="50" cy="16" r="5" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-outline)" stroke-width="3.5"/>
+<circle cx="87" cy="30" r="5" fill="url(#archetype-specialist-rim)" stroke="url(#archetype-specialist-outline)" stroke-width="3.5"/>
 </g>
 <defs><linearGradient id="archetype-specialist-rim" x1="20" y1="0" x2="80" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient><linearGradient id="archetype-specialist-outline" x1="20" y1="0" x2="80" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#4d2c00"/><stop offset="1" stop-color="#613800"/></linearGradient><linearGradient id="archetype-specialist-main" x1="20" y1="0" x2="80" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd84a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
 </svg>

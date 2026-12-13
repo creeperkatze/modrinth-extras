@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" fill="none" viewBox="0 0 100 100">
-<g transform="translate(50 50) scale(0.78) translate(-50 -50) ">
-<path d="M14 72L50 54L86 72L50 90Z" fill="url(#archetype-modpack-rim)" stroke="url(#archetype-modpack-rim)" stroke-width="28" stroke-linejoin="round"/>
-<path d="M14 52L50 34L86 52L50 70Z" fill="url(#archetype-modpack-rim)" stroke="url(#archetype-modpack-rim)" stroke-width="28" stroke-linejoin="round"/>
-<path d="M14 32L50 14L86 32L50 50Z" fill="url(#archetype-modpack-rim)" stroke="url(#archetype-modpack-rim)" stroke-width="28" stroke-linejoin="round"/>
-<path d="M14 72L50 54L86 72L50 90Z" fill="url(#archetype-modpack-outline)" stroke="url(#archetype-modpack-outline)" stroke-width="14" stroke-linejoin="round"/>
-<path d="M14 52L50 34L86 52L50 70Z" fill="url(#archetype-modpack-outline)" stroke="url(#archetype-modpack-outline)" stroke-width="14" stroke-linejoin="round"/>
-<path d="M14 32L50 14L86 32L50 50Z" fill="url(#archetype-modpack-outline)" stroke="url(#archetype-modpack-outline)" stroke-width="14" stroke-linejoin="round"/>
-<path d="M14 72L50 54L86 72L50 90Z" fill="url(#archetype-modpack-main)" stroke="url(#archetype-modpack-outline)" stroke-width="5" stroke-linejoin="round"/>
-<path d="M14 52L50 34L86 52L50 70Z" fill="url(#archetype-modpack-main)" stroke="url(#archetype-modpack-outline)" stroke-width="5" stroke-linejoin="round"/>
-<path d="M14 32L50 14L86 32L50 50Z" fill="url(#archetype-modpack-rim)" stroke="url(#archetype-modpack-outline)" stroke-width="5" stroke-linejoin="round"/>
+<g transform="translate(50 50) scale(0.88) translate(-50 -50) ">
+<path d="M14 72L50 54L86 72L50 90Z" fill="url(#archetype-modpack-rim)" stroke="url(#archetype-modpack-rim)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M14 52L50 34L86 52L50 70Z" fill="url(#archetype-modpack-rim)" stroke="url(#archetype-modpack-rim)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M14 32L50 14L86 32L50 50Z" fill="url(#archetype-modpack-rim)" stroke="url(#archetype-modpack-rim)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M14 72L50 54L86 72L50 90Z" fill="url(#archetype-modpack-outline)" stroke="url(#archetype-modpack-outline)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M14 52L50 34L86 52L50 70Z" fill="url(#archetype-modpack-outline)" stroke="url(#archetype-modpack-outline)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M14 32L50 14L86 32L50 50Z" fill="url(#archetype-modpack-outline)" stroke="url(#archetype-modpack-outline)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M14 72L50 54L86 72L50 90Z" fill="url(#archetype-modpack-main)" stroke="url(#archetype-modpack-outline)" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M14 52L50 34L86 52L50 70Z" fill="url(#archetype-modpack-main)" stroke="url(#archetype-modpack-outline)" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M14 32L50 14L86 32L50 50Z" fill="url(#archetype-modpack-rim)" stroke="url(#archetype-modpack-outline)" stroke-width="3.5" stroke-linejoin="round"/>
 </g>
 <defs><linearGradient id="archetype-modpack-rim" x1="20" y1="0" x2="80" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#bddcf3"/><stop offset="1" stop-color="#64aaf4"/></linearGradient><linearGradient id="archetype-modpack-outline" x1="20" y1="0" x2="80" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#2f137c"/><stop offset="1" stop-color="#19359a"/></linearGradient><linearGradient id="archetype-modpack-main" x1="20" y1="0" x2="80" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#2aa3f3"/><stop offset="1" stop-color="#6d3bf7"/></linearGradient></defs>
 </svg>
