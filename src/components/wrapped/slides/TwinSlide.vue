@@ -40,26 +40,13 @@
 		<template #visual>
 			<div class="flex flex-col items-center gap-6">
 				<div class="flex items-center">
-					<Avatar
-						:src="avatarUrl"
-						:alt="username"
-						size="7rem"
-						circle
-						class="wrapped-twin-avatar shrink-0"
-					/>
+					<Avatar :src="avatarUrl" :alt="username" size="7rem" circle class="shrink-0" />
 					<span
-						class="wrapped-pop z-10 -mx-4 flex size-12 shrink-0 items-center justify-center rounded-full bg-brand text-brand-inverted"
-						style="animation-delay: 600ms"
+						class="wrapped-twin-link z-10 -mx-4 flex size-12 shrink-0 items-center justify-center rounded-full text-brand"
 					>
 						<LinkIcon aria-hidden="true" style="width: 1.5rem; height: 1.5rem" />
 					</span>
-					<Avatar
-						:src="twin.avatarUrl"
-						:alt="twin.username"
-						size="7rem"
-						circle
-						class="wrapped-twin-avatar shrink-0"
-					/>
+					<Avatar :src="twin.avatarUrl" :alt="twin.username" size="7rem" circle class="shrink-0" />
 				</div>
 				<div class="grid w-full grid-cols-2 gap-3">
 					<div
@@ -110,7 +97,9 @@ const projects = computed(() => [
 </script>
 
 <style>
-.wrapped-twin-avatar {
-	box-shadow: 0 0 0 4px var(--color-raised-bg);
+.wrapped-twin-link {
+	background:
+		linear-gradient(var(--color-brand-highlight), var(--color-brand-highlight)),
+		var(--color-raised-bg);
 }
 </style>
