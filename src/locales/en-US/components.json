@@ -1128,7 +1128,7 @@
     "defaultMessage": "Post it on"
   },
   "wrapped.share.postText": {
-    "defaultMessage": "My {year} on Modrinth: {downloads} downloads across {count, plural, one {# project} other {# projects}}. Get your own Wrapped with Modrinth Extras:"
+    "defaultMessage": "My {year} on Modrinth. Get your own Wrapped with Modrinth Extras:"
   },
   "wrapped.share.previewAlt": {
     "defaultMessage": "Your Wrapped card"

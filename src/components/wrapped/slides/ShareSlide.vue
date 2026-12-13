@@ -183,8 +183,7 @@ const messages = defineMessages({
 	},
 	postText: {
 		id: 'wrapped.share.postText',
-		defaultMessage:
-			'My {year} on Modrinth: {downloads} downloads across {count, plural, one {# project} other {# projects}}. Get your own Wrapped with Modrinth Extras:',
+		defaultMessage: 'My {year} on Modrinth. Get your own Wrapped with Modrinth Extras:',
 	},
 	cardTitle: { id: 'wrapped.card.name', defaultMessage: 'Wrapped' },
 	cardDownloads: { id: 'wrapped.card.downloads', defaultMessage: 'Downloads' },
@@ -338,11 +337,7 @@ function download() {
 }
 
 function postText(): string {
-	return formatMessage(messages.postText, {
-		year: props.stats.year,
-		downloads: formatCompactNumber(props.stats.downloads),
-		count: props.stats.projectCount,
-	})
+	return formatMessage(messages.postText, { year: props.stats.year })
 }
 
 async function post(network: Network) {
