@@ -109,8 +109,14 @@ const rings = computed(() => {
 <style>
 /* In the middle of the right side, like the other backgrounds */
 .wrapped-orbit-center {
-	left: 72%;
+	left: 50%;
 	top: 50%;
+}
+
+@media (min-width: 768px) {
+	.wrapped-orbit-center {
+		left: 72%;
+	}
 }
 
 .wrapped-orbit-ring {

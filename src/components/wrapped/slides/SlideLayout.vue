@@ -7,7 +7,7 @@
 				: 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]'
 		"
 	>
-		<div class="flex min-w-0 flex-col gap-3">
+		<div class="relative z-10 flex min-w-0 flex-col gap-3">
 			<slot />
 		</div>
 		<div

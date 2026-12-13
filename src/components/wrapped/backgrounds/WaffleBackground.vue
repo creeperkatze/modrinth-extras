@@ -1,6 +1,6 @@
 <template>
 	<div
-		class="wrapped-fade-edge absolute inset-y-0 left-[40%] right-0 overflow-hidden"
+		class="wrapped-fade-edge wrapped-waffle-frame absolute inset-0 overflow-hidden md:left-[40%]"
 		aria-hidden="true"
 	>
 		<div
@@ -110,9 +110,18 @@ const tiles = computed(() => {
 </script>
 
 <style>
+/* Sized from the frame's longer side, so the tiles stay square in any shape */
+.wrapped-waffle-frame {
+	container-type: size;
+}
+
 /* Oversized and tilted like the ticker rows, so no edge shows */
 .wrapped-waffle {
-	inset: -18%;
+	left: 50%;
+	top: 50%;
+	width: 136cqmax;
+	height: 136cqmax;
+	translate: -50% -50%;
 	transform: rotate(-6deg);
 	contain: layout paint;
 	/* The grey tiles fade in as one, so only the lit ones animate on their own */

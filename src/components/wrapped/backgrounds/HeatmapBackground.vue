@@ -2,15 +2,13 @@
 	<div class="wrapped-fade-left absolute inset-0 overflow-hidden" aria-hidden="true">
 		<!-- Sized inline, since the site's own svg rule beats our layered styles -->
 		<svg
-			class="absolute"
+			class="wrapped-art absolute"
 			:viewBox="`0 0 ${WIDTH} ${HEIGHT}`"
 			:style="{
-				right: '5%',
-				top: '50%',
+				'--wrapped-art-right': '5%',
 				height: '86%',
 				width: 'auto',
 				aspectRatio: `${WIDTH} / ${HEIGHT}`,
-				translate: '0 -50%',
 			}"
 		>
 			<rect

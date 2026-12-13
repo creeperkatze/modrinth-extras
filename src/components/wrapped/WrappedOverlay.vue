@@ -131,7 +131,6 @@ import {
 	type RankedProject,
 	type WrappedStats,
 } from '../../features/wrapped/stats'
-import ArchetypeBackground from './backgrounds/ArchetypeBackground.vue'
 import ClockBackground from './backgrounds/ClockBackground.vue'
 import HeatmapBackground from './backgrounds/HeatmapBackground.vue'
 import NetworkBackground from './backgrounds/NetworkBackground.vue'
@@ -361,7 +360,7 @@ const slides = computed<Slide[]>(() => {
 			),
 		)
 	}
-	list.push(slide('archetype', ArchetypeSlide, withStats, background(ArchetypeBackground)))
+	list.push(slide('archetype', ArchetypeSlide, withStats))
 	list.push(
 		slide('share', ShareSlide, {
 			stats: current,
@@ -468,14 +467,29 @@ onUnmounted(() => {
 </script>
 
 <style>
-.wrapped-fade-left {
-	-webkit-mask-image: linear-gradient(to right, transparent, black 55%);
-	mask-image: linear-gradient(to right, transparent, black 55%);
+/* Centred while the slide is one column, on the right once the text sits beside it */
+.wrapped-art {
+	left: 50%;
+	top: 50%;
+	translate: -50% -50%;
 }
 
-.wrapped-fade-edge {
-	-webkit-mask-image: linear-gradient(to right, transparent, black 30%);
-	mask-image: linear-gradient(to right, transparent, black 30%);
+@media (min-width: 768px) {
+	.wrapped-art {
+		left: auto;
+		right: var(--wrapped-art-right);
+		translate: 0 -50%;
+	}
+
+	.wrapped-fade-left {
+		-webkit-mask-image: linear-gradient(to right, transparent, black 55%);
+		mask-image: linear-gradient(to right, transparent, black 55%);
+	}
+
+	.wrapped-fade-edge {
+		-webkit-mask-image: linear-gradient(to right, transparent, black 30%);
+		mask-image: linear-gradient(to right, transparent, black 30%);
+	}
 }
 
 .wrapped-segment {

@@ -15,11 +15,17 @@
 			{{ description }}
 		</span>
 		<template #visual>
-			<component
-				:is="ARCHETYPE_ILLUSTRATIONS[archetype.id]"
-				class="wrapped-pop mx-auto block size-36 md:size-80"
-				aria-hidden="true"
-			/>
+			<div class="relative">
+				<div class="wrapped-rays absolute" aria-hidden="true" />
+				<div class="wrapped-pop relative mx-auto size-52 md:size-80">
+					<component
+						:is="ARCHETYPE_ILLUSTRATIONS[archetype.id]"
+						class="block"
+						style="width: 100%; height: 100%"
+						aria-hidden="true"
+					/>
+				</div>
+			</div>
 		</template>
 	</SlideLayout>
 </template>
@@ -169,3 +175,33 @@ const description = computed(() =>
 	formatMessage(messages[archetype.value.id], archetypeValues(archetype.value)),
 )
 </script>
+
+<style>
+/* Drawn with the illustration, so it stays centred on it in either layout */
+.wrapped-rays {
+	left: 50%;
+	top: 50%;
+	width: 1800px;
+	height: 1800px;
+	translate: -50% -50%;
+	background: repeating-conic-gradient(
+		color-mix(in srgb, var(--color-brand) 14%, transparent) 0deg 7deg,
+		transparent 7deg 20deg
+	);
+	-webkit-mask-image: radial-gradient(circle, black, transparent 45%);
+	mask-image: radial-gradient(circle, black, transparent 45%);
+	animation: wrapped-rays-spin 90s linear infinite;
+}
+
+@keyframes wrapped-rays-spin {
+	to {
+		rotate: 360deg;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wrapped-rays {
+		animation: none;
+	}
+}
+</style>
