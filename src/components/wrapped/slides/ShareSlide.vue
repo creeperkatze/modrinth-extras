@@ -190,8 +190,11 @@ const messages = defineMessages({
 	cardDownloads: { id: 'wrapped.card.downloads', defaultMessage: 'Downloads in {year}' },
 	cardViews: { id: 'wrapped.card.views', defaultMessage: 'Page views' },
 	cardTopProject: { id: 'wrapped.card.topProject', defaultMessage: 'Top project' },
-	cardModpacks: { id: 'wrapped.card.modpacks', defaultMessage: 'Downloads from modpacks' },
-	cardPlaytime: { id: 'wrapped.card.playtime', defaultMessage: 'Hours played' },
+	cardPlaytime: { id: 'wrapped.card.playtime', defaultMessage: 'Played by others' },
+	cardHours: {
+		id: 'wrapped.card.hours',
+		defaultMessage: '{count, plural, one {{hours} hour} other {{hours} hours}}',
+	},
 	cardCountry: { id: 'wrapped.card.country', defaultMessage: 'Top country' },
 	cardArchetype: { id: 'wrapped.card.archetype', defaultMessage: 'This year I was' },
 })
@@ -205,18 +208,23 @@ let copiedTimer: ReturnType<typeof setTimeout> | undefined
 function cardTiles(): ShareCardTile[] {
 	const { stats } = props
 	const hours = Math.round(stats.playtimeSeconds / 3600)
+	const top = stats.topProjects[0]
 	const candidates: (ShareCardTile | null)[] = [
-		stats.topProjects[0]
-			? { label: formatMessage(messages.cardTopProject), value: stats.topProjects[0].project.name }
-			: null,
-		stats.modpackDownloads > 0
+		top
 			? {
-					label: formatMessage(messages.cardModpacks),
-					value: formatCompactNumber(stats.modpackDownloads),
+					label: formatMessage(messages.cardTopProject),
+					value: top.project.name,
+					iconUrl: top.project.iconUrl,
 				}
 			: null,
 		hours > 0
-			? { label: formatMessage(messages.cardPlaytime), value: formatCompactNumber(hours) }
+			? {
+					label: formatMessage(messages.cardPlaytime),
+					value: formatMessage(messages.cardHours, {
+						count: hours,
+						hours: formatCompactNumber(hours),
+					}),
+				}
 			: null,
 		stats.countries[0]
 			? {
@@ -226,7 +234,7 @@ function cardTiles(): ShareCardTile[] {
 			: null,
 		{ label: formatMessage(messages.cardViews), value: formatCompactNumber(stats.views) },
 	]
-	return candidates.filter((tile): tile is ShareCardTile => !!tile).slice(0, 3)
+	return candidates.filter((tile): tile is ShareCardTile => !!tile).slice(0, 2)
 }
 
 // The card is always dark, so it uses the dark theme green
@@ -257,7 +265,6 @@ onMounted(async () => {
 			months: stats.monthlyDownloads,
 			tiles: cardTiles(),
 			logoUrl: logoUrl(CARD_ACCENT, CARD_TEXT),
-			website: WEBSITE_URL.replace('https://', ''),
 			accent: CARD_ACCENT,
 		})
 		previewUrl.value = URL.createObjectURL(blob.value)

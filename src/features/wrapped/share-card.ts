@@ -11,6 +11,8 @@ interface Area {
 export interface ShareCardTile {
 	label: string
 	value: string
+	// Null still reserves the spot and draws an empty icon
+	iconUrl?: string | null
 }
 
 export interface ShareCardContent {
@@ -27,7 +29,6 @@ export interface ShareCardContent {
 	months: number[]
 	tiles: ShareCardTile[]
 	logoUrl: string
-	website: string
 	accent: string
 }
 
@@ -154,6 +155,25 @@ function drawScrim(ctx: CanvasRenderingContext2D, area: Area, from: number) {
 	ctx.restore()
 }
 
+function drawIcon(
+	ctx: CanvasRenderingContext2D,
+	image: HTMLImageElement | null,
+	x: number,
+	y: number,
+	size: number,
+) {
+	ctx.save()
+	ctx.beginPath()
+	ctx.roundRect(x, y, size, size, size * 0.25)
+	ctx.fillStyle = BORDER
+	ctx.fill()
+	if (image) {
+		ctx.clip()
+		ctx.drawImage(image, x, y, size, size)
+	}
+	ctx.restore()
+}
+
 function drawBars(
 	ctx: CanvasRenderingContext2D,
 	months: number[],
@@ -183,53 +203,60 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 	const ctx = canvas.getContext('2d')
 	if (!ctx) throw new Error('Canvas is not supported')
 	const font = fontFamily()
-	const [avatar, illustration, logo] = await Promise.all([
+	const [avatar, illustration, logo, icons] = await Promise.all([
 		content.avatarUrl ? loadImage(content.avatarUrl) : null,
 		loadImage(content.illustrationUrl),
 		loadImage(content.logoUrl),
+		Promise.all(content.tiles.map((tile) => (tile.iconUrl ? loadImage(tile.iconUrl) : null))),
 	])
 
 	ctx.fillStyle = BACKGROUND
 	ctx.fillRect(0, 0, WIDTH, HEIGHT)
 	ctx.textBaseline = 'alphabetic'
 
-	// Header with the year on the left and the creator on the right
-	const avatarSize = 76
-	const headerMiddle = PADDING + avatarSize / 2
-	ctx.font = `800 60px ${font}`
-	ctx.fillStyle = content.accent
+	// The title on the left and the creator on the right
+	const headerHeight = 80
+	const headerMiddle = PADDING + headerHeight / 2
 	const title = `${content.title} ${content.year}`
+	ctx.fillStyle = TEXT
+	ctx.font = `800 52px ${font}`
+	ctx.fillText(title, PADDING, headerMiddle + 18)
 	const titleWidth = ctx.measureText(title).width
-	ctx.fillText(title, PADDING, headerMiddle + 21)
 
-	let nameRight = WIDTH - PADDING
+	// The creator sits in a pill, so it reads as a profile and not as a second title
+	const avatarSize = 64
+	const inset = (headerHeight - avatarSize) / 2
+	const nameLeftGap = avatar ? inset + avatarSize + 18 : 32
+	ctx.font = `600 38px ${font}`
+	const maxName = INNER - titleWidth - GAP * 2 - nameLeftGap - 32
+	const name = fitText(ctx, content.username, maxName)
+	const pillWidth = nameLeftGap + ctx.measureText(name).width + 32
+	const pillLeft = WIDTH - PADDING - pillWidth
+	ctx.beginPath()
+	ctx.roundRect(pillLeft, PADDING, pillWidth, headerHeight, headerHeight / 2)
+	ctx.fillStyle = CARD
+	ctx.fill()
+	ctx.lineWidth = 2
+	ctx.strokeStyle = BORDER
+	ctx.stroke()
 	if (avatar) {
-		const left = WIDTH - PADDING - avatarSize
 		ctx.save()
 		ctx.beginPath()
-		ctx.arc(left + avatarSize / 2, headerMiddle, avatarSize / 2, 0, Math.PI * 2)
+		ctx.arc(pillLeft + inset + avatarSize / 2, headerMiddle, avatarSize / 2, 0, Math.PI * 2)
 		ctx.clip()
-		ctx.drawImage(avatar, left, PADDING, avatarSize, avatarSize)
+		ctx.drawImage(avatar, pillLeft + inset, headerMiddle - avatarSize / 2, avatarSize, avatarSize)
 		ctx.restore()
-		nameRight = left - 24
 	}
-	ctx.textAlign = 'right'
-	ctx.fillStyle = SECONDARY
-	ctx.font = `700 36px ${font}`
-	ctx.fillText(
-		fitText(ctx, content.username, nameRight - PADDING - titleWidth - GAP),
-		nameRight,
-		headerMiddle + 13,
-	)
-	ctx.textAlign = 'left'
+	ctx.fillStyle = TEXT
+	ctx.fillText(name, pillLeft + nameLeftGap, headerMiddle + 13)
 
 	// The archetype is the headline of the card
-	const hero = { x: PADDING, y: 172, w: INNER, h: 640 }
+	const hero = { x: PADDING, y: PADDING + headerHeight + 32, w: INNER, h: 608 }
 	card(ctx, hero.x, hero.y, hero.w, hero.h, 48)
-	const illustrationSize = 340
-	const illustrationTop = hero.y + 36
+	const illustrationSize = 300
+	const illustrationTop = hero.y + 32
 	drawRays(ctx, hero, WIDTH / 2, illustrationTop + illustrationSize / 2, content.accent)
-	drawScrim(ctx, hero, hero.y + 340)
+	drawScrim(ctx, hero, hero.y + 300)
 	if (illustration) {
 		ctx.drawImage(
 			illustration,
@@ -242,14 +269,14 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 	ctx.textAlign = 'center'
 	ctx.fillStyle = content.accent
 	ctx.font = `700 32px ${font}`
-	ctx.fillText(content.archetypeEyebrow, WIDTH / 2, hero.y + 430)
+	ctx.fillText(content.archetypeEyebrow, WIDTH / 2, hero.y + 396)
 	ctx.fillStyle = TEXT
 	fitFont(ctx, content.archetypeTitle, hero.w - 96, 800, 80, 48)
-	ctx.fillText(content.archetypeTitle, WIDTH / 2, hero.y + 514)
+	ctx.fillText(content.archetypeTitle, WIDTH / 2, hero.y + 474)
 	ctx.fillStyle = SECONDARY
 	ctx.font = `500 30px ${font}`
 	wrapText(ctx, content.archetypeDescription, hero.w - 140, 2).forEach((line, index) => {
-		ctx.fillText(line, WIDTH / 2, hero.y + 572 + index * 40)
+		ctx.fillText(line, WIDTH / 2, hero.y + 528 + index * 40)
 	})
 	ctx.textAlign = 'left'
 
@@ -269,33 +296,36 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 		h: downloads.h - 80,
 	})
 
-	// A row of smaller stats
-	const tiles = content.tiles.slice(0, 3)
+	// Two smaller stats side by side
+	const tiles = content.tiles.slice(0, 2)
 	const tileY = downloads.y + downloads.h + GAP
+	const tileHeight = 144
 	const tileWidth = (INNER - GAP * (tiles.length - 1)) / Math.max(1, tiles.length)
 	tiles.forEach((tile, index) => {
 		const x = PADDING + index * (tileWidth + GAP)
-		card(ctx, x, tileY, tileWidth, 132, 32)
+		card(ctx, x, tileY, tileWidth, tileHeight, 32)
+		let textLeft = x + 32
+		if (tile.iconUrl !== undefined) {
+			const iconSize = 88
+			const iconTop = tileY + (tileHeight - iconSize) / 2
+			drawIcon(ctx, icons[index] ?? null, x + 28, iconTop, iconSize)
+			textLeft = x + 28 + iconSize + 24
+		}
+		const textWidth = x + tileWidth - 32 - textLeft
 		ctx.fillStyle = SECONDARY
-		ctx.font = `600 24px ${font}`
-		ctx.fillText(fitText(ctx, tile.label, tileWidth - 64), x + 32, tileY + 50)
+		fitFont(ctx, tile.label, textWidth, 600, 24, 18)
+		ctx.fillText(fitText(ctx, tile.label, textWidth), textLeft, tileY + 58)
 		ctx.fillStyle = TEXT
-		fitFont(ctx, tile.value, tileWidth - 64, 800, 40, 28)
-		ctx.fillText(fitText(ctx, tile.value, tileWidth - 64), x + 32, tileY + 104)
+		fitFont(ctx, tile.value, textWidth, 800, 44, 28)
+		ctx.fillText(fitText(ctx, tile.value, textWidth), textLeft, tileY + 108)
 	})
 
-	// Logo on the left and the website on the right, both sitting on the bottom edge
-	const footerHeight = 76
-	const footerTop = HEIGHT - PADDING - footerHeight + 16
+	// The logo in the bottom left corner
 	if (logo) {
-		const width = footerHeight * (logo.width / logo.height)
-		ctx.drawImage(logo, PADDING, footerTop, width, footerHeight)
+		const logoHeight = 72
+		const width = logoHeight * (logo.width / logo.height)
+		ctx.drawImage(logo, PADDING, HEIGHT - PADDING - logoHeight, width, logoHeight)
 	}
-	ctx.textAlign = 'right'
-	ctx.fillStyle = SECONDARY
-	ctx.font = `600 28px ${font}`
-	ctx.fillText(content.website, WIDTH - PADDING, footerTop + footerHeight - 6)
-	ctx.textAlign = 'left'
 
 	return new Promise((resolve, reject) =>
 		canvas.toBlob(

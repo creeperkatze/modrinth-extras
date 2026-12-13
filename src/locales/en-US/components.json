@@ -944,14 +944,14 @@
   "wrapped.card.downloads": {
     "defaultMessage": "Downloads in {year}"
   },
-  "wrapped.card.modpacks": {
-    "defaultMessage": "Downloads from modpacks"
+  "wrapped.card.hours": {
+    "defaultMessage": "{count, plural, one {{hours} hour} other {{hours} hours}}"
   },
   "wrapped.card.name": {
     "defaultMessage": "Wrapped"
   },
   "wrapped.card.playtime": {
-    "defaultMessage": "Hours played"
+    "defaultMessage": "Played by others"
   },
   "wrapped.card.topProject": {
     "defaultMessage": "Top project"
