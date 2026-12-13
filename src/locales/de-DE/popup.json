@@ -695,9 +695,6 @@
   "quickActionProfiles.delete": {
     "defaultMessage": "Profil löschen"
   },
-  "quickActionProfiles.limit": {
-    "defaultMessage": "Du kannst bis zu {max} Profile speichern."
-  },
   "quickActionProfiles.name": {
     "defaultMessage": "Profilname"
   },

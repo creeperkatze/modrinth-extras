@@ -800,9 +800,6 @@
   "themes.importNewer": {
     "defaultMessage": "Ця тема створена з використанням нової версії Modrinth Extras. Щоб імпортувати її, оновіть розширення."
   },
-  "themes.limit": {
-    "defaultMessage": "Ви можете мати до {max} власних тем."
-  },
   "themes.newTheme": {
     "defaultMessage": "Моя тема"
   },
@@ -841,6 +838,18 @@
   },
   "translateDescription.translating": {
     "defaultMessage": "Переклад…"
+  },
+  "updateNotice.description": {
+    "defaultMessage": "Дізнайтеся, що змінилося в цій версії."
+  },
+  "updateNotice.title": {
+    "defaultMessage": "Modrinth Extras оновлено до версії {version}"
+  },
+  "updateNotice.turnOff": {
+    "defaultMessage": "Не показувати сповіщення про оновлення"
+  },
+  "updateNotice.whatsNew": {
+    "defaultMessage": "Що нового"
   }
 }
 

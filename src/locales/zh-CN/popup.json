@@ -221,6 +221,12 @@
   "feature.translateDescription.title": {
     "defaultMessage": "翻译项目简介"
   },
+  "feature.updateNotice.description": {
+    "defaultMessage": "在扩展程序更新后，在Modrinth上显示一条横幅，其中包含指向更新内容的链接。"
+  },
+  "feature.updateNotice.title": {
+    "defaultMessage": "更新通知"
+  },
   "popup.about.bug": {
     "defaultMessage": "报告问题"
   },
@@ -688,9 +694,6 @@
   },
   "quickActionProfiles.delete": {
     "defaultMessage": "删除配置方案"
-  },
-  "quickActionProfiles.limit": {
-    "defaultMessage": "您最多可以拥有 {max} 个自配置方案。"
   },
   "quickActionProfiles.name": {
     "defaultMessage": "配置方案名称"

@@ -227,6 +227,12 @@
   "feature.updateNotice.title": {
     "defaultMessage": "Оповещения об обновлениях"
   },
+  "feature.wrapped.description": {
+    "defaultMessage": "Ваш год как автора в нескольких слайдах, с карточкой для публикации. Откройте в панели управления с декабря по январь."
+  },
+  "feature.wrapped.title": {
+    "defaultMessage": "Итоги года"
+  },
   "popup.about.bug": {
     "defaultMessage": "Сообщить об ошибке"
   },
@@ -696,7 +702,7 @@
     "defaultMessage": "Удалить профиль"
   },
   "quickActionProfiles.limit": {
-    "defaultMessage": "Можно сохранить до {max} профилей."
+    "defaultMessage": "Можно сохранить до {max, plural, one {# профиля} other {# профилей}}."
   },
   "quickActionProfiles.name": {
     "defaultMessage": "Название профиля"
