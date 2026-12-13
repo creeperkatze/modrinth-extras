@@ -801,7 +801,7 @@
     "defaultMessage": "This theme was made with a newer version of Modrinth Extras. Update the extension to import it."
   },
   "themes.limit": {
-    "defaultMessage": "You can have up to {max} custom themes."
+    "defaultMessage": "You can have up to {max, plural, one {# custom theme} other {# custom themes}}."
   },
   "themes.newTheme": {
     "defaultMessage": "My theme"
@@ -855,10 +855,10 @@
     "defaultMessage": "What's new"
   },
   "wrapped.archetype.builder.description": {
-    "defaultMessage": "{downloads} downloads this year. Not bad at all."
+    "defaultMessage": "{downloads, plural, one {# download} other {# downloads}} this year. Not bad at all."
   },
   "wrapped.archetype.builder.fact": {
-    "defaultMessage": "{downloads} downloads this year"
+    "defaultMessage": "{downloads, plural, one {# download} other {# downloads}} this year"
   },
   "wrapped.archetype.builder.title": {
     "defaultMessage": "The Builder"
@@ -894,10 +894,10 @@
     "defaultMessage": "The Modpack Essential"
   },
   "wrapped.archetype.rising.description": {
-    "defaultMessage": "From July on you got {times}x the monthly downloads of the first half. Whatever you did over the summer, it worked."
+    "defaultMessage": "From July on you got {times, number}x the monthly downloads of the first half. Whatever you did over the summer, it worked."
   },
   "wrapped.archetype.rising.fact": {
-    "defaultMessage": "{times}x the monthly downloads since July"
+    "defaultMessage": "{times, number}x the monthly downloads since July"
   },
   "wrapped.archetype.rising.title": {
     "defaultMessage": "The Rising Star"
@@ -912,19 +912,19 @@
     "defaultMessage": "The Specialist"
   },
   "wrapped.archetype.viral.description": {
-    "defaultMessage": "On {date} you got {times}x your usual daily downloads. Someone, somewhere, shared a link."
+    "defaultMessage": "On {date} you got {times, number}x your usual daily downloads. Someone, somewhere, shared a link."
   },
   "wrapped.archetype.viral.fact": {
-    "defaultMessage": "{times}x the usual downloads on {date}"
+    "defaultMessage": "{times, number}x the usual downloads on {date}"
   },
   "wrapped.archetype.viral.title": {
     "defaultMessage": "The Overnight Hit"
   },
   "wrapped.archetype.workshop.description": {
-    "defaultMessage": "Your downloads were spread across {count} projects, with no single one carrying the rest."
+    "defaultMessage": "Your downloads were spread across {count, plural, one {# project} other {# projects}}, with no single one carrying the rest."
   },
   "wrapped.archetype.workshop.fact": {
-    "defaultMessage": "Downloads spread across {count} projects"
+    "defaultMessage": "Downloads spread across {count, plural, one {# project} other {# projects}}"
   },
   "wrapped.archetype.workshop.title": {
     "defaultMessage": "The Workshop"
@@ -939,7 +939,7 @@
     "defaultMessage": "Your Wrapped {year} is here"
   },
   "wrapped.bestDay.caption": {
-    "defaultMessage": "downloads in a single day. That is {times}× your daily average."
+    "defaultMessage": "downloads in a single day. That is {times, number}× your daily average."
   },
   "wrapped.bestDay.eyebrow": {
     "defaultMessage": "Your biggest day was {date}"
@@ -984,13 +984,13 @@
     "defaultMessage": "Done"
   },
   "wrapped.downloads.caption": {
-    "defaultMessage": "times across {count, plural, one {# project} other {# projects}}, and viewed {views} times."
+    "defaultMessage": "times across {count, plural, one {# project} other {# projects}}, and viewed {views, plural, one {# time} other {# times}}."
   },
   "wrapped.downloads.eyebrow": {
     "defaultMessage": "In {year}, your projects were downloaded"
   },
   "wrapped.downloads.monthTooltip": {
-    "defaultMessage": "{month}: {downloads} downloads"
+    "defaultMessage": "{month}: {downloads, plural, one {# download} other {# downloads}}"
   },
   "wrapped.empty.description": {
     "defaultMessage": "Wrapped is for creators. Publish a project and come back next December!"
@@ -1053,7 +1053,7 @@
     "defaultMessage": "Next"
   },
   "wrapped.playtime.caption": {
-    "defaultMessage": "hours in the Modrinth App with your projects. That is over {days} days."
+    "defaultMessage": "hours in the Modrinth App with your projects. That is over {days, plural, one {# day} other {# days}}."
   },
   "wrapped.playtime.eyebrow": {
     "defaultMessage": "Players spent"
@@ -1155,7 +1155,7 @@
     "defaultMessage": "Your most downloaded project"
   },
   "wrapped.topProjects.only": {
-    "defaultMessage": "Downloaded {downloads} times this year."
+    "defaultMessage": "Downloaded {count, plural, one {{downloads} time} other {{downloads} times}} this year."
   },
   "wrapped.twin.caption": {
     "defaultMessage": "Their {project} is the closest match to your {ownProject}."

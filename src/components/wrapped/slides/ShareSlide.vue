@@ -263,10 +263,7 @@ onMounted(async () => {
 			avatarUrl: props.avatarUrl,
 			archetypeEyebrow: formatMessage(messages.cardArchetype),
 			archetypeTitle: formatMessage(archetypeTitles[archetype.id]),
-			archetypeDescription: formatMessage(
-				archetypeFacts[archetype.id],
-				archetypeValues(archetype, formatNumber),
-			),
+			archetypeDescription: formatMessage(archetypeFacts[archetype.id], archetypeValues(archetype)),
 			illustrationUrl: illustrationUrl(archetype.id),
 			charts: [
 				{

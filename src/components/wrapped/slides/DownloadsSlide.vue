@@ -5,7 +5,7 @@
 		:format="(value) => formatNumber(Math.round(value))"
 		:caption="
 			formatMessage(messages.caption, {
-				views: formatNumber(stats.views),
+				views: stats.views,
 				count: stats.projectCount,
 			})
 		"
@@ -37,11 +37,11 @@ const messages = defineMessages({
 	caption: {
 		id: 'wrapped.downloads.caption',
 		defaultMessage:
-			'times across {count, plural, one {# project} other {# projects}}, and viewed {views} times.',
+			'times across {count, plural, one {# project} other {# projects}}, and viewed {views, plural, one {# time} other {# times}}.',
 	},
 	monthTooltip: {
 		id: 'wrapped.downloads.monthTooltip',
-		defaultMessage: '{month}: {downloads} downloads',
+		defaultMessage: '{month}: {downloads, plural, one {# download} other {# downloads}}',
 	},
 })
 
@@ -53,7 +53,7 @@ const barLabels = computed(() => {
 		tooltips: props.stats.monthlyDownloads.map((downloads, month) =>
 			formatMessage(messages.monthTooltip, {
 				month: longMonth.format(Date.UTC(props.stats.year, month, 1)),
-				downloads: formatNumber(downloads),
+				downloads,
 			}),
 		),
 	}

@@ -50,11 +50,11 @@ export const archetypeFacts = defineMessages({
 	},
 	viral: {
 		id: 'wrapped.archetype.viral.fact',
-		defaultMessage: '{times}x the usual downloads on {date}',
+		defaultMessage: '{times, number}x the usual downloads on {date}',
 	},
 	rising: {
 		id: 'wrapped.archetype.rising.fact',
-		defaultMessage: '{times}x the monthly downloads since July',
+		defaultMessage: '{times, number}x the monthly downloads since July',
 	},
 	specialist: {
 		id: 'wrapped.archetype.specialist.fact',
@@ -62,7 +62,7 @@ export const archetypeFacts = defineMessages({
 	},
 	workshop: {
 		id: 'wrapped.archetype.workshop.fact',
-		defaultMessage: 'Downloads spread across {count} projects',
+		defaultMessage: 'Downloads spread across {count, plural, one {# project} other {# projects}}',
 	},
 	explorer: {
 		id: 'wrapped.archetype.explorer.fact',
@@ -74,28 +74,23 @@ export const archetypeFacts = defineMessages({
 	},
 	builder: {
 		id: 'wrapped.archetype.builder.fact',
-		defaultMessage: '{downloads} downloads this year',
+		defaultMessage: '{downloads, plural, one {# download} other {# downloads}} this year',
 	},
 } satisfies Record<ArchetypeId, unknown>)
 
 // Turns the raw numbers into the text the messages show
-export function archetypeValues(
-	{ values }: Archetype,
-	formatNumber: (value: number) => string,
-): Record<string, string | number> {
+export function archetypeValues({ values }: Archetype): Record<string, string | number> {
 	const formatted: Record<string, string | number> = { ...values }
 	if (typeof values.date === 'string') {
 		formatted.date = formatDay(values.date, i18n.global.locale.value)
 	}
 	if (typeof values.loader === 'string') formatted.loader = loaderName(values.loader)
-	if (typeof values.downloads === 'number') formatted.downloads = formatNumber(values.downloads)
-	if (typeof values.count === 'number') formatted.count = formatNumber(values.count)
 	return formatted
 }
 </script>
 
 <script setup lang="ts">
-import { useFormatNumber, useVIntl } from '@modrinth/ui'
+import { useVIntl } from '@modrinth/ui'
 import { type Component, computed } from 'vue'
 
 import BuilderIllustration from '../../../assets/illustrations/wrapped/archetype/builder.svg?component'
@@ -113,7 +108,6 @@ import SlideLayout from './SlideLayout.vue'
 const props = defineProps<{ stats: WrappedStats }>()
 
 const { formatMessage } = useVIntl()
-const formatNumber = useFormatNumber()
 
 const ARCHETYPE_ILLUSTRATIONS: Record<ArchetypeId, Component> = {
 	modpack: ModpackIllustration,
@@ -136,12 +130,12 @@ const messages = defineMessages({
 	viral: {
 		id: 'wrapped.archetype.viral.description',
 		defaultMessage:
-			'On {date} you got {times}x your usual daily downloads. Someone, somewhere, shared a link.',
+			'On {date} you got {times, number}x your usual daily downloads. Someone, somewhere, shared a link.',
 	},
 	rising: {
 		id: 'wrapped.archetype.rising.description',
 		defaultMessage:
-			'From July on you got {times}x the monthly downloads of the first half. Whatever you did over the summer, it worked.',
+			'From July on you got {times, number}x the monthly downloads of the first half. Whatever you did over the summer, it worked.',
 	},
 	specialist: {
 		id: 'wrapped.archetype.specialist.description',
@@ -151,7 +145,7 @@ const messages = defineMessages({
 	workshop: {
 		id: 'wrapped.archetype.workshop.description',
 		defaultMessage:
-			'Your downloads were spread across {count} projects, with no single one carrying the rest.',
+			'Your downloads were spread across {count, plural, one {# project} other {# projects}}, with no single one carrying the rest.',
 	},
 	explorer: {
 		id: 'wrapped.archetype.explorer.description',
@@ -164,13 +158,14 @@ const messages = defineMessages({
 	},
 	builder: {
 		id: 'wrapped.archetype.builder.description',
-		defaultMessage: '{downloads} downloads this year. Not bad at all.',
+		defaultMessage:
+			'{downloads, plural, one {# download} other {# downloads}} this year. Not bad at all.',
 	},
 })
 
 const archetype = computed(() => pickArchetype(props.stats))
 
 const description = computed(() =>
-	formatMessage(messages[archetype.value.id], archetypeValues(archetype.value, formatNumber)),
+	formatMessage(messages[archetype.value.id], archetypeValues(archetype.value)),
 )
 </script>

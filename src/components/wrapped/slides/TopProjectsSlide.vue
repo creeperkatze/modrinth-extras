@@ -22,7 +22,8 @@ const messages = defineMessages({
 	},
 	only: {
 		id: 'wrapped.topProjects.only',
-		defaultMessage: 'Downloaded {downloads} times this year.',
+		defaultMessage:
+			'Downloaded {count, plural, one {{downloads} time} other {{downloads} times}} this year.',
 	},
 })
 
@@ -30,7 +31,10 @@ const top = computed(() => props.stats.topProjects[0]!)
 
 const caption = computed(() => {
 	if (props.stats.topProjects.length < 2) {
-		return formatMessage(messages.only, { downloads: formatCompactNumber(top.value.downloads) })
+		return formatMessage(messages.only, {
+			count: top.value.downloads,
+			downloads: formatCompactNumber(top.value.downloads),
+		})
 	}
 	const percent = Math.round((top.value.downloads / Math.max(1, props.stats.downloads)) * 100)
 	return formatMessage(messages.caption, { percent })

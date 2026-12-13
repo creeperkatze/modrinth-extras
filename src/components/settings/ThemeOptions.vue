@@ -150,7 +150,8 @@ const messages = defineMessages({
 	},
 	'themes.limit': {
 		id: 'themes.limit',
-		defaultMessage: 'You can have up to {max} custom themes.',
+		defaultMessage:
+			'You can have up to {max, plural, one {# custom theme} other {# custom themes}}.',
 	},
 	'themes.importNewer': {
 		id: 'themes.importNewer',

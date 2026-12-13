@@ -31,7 +31,7 @@ const messages = defineMessages({
 	eyebrow: { id: 'wrapped.bestDay.eyebrow', defaultMessage: 'Your biggest day was {date}' },
 	caption: {
 		id: 'wrapped.bestDay.caption',
-		defaultMessage: 'downloads in a single day. That is {times}× your daily average.',
+		defaultMessage: 'downloads in a single day. That is {times, number}× your daily average.',
 	},
 })
 
@@ -41,6 +41,6 @@ const timesAverage = computed(() => {
 	const days = Math.max(1, Math.round((until.getTime() - start) / DAY_MS) + 1)
 	const average = props.stats.downloads / days
 	const times = average > 0 ? (props.stats.bestDay?.downloads ?? 0) / average : 0
-	return formatNumber(Math.round(times * 10) / 10)
+	return Math.round(times * 10) / 10
 })
 </script>

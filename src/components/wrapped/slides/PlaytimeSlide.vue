@@ -3,7 +3,7 @@
 		:eyebrow="formatMessage(messages.eyebrow)"
 		:value="hours"
 		:format="(value) => formatNumber(Math.round(value))"
-		:caption="formatMessage(messages.caption, { days: formatNumber(Math.floor(hours / 24)) })"
+		:caption="formatMessage(messages.caption, { days: Math.floor(hours / 24) })"
 	/>
 </template>
 
@@ -23,7 +23,8 @@ const messages = defineMessages({
 	eyebrow: { id: 'wrapped.playtime.eyebrow', defaultMessage: 'Players spent' },
 	caption: {
 		id: 'wrapped.playtime.caption',
-		defaultMessage: 'hours in the Modrinth App with your projects. That is over {days} days.',
+		defaultMessage:
+			'hours in the Modrinth App with your projects. That is over {days, plural, one {# day} other {# days}}.',
 	},
 })
 

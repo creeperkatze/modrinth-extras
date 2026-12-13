@@ -103,7 +103,7 @@ const messages = defineMessages({
 	},
 	'quickActionProfiles.limit': {
 		id: 'quickActionProfiles.limit',
-		defaultMessage: 'You can save up to {max} profiles.',
+		defaultMessage: 'You can save up to {max, plural, one {# profile} other {# profiles}}.',
 	},
 })
 
