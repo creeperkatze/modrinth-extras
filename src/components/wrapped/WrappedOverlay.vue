@@ -109,7 +109,7 @@ import {
 	VolumeXIcon,
 	XIcon,
 } from '@modrinth/assets'
-import { Button, defineMessages, formatTag, IconButton, NewModal, useVIntl } from '@modrinth/ui'
+import { Button, defineMessages, IconButton, NewModal, useVIntl } from '@modrinth/ui'
 import {
 	type Component,
 	computed,
@@ -140,6 +140,7 @@ import ArchetypeBackground from './backgrounds/ArchetypeBackground.vue'
 import ClockBackground from './backgrounds/ClockBackground.vue'
 import DownloadBarsBackground from './backgrounds/DownloadBarsBackground.vue'
 import HeatmapBackground from './backgrounds/HeatmapBackground.vue'
+import NetworkBackground from './backgrounds/NetworkBackground.vue'
 import OrbitBackground from './backgrounds/OrbitBackground.vue'
 import TickerBackground from './backgrounds/TickerBackground.vue'
 import WaffleBackground from './backgrounds/WaffleBackground.vue'
@@ -356,12 +357,7 @@ const slides = computed<Slide[]>(() => {
 				'twin',
 				TwinSlide,
 				{ twin: current.twin, username: user.username, avatarUrl: user.avatarUrl },
-				// The ticker needs at least one item to fill its rows
-				current.twin.shared.length
-					? background(TickerBackground, {
-							items: current.twin.shared.map((tag) => formatTag(formatMessage, tag)),
-						})
-					: undefined,
+				background(NetworkBackground),
 			),
 		)
 	}
