@@ -138,7 +138,6 @@ import {
 } from '../../features/wrapped/stats'
 import ArchetypeBackground from './backgrounds/ArchetypeBackground.vue'
 import ClockBackground from './backgrounds/ClockBackground.vue'
-import DownloadBarsBackground from './backgrounds/DownloadBarsBackground.vue'
 import HeatmapBackground from './backgrounds/HeatmapBackground.vue'
 import NetworkBackground from './backgrounds/NetworkBackground.vue'
 import OrbitBackground from './backgrounds/OrbitBackground.vue'
@@ -247,6 +246,9 @@ function background(component: Component, props: Record<string, unknown> = {}): 
 	return { component: markRaw(component), props }
 }
 
+// Shuffled, so the columns don't count up in order
+const DIGITS = ['7', '2', '9', '4', '0', '6', '1', '8', '3', '5']
+
 function projectIcons(projects: RankedProject[]): string[] {
 	return projects.flatMap(({ project }) => (project.iconUrl ? [project.iconUrl] : []))
 }
@@ -258,7 +260,12 @@ const slides = computed<Slide[]>(() => {
 	const withStats = { stats: current }
 	const list = [
 		slide('intro', IntroSlide, { username: user.username, avatarUrl: user.avatarUrl, year }),
-		slide('downloads', DownloadsSlide, withStats, background(DownloadBarsBackground)),
+		slide(
+			'downloads',
+			DownloadsSlide,
+			withStats,
+			background(TickerBackground, { items: DIGITS, vertical: true }),
+		),
 	]
 	if (current.bestDay) {
 		list.push(
