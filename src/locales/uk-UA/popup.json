@@ -221,6 +221,12 @@
   "feature.translateDescription.title": {
     "defaultMessage": "Перекласти опис"
   },
+  "feature.updateNotice.description": {
+    "defaultMessage": "Після оновлення розширення на Modrinth з’являється банер із посиланням на перелік змін."
+  },
+  "feature.updateNotice.title": {
+    "defaultMessage": "Сповіщення про оновлення"
+  },
   "popup.about.bug": {
     "defaultMessage": "Повідомити про помилку"
   },
@@ -688,9 +694,6 @@
   },
   "quickActionProfiles.delete": {
     "defaultMessage": "Видалити профіль"
-  },
-  "quickActionProfiles.limit": {
-    "defaultMessage": "Ви можете мати до {max} профілей."
   },
   "quickActionProfiles.name": {
     "defaultMessage": "Назва профілю"

@@ -800,9 +800,6 @@
   "themes.importNewer": {
     "defaultMessage": "Dieses Farbschema wurde mit einer neueren Version von Modrinth Extras erstellt. Aktualisiere die Erweiterung, um es zu importieren."
   },
-  "themes.limit": {
-    "defaultMessage": "Du kannst bis zu {max} eigene Farbschemas haben."
-  },
   "themes.newTheme": {
     "defaultMessage": "Mein Farbschema"
   },

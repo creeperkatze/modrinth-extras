@@ -800,9 +800,6 @@
   "themes.importNewer": {
     "defaultMessage": "Bu tema Modrinth Extras'ın daha yeni bir sürümü ile oluşturulmuştur. İçe aktarmak için eklentiyi güncelleyiniz."
   },
-  "themes.limit": {
-    "defaultMessage": "En fazla {max} özel temaya sahip olabilirsiniz."
-  },
   "themes.newTheme": {
     "defaultMessage": "Benim Temam"
   },

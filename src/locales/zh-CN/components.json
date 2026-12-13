@@ -800,9 +800,6 @@
   "themes.importNewer": {
     "defaultMessage": "该主题是使用较新版本的 Modrinth Extras 制作的。请更新此扩展程序以导入该主题。"
   },
-  "themes.limit": {
-    "defaultMessage": "您最多可以拥有 {max} 个自定义主题。"
-  },
   "themes.newTheme": {
     "defaultMessage": "我的主题"
   },
@@ -841,6 +838,18 @@
   },
   "translateDescription.translating": {
     "defaultMessage": "正在翻译…"
+  },
+  "updateNotice.description": {
+    "defaultMessage": "查看此版本中的更改内容。"
+  },
+  "updateNotice.title": {
+    "defaultMessage": "Modrinth Extras 已更新至 v{version}"
+  },
+  "updateNotice.turnOff": {
+    "defaultMessage": "不显示更新通知"
+  },
+  "updateNotice.whatsNew": {
+    "defaultMessage": "新增功能"
   }
 }
 

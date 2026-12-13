@@ -801,7 +801,7 @@
     "defaultMessage": "Эта тема создана для новых версий Modrinth Extras. Обновите расширение, чтобы импортировать её."
   },
   "themes.limit": {
-    "defaultMessage": "Можно сохранить до {max} тем."
+    "defaultMessage": "Можно сохранить до {max, plural, one {# своей темы} other {# своих тем}}."
   },
   "themes.newTheme": {
     "defaultMessage": "Моя тема"
@@ -853,6 +853,324 @@
   },
   "updateNotice.whatsNew": {
     "defaultMessage": "Что нового"
+  },
+  "wrapped.archetype.builder.description": {
+    "defaultMessage": "{downloads, plural, one {# скачивание} few {# скачивания} other {# скачиваний}} за год. Похвально."
+  },
+  "wrapped.archetype.builder.fact": {
+    "defaultMessage": "{downloads, plural, one {# скачивание} few {# скачивания} other {# скачиваний}} за год"
+  },
+  "wrapped.archetype.builder.title": {
+    "defaultMessage": "Строитель"
+  },
+  "wrapped.archetype.explorer.description": {
+    "defaultMessage": "На главную страну пришлось лишь {percent}% скачиваний. Остальные были практически отовсюду."
+  },
+  "wrapped.archetype.explorer.fact": {
+    "defaultMessage": "Скачивают по всему миру"
+  },
+  "wrapped.archetype.explorer.title": {
+    "defaultMessage": "Исследователь"
+  },
+  "wrapped.archetype.eyebrow": {
+    "defaultMessage": "В это году вы"
+  },
+  "wrapped.archetype.loyalist.description": {
+    "defaultMessage": "{percent}% скачиваний пришлось на {loader}. У вас явно есть любимчик."
+  },
+  "wrapped.archetype.loyalist.fact": {
+    "defaultMessage": "{percent}% скачиваний для {loader}"
+  },
+  "wrapped.archetype.loyalist.title": {
+    "defaultMessage": "Сторонник"
+  },
+  "wrapped.archetype.modpack.description": {
+    "defaultMessage": "{percent}% скачиваний пришлось на сборки. Многие игроки установили ваши работы, даже не зная об этом."
+  },
+  "wrapped.archetype.modpack.fact": {
+    "defaultMessage": "{percent}% скачиваний пришлось на сборки"
+  },
+  "wrapped.archetype.modpack.title": {
+    "defaultMessage": "Основа сборок"
+  },
+  "wrapped.archetype.rising.description": {
+    "defaultMessage": "С июля скачивания выросли в {times, number} раз по сравнению с первым полугодием. Что бы вы не сделали летом, это сработало."
+  },
+  "wrapped.archetype.rising.fact": {
+    "defaultMessage": "Ежемесячные скачивания выросли в {times, number} раз с июля"
+  },
+  "wrapped.archetype.rising.title": {
+    "defaultMessage": "Возводящая звезда"
+  },
+  "wrapped.archetype.specialist.description": {
+    "defaultMessage": "{project} принёс {percent}% скачиваний. Именно этот проект принёс тебе имя."
+  },
+  "wrapped.archetype.specialist.fact": {
+    "defaultMessage": "На {project} пришлось {percent}% скачиваний"
+  },
+  "wrapped.archetype.specialist.title": {
+    "defaultMessage": "Специалист"
+  },
+  "wrapped.archetype.viral.description": {
+    "defaultMessage": "{date} скачивания выросли в {times, number} раз по сравнению с остальными днями. Кто-то где-то поделился ссылкой."
+  },
+  "wrapped.archetype.viral.fact": {
+    "defaultMessage": "Прирост скачиваний в {times, number} раз {date}"
+  },
+  "wrapped.archetype.viral.title": {
+    "defaultMessage": "Внезапный успех"
+  },
+  "wrapped.archetype.workshop.description": {
+    "defaultMessage": "Скачивания распределены между {count, plural, one {# проектом} other {# проектами}}, и ни один из них не вытягивает остальные."
+  },
+  "wrapped.archetype.workshop.fact": {
+    "defaultMessage": "Скачивания распределены по {count, plural, one {# проекту} other {# проектам}}"
+  },
+  "wrapped.archetype.workshop.title": {
+    "defaultMessage": "Работяга"
+  },
+  "wrapped.banner.description": {
+    "defaultMessage": "Modrinth Extras вспомнил ваш год как автора — скачивания, главные проекты, откуда игроки и многое другое."
+  },
+  "wrapped.banner.open": {
+    "defaultMessage": "Открыть итоги года"
+  },
+  "wrapped.banner.title": {
+    "defaultMessage": "Итоги {year} года готовы"
+  },
+  "wrapped.bestDay.caption": {
+    "defaultMessage": "скачиваний за день. Это в {times, number} раз больше среднего."
+  },
+  "wrapped.bestDay.eyebrow": {
+    "defaultMessage": "Важнейшим днём был {date}"
+  },
+  "wrapped.card.archetype": {
+    "defaultMessage": "В этом году я"
+  },
+  "wrapped.card.bestDay": {
+    "defaultMessage": "Важнейший день"
+  },
+  "wrapped.card.country": {
+    "defaultMessage": "Главная страна"
+  },
+  "wrapped.card.downloads": {
+    "defaultMessage": "Скачивания"
+  },
+  "wrapped.card.hours": {
+    "defaultMessage": "{count, plural, one {{hours} час} few {{hours} часа} other {{hours} часов}}"
+  },
+  "wrapped.card.name": {
+    "defaultMessage": "Итоги года"
+  },
+  "wrapped.card.playtime": {
+    "defaultMessage": "Сыграно другими"
+  },
+  "wrapped.card.topProject": {
+    "defaultMessage": "Главный проект"
+  },
+  "wrapped.card.twin": {
+    "defaultMessage": "Мой близнец по творчеству"
+  },
+  "wrapped.card.views": {
+    "defaultMessage": "Просмотры"
+  },
+  "wrapped.countries.caption": {
+    "defaultMessage": "{percent}% от всех скачиваний. Ваши проекты облетели весь мир:"
+  },
+  "wrapped.countries.eyebrow": {
+    "defaultMessage": "Большинство скачиваний пришлось на"
+  },
+  "wrapped.done": {
+    "defaultMessage": "Готово"
+  },
+  "wrapped.downloads.caption": {
+    "defaultMessage": "раз в рамках {count, plural, one {# проекта} other {# проектов}} и просмотрены {views, plural, few {# раза} other {# раз}}."
+  },
+  "wrapped.downloads.eyebrow": {
+    "defaultMessage": "За {year}, ваши проекты скачали"
+  },
+  "wrapped.downloads.monthTooltip": {
+    "defaultMessage": "{month}: {downloads, plural, one {# скачивание} few {# скачивания} other {# скачиваний}}"
+  },
+  "wrapped.empty.description": {
+    "defaultMessage": "Итоги доступны авторам. Опубликуйте проект и возвращайтесь в декабре!"
+  },
+  "wrapped.empty.title": {
+    "defaultMessage": "В этом году не было скачиваний"
+  },
+  "wrapped.failed.description": {
+    "defaultMessage": "Modrinth нагружен. Повторите попытку позже."
+  },
+  "wrapped.failed.title": {
+    "defaultMessage": "Не удалось загрузить год"
+  },
+  "wrapped.gameVersions.caption": {
+    "defaultMessage": "{percent}% скачиваний пришлось на эту версию Minecraft."
+  },
+  "wrapped.gameVersions.eyebrow": {
+    "defaultMessage": "Версия, в которую играли все"
+  },
+  "wrapped.goTo": {
+    "defaultMessage": "Перейти к слайду {number}"
+  },
+  "wrapped.intro.description": {
+    "defaultMessage": "Вспомним достижения ваших проектов за {year} год."
+  },
+  "wrapped.intro.greeting": {
+    "defaultMessage": "Добро пожаловать"
+  },
+  "wrapped.intro.heading": {
+    "defaultMessage": "Итоги года"
+  },
+  "wrapped.loaders.caption": {
+    "defaultMessage": "{percent}% скачиваний пришлось на этот загрузчик."
+  },
+  "wrapped.loaders.eyebrow": {
+    "defaultMessage": "Ваши игроки полюбили"
+  },
+  "wrapped.loading": {
+    "defaultMessage": "Подведение итогов года..."
+  },
+  "wrapped.modpacks.caption": {
+    "defaultMessage": "скачиваний от игроков, скачивающих сборку с вашей работой."
+  },
+  "wrapped.modpacks.captionWithList": {
+    "defaultMessage": "скачиваний из сборок. Ваша работа есть в {count, plural, one {# публичной сборке} other {# публичных сборках}}, например:"
+  },
+  "wrapped.modpacks.eyebrow": {
+    "defaultMessage": "Сборки принесли"
+  },
+  "wrapped.modpacks.includedCaption": {
+    "defaultMessage": "{count, plural, one {публичной сборке. Вот она:} other {публичных сборок. Вот главные:}}"
+  },
+  "wrapped.modpacks.includedEyebrow": {
+    "defaultMessage": "Ваша работа есть в"
+  },
+  "wrapped.mute": {
+    "defaultMessage": "Заглушить музыку"
+  },
+  "wrapped.next": {
+    "defaultMessage": "Далее"
+  },
+  "wrapped.playtime.caption": {
+    "defaultMessage": "часов в Modrinth с вашими проектами. Это более {days, plural, one {# дня} other {# дней}}."
+  },
+  "wrapped.playtime.eyebrow": {
+    "defaultMessage": "Игроки провели"
+  },
+  "wrapped.previous": {
+    "defaultMessage": "Назад"
+  },
+  "wrapped.promo.description": {
+    "defaultMessage": "Вспомните свой год как автора — скачивания, главные проекты, откуда игроки и многое другое."
+  },
+  "wrapped.promo.open": {
+    "defaultMessage": "Открыть итоги года"
+  },
+  "wrapped.promo.pageDescription": {
+    "defaultMessage": "Modrinth Extras вспомнил ваш год как автора — скачивания, главные проекты, откуда игроки и многое другое."
+  },
+  "wrapped.promo.title": {
+    "defaultMessage": "Итоги {year} года готовы"
+  },
+  "wrapped.retry": {
+    "defaultMessage": "Повторить"
+  },
+  "wrapped.revenue.caption": {
+    "defaultMessage": "с рекламы на страницах проектов."
+  },
+  "wrapped.revenue.coffee": {
+    "defaultMessage": "{count, plural, one {чашка кофе} few {чашки кофе} other {чашек кофе}}"
+  },
+  "wrapped.revenue.coffeeShare": {
+    "defaultMessage": "чашки кофе. Уже что-то."
+  },
+  "wrapped.revenue.eyebrow": {
+    "defaultMessage": "Ваши проекты принесли"
+  },
+  "wrapped.revenue.gpu": {
+    "defaultMessage": "{count, plural, one {топовая видеокарта} few {топовые видеокарты} other {топовых видеокарт}}"
+  },
+  "wrapped.revenue.keyboard": {
+    "defaultMessage": "{count, plural, one {механическая клавиатура} few {механические клавиатуры} other {механических клавиатур}}"
+  },
+  "wrapped.revenue.minecraft": {
+    "defaultMessage": "{count, plural, one {копия Minecraft} few {копии Minecraft} other {копий Minecraft Realms}}"
+  },
+  "wrapped.revenue.pc": {
+    "defaultMessage": "{count, plural, one {# игровой ПК} other {# игровых ПК}}"
+  },
+  "wrapped.revenue.realms": {
+    "defaultMessage": "{count, plural, one {месяц Minecraft Realms} few {месяца Minecraft Realms} other {месяцев Minecraft Realms}}"
+  },
+  "wrapped.revenue.reveal": {
+    "defaultMessage": "Показать доход"
+  },
+  "wrapped.share.copied": {
+    "defaultMessage": "Скопировано"
+  },
+  "wrapped.share.copy": {
+    "defaultMessage": "Копировать изображение"
+  },
+  "wrapped.share.copyFailed": {
+    "defaultMessage": "Не удалось скопировать; изображение было скачано."
+  },
+  "wrapped.share.download": {
+    "defaultMessage": "Скачать"
+  },
+  "wrapped.share.more": {
+    "defaultMessage": "Ещё"
+  },
+  "wrapped.share.pasteHint": {
+    "defaultMessage": "Изображение скопировано, вставьте его с свой пост."
+  },
+  "wrapped.share.postOn": {
+    "defaultMessage": "Опубликовать в"
+  },
+  "wrapped.share.postText": {
+    "defaultMessage": "Мой {year} год на Modrinth. Узнайте свои итоги года с Modrinth Extras:"
+  },
+  "wrapped.share.previewAlt": {
+    "defaultMessage": "Карточка итогов года"
+  },
+  "wrapped.share.title": {
+    "defaultMessage": "Поделитесь своим годом"
+  },
+  "wrapped.signedOut.description": {
+    "defaultMessage": "Итоги года показывают достижения проектов. Войдите в Modrinth."
+  },
+  "wrapped.signedOut.title": {
+    "defaultMessage": "Войдите, чтобы посмотреть свой год"
+  },
+  "wrapped.start": {
+    "defaultMessage": "Поехали"
+  },
+  "wrapped.title": {
+    "defaultMessage": "Итоги года"
+  },
+  "wrapped.topProjects.caption": {
+    "defaultMessage": "Он принёс {percent}% всех скачиваний за год."
+  },
+  "wrapped.topProjects.eyebrow": {
+    "defaultMessage": "Ваш самый скачиваемый проект"
+  },
+  "wrapped.topProjects.only": {
+    "defaultMessage": "Скачано {count, plural, few {{downloads} раза} other {{downloads} раз}} за год."
+  },
+  "wrapped.twin.caption": {
+    "defaultMessage": "Его {project} сильно сход с вашим {ownProject}."
+  },
+  "wrapped.twin.eyebrow": {
+    "defaultMessage": "Ваш близнец по творчеству"
+  },
+  "wrapped.twin.theirs": {
+    "defaultMessage": "Его"
+  },
+  "wrapped.twin.yours": {
+    "defaultMessage": "Ваш"
+  },
+  "wrapped.unmute": {
+    "defaultMessage": "Включить музыку"
   }
 }
 
