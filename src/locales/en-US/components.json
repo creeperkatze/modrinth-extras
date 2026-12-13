@@ -942,10 +942,16 @@
     "defaultMessage": "Top country"
   },
   "wrapped.card.downloads": {
-    "defaultMessage": "Downloads in {year}"
+    "defaultMessage": "Downloads"
   },
   "wrapped.card.hours": {
     "defaultMessage": "{count, plural, one {{hours} hour} other {{hours} hours}}"
+  },
+  "wrapped.card.modpackCount": {
+    "defaultMessage": "{count, plural, one {{formatted} modpack} other {{formatted} modpacks}}"
+  },
+  "wrapped.card.modpacks": {
+    "defaultMessage": "Included in"
   },
   "wrapped.card.name": {
     "defaultMessage": "Wrapped"
@@ -1030,6 +1036,9 @@
   },
   "wrapped.modpacks.includedEyebrow": {
     "defaultMessage": "Your work is in"
+  },
+  "wrapped.mute": {
+    "defaultMessage": "Mute music"
   },
   "wrapped.next": {
     "defaultMessage": "Next"
@@ -1138,5 +1147,8 @@
   },
   "wrapped.topProjects.only": {
     "defaultMessage": "Downloaded {downloads} times this year."
+  },
+  "wrapped.unmute": {
+    "defaultMessage": "Play music"
   }
 }

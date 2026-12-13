@@ -28,6 +28,11 @@ export const wrappedPromoItem = storage.defineItem<WrappedPromoState | null>('sy
 	defaultValue: null,
 })
 
+// Muting the music sticks for every later visit
+export const wrappedMutedItem = storage.defineItem<boolean>('local:wrappedMuted', {
+	defaultValue: false,
+})
+
 export function isPromoDismissed(state: WrappedPromoState | null, year: number): boolean {
 	return state?.year === year && state.dismissed
 }

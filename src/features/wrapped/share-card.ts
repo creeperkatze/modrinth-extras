@@ -15,6 +15,12 @@ export interface ShareCardTile {
 	iconUrl?: string | null
 }
 
+export interface ShareCardChart {
+	label: string
+	value: string
+	months: number[]
+}
+
 export interface ShareCardContent {
 	title: string
 	year: number
@@ -24,9 +30,7 @@ export interface ShareCardContent {
 	archetypeTitle: string
 	archetypeDescription: string
 	illustrationUrl: string
-	heroLabel: string
-	heroValue: string
-	months: number[]
+	charts: ShareCardChart[]
 	tiles: ShareCardTile[]
 	logoUrl: string
 	accent: string
@@ -180,7 +184,7 @@ function drawBars(
 	accent: string,
 	area: { x: number; y: number; w: number; h: number },
 ) {
-	const gap = 10
+	const gap = 8
 	const width = (area.w - gap * (months.length - 1)) / months.length
 	const max = Math.max(1, ...months)
 	const best = months.indexOf(Math.max(...months))
@@ -251,12 +255,12 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 	ctx.fillText(name, pillLeft + nameLeftGap, headerMiddle + 13)
 
 	// The archetype is the headline of the card
-	const hero = { x: PADDING, y: PADDING + headerHeight + 32, w: INNER, h: 608 }
+	const hero = { x: PADDING, y: PADDING + headerHeight + 32, w: INNER, h: 548 }
 	card(ctx, hero.x, hero.y, hero.w, hero.h, 48)
-	const illustrationSize = 300
-	const illustrationTop = hero.y + 32
+	const illustrationSize = 250
+	const illustrationTop = hero.y + 28
 	drawRays(ctx, hero, WIDTH / 2, illustrationTop + illustrationSize / 2, content.accent)
-	drawScrim(ctx, hero, hero.y + 300)
+	drawScrim(ctx, hero, hero.y + 260)
 	if (illustration) {
 		ctx.drawImage(
 			illustration,
@@ -269,55 +273,69 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 	ctx.textAlign = 'center'
 	ctx.fillStyle = content.accent
 	ctx.font = `700 32px ${font}`
-	ctx.fillText(content.archetypeEyebrow, WIDTH / 2, hero.y + 396)
+	ctx.fillText(content.archetypeEyebrow, WIDTH / 2, hero.y + 340)
 	ctx.fillStyle = TEXT
 	fitFont(ctx, content.archetypeTitle, hero.w - 96, 800, 80, 48)
-	ctx.fillText(content.archetypeTitle, WIDTH / 2, hero.y + 474)
+	ctx.fillText(content.archetypeTitle, WIDTH / 2, hero.y + 414)
 	ctx.fillStyle = SECONDARY
 	ctx.font = `500 30px ${font}`
 	wrapText(ctx, content.archetypeDescription, hero.w - 140, 2).forEach((line, index) => {
-		ctx.fillText(line, WIDTH / 2, hero.y + 528 + index * 40)
+		ctx.fillText(line, WIDTH / 2, hero.y + 466 + index * 40)
 	})
 	ctx.textAlign = 'left'
 
-	// Downloads with the shape of the year next to it
-	const downloads = { x: PADDING, y: hero.y + hero.h + GAP, w: INNER, h: 196 }
-	card(ctx, downloads.x, downloads.y, downloads.w, downloads.h, 40)
-	ctx.fillStyle = SECONDARY
-	ctx.font = `600 28px ${font}`
-	ctx.fillText(content.heroLabel, downloads.x + 40, downloads.y + 64)
-	ctx.fillStyle = TEXT
-	fitFont(ctx, content.heroValue, 440, 800, 88, 56)
-	ctx.fillText(content.heroValue, downloads.x + 40, downloads.y + 156)
-	drawBars(ctx, content.months, content.accent, {
-		x: downloads.x + 500,
-		y: downloads.y + 40,
-		w: downloads.w - 540,
-		h: downloads.h - 80,
+	// Totals side by side, each with the shape of its year under it
+	const charts = content.charts.slice(0, 2)
+	const chartY = hero.y + hero.h + GAP
+	const chartHeight = 252
+	const chartWidth = (INNER - GAP * (charts.length - 1)) / Math.max(1, charts.length)
+	charts.forEach((chart, index) => {
+		const x = PADDING + index * (chartWidth + GAP)
+		card(ctx, x, chartY, chartWidth, chartHeight, 40)
+		ctx.fillStyle = SECONDARY
+		ctx.font = `600 28px ${font}`
+		ctx.fillText(fitText(ctx, chart.label, chartWidth - 80), x + 40, chartY + 58)
+		ctx.fillStyle = TEXT
+		fitFont(ctx, chart.value, chartWidth - 80, 800, 72, 44)
+		ctx.fillText(chart.value, x + 40, chartY + 132)
+		drawBars(ctx, chart.months, content.accent, {
+			x: x + 40,
+			y: chartY + 160,
+			w: chartWidth - 80,
+			h: 60,
+		})
 	})
 
-	// Two smaller stats side by side
-	const tiles = content.tiles.slice(0, 2)
-	const tileY = downloads.y + downloads.h + GAP
+	// Up to three smaller stats in a row, where a tile with an icon gets a bit more room
+	const tiles = content.tiles.slice(0, 3)
+	const tileY = chartY + chartHeight + GAP
 	const tileHeight = 144
-	const tileWidth = (INNER - GAP * (tiles.length - 1)) / Math.max(1, tiles.length)
+	const iconSize = tiles.length > 2 ? 72 : 88
+	const weights = tiles.map((tile) => (tile.iconUrl !== undefined && tiles.length > 2 ? 1.3 : 1))
+	const unit =
+		(INNER - GAP * (tiles.length - 1)) /
+		Math.max(
+			1,
+			weights.reduce((sum, w) => sum + w, 0),
+		)
+	let x = PADDING
 	tiles.forEach((tile, index) => {
-		const x = PADDING + index * (tileWidth + GAP)
+		const tileWidth = weights[index]! * unit
 		card(ctx, x, tileY, tileWidth, tileHeight, 32)
 		let textLeft = x + 32
 		if (tile.iconUrl !== undefined) {
-			const iconSize = 88
 			const iconTop = tileY + (tileHeight - iconSize) / 2
 			drawIcon(ctx, icons[index] ?? null, x + 28, iconTop, iconSize)
-			textLeft = x + 28 + iconSize + 24
+			textLeft = x + 28 + iconSize + 20
 		}
-		const textWidth = x + tileWidth - 32 - textLeft
+		const textWidth = x + tileWidth - 28 - textLeft
 		ctx.fillStyle = SECONDARY
 		fitFont(ctx, tile.label, textWidth, 600, 24, 18)
 		ctx.fillText(fitText(ctx, tile.label, textWidth), textLeft, tileY + 58)
 		ctx.fillStyle = TEXT
 		fitFont(ctx, tile.value, textWidth, 800, 44, 28)
 		ctx.fillText(fitText(ctx, tile.value, textWidth), textLeft, tileY + 108)
+		x += tileWidth + GAP
 	})
 
 	// The logo in the bottom left corner

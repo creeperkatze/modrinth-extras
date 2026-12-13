@@ -187,7 +187,7 @@ const messages = defineMessages({
 			'My {year} on Modrinth: {downloads} downloads across {count, plural, one {# project} other {# projects}}. Get your own Wrapped with Modrinth Extras:',
 	},
 	cardTitle: { id: 'wrapped.card.name', defaultMessage: 'Wrapped' },
-	cardDownloads: { id: 'wrapped.card.downloads', defaultMessage: 'Downloads in {year}' },
+	cardDownloads: { id: 'wrapped.card.downloads', defaultMessage: 'Downloads' },
 	cardViews: { id: 'wrapped.card.views', defaultMessage: 'Page views' },
 	cardTopProject: { id: 'wrapped.card.topProject', defaultMessage: 'Top project' },
 	cardPlaytime: { id: 'wrapped.card.playtime', defaultMessage: 'Played by others' },
@@ -196,6 +196,11 @@ const messages = defineMessages({
 		defaultMessage: '{count, plural, one {{hours} hour} other {{hours} hours}}',
 	},
 	cardCountry: { id: 'wrapped.card.country', defaultMessage: 'Top country' },
+	cardModpacks: { id: 'wrapped.card.modpacks', defaultMessage: 'Included in' },
+	cardModpackCount: {
+		id: 'wrapped.card.modpackCount',
+		defaultMessage: '{count, plural, one {{formatted} modpack} other {{formatted} modpacks}}',
+	},
 	cardArchetype: { id: 'wrapped.card.archetype', defaultMessage: 'This year I was' },
 })
 
@@ -226,15 +231,26 @@ function cardTiles(): ShareCardTile[] {
 					}),
 				}
 			: null,
+		{
+			label: formatMessage(messages.cardModpacks),
+			value: formatMessage(messages.cardModpackCount, {
+				count: stats.modpackCount,
+				formatted: formatCompactNumber(stats.modpackCount),
+			}),
+		},
 		stats.countries[0]
 			? {
 					label: formatMessage(messages.cardCountry),
 					value: countryName(stats.countries[0].key, i18n.global.locale.value),
 				}
 			: null,
-		{ label: formatMessage(messages.cardViews), value: formatCompactNumber(stats.views) },
 	]
-	return candidates.filter((tile): tile is ShareCardTile => !!tile).slice(0, 2)
+	return candidates.filter((tile): tile is ShareCardTile => !!tile).slice(0, 3)
+}
+
+// Exact up to millions, then shortened so it still fits
+function cardTotal(value: number): string {
+	return value < 10_000_000 ? formatNumber(value) : formatCompactNumber(value)
 }
 
 // The card is always dark, so it uses the dark theme green
@@ -257,12 +273,18 @@ onMounted(async () => {
 				archetypeValues(archetype, formatNumber),
 			),
 			illustrationUrl: illustrationUrl(archetype.id),
-			heroLabel: formatMessage(messages.cardDownloads, { year: stats.year }),
-			heroValue:
-				stats.downloads < 10_000_000
-					? formatNumber(stats.downloads)
-					: formatCompactNumber(stats.downloads),
-			months: stats.monthlyDownloads,
+			charts: [
+				{
+					label: formatMessage(messages.cardDownloads),
+					value: cardTotal(stats.downloads),
+					months: stats.monthlyDownloads,
+				},
+				{
+					label: formatMessage(messages.cardViews),
+					value: cardTotal(stats.views),
+					months: stats.monthlyViews,
+				},
+			],
 			tiles: cardTiles(),
 			logoUrl: logoUrl(CARD_ACCENT, CARD_TEXT),
 			accent: CARD_ACCENT,

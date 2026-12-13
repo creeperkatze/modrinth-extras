@@ -8,6 +8,16 @@
 		actions-divider
 		:on-hide="() => (wrappedOpen = false)"
 	>
+		<template #header-actions>
+			<IconButton
+				v-tooltip="formatMessage(muted ? messages.unmute : messages.mute)"
+				:label="formatMessage(muted ? messages.unmute : messages.mute)"
+				@click="toggleMusic"
+			>
+				<VolumeXIcon v-if="muted" aria-hidden="true" />
+				<Volume2Icon v-else aria-hidden="true" />
+			</IconButton>
+		</template>
 		<div class="relative h-[min(548px,62vh)] overflow-hidden" @pointerup="onPointerUp">
 			<Transition name="wrapped-background">
 				<div
@@ -95,9 +105,11 @@ import {
 	RightArrowIcon,
 	SpinnerIcon,
 	UpdatedIcon,
+	Volume2Icon,
+	VolumeXIcon,
 	XIcon,
 } from '@modrinth/assets'
-import { Button, defineMessages, NewModal, useVIntl } from '@modrinth/ui'
+import { Button, defineMessages, IconButton, NewModal, useVIntl } from '@modrinth/ui'
 import {
 	type Component,
 	computed,
@@ -111,7 +123,14 @@ import {
 
 import { setHash } from '../../content/page-router'
 import { type Account, accountItem } from '../../features/account/account'
-import { openWrapped, WRAPPED_HASH, wrappedOpen, wrappedYear } from '../../features/wrapped/state'
+import { startWrappedMusic, stopWrappedMusic } from '../../features/wrapped/music'
+import {
+	openWrapped,
+	WRAPPED_HASH,
+	wrappedMutedItem,
+	wrappedOpen,
+	wrappedYear,
+} from '../../features/wrapped/state'
 import {
 	loadWrappedStats,
 	type RankedProject,
@@ -149,6 +168,8 @@ const messages = defineMessages({
 	done: { id: 'wrapped.done', defaultMessage: 'Done' },
 	goTo: { id: 'wrapped.goTo', defaultMessage: 'Go to slide {number}' },
 	retry: { id: 'wrapped.retry', defaultMessage: 'Try again' },
+	mute: { id: 'wrapped.mute', defaultMessage: 'Mute music' },
+	unmute: { id: 'wrapped.unmute', defaultMessage: 'Play music' },
 	failedTitle: { id: 'wrapped.failed.title', defaultMessage: 'Your year could not be loaded' },
 	failedDescription: {
 		id: 'wrapped.failed.description',
@@ -392,14 +413,28 @@ function openFromHash() {
 	openWrapped('popup')
 }
 
+const muted = ref(false)
+const mutedLoaded = wrappedMutedItem.getValue().then((value) => (muted.value = value))
+
+function toggleMusic() {
+	muted.value = !muted.value
+	void wrappedMutedItem.setValue(muted.value)
+	if (muted.value) stopWrappedMusic()
+	else if (wrappedOpen.value) void startWrappedMusic()
+}
+
 watch(wrappedOpen, (open) => {
 	if (!open) {
 		modal.value?.hide()
+		stopWrappedMusic()
 		return
 	}
 	index.value = 0
 	modal.value?.show()
 	if (state.value !== 'ready') void load()
+	void mutedLoaded.then(() => {
+		if (wrappedOpen.value && !muted.value) void startWrappedMusic()
+	})
 })
 
 onMounted(() => {
@@ -414,6 +449,7 @@ onUnmounted(() => {
 	window.removeEventListener('hashchange', openFromHash)
 	window.removeEventListener('modrinth-extras:after-navigate', openFromHash)
 	wrappedOpen.value = false
+	stopWrappedMusic()
 })
 </script>
 

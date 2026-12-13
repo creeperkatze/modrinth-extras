@@ -59,6 +59,11 @@ export default defineConfig({
 		optional_permissions: ['notifications', ...(manifestVersion === 2 ? CURSEFORGE_ORIGINS : [])],
 		optional_host_permissions: CURSEFORGE_ORIGINS,
 		host_permissions: ['https://modrinth.com/*', 'https://api.modrinth.com/*'],
+		// The Wrapped music, fetched by the content script only when Wrapped opens
+		web_accessible_resources:
+			manifestVersion === 2
+				? ['audio/*']
+				: [{ resources: ['audio/*'], matches: ['https://modrinth.com/*'] }],
 
 		browser_specific_settings: {
 			gecko: {

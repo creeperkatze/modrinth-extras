@@ -34,6 +34,7 @@ export interface WrappedStats {
 	revenue: number
 	playtimeSeconds: number
 	monthlyDownloads: number[]
+	monthlyViews: number[]
 	// One entry per day from January 1
 	dailyDownloads: number[]
 	bestDay: { date: string; downloads: number } | null
@@ -186,6 +187,7 @@ async function computeStats(userId: string, year: number): Promise<WrappedStats>
 		revenue: 0,
 		playtimeSeconds: 0,
 		monthlyDownloads: Array.from({ length: 12 }, () => 0),
+		monthlyViews: Array.from({ length: 12 }, () => 0),
 		dailyDownloads: [],
 		bestDay: null,
 		topProjects: [],
@@ -229,6 +231,8 @@ async function computeStats(userId: string, year: number): Promise<WrappedStats>
 					)
 				} else if (point.metric_kind === 'views') {
 					stats.views += point.views
+					const month = new Date(range.start + day * DAY_MS).getUTCMonth()
+					stats.monthlyViews[month]! += point.views
 				} else if (point.metric_kind === 'revenue') {
 					const value = Number.parseFloat(point.revenue)
 					if (Number.isFinite(value)) stats.revenue += value
@@ -299,7 +303,7 @@ async function computeStats(userId: string, year: number): Promise<WrappedStats>
 
 export async function loadWrappedStats(userId: string, year: number): Promise<WrappedStats> {
 	// Bumped when the stats change shape
-	const key = `3:${userId}:${year}`
+	const key = `4:${userId}:${year}`
 	const cached = await cacheItem.getValue()
 	const fresh = !!cached && Date.now() - cached.savedAt < CACHE_MAX_AGE
 	// Older versions also saved empty results
