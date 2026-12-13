@@ -764,6 +764,12 @@ const generalFeatures = computed<FeatureDef[]>(() => [
 			},
 		],
 	},
+	{
+		key: 'wrapped',
+		icon: GiftIcon,
+		title: formatMessage(messages['feature.wrapped.title']),
+		description: formatMessage(messages['feature.wrapped.description']),
+	},
 ])
 
 const contentPageFeatures = computed<FeatureDef[]>(() => [
@@ -976,12 +982,6 @@ const extensionFeatures = computed<FeatureDef[]>(() => [
 		icon: MegaphoneIcon,
 		title: formatMessage(messages['feature.updateNotice.title']),
 		description: formatMessage(messages['feature.updateNotice.description']),
-	},
-	{
-		key: 'wrapped',
-		icon: GiftIcon,
-		title: formatMessage(messages['feature.wrapped.title']),
-		description: formatMessage(messages['feature.wrapped.description']),
 	},
 	{
 		key: 'curseforgeIntegration',
