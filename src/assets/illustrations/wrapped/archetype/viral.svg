@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" fill="none" viewBox="0 0 100 100">
 <g transform="translate(50 50) scale(0.88) translate(-50 -50) translate(50 50) scale(1.1) translate(-50 -50) rotate(40 50 50)">
 <path d="M50 8C63 19 67 38 62 62H38C33 38 37 19 50 8Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-rim)" stroke-width="12" stroke-linejoin="round"/>
-<path d="M38 46L25 62C24 64 25 66 27 66H38Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-rim)" stroke-width="12" stroke-linejoin="round"/>
-<path d="M62 46L75 62C76 64 75 66 73 66H62Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-rim)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M38 40L25 56C24 58 25 60 27 60H38Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-rim)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M62 40L75 56C76 58 75 60 73 60H62Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-rim)" stroke-width="12" stroke-linejoin="round"/>
 <path d="M38 62C38 77 44 87 50 97C56 87 62 77 62 62Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-rim)" stroke-width="12" stroke-linejoin="round"/>
 <path d="M50 8C63 19 67 38 62 62H38C33 38 37 19 50 8Z" fill="url(#archetype-viral-outline)" stroke="url(#archetype-viral-outline)" stroke-width="4" stroke-linejoin="round"/>
-<path d="M38 46L25 62C24 64 25 66 27 66H38Z" fill="url(#archetype-viral-outline)" stroke="url(#archetype-viral-outline)" stroke-width="4" stroke-linejoin="round"/>
-<path d="M62 46L75 62C76 64 75 66 73 66H62Z" fill="url(#archetype-viral-outline)" stroke="url(#archetype-viral-outline)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M38 40L25 56C24 58 25 60 27 60H38Z" fill="url(#archetype-viral-outline)" stroke="url(#archetype-viral-outline)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M62 40L75 56C76 58 75 60 73 60H62Z" fill="url(#archetype-viral-outline)" stroke="url(#archetype-viral-outline)" stroke-width="4" stroke-linejoin="round"/>
 <path d="M38 62C38 77 44 87 50 97C56 87 62 77 62 62Z" fill="url(#archetype-viral-outline)" stroke="url(#archetype-viral-outline)" stroke-width="4" stroke-linejoin="round"/>
 <path d="M38 62C38 77 44 87 50 97C56 87 62 77 62 62Z" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-outline)" stroke-width="3.5" stroke-linejoin="round"/>
-<path d="M38 46L25 62C24 64 25 66 27 66H38Z" fill="url(#archetype-viral-main)" stroke="url(#archetype-viral-outline)" stroke-width="3.5" stroke-linejoin="round"/>
-<path d="M62 46L75 62C76 64 75 66 73 66H62Z" fill="url(#archetype-viral-main)" stroke="url(#archetype-viral-outline)" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M38 40L25 56C24 58 25 60 27 60H38Z" fill="url(#archetype-viral-main)" stroke="url(#archetype-viral-outline)" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M62 40L75 56C76 58 75 60 73 60H62Z" fill="url(#archetype-viral-main)" stroke="url(#archetype-viral-outline)" stroke-width="3.5" stroke-linejoin="round"/>
 <path d="M50 8C63 19 67 38 62 62H38C33 38 37 19 50 8Z" fill="url(#archetype-viral-main)" stroke="url(#archetype-viral-outline)" stroke-width="3.5" stroke-linejoin="round"/>
 <circle cx="50" cy="38" r="8" fill="url(#archetype-viral-rim)" stroke="url(#archetype-viral-outline)" stroke-width="3.5"/>
 </g>
