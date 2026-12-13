@@ -23,6 +23,7 @@ import { sidebarOrder } from '../features/sidebar-layout/order'
 import { SNOW_LAYER_ID } from '../features/snow/snowfall'
 import { themeLibrary } from '../features/themes/library'
 import { applyThemeSettings } from '../features/themes/themes'
+import { openWrapped } from '../features/wrapped/state'
 
 export default defineContentScript({
 	matches: ['https://modrinth.com/*'],
@@ -60,8 +61,9 @@ export default defineContentScript({
 			_sender: unknown,
 			sendResponse: (response: { ok: boolean }) => void,
 		) {
-			if (message.type !== 'navigate') return
-			navigate(message.path as string)
+			if (message.type === 'open-wrapped') openWrapped('popup')
+			else if (message.type === 'navigate') navigate(message.path as string)
+			else return
 			sendResponse({ ok: true })
 		}
 		browser.runtime.onMessage.addListener(onRuntimeMessage)

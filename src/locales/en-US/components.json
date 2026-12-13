@@ -929,6 +929,15 @@
   "wrapped.archetype.workshop.title": {
     "defaultMessage": "The Workshop"
   },
+  "wrapped.banner.description": {
+    "defaultMessage": "Modrinth Extras looked back on your year as a creator: downloads, your top projects, where your players come from and more."
+  },
+  "wrapped.banner.open": {
+    "defaultMessage": "Open my Wrapped"
+  },
+  "wrapped.banner.title": {
+    "defaultMessage": "Your Wrapped {year} is here"
+  },
   "wrapped.bestDay.caption": {
     "defaultMessage": "downloads in a single day. That is {times}× your daily average."
   },

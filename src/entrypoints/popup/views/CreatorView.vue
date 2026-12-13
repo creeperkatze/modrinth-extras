@@ -17,7 +17,7 @@
 			<template v-else-if="projects">
 				<WrappedPromoCard
 					v-if="hasProjects && settings.wrapped.enabled"
-					@open="openModrinth(`/dashboard/projects${WRAPPED_HASH}`)"
+					@open="openWrappedOnModrinth"
 				/>
 
 				<EmptyState
@@ -154,7 +154,6 @@ import {
 	type MetricKind,
 } from '../../../features/creator/analytics'
 import { fetchRevenueBalance } from '../../../features/creator/revenue'
-import { WRAPPED_HASH } from '../../../features/wrapped/state'
 import { daysBefore } from '../../../utils/time'
 import AnalyticsChart, {
 	type ChartDataset,
@@ -171,7 +170,7 @@ import SignInCard from '../components/SignInCard.vue'
 import { useCachedResource } from '../composables/cached'
 import { account, accountLoaded } from '../state/account'
 import { settings } from '../state/settings'
-import { openModrinth } from '../utils/tabs'
+import { openModrinth, openWrappedOnModrinth } from '../utils/tabs'
 
 const CACHE_MAX_AGE = 15 * 60_000
 const RANGE_STORAGE_KEY = 'popup-creator-range'

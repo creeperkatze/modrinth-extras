@@ -4,6 +4,7 @@ import FooterBadge from '../../components/site/FooterBadge.vue'
 import Snowfall from '../../components/site/Snowfall.vue'
 import UpdateNotice from '../../components/site/UpdateNotice.vue'
 import DashboardWrappedCard from '../../components/wrapped/DashboardWrappedCard.vue'
+import WrappedBanner from '../../components/wrapped/WrappedBanner.vue'
 import WrappedOverlay from '../../components/wrapped/WrappedOverlay.vue'
 import { isSettingsStoreLoaded } from '../../core/settings-store'
 import { createExtensionApp, createInjection, type SettingsGetter } from '../injection'
@@ -110,6 +111,21 @@ export function siteInjections(settings: SettingsGetter) {
 
 	const wrappedEnabled = () => isSettingsStoreLoaded() && settings().wrapped.enabled
 
+	// Above the header like the update notice, so creators find Wrapped from any page
+	const wrappedBanner = createInjection({
+		id: 'modrinth-extras-wrapped-banner',
+		isEnabled: wrappedEnabled,
+		persistent: true,
+		attach(container) {
+			const header = document.querySelector('.layout > header')
+			if (!header) return false
+
+			header.before(container)
+			return true
+		},
+		createApp: () => createExtensionApp(WrappedBanner),
+	})
+
 	// Above the project list, where creators already look at their projects
 	const wrappedCard = createInjection({
 		id: 'modrinth-extras-wrapped-card',
@@ -143,6 +159,7 @@ export function siteInjections(settings: SettingsGetter) {
 		snowfall,
 		homeSnowHat,
 		updateNotice,
+		wrappedBanner,
 		wrappedCard,
 		wrappedOverlay,
 	]
