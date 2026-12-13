@@ -12,7 +12,7 @@
 				:key="tile.id"
 				class="wrapped-waffle-tile overflow-hidden rounded-xl"
 				:class="tile.lit ? 'wrapped-waffle-lit' : 'bg-surface-4'"
-				:style="{ animationDelay: `${tile.delay}s` }"
+				:style="tile.lit ? { animationDelay: `${tile.delay}s` } : undefined"
 			>
 				<template v-if="tile.lit">
 					<div
@@ -27,7 +27,7 @@
 						:src="tile.image"
 						alt=""
 						class="block size-full object-cover"
-						loading="lazy"
+						decoding="async"
 					/>
 					<component :is="icon" v-else class="size-full p-2 text-brand" />
 				</template>
@@ -100,7 +100,7 @@ const tiles = computed(() => {
 			lit,
 			group: groups[position],
 			image: props.images.length ? props.images[position % props.images.length] : undefined,
-			delay: lit ? 0.4 + position * step : random(id + 900) * 0.4,
+			delay: 0.4 + position * step,
 		}
 	})
 })
@@ -111,16 +111,21 @@ const tiles = computed(() => {
 .wrapped-waffle {
 	inset: -18%;
 	transform: rotate(-6deg);
+	contain: layout paint;
+	/* The grey tiles fade in as one, so only the lit ones animate on their own */
+	animation: wrapped-waffle-in 0.5s ease-out both;
 }
 
+/* The same outline Modrinth draws around project icons */
 .wrapped-waffle-tile {
 	opacity: 0.3;
-	animation: wrapped-waffle-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	outline: 1px solid var(--color-avatar-outline);
+	outline-offset: -1px;
 }
 
 .wrapped-waffle-lit {
 	opacity: 0.45;
-	animation-name: wrapped-waffle-flip;
+	animation: wrapped-waffle-flip 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .wrapped-waffle-group {
@@ -131,19 +136,20 @@ const tiles = computed(() => {
 @keyframes wrapped-waffle-in {
 	from {
 		opacity: 0;
-		transform: scale(0.6);
 	}
 }
 
+/* Squeezed flat instead of turned in 3D, which looks the same and draws much faster */
 @keyframes wrapped-waffle-flip {
 	from {
 		opacity: 0.3;
-		transform: perspective(400px) rotateY(90deg);
+		transform: scaleX(0);
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.wrapped-waffle-tile {
+	.wrapped-waffle,
+	.wrapped-waffle-lit {
 		animation: none;
 	}
 }

@@ -296,8 +296,6 @@ const slides = computed<Slide[]>(() => {
 				withStats,
 				background(OrbitBackground, {
 					images: projectIcons(current.topModpacks),
-					projects: projectIcons(current.topProjects),
-					centerUrl: user.avatarUrl,
 					count: current.modpackCount,
 				}),
 			),
