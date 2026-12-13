@@ -477,13 +477,8 @@ onUnmounted(() => {
 	}
 
 	.wrapped-fade-left {
-		-webkit-mask-image: linear-gradient(to right, transparent, black 55%);
-		mask-image: linear-gradient(to right, transparent, black 55%);
-	}
-
-	.wrapped-fade-edge {
-		-webkit-mask-image: linear-gradient(to right, transparent, black 30%);
-		mask-image: linear-gradient(to right, transparent, black 30%);
+		-webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.25), black 55%);
+		mask-image: linear-gradient(to right, rgb(0 0 0 / 0.25), black 55%);
 	}
 }
 

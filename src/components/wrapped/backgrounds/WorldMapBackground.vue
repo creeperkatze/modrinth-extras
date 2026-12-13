@@ -1,6 +1,6 @@
 <template>
 	<svg
-		class="wrapped-fade-edge absolute inset-0 h-full w-full"
+		class="wrapped-fade-left absolute inset-0 h-full w-full"
 		:viewBox="`0 0 ${map.width} ${map.height}`"
 		preserveAspectRatio="xMidYMid slice"
 		aria-hidden="true"

@@ -56,7 +56,7 @@ function hand(start: number, turn: number) {
 
 <style>
 .wrapped-clock-face {
-	fill: color-mix(in srgb, var(--color-text-secondary) 4%, transparent);
+	fill: none;
 	stroke: color-mix(in srgb, var(--color-text-secondary) 30%, transparent);
 	stroke-width: 2;
 }
