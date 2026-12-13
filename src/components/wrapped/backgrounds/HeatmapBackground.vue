@@ -58,14 +58,22 @@ const cells = computed(() => {
 
 <style>
 .wrapped-best-day {
-	opacity: 0.8 !important;
-	box-shadow: 0 0 0 2px var(--color-text-primary);
-	animation: wrapped-pulse 2s ease-in-out infinite;
+	opacity: 1 !important;
+	animation: wrapped-pulse 2s ease-out infinite;
 }
 
 @keyframes wrapped-pulse {
-	50% {
-		box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-brand) 50%, transparent);
+	from {
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-brand) 60%, transparent);
+	}
+	to {
+		box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-brand) 0%, transparent);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wrapped-best-day {
+		animation: none;
 	}
 }
 </style>
