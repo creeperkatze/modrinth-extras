@@ -87,7 +87,15 @@
 </template>
 
 <script setup lang="ts">
-import { CheckIcon, LeftArrowIcon, RightArrowIcon, UpdatedIcon, XIcon } from '@modrinth/assets'
+import {
+	CheckIcon,
+	GameIcon,
+	getLoaderIcon,
+	LeftArrowIcon,
+	RightArrowIcon,
+	UpdatedIcon,
+	XIcon,
+} from '@modrinth/assets'
 import { Button, defineMessages, NewModal, useVIntl } from '@modrinth/ui'
 import {
 	type Component,
@@ -103,15 +111,17 @@ import {
 import { setHash } from '../../content/page-router'
 import { type Account, accountItem } from '../../features/account/account'
 import { mazeCubeUrl } from '../../features/wrapped/format'
-import { orbitProps, projectIcons } from '../../features/wrapped/motif'
 import { openWrapped, WRAPPED_HASH, wrappedOpen, wrappedYear } from '../../features/wrapped/state'
-import { loadWrappedStats, type WrappedStats } from '../../features/wrapped/stats'
+import {
+	loadWrappedStats,
+	type RankedProject,
+	type WrappedStats,
+} from '../../features/wrapped/stats'
 import ArchetypeBackground from './backgrounds/ArchetypeBackground.vue'
-import BlockPileBackground from './backgrounds/BlockPileBackground.vue'
 import DayNightBackground from './backgrounds/DayNightBackground.vue'
 import HeatmapBackground from './backgrounds/HeatmapBackground.vue'
 import OrbitBackground from './backgrounds/OrbitBackground.vue'
-import QuiltBackground from './backgrounds/QuiltBackground.vue'
+import SparklineBackground from './backgrounds/SparklineBackground.vue'
 import TickerBackground from './backgrounds/TickerBackground.vue'
 import WaffleBackground from './backgrounds/WaffleBackground.vue'
 import WorldMapBackground from './backgrounds/WorldMapBackground.vue'
@@ -215,6 +225,10 @@ function background(component: Component, props: Record<string, unknown> = {}): 
 	return { component: markRaw(component), props }
 }
 
+function projectIcons(projects: RankedProject[]): string[] {
+	return projects.flatMap(({ project }) => (project.iconUrl ? [project.iconUrl] : []))
+}
+
 const slides = computed<Slide[]>(() => {
 	const current = stats.value
 	const user = account.value
@@ -226,7 +240,7 @@ const slides = computed<Slide[]>(() => {
 			'downloads',
 			DownloadsSlide,
 			withStats,
-			background(BlockPileBackground, { daily: current.dailyDownloads }),
+			background(SparklineBackground, { daily: current.dailyDownloads }),
 		),
 	]
 	if (current.bestDay) {
@@ -263,7 +277,12 @@ const slides = computed<Slide[]>(() => {
 				'modpacks',
 				ModpacksSlide,
 				withStats,
-				background(OrbitBackground, orbitProps(current, user.avatarUrl)),
+				background(OrbitBackground, {
+					images: projectIcons(current.topModpacks),
+					projects: projectIcons(current.topProjects),
+					centerUrl: user.avatarUrl,
+					count: current.modpackCount,
+				}),
 			),
 		)
 	}
@@ -283,7 +302,13 @@ const slides = computed<Slide[]>(() => {
 				'loaders',
 				LoadersSlide,
 				withStats,
-				background(QuiltBackground, { loaders: current.loaders }),
+				background(WaffleBackground, {
+					groups: current.loaders.map(({ key, downloads }) => ({
+						icon: markRaw(getLoaderIcon(key) ?? GameIcon),
+						color: `var(--color-platform-${key}, var(--color-brand))`,
+						weight: downloads,
+					})),
+				}),
 			),
 		)
 	}
@@ -302,28 +327,14 @@ const slides = computed<Slide[]>(() => {
 		)
 	}
 	if (current.playtimeSeconds >= 3600) {
-		list.push(
-			slide(
-				'playtime',
-				PlaytimeSlide,
-				withStats,
-				background(DayNightBackground, { hours: current.playtimeSeconds / 3600 }),
-			),
-		)
+		list.push(slide('playtime', PlaytimeSlide, withStats, background(DayNightBackground)))
 	}
 	if (current.revenue >= 0.01) {
 		list.push(
 			slide('revenue', RevenueSlide, withStats, background(TickerBackground, { items: ['$'] })),
 		)
 	}
-	list.push(
-		slide(
-			'archetype',
-			ArchetypeSlide,
-			withStats,
-			background(ArchetypeBackground, { stats: current, avatarUrl: user.avatarUrl }),
-		),
-	)
+	list.push(slide('archetype', ArchetypeSlide, withStats, background(ArchetypeBackground)))
 	list.push(
 		slide('share', ShareSlide, {
 			stats: current,

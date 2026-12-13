@@ -1037,9 +1037,6 @@
   "wrapped.playtime.caption": {
     "defaultMessage": "hours in the Modrinth App with your projects. That is over {days} days."
   },
-  "wrapped.playtime.day": {
-    "defaultMessage": "Day {day}"
-  },
   "wrapped.playtime.eyebrow": {
     "defaultMessage": "Players spent"
   },

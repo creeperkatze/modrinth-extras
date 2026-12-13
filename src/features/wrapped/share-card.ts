@@ -1,7 +1,12 @@
 import { rgba } from '../../utils/color'
 import { loadImage } from '../../utils/image'
-import type { ArchetypeMotif } from './motif'
-import { type Area, drawArchetypeBackdrop } from './share-backdrop'
+
+interface Area {
+	x: number
+	y: number
+	w: number
+	h: number
+}
 
 export interface ShareCardTile {
 	label: string
@@ -17,7 +22,6 @@ export interface ShareCardContent {
 	archetypeTitle: string
 	archetypeDescription: string
 	illustrationUrl: string
-	motif: ArchetypeMotif | null
 	heroLabel: string
 	heroValue: string
 	months: number[]
@@ -115,6 +119,27 @@ function card(
 	ctx.stroke()
 }
 
+// Rays from behind the illustration, like the archetype slide background
+function drawRays(ctx: CanvasRenderingContext2D, area: Area, x: number, y: number, accent: string) {
+	const radius = Math.hypot(area.w, area.h)
+	const glow = ctx.createRadialGradient(x, y, 0, x, y, radius * 0.6)
+	glow.addColorStop(0, rgba(accent, 0.2))
+	glow.addColorStop(1, rgba(accent, 0))
+	ctx.save()
+	ctx.beginPath()
+	ctx.roundRect(area.x, area.y, area.w, area.h, 48)
+	ctx.clip()
+	ctx.fillStyle = glow
+	ctx.beginPath()
+	for (let angle = 0; angle < 360; angle += 20) {
+		ctx.moveTo(x, y)
+		ctx.arc(x, y, radius, (angle * Math.PI) / 180, ((angle + 7) * Math.PI) / 180)
+		ctx.closePath()
+	}
+	ctx.fill()
+	ctx.restore()
+}
+
 // Fades the background out behind the text, so it stays readable
 function drawScrim(ctx: CanvasRenderingContext2D, area: Area, from: number) {
 	const scrim = ctx.createLinearGradient(0, from, 0, from + 90)
@@ -203,13 +228,7 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 	card(ctx, hero.x, hero.y, hero.w, hero.h, 48)
 	const illustrationSize = 340
 	const illustrationTop = hero.y + 36
-	await drawArchetypeBackdrop(
-		ctx,
-		hero,
-		{ x: WIDTH / 2, y: illustrationTop + illustrationSize / 2 },
-		content.motif,
-		content.accent,
-	)
+	drawRays(ctx, hero, WIDTH / 2, illustrationTop + illustrationSize / 2, content.accent)
 	drawScrim(ctx, hero, hero.y + 340)
 	if (illustration) {
 		ctx.drawImage(

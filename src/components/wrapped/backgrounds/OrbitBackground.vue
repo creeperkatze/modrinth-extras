@@ -3,9 +3,17 @@
 		<div class="wrapped-orbit-center absolute">
 			<div
 				v-for="ring in rings"
+				:key="`line-${ring.id}`"
+				class="wrapped-orbit-ring wrapped-orbit-line absolute rounded-full"
+				:class="{ 'wrapped-orbit-own': ring.own }"
+				:style="{ width: `${ring.radius * 2}rem`, height: `${ring.radius * 2}rem` }"
+			/>
+			<!-- A second set of rings turning in step, so every icon sits above every line -->
+			<div
+				v-for="ring in rings"
 				:key="ring.id"
 				class="wrapped-orbit-ring absolute rounded-full"
-				:class="[ring.reverse ? 'wrapped-orbit-reverse' : '', ring.own ? 'wrapped-orbit-own' : '']"
+				:class="{ 'wrapped-orbit-reverse': ring.reverse }"
 				:style="{
 					width: `${ring.radius * 2}rem`,
 					height: `${ring.radius * 2}rem`,
@@ -57,7 +65,7 @@
 import { PackageIcon } from '@modrinth/assets'
 import { type Component, computed } from 'vue'
 
-import { orbitRings } from '../../../features/wrapped/motif'
+import { seededRandom as random } from '../../../utils/random'
 
 const props = withDefaults(
 	defineProps<{
@@ -74,48 +82,68 @@ const props = withDefaults(
 	{ projects: () => [], centerUrl: null, count: 0, icon: () => PackageIcon },
 )
 
-// Radius and icon size in rem, per ring from the middle out
+// Sizes in rem from the middle out, the first ring holds the creator's projects
 const RINGS = [
-	{ radius: 5.25, size: 2.25 },
-	{ radius: 10, size: 3.25 },
-	{ radius: 15, size: 3 },
-	{ radius: 20.5, size: 2.5 },
-	{ radius: 26, size: 2.5 },
+	{ radius: 5.25, size: 2.25, packs: [] },
+	{ radius: 10, size: 3.25, packs: [0] },
+	{ radius: 15, size: 3, packs: [1, 2] },
+	{ radius: 20.5, size: 2.5, packs: [3, 4] },
+	{ radius: 26, size: 2.5, packs: [] },
 ]
+const MAX_DOTS = 24
 
-const rings = computed(() =>
-	orbitRings(props.images, props.projects, props.count).map(({ own, items }, ring) => ({
-		id: ring,
-		own,
-		radius: RINGS[ring]!.radius,
-		reverse: ring % 2 === 1,
-		duration: 40 + ring * 20,
-		items: items.map((item, id) => ({
-			id,
-			angle: item.angle,
-			image: item.image,
-			size: item.dot ? 0.5 : RINGS[ring]!.size,
-		})),
-	})),
-)
+const rings = computed(() => {
+	// Without any modpack icons, empty slots still show the fallback icon
+	const packs: (string | undefined)[] = props.images.length
+		? props.images
+		: [undefined, undefined, undefined]
+	const dots = Math.min(MAX_DOTS, Math.max(0, props.count - packs.length))
+	return RINGS.map(({ radius, size, packs: indexes }, ring) => {
+		const own = ring === 0
+		const icons = own
+			? props.projects
+			: indexes.filter((index) => index < packs.length).map((index) => packs[index])
+		// The two outer rings share the dots
+		const ringDots = ring === 3 ? Math.floor(dots / 2) : ring === 4 ? Math.ceil(dots / 2) : 0
+		const slots = icons.length + ringDots
+		const offset = random(ring + 50) * 360
+		return {
+			id: ring,
+			own,
+			radius,
+			reverse: ring % 2 === 1,
+			duration: 40 + ring * 20,
+			items: Array.from({ length: slots }, (_, slot) => ({
+				id: slot,
+				angle: offset + (slot / slots) * 360,
+				image: icons[slot],
+				size: slot < icons.length ? size : 0.5,
+			})),
+		}
+	})
+})
 </script>
 
 <style>
-/* Sits behind the right column, where the card is */
+/* Under the right column but below its card, so the middle stays visible */
 .wrapped-orbit-center {
 	left: 72%;
-	top: 50%;
+	bottom: 4rem;
 }
 
 .wrapped-orbit-ring {
 	translate: -50% -50%;
-	border: 1.5px dashed color-mix(in srgb, var(--color-brand) 28%, transparent);
 	animation: wrapped-orbit-spin linear infinite;
+}
+
+/* The lines stand still, only the icons travel along them */
+.wrapped-orbit-line {
+	border: 1.5px dashed color-mix(in srgb, var(--color-brand) 28%, transparent);
+	animation: none;
 }
 
 .wrapped-orbit-item {
 	translate: -50% -50%;
-	opacity: 0.55;
 	animation: wrapped-orbit-spin linear infinite;
 }
 
@@ -129,7 +157,6 @@ const rings = computed(() =>
 
 .wrapped-orbit-core {
 	translate: -50% -50%;
-	opacity: 0.6;
 }
 
 @keyframes wrapped-orbit-spin {

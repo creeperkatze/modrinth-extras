@@ -15,8 +15,15 @@
 				:style="{ animationDelay: `${tile.delay}s` }"
 			>
 				<template v-if="tile.lit">
+					<div
+						v-if="tile.group"
+						class="wrapped-waffle-group flex size-full items-center justify-center"
+						:style="{ '--wrapped-tile': tile.group.color }"
+					>
+						<component :is="tile.group.icon" class="size-4/5" />
+					</div>
 					<img
-						v-if="tile.image"
+						v-else-if="tile.image"
 						:src="tile.image"
 						alt=""
 						class="block size-full object-cover"
@@ -33,28 +40,57 @@
 import { PackageIcon } from '@modrinth/assets'
 import { type Component, computed } from 'vue'
 
-import { waffleOrder } from '../../../features/wrapped/motif'
 import { seededRandom as random } from '../../../utils/random'
+
+interface WaffleGroup {
+	icon: Component
+	color: string
+	// Share of the lit tiles, relative to the other groups
+	weight: number
+}
 
 const props = withDefaults(
 	defineProps<{
 		// Part of the tiles to light up, from 0 to 1
-		share: number
+		share?: number
 		images?: string[]
+		// Splits the lit tiles between several icons instead
+		groups?: WaffleGroup[]
 		icon?: Component
 	}>(),
-	{ images: () => [], icon: () => PackageIcon },
+	{ share: 1, images: () => [], groups: () => [], icon: () => PackageIcon },
 )
 
 const COLUMNS = 16
 const ROWS = 10
 const TOTAL = COLUMNS * ROWS
 
+// One group per lit tile, each getting tiles for its weight, rounded so they add up
+function groupTiles(groups: WaffleGroup[], count: number): WaffleGroup[] {
+	const sum = groups.reduce((total, { weight }) => total + weight, 0)
+	if (!sum) return []
+	const exact = groups.map(({ weight }) => (weight / sum) * count)
+	const counts = exact.map(Math.floor)
+	const byRemainder = exact
+		.map((value, index) => ({ index, remainder: value - Math.floor(value) }))
+		.sort((a, b) => b.remainder - a.remainder)
+	let left = count - counts.reduce((total, value) => total + value, 0)
+	for (const { index } of byRemainder) {
+		if (left-- <= 0) break
+		counts[index]!++
+	}
+	return counts.flatMap((value, index) => Array.from({ length: value }, () => groups[index]!))
+}
+
 const tiles = computed(() => {
 	const litCount = Math.max(1, Math.round(Math.min(1, props.share) * TOTAL))
 	// Spread out so some lit tiles always show around the card
-	const order = waffleOrder(TOTAL)
+	const order = Array.from({ length: TOTAL }, (_, id) => id).sort(
+		(a, b) => random(a + 700) - random(b + 700),
+	)
 	const rank = new Map(order.map((id, position) => [id, position]))
+	// Lit tiles are spread out at random, so groups in order still end up mixed
+	const groups = groupTiles(props.groups, litCount)
 	const step = Math.min(0.04, 2.4 / litCount)
 	return Array.from({ length: TOTAL }, (_, id) => {
 		const position = rank.get(id)!
@@ -62,6 +98,7 @@ const tiles = computed(() => {
 		return {
 			id,
 			lit,
+			group: groups[position],
 			image: props.images.length ? props.images[position % props.images.length] : undefined,
 			delay: lit ? 0.4 + position * step : random(id + 900) * 0.4,
 		}
@@ -84,6 +121,11 @@ const tiles = computed(() => {
 .wrapped-waffle-lit {
 	opacity: 0.45;
 	animation-name: wrapped-waffle-flip;
+}
+
+.wrapped-waffle-group {
+	color: var(--wrapped-tile);
+	background-color: color-mix(in srgb, var(--wrapped-tile) 18%, transparent);
 }
 
 @keyframes wrapped-waffle-in {
