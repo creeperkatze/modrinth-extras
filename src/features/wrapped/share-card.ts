@@ -1,3 +1,8 @@
+import { rgba } from '../../utils/color'
+import { loadImage } from '../../utils/image'
+import type { ArchetypeMotif } from './motif'
+import { type Area, drawArchetypeBackdrop } from './share-backdrop'
+
 export interface ShareCardTile {
 	label: string
 	value: string
@@ -12,6 +17,7 @@ export interface ShareCardContent {
 	archetypeTitle: string
 	archetypeDescription: string
 	illustrationUrl: string
+	motif: ArchetypeMotif | null
 	heroLabel: string
 	heroValue: string
 	months: number[]
@@ -32,25 +38,6 @@ const CARD = '#27292e'
 const BORDER = '#34363c'
 const TEXT = '#f2f4f7'
 const SECONDARY = '#a3a8b1'
-const IMAGE_TIMEOUT_MS = 5000
-
-function loadImage(url: string): Promise<HTMLImageElement | null> {
-	return new Promise((resolve) => {
-		const image = new Image()
-		// Without CORS the canvas couldn't be exported anymore
-		image.crossOrigin = 'anonymous'
-		const timer = setTimeout(() => resolve(null), IMAGE_TIMEOUT_MS)
-		image.onload = () => {
-			clearTimeout(timer)
-			resolve(image)
-		}
-		image.onerror = () => {
-			clearTimeout(timer)
-			resolve(null)
-		}
-		image.src = url
-	})
-}
 
 function fontFamily(): string {
 	return getComputedStyle(document.body).fontFamily || 'sans-serif'
@@ -128,30 +115,17 @@ function card(
 	ctx.stroke()
 }
 
-// Rows of outlined text, like the archetype slide background
-function drawOutlinedRows(
-	ctx: CanvasRenderingContext2D,
-	text: string,
-	accent: string,
-	area: { x: number; y: number; w: number; h: number },
-) {
+// Fades the background out behind the text, so it stays readable
+function drawScrim(ctx: CanvasRenderingContext2D, area: Area, from: number) {
+	const scrim = ctx.createLinearGradient(0, from, 0, from + 90)
+	scrim.addColorStop(0, rgba(CARD, 0))
+	scrim.addColorStop(1, rgba(CARD, 0.85))
 	ctx.save()
 	ctx.beginPath()
 	ctx.roundRect(area.x, area.y, area.w, area.h, 48)
 	ctx.clip()
-	ctx.translate(area.x + area.w / 2, area.y + area.h / 2)
-	ctx.rotate((-6 * Math.PI) / 180)
-	ctx.font = `900 120px ${fontFamily()}`
-	ctx.strokeStyle = accent
-	ctx.globalAlpha = 0.08
-	ctx.lineWidth = 2
-	const unit = ctx.measureText(`${text}   `).width
-	for (let row = -3; row <= 3; row++) {
-		const start = -area.w - (row % 2 === 0 ? 0 : unit / 2)
-		for (let x = start; x < area.w; x += unit) {
-			ctx.strokeText(text, x, row * 150 + 40)
-		}
-	}
+	ctx.fillStyle = scrim
+	ctx.fillRect(area.x, from, area.w, area.y + area.h - from)
 	ctx.restore()
 }
 
@@ -227,10 +201,24 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 	// The archetype is the headline of the card
 	const hero = { x: PADDING, y: 172, w: INNER, h: 640 }
 	card(ctx, hero.x, hero.y, hero.w, hero.h, 48)
-	drawOutlinedRows(ctx, content.archetypeTitle, content.accent, hero)
+	const illustrationSize = 340
+	const illustrationTop = hero.y + 36
+	await drawArchetypeBackdrop(
+		ctx,
+		hero,
+		{ x: WIDTH / 2, y: illustrationTop + illustrationSize / 2 },
+		content.motif,
+		content.accent,
+	)
+	drawScrim(ctx, hero, hero.y + 340)
 	if (illustration) {
-		const size = 340
-		ctx.drawImage(illustration, (WIDTH - size) / 2, hero.y + 36, size, size)
+		ctx.drawImage(
+			illustration,
+			(WIDTH - illustrationSize) / 2,
+			illustrationTop,
+			illustrationSize,
+			illustrationSize,
+		)
 	}
 	ctx.textAlign = 'center'
 	ctx.fillStyle = content.accent

@@ -1,5 +1,5 @@
 <template>
-	<SlideLayout wide>
+	<SlideLayout wide bare>
 		<span class="wrapped-rise text-lg font-semibold text-brand md:text-xl">
 			{{ formatMessage(messages.eyebrow) }}
 		</span>

@@ -12,7 +12,10 @@
 		</div>
 		<div
 			v-if="$slots.visual"
-			class="wrapped-rise min-w-0 rounded-2xl border border-solid border-surface-5 bg-surface-2 p-4 md:p-5"
+			class="wrapped-rise min-w-0"
+			:class="
+				bare ? '' : 'rounded-2xl border border-solid border-surface-5 bg-surface-2 p-4 md:p-5'
+			"
 			style="animation-delay: 200ms"
 		>
 			<slot name="visual" />
@@ -21,6 +24,10 @@
 </template>
 
 <script setup lang="ts">
-// Wide gives the visual more room than the text
-defineProps<{ wide?: boolean }>()
+defineProps<{
+	// Gives the visual more room than the text
+	wide?: boolean
+	// Puts the visual straight on the background, without a card
+	bare?: boolean
+}>()
 </script>

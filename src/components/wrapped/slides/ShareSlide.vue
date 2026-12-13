@@ -96,6 +96,7 @@ import { type Component, markRaw, onMounted, onUnmounted, ref } from 'vue'
 import { i18n } from '../../../core/i18n/i18n'
 import { pickArchetype } from '../../../features/wrapped/archetype'
 import { countryName } from '../../../features/wrapped/format'
+import { archetypeMotif } from '../../../features/wrapped/motif'
 import { illustrationUrl, logoUrl } from '../../../features/wrapped/share-art'
 import { renderShareCard, type ShareCardTile } from '../../../features/wrapped/share-card'
 import { trackWrapped } from '../../../features/wrapped/state'
@@ -249,6 +250,7 @@ onMounted(async () => {
 				archetypeValues(archetype, formatNumber),
 			),
 			illustrationUrl: illustrationUrl(archetype.id),
+			motif: archetypeMotif(stats, props.avatarUrl),
 			heroLabel: formatMessage(messages.cardDownloads, { year: stats.year }),
 			heroValue:
 				stats.downloads < 10_000_000

@@ -87,17 +87,7 @@
 </template>
 
 <script setup lang="ts">
-import {
-	CheckIcon,
-	DownloadIcon,
-	GameIcon,
-	getLoaderIcon,
-	LeftArrowIcon,
-	PackageIcon,
-	RightArrowIcon,
-	UpdatedIcon,
-	XIcon,
-} from '@modrinth/assets'
+import { CheckIcon, LeftArrowIcon, RightArrowIcon, UpdatedIcon, XIcon } from '@modrinth/assets'
 import { Button, defineMessages, NewModal, useVIntl } from '@modrinth/ui'
 import {
 	type Component,
@@ -112,16 +102,20 @@ import {
 
 import { setHash } from '../../content/page-router'
 import { type Account, accountItem } from '../../features/account/account'
-import { pickArchetype } from '../../features/wrapped/archetype'
 import { mazeCubeUrl } from '../../features/wrapped/format'
+import { orbitProps, projectIcons } from '../../features/wrapped/motif'
 import { openWrapped, WRAPPED_HASH, wrappedOpen, wrappedYear } from '../../features/wrapped/state'
 import { loadWrappedStats, type WrappedStats } from '../../features/wrapped/stats'
+import ArchetypeBackground from './backgrounds/ArchetypeBackground.vue'
+import BlockPileBackground from './backgrounds/BlockPileBackground.vue'
+import DayNightBackground from './backgrounds/DayNightBackground.vue'
 import HeatmapBackground from './backgrounds/HeatmapBackground.vue'
-import IconFieldBackground from './backgrounds/IconFieldBackground.vue'
-import StopwatchBackground from './backgrounds/StopwatchBackground.vue'
+import OrbitBackground from './backgrounds/OrbitBackground.vue'
+import QuiltBackground from './backgrounds/QuiltBackground.vue'
 import TickerBackground from './backgrounds/TickerBackground.vue'
+import WaffleBackground from './backgrounds/WaffleBackground.vue'
 import WorldMapBackground from './backgrounds/WorldMapBackground.vue'
-import ArchetypeSlide, { archetypeTitles } from './slides/ArchetypeSlide.vue'
+import ArchetypeSlide from './slides/ArchetypeSlide.vue'
 import BestDaySlide from './slides/BestDaySlide.vue'
 import CountriesSlide from './slides/CountriesSlide.vue'
 import DownloadsSlide from './slides/DownloadsSlide.vue'
@@ -221,16 +215,6 @@ function background(component: Component, props: Record<string, unknown> = {}): 
 	return { component: markRaw(component), props }
 }
 
-function iconField(icon: Component, props: Record<string, unknown> = {}): Background {
-	return background(IconFieldBackground, { icon: markRaw(icon), ...props })
-}
-
-// Drifting project icons, or the fallback icon when none of them have one
-function projectIcons(projects: { project: { iconUrl: string | null } }[]): Background {
-	const images = projects.flatMap(({ project }) => (project.iconUrl ? [project.iconUrl] : []))
-	return iconField(PackageIcon, { images, motion: 'up' })
-}
-
 const slides = computed<Slide[]>(() => {
 	const current = stats.value
 	const user = account.value
@@ -238,7 +222,12 @@ const slides = computed<Slide[]>(() => {
 	const withStats = { stats: current }
 	const list = [
 		slide('intro', IntroSlide, { username: user.username, avatarUrl: user.avatarUrl, year }),
-		slide('downloads', DownloadsSlide, withStats, iconField(DownloadIcon)),
+		slide(
+			'downloads',
+			DownloadsSlide,
+			withStats,
+			background(BlockPileBackground, { daily: current.dailyDownloads }),
+		),
 	]
 	if (current.bestDay) {
 		list.push(
@@ -254,11 +243,29 @@ const slides = computed<Slide[]>(() => {
 			),
 		)
 	}
-	if (current.topProjects.length) {
-		list.push(slide('top-projects', TopProjectsSlide, withStats, projectIcons(current.topProjects)))
+	const topProject = current.topProjects[0]
+	if (topProject) {
+		list.push(
+			slide(
+				'top-projects',
+				TopProjectsSlide,
+				withStats,
+				background(WaffleBackground, {
+					share: topProject.downloads / Math.max(1, current.downloads),
+					images: projectIcons([topProject]),
+				}),
+			),
+		)
 	}
 	if (current.modpackDownloads > 0 || current.modpackCount > 0) {
-		list.push(slide('modpacks', ModpacksSlide, withStats, projectIcons(current.topModpacks)))
+		list.push(
+			slide(
+				'modpacks',
+				ModpacksSlide,
+				withStats,
+				background(OrbitBackground, orbitProps(current, user.avatarUrl)),
+			),
+		)
 	}
 	if (current.countries.length) {
 		list.push(
@@ -270,17 +277,13 @@ const slides = computed<Slide[]>(() => {
 			),
 		)
 	}
-	const topLoader = current.loaders[0]?.key
-	if (topLoader) {
+	if (current.loaders.length) {
 		list.push(
 			slide(
 				'loaders',
 				LoadersSlide,
 				withStats,
-				iconField(getLoaderIcon(topLoader) ?? GameIcon, {
-					color: `var(--color-platform-${topLoader})`,
-					motion: 'down',
-				}),
+				background(QuiltBackground, { loaders: current.loaders }),
 			),
 		)
 	}
@@ -304,7 +307,7 @@ const slides = computed<Slide[]>(() => {
 				'playtime',
 				PlaytimeSlide,
 				withStats,
-				background(StopwatchBackground, { seconds: current.playtimeSeconds }),
+				background(DayNightBackground, { hours: current.playtimeSeconds / 3600 }),
 			),
 		)
 	}
@@ -313,13 +316,12 @@ const slides = computed<Slide[]>(() => {
 			slide('revenue', RevenueSlide, withStats, background(TickerBackground, { items: ['$'] })),
 		)
 	}
-	const archetype = formatMessage(archetypeTitles[pickArchetype(current).id])
 	list.push(
 		slide(
 			'archetype',
 			ArchetypeSlide,
 			withStats,
-			background(TickerBackground, { items: [archetype], strong: true }),
+			background(ArchetypeBackground, { stats: current, avatarUrl: user.avatarUrl }),
 		),
 	)
 	list.push(
