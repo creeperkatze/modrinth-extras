@@ -25,9 +25,9 @@
 			<div class="relative h-full p-6">
 				<div
 					v-if="state === 'loading'"
-					class="flex h-full flex-col items-center justify-center gap-4 text-secondary"
+					class="flex h-full items-center justify-center gap-2 text-secondary"
 				>
-					<img :src="cubeUrl" alt="" aria-hidden="true" class="wrapped-float size-40" />
+					<SpinnerIcon class="animate-spin" aria-hidden="true" />
 					{{ formatMessage(messages.loading) }}
 				</div>
 
@@ -93,6 +93,7 @@ import {
 	getLoaderIcon,
 	LeftArrowIcon,
 	RightArrowIcon,
+	SpinnerIcon,
 	UpdatedIcon,
 	XIcon,
 } from '@modrinth/assets'
@@ -110,7 +111,6 @@ import {
 
 import { setHash } from '../../content/page-router'
 import { type Account, accountItem } from '../../features/account/account'
-import { mazeCubeUrl } from '../../features/wrapped/format'
 import { openWrapped, WRAPPED_HASH, wrappedOpen, wrappedYear } from '../../features/wrapped/state'
 import {
 	loadWrappedStats,
@@ -182,7 +182,6 @@ type LoadState = 'loading' | 'ready' | 'failed' | 'signed-out' | 'empty'
 
 const modal = useTemplateRef<InstanceType<typeof NewModal>>('modal')
 const year = wrappedYear() ?? new Date().getFullYear() - 1
-const cubeUrl = mazeCubeUrl()
 const account = ref<Account | null>(null)
 const stats = ref<WrappedStats | null>(null)
 const state = ref<LoadState>('loading')
@@ -472,10 +471,6 @@ onUnmounted(() => {
 	animation: wrapped-pop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
 }
 
-.wrapped-float {
-	animation: wrapped-float 6s ease-in-out infinite;
-}
-
 .wrapped-grow {
 	transform-origin: left;
 	animation: wrapped-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both;
@@ -500,12 +495,6 @@ onUnmounted(() => {
 	}
 }
 
-@keyframes wrapped-float {
-	50% {
-		transform: translateY(-12px) rotate(2deg);
-	}
-}
-
 @keyframes wrapped-grow {
 	from {
 		transform: scaleX(0);
@@ -521,7 +510,6 @@ onUnmounted(() => {
 @media (prefers-reduced-motion: reduce) {
 	.wrapped-rise,
 	.wrapped-pop,
-	.wrapped-float,
 	.wrapped-grow,
 	.wrapped-bar {
 		animation: none;
