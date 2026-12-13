@@ -118,10 +118,10 @@ import {
 	type WrappedStats,
 } from '../../features/wrapped/stats'
 import ArchetypeBackground from './backgrounds/ArchetypeBackground.vue'
-import DayNightBackground from './backgrounds/DayNightBackground.vue'
+import ClockBackground from './backgrounds/ClockBackground.vue'
+import DownloadBarsBackground from './backgrounds/DownloadBarsBackground.vue'
 import HeatmapBackground from './backgrounds/HeatmapBackground.vue'
 import OrbitBackground from './backgrounds/OrbitBackground.vue'
-import SparklineBackground from './backgrounds/SparklineBackground.vue'
 import TickerBackground from './backgrounds/TickerBackground.vue'
 import WaffleBackground from './backgrounds/WaffleBackground.vue'
 import WorldMapBackground from './backgrounds/WorldMapBackground.vue'
@@ -235,12 +235,7 @@ const slides = computed<Slide[]>(() => {
 	const withStats = { stats: current }
 	const list = [
 		slide('intro', IntroSlide, { username: user.username, avatarUrl: user.avatarUrl, year }),
-		slide(
-			'downloads',
-			DownloadsSlide,
-			withStats,
-			background(SparklineBackground, { daily: current.dailyDownloads }),
-		),
+		slide('downloads', DownloadsSlide, withStats, background(DownloadBarsBackground)),
 	]
 	if (current.bestDay) {
 		list.push(
@@ -326,7 +321,7 @@ const slides = computed<Slide[]>(() => {
 		)
 	}
 	if (current.playtimeSeconds >= 3600) {
-		list.push(slide('playtime', PlaytimeSlide, withStats, background(DayNightBackground)))
+		list.push(slide('playtime', PlaytimeSlide, withStats, background(ClockBackground)))
 	}
 	if (current.revenue >= 0.01) {
 		list.push(

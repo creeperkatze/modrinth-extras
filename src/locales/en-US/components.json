@@ -1002,7 +1002,7 @@
     "defaultMessage": "Let's look back at everything your projects did in {year}."
   },
   "wrapped.intro.greeting": {
-    "defaultMessage": "Welcome back"
+    "defaultMessage": "Welcome"
   },
   "wrapped.intro.heading": {
     "defaultMessage": "Wrapped"

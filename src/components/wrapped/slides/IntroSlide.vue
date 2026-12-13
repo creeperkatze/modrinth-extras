@@ -46,7 +46,7 @@ defineProps<{ username: string; avatarUrl: string | null; year: number }>()
 const { formatMessage } = useVIntl()
 
 const messages = defineMessages({
-	greeting: { id: 'wrapped.intro.greeting', defaultMessage: 'Welcome back' },
+	greeting: { id: 'wrapped.intro.greeting', defaultMessage: 'Welcome' },
 	heading: { id: 'wrapped.intro.heading', defaultMessage: 'Wrapped' },
 	description: {
 		id: 'wrapped.intro.description',
