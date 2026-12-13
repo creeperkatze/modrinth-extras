@@ -95,7 +95,7 @@ import { type Component, markRaw, onMounted, onUnmounted, ref } from 'vue'
 
 import { i18n } from '../../../core/i18n/i18n'
 import { pickArchetype } from '../../../features/wrapped/archetype'
-import { countryName } from '../../../features/wrapped/format'
+import { countryName, formatDay } from '../../../features/wrapped/format'
 import { illustrationUrl, logoUrl } from '../../../features/wrapped/share-art'
 import { renderShareCard, type ShareCardTile } from '../../../features/wrapped/share-card'
 import { trackWrapped } from '../../../features/wrapped/state'
@@ -196,11 +196,8 @@ const messages = defineMessages({
 		defaultMessage: '{count, plural, one {{hours} hour} other {{hours} hours}}',
 	},
 	cardCountry: { id: 'wrapped.card.country', defaultMessage: 'Top country' },
-	cardModpacks: { id: 'wrapped.card.modpacks', defaultMessage: 'Included in' },
-	cardModpackCount: {
-		id: 'wrapped.card.modpackCount',
-		defaultMessage: '{count, plural, one {{formatted} modpack} other {{formatted} modpacks}}',
-	},
+	cardTwin: { id: 'wrapped.card.twin', defaultMessage: 'My creator twin' },
+	cardBestDay: { id: 'wrapped.card.bestDay', defaultMessage: 'Biggest day' },
 	cardArchetype: { id: 'wrapped.card.archetype', defaultMessage: 'This year I was' },
 })
 
@@ -231,13 +228,12 @@ function cardTiles(): ShareCardTile[] {
 					}),
 				}
 			: null,
-		{
-			label: formatMessage(messages.cardModpacks),
-			value: formatMessage(messages.cardModpackCount, {
-				count: stats.modpackCount,
-				formatted: formatCompactNumber(stats.modpackCount),
-			}),
-		},
+		stats.bestDay
+			? {
+					label: formatMessage(messages.cardBestDay),
+					value: formatDay(stats.bestDay.date, i18n.global.locale.value),
+				}
+			: null,
 		stats.countries[0]
 			? {
 					label: formatMessage(messages.cardCountry),
@@ -279,12 +275,22 @@ onMounted(async () => {
 					value: cardTotal(stats.downloads),
 					months: stats.monthlyDownloads,
 				},
+				// Only drawn without a twin, which takes its place
 				{
 					label: formatMessage(messages.cardViews),
 					value: cardTotal(stats.views),
 					months: stats.monthlyViews,
 				},
 			],
+			twin: stats.twin
+				? {
+						label: formatMessage(messages.cardTwin),
+						username: stats.twin.username,
+						avatarUrl: stats.twin.avatarUrl,
+						projectName: stats.twin.project.name,
+						projectIconUrl: stats.twin.project.iconUrl,
+					}
+				: null,
 			tiles: cardTiles(),
 			logoUrl: logoUrl(CARD_ACCENT, CARD_TEXT),
 			accent: CARD_ACCENT,

@@ -947,6 +947,9 @@
   "wrapped.card.archetype": {
     "defaultMessage": "This year I was"
   },
+  "wrapped.card.bestDay": {
+    "defaultMessage": "Biggest day"
+  },
   "wrapped.card.country": {
     "defaultMessage": "Top country"
   },
@@ -956,12 +959,6 @@
   "wrapped.card.hours": {
     "defaultMessage": "{count, plural, one {{hours} hour} other {{hours} hours}}"
   },
-  "wrapped.card.modpackCount": {
-    "defaultMessage": "{count, plural, one {{formatted} modpack} other {{formatted} modpacks}}"
-  },
-  "wrapped.card.modpacks": {
-    "defaultMessage": "Included in"
-  },
   "wrapped.card.name": {
     "defaultMessage": "Wrapped"
   },
@@ -970,6 +967,9 @@
   },
   "wrapped.card.topProject": {
     "defaultMessage": "Top project"
+  },
+  "wrapped.card.twin": {
+    "defaultMessage": "My creator twin"
   },
   "wrapped.card.views": {
     "defaultMessage": "Page views"

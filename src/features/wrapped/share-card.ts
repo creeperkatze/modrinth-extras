@@ -11,8 +11,15 @@ interface Area {
 export interface ShareCardTile {
 	label: string
 	value: string
-	// Null still reserves the spot and draws an empty icon
 	iconUrl?: string | null
+}
+
+export interface ShareCardTwin {
+	label: string
+	username: string
+	avatarUrl: string | null
+	projectName: string
+	projectIconUrl: string | null
 }
 
 export interface ShareCardChart {
@@ -31,6 +38,8 @@ export interface ShareCardContent {
 	archetypeDescription: string
 	illustrationUrl: string
 	charts: ShareCardChart[]
+	// Takes the place of the second chart
+	twin: ShareCardTwin | null
 	tiles: ShareCardTile[]
 	logoUrl: string
 	accent: string
@@ -41,6 +50,9 @@ const HEIGHT = 1350
 const PADDING = 64
 const INNER = WIDTH - PADDING * 2
 const GAP = 24
+// The same inset on every side of every card below the hero
+const CARD_PADDING = 40
+
 // Modrinth's dark theme, so the card looks the same for everyone
 const BACKGROUND = '#16181c'
 const CARD = '#27292e'
@@ -207,8 +219,10 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 	const ctx = canvas.getContext('2d')
 	if (!ctx) throw new Error('Canvas is not supported')
 	const font = fontFamily()
-	const [avatar, illustration, logo, icons] = await Promise.all([
+	const [avatar, twinAvatar, twinIcon, illustration, logo, icons] = await Promise.all([
 		content.avatarUrl ? loadImage(content.avatarUrl) : null,
+		content.twin?.avatarUrl ? loadImage(content.twin.avatarUrl) : null,
+		content.twin?.projectIconUrl ? loadImage(content.twin.projectIconUrl) : null,
 		loadImage(content.illustrationUrl),
 		loadImage(content.logoUrl),
 		Promise.all(content.tiles.map((tile) => (tile.iconUrl ? loadImage(tile.iconUrl) : null))),
@@ -255,12 +269,12 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 	ctx.fillText(name, pillLeft + nameLeftGap, headerMiddle + 13)
 
 	// The archetype is the headline of the card
-	const hero = { x: PADDING, y: PADDING + headerHeight + 32, w: INNER, h: 548 }
+	const hero = { x: PADDING, y: PADDING + headerHeight + 32, w: INNER, h: 512 }
 	card(ctx, hero.x, hero.y, hero.w, hero.h, 48)
-	const illustrationSize = 250
+	const illustrationSize = 214
 	const illustrationTop = hero.y + 28
 	drawRays(ctx, hero, WIDTH / 2, illustrationTop + illustrationSize / 2, content.accent)
-	drawScrim(ctx, hero, hero.y + 260)
+	drawScrim(ctx, hero, hero.y + 226)
 	if (illustration) {
 		ctx.drawImage(
 			illustration,
@@ -273,43 +287,90 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 	ctx.textAlign = 'center'
 	ctx.fillStyle = content.accent
 	ctx.font = `700 32px ${font}`
-	ctx.fillText(content.archetypeEyebrow, WIDTH / 2, hero.y + 340)
+	ctx.fillText(content.archetypeEyebrow, WIDTH / 2, hero.y + 304)
 	ctx.fillStyle = TEXT
 	fitFont(ctx, content.archetypeTitle, hero.w - 96, 800, 80, 48)
-	ctx.fillText(content.archetypeTitle, WIDTH / 2, hero.y + 414)
+	ctx.fillText(content.archetypeTitle, WIDTH / 2, hero.y + 378)
 	ctx.fillStyle = SECONDARY
 	ctx.font = `500 30px ${font}`
 	wrapText(ctx, content.archetypeDescription, hero.w - 140, 2).forEach((line, index) => {
-		ctx.fillText(line, WIDTH / 2, hero.y + 466 + index * 40)
+		ctx.fillText(line, WIDTH / 2, hero.y + 430 + index * 40)
 	})
 	ctx.textAlign = 'left'
 
 	// Totals side by side, each with the shape of its year under it
-	const charts = content.charts.slice(0, 2)
+	const charts = content.charts.slice(0, content.twin ? 1 : 2)
+	const panels = charts.length + (content.twin ? 1 : 0)
 	const chartY = hero.y + hero.h + GAP
-	const chartHeight = 252
-	const chartWidth = (INNER - GAP * (charts.length - 1)) / Math.max(1, charts.length)
+	const chartHeight = 280
+	const chartWidth = (INNER - GAP * (panels - 1)) / Math.max(1, panels)
 	charts.forEach((chart, index) => {
 		const x = PADDING + index * (chartWidth + GAP)
 		card(ctx, x, chartY, chartWidth, chartHeight, 40)
 		ctx.fillStyle = SECONDARY
 		ctx.font = `600 28px ${font}`
-		ctx.fillText(fitText(ctx, chart.label, chartWidth - 80), x + 40, chartY + 58)
+		ctx.fillText(
+			fitText(ctx, chart.label, chartWidth - CARD_PADDING * 2),
+			x + CARD_PADDING,
+			chartY + 60,
+		)
 		ctx.fillStyle = TEXT
-		fitFont(ctx, chart.value, chartWidth - 80, 800, 72, 44)
-		ctx.fillText(chart.value, x + 40, chartY + 132)
+		fitFont(ctx, chart.value, chartWidth - CARD_PADDING * 2, 800, 72, 44)
+		ctx.fillText(chart.value, x + CARD_PADDING, chartY + 136)
 		drawBars(ctx, chart.months, content.accent, {
-			x: x + 40,
-			y: chartY + 160,
-			w: chartWidth - 80,
+			x: x + CARD_PADDING,
+			y: chartY + chartHeight - CARD_PADDING - 60,
+			w: chartWidth - CARD_PADDING * 2,
 			h: 60,
 		})
 	})
 
+	// The creator twin, drawn like the creator pill but bigger
+	if (content.twin) {
+		const x = PADDING + charts.length * (chartWidth + GAP)
+		card(ctx, x, chartY, chartWidth, chartHeight, 40)
+		ctx.fillStyle = SECONDARY
+		ctx.font = `600 28px ${font}`
+		ctx.fillText(
+			fitText(ctx, content.twin.label, chartWidth - CARD_PADDING * 2),
+			x + CARD_PADDING,
+			chartY + 60,
+		)
+		const size = 128
+		const avatarTop = chartY + chartHeight - CARD_PADDING - size
+		ctx.save()
+		ctx.beginPath()
+		ctx.arc(x + CARD_PADDING + size / 2, avatarTop + size / 2, size / 2, 0, Math.PI * 2)
+		ctx.fillStyle = BORDER
+		ctx.fill()
+		if (twinAvatar) {
+			ctx.clip()
+			ctx.drawImage(twinAvatar, x + CARD_PADDING, avatarTop, size, size)
+		}
+		ctx.restore()
+		const textLeft = x + CARD_PADDING + size + 28
+		const textWidth = x + chartWidth - CARD_PADDING - textLeft
+		// The name at the top of the avatar, their project with its icon at the bottom
+		ctx.fillStyle = TEXT
+		fitFont(ctx, content.twin.username, textWidth, 800, 52, 32)
+		ctx.fillText(fitText(ctx, content.twin.username, textWidth), textLeft, avatarTop + 44)
+		const iconSize = 48
+		const iconTop = avatarTop + size - iconSize
+		drawIcon(ctx, twinIcon, textLeft, iconTop, iconSize)
+		const projectLeft = textLeft + iconSize + 16
+		ctx.fillStyle = SECONDARY
+		ctx.font = `600 28px ${font}`
+		ctx.fillText(
+			fitText(ctx, content.twin.projectName, x + chartWidth - CARD_PADDING - projectLeft),
+			projectLeft,
+			iconTop + iconSize / 2 + 10,
+		)
+	}
+
 	// Up to three smaller stats in a row, where a tile with an icon gets a bit more room
 	const tiles = content.tiles.slice(0, 3)
 	const tileY = chartY + chartHeight + GAP
-	const tileHeight = 144
+	const tileHeight = 160
 	const iconSize = tiles.length > 2 ? 72 : 88
 	const weights = tiles.map((tile) => (tile.iconUrl !== undefined && tiles.length > 2 ? 1.3 : 1))
 	const unit =
@@ -322,19 +383,19 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 	tiles.forEach((tile, index) => {
 		const tileWidth = weights[index]! * unit
 		card(ctx, x, tileY, tileWidth, tileHeight, 32)
-		let textLeft = x + 32
+		let textLeft = x + CARD_PADDING
 		if (tile.iconUrl !== undefined) {
 			const iconTop = tileY + (tileHeight - iconSize) / 2
-			drawIcon(ctx, icons[index] ?? null, x + 28, iconTop, iconSize)
-			textLeft = x + 28 + iconSize + 20
+			drawIcon(ctx, icons[index] ?? null, x + CARD_PADDING, iconTop, iconSize)
+			textLeft = x + CARD_PADDING + iconSize + 20
 		}
-		const textWidth = x + tileWidth - 28 - textLeft
+		const textWidth = x + tileWidth - CARD_PADDING - textLeft
 		ctx.fillStyle = SECONDARY
 		fitFont(ctx, tile.label, textWidth, 600, 24, 18)
-		ctx.fillText(fitText(ctx, tile.label, textWidth), textLeft, tileY + 58)
+		ctx.fillText(fitText(ctx, tile.label, textWidth), textLeft, tileY + 62)
 		ctx.fillStyle = TEXT
 		fitFont(ctx, tile.value, textWidth, 800, 44, 28)
-		ctx.fillText(fitText(ctx, tile.value, textWidth), textLeft, tileY + 108)
+		ctx.fillText(fitText(ctx, tile.value, textWidth), textLeft, tileY + 114)
 		x += tileWidth + GAP
 	})
 
