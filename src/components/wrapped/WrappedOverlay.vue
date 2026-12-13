@@ -19,49 +19,44 @@
 			</IconButton>
 		</template>
 		<div class="relative h-[min(548px,62vh)] overflow-hidden" @pointerup="onPointerUp">
-			<Transition name="wrapped-background">
-				<div
-					v-if="currentSlide?.background"
-					:key="currentSlide.id"
-					class="pointer-events-none absolute inset-0"
-				>
-					<component
-						:is="currentSlide.background.component"
-						v-bind="currentSlide.background.props"
-					/>
+			<div
+				v-if="state === 'loading'"
+				class="flex h-full items-center justify-center gap-2 p-6 text-secondary"
+			>
+				<SpinnerIcon class="animate-spin" aria-hidden="true" />
+				{{ formatMessage(messages.loading) }}
+			</div>
+
+			<div
+				v-else-if="state !== 'ready'"
+				class="flex h-full flex-col items-center justify-center gap-4 p-6 text-center"
+			>
+				<span class="text-3xl font-bold text-contrast">{{ emptyState.title }}</span>
+				<span class="max-w-md text-lg text-secondary">{{ emptyState.description }}</span>
+				<Button v-if="state === 'failed'" type="colored" color="brand" @click="load">
+					<UpdatedIcon aria-hidden="true" />
+					{{ formatMessage(messages.retry) }}
+				</Button>
+			</div>
+
+			<!-- The background moves with its slide -->
+			<Transition v-else :name="`wrapped-slide-${direction}`">
+				<div :key="currentSlide!.id" class="absolute inset-0">
+					<div v-if="currentSlide!.background" class="pointer-events-none absolute inset-0">
+						<component
+							:is="currentSlide!.background.component"
+							v-bind="currentSlide!.background.props"
+						/>
+					</div>
+					<div class="relative h-full p-6">
+						<component
+							:is="currentSlide!.component"
+							class="relative h-full"
+							v-bind="currentSlide!.props"
+						/>
+					</div>
 				</div>
 			</Transition>
-
-			<div class="relative h-full p-6">
-				<div
-					v-if="state === 'loading'"
-					class="flex h-full items-center justify-center gap-2 text-secondary"
-				>
-					<SpinnerIcon class="animate-spin" aria-hidden="true" />
-					{{ formatMessage(messages.loading) }}
-				</div>
-
-				<div
-					v-else-if="state !== 'ready'"
-					class="flex h-full flex-col items-center justify-center gap-4 text-center"
-				>
-					<span class="text-3xl font-bold text-contrast">{{ emptyState.title }}</span>
-					<span class="max-w-md text-lg text-secondary">{{ emptyState.description }}</span>
-					<Button v-if="state === 'failed'" type="colored" color="brand" @click="load">
-						<UpdatedIcon aria-hidden="true" />
-						{{ formatMessage(messages.retry) }}
-					</Button>
-				</div>
-
-				<Transition v-else :name="`wrapped-slide-${direction}`" mode="out-in">
-					<component
-						:is="currentSlide!.component"
-						:key="currentSlide!.id"
-						class="relative h-full"
-						v-bind="currentSlide!.props"
-					/>
-				</Transition>
-			</div>
 		</div>
 
 		<template v-if="slides.length" #actions>
@@ -496,35 +491,21 @@ onUnmounted(() => {
 	transition: background-color 0.3s ease;
 }
 
-.wrapped-background-enter-active,
-.wrapped-background-leave-active {
-	transition: opacity 0.5s ease;
-}
-
-.wrapped-background-enter-from,
-.wrapped-background-leave-to {
-	opacity: 0;
-}
-
 .wrapped-slide-forward-enter-active,
 .wrapped-slide-forward-leave-active,
 .wrapped-slide-back-enter-active,
 .wrapped-slide-back-leave-active {
-	transition:
-		opacity 0.2s ease,
-		transform 0.2s ease;
+	transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .wrapped-slide-forward-enter-from,
 .wrapped-slide-back-leave-to {
-	opacity: 0;
-	transform: translateX(24px);
+	transform: translateX(100%);
 }
 
 .wrapped-slide-forward-leave-to,
 .wrapped-slide-back-enter-from {
-	opacity: 0;
-	transform: translateX(-24px);
+	transform: translateX(-100%);
 }
 
 .wrapped-rise {
@@ -582,9 +563,7 @@ onUnmounted(() => {
 	.wrapped-slide-forward-enter-active,
 	.wrapped-slide-forward-leave-active,
 	.wrapped-slide-back-enter-active,
-	.wrapped-slide-back-leave-active,
-	.wrapped-background-enter-active,
-	.wrapped-background-leave-active {
+	.wrapped-slide-back-leave-active {
 		transition: none;
 	}
 }

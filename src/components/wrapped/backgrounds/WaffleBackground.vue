@@ -1,8 +1,5 @@
 <template>
-	<div
-		class="wrapped-fade-edge wrapped-waffle-frame absolute inset-0 overflow-hidden md:left-[40%]"
-		aria-hidden="true"
-	>
+	<div class="wrapped-fade-left absolute inset-0 overflow-hidden" aria-hidden="true">
 		<div
 			class="wrapped-waffle absolute grid gap-2"
 			:style="{
@@ -14,8 +11,8 @@
 				v-for="tile in tiles"
 				:key="tile.id"
 				class="wrapped-waffle-tile overflow-hidden rounded-xl"
-				:class="tile.lit ? 'wrapped-waffle-lit' : 'bg-surface-4'"
-				:style="tile.lit ? { animationDelay: `${tile.delay}s` } : undefined"
+				:class="tile.lit ? 'wrapped-waffle-lit relative' : 'bg-surface-4'"
+				:style="tile.lit ? { '--wrapped-delay': `${tile.delay}s` } : undefined"
 			>
 				<template v-if="tile.lit">
 					<div
@@ -33,6 +30,7 @@
 						decoding="async"
 					/>
 					<component :is="icon" v-else class="size-full p-2 text-brand" />
+					<div class="wrapped-waffle-cover absolute inset-0 bg-surface-4" />
 				</template>
 			</div>
 		</div>
@@ -64,7 +62,7 @@ const props = withDefaults(
 	{ share: 1, images: () => [], groups: () => [], icon: () => PackageIcon },
 )
 
-const COLUMNS = 10
+const COLUMNS = 16
 const ROWS = 10
 const TOTAL = COLUMNS * ROWS
 
@@ -110,18 +108,9 @@ const tiles = computed(() => {
 </script>
 
 <style>
-/* Sized from the frame's longer side, so the tiles stay square in any shape */
-.wrapped-waffle-frame {
-	container-type: size;
-}
-
 /* Oversized and tilted like the ticker rows, so no edge shows */
 .wrapped-waffle {
-	left: 50%;
-	top: 50%;
-	width: 136cqmax;
-	height: 136cqmax;
-	translate: -50% -50%;
+	inset: -18%;
 	transform: rotate(-6deg);
 	contain: layout paint;
 	/* The grey tiles fade in as one, so only the lit ones animate on their own */
@@ -137,12 +126,31 @@ const tiles = computed(() => {
 
 .wrapped-waffle-lit {
 	opacity: 0.45;
-	animation: wrapped-waffle-flip 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	animation: wrapped-waffle-flip 0.6s ease-in-out both;
+	animation-delay: var(--wrapped-delay);
+}
+
+/* Looks like a grey tile until the flip turns it edge on */
+.wrapped-waffle-cover {
+	animation: wrapped-waffle-uncover 0.3s steps(1, end) both;
+	animation-delay: var(--wrapped-delay);
 }
 
 .wrapped-waffle-group {
 	color: var(--wrapped-tile);
 	background-color: color-mix(in srgb, var(--wrapped-tile) 18%, transparent);
+}
+
+/* A phone is tall, so stretching would make the tiles tall too */
+@media (max-width: 767px) {
+	.wrapped-waffle {
+		inset: auto;
+		left: 50%;
+		top: 50%;
+		width: 224vh;
+		height: 140vh;
+		translate: -50% -50%;
+	}
 }
 
 @keyframes wrapped-waffle-in {
@@ -155,7 +163,16 @@ const tiles = computed(() => {
 @keyframes wrapped-waffle-flip {
 	from {
 		opacity: 0.3;
+	}
+	50% {
+		opacity: 0.3;
 		transform: scaleX(0);
+	}
+}
+
+@keyframes wrapped-waffle-uncover {
+	to {
+		opacity: 0;
 	}
 }
 
@@ -163,6 +180,10 @@ const tiles = computed(() => {
 	.wrapped-waffle,
 	.wrapped-waffle-lit {
 		animation: none;
+	}
+
+	.wrapped-waffle-cover {
+		display: none;
 	}
 }
 </style>

@@ -2,14 +2,10 @@
 	<div class="wrapped-fade-left absolute inset-0 overflow-hidden" aria-hidden="true">
 		<!-- Sized inline, since the site's own svg rule beats our layered styles -->
 		<svg
-			class="wrapped-art absolute"
+			class="absolute inset-0"
 			:viewBox="`0 0 ${WIDTH} ${HEIGHT}`"
-			:style="{
-				'--wrapped-art-right': '5%',
-				height: '86%',
-				width: 'auto',
-				aspectRatio: `${WIDTH} / ${HEIGHT}`,
-			}"
+			preserveAspectRatio="xMidYMid slice"
+			style="width: 100%; height: 100%"
 		>
 			<rect
 				v-for="cell in cells"
@@ -50,15 +46,17 @@ import { DAY_MS } from '../../../utils/time'
 
 const props = defineProps<{ daily: number[]; year: number; bestDate: string | null }>()
 
-// Twelve small month calendars, three across and four down
-const MONTH_COLUMNS = 3
+// Twelve small month calendars, four across and three down, so they fill a wide slide
+const MONTH_COLUMNS = 4
+const MONTH_ROWS = 3
 const CELL = 10
 const STEP = 12
 const MONTH_WIDTH = 7 * STEP
 const MONTH_HEIGHT = 6 * STEP
 const MONTH_GAP = 16
-const WIDTH = MONTH_COLUMNS * MONTH_WIDTH + (MONTH_COLUMNS - 1) * MONTH_GAP
-const HEIGHT = 4 * MONTH_HEIGHT + 3 * MONTH_GAP
+// Gaps around the edge too, so the slide crops into them first
+const WIDTH = MONTH_COLUMNS * MONTH_WIDTH + (MONTH_COLUMNS + 1) * MONTH_GAP
+const HEIGHT = MONTH_ROWS * MONTH_HEIGHT + (MONTH_ROWS + 1) * MONTH_GAP
 
 const cells = computed(() => {
 	const start = Date.UTC(props.year, 0, 1)
@@ -74,8 +72,9 @@ const cells = computed(() => {
 		const level = value ? Math.sqrt(value / max) : 0
 		return {
 			day,
-			x: (month % MONTH_COLUMNS) * (MONTH_WIDTH + MONTH_GAP) + (slot % 7) * STEP,
+			x: MONTH_GAP + (month % MONTH_COLUMNS) * (MONTH_WIDTH + MONTH_GAP) + (slot % 7) * STEP,
 			y:
+				MONTH_GAP +
 				Math.floor(month / MONTH_COLUMNS) * (MONTH_HEIGHT + MONTH_GAP) +
 				Math.floor(slot / 7) * STEP,
 			style: {

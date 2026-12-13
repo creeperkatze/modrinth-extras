@@ -72,9 +72,9 @@ const props = withDefaults(
 
 // Sizes in rem from the middle out
 const RINGS = [
-	{ radius: 8, size: 3.25, packs: [0, 1] },
-	{ radius: 13, size: 3, packs: [2, 3] },
-	{ radius: 18, size: 2.5, packs: [4] },
+	{ radius: 12, size: 3.25, packs: [0, 1] },
+	{ radius: 20, size: 3, packs: [2, 3] },
+	{ radius: 28, size: 2.5, packs: [4] },
 ]
 const MAX_DOTS = 24
 

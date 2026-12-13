@@ -2,9 +2,10 @@
 	<div class="wrapped-fade-left absolute inset-0 overflow-hidden" aria-hidden="true">
 		<!-- Sized inline, since the site's own svg rule beats our layered styles -->
 		<svg
-			class="wrapped-art absolute"
-			viewBox="0 0 200 200"
-			style="--wrapped-art-right: 4%; height: 92%; width: auto; aspect-ratio: 1"
+			class="absolute inset-0"
+			:viewBox="`0 0 ${WIDTH} ${HEIGHT}`"
+			preserveAspectRatio="xMidYMid slice"
+			style="width: 100%; height: 100%"
 		>
 			<line
 				v-for="edge in EDGES"
@@ -36,8 +37,11 @@ interface Point {
 	size: number
 }
 
-const GRID = 6
-const CELL = 200 / GRID
+const COLUMNS = 10
+const ROWS = 6
+const CELL = 32
+const WIDTH = COLUMNS * CELL
+const HEIGHT = ROWS * CELL
 const NEIGHBORS = 2
 
 // Seeded, so the network looks the same every time
@@ -55,10 +59,10 @@ const next = random(7)
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 
 // One node per grid cell, nudged around so the grid doesn't show
-const NODES: Point[] = Array.from({ length: GRID * GRID }, (_, id) => ({
+const NODES: Point[] = Array.from({ length: COLUMNS * ROWS }, (_, id) => ({
 	id,
-	x: ((id % GRID) + 0.2 + next() * 0.6) * CELL,
-	y: (Math.floor(id / GRID) + 0.2 + next() * 0.6) * CELL,
+	x: ((id % COLUMNS) + 0.2 + next() * 0.6) * CELL,
+	y: (Math.floor(id / COLUMNS) + 0.2 + next() * 0.6) * CELL,
 	size: 1.6 + next() * 1.4,
 }))
 

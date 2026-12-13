@@ -1,5 +1,5 @@
 <template>
-	<div class="wrapped-fade-edge absolute inset-0 overflow-hidden md:left-[40%]" aria-hidden="true">
+	<div class="wrapped-fade-edge absolute inset-0 overflow-hidden" aria-hidden="true">
 		<div
 			class="wrapped-tilt flex h-full justify-around"
 			:class="vertical ? 'flex-row' : 'flex-col'"
