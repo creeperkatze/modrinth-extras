@@ -109,7 +109,7 @@ import {
 	VolumeXIcon,
 	XIcon,
 } from '@modrinth/assets'
-import { Button, defineMessages, IconButton, NewModal, useVIntl } from '@modrinth/ui'
+import { Button, defineMessages, formatTag, IconButton, NewModal, useVIntl } from '@modrinth/ui'
 import {
 	type Component,
 	computed,
@@ -156,6 +156,7 @@ import PlaytimeSlide from './slides/PlaytimeSlide.vue'
 import RevenueSlide from './slides/RevenueSlide.vue'
 import ShareSlide from './slides/ShareSlide.vue'
 import TopProjectsSlide from './slides/TopProjectsSlide.vue'
+import TwinSlide from './slides/TwinSlide.vue'
 
 const { formatMessage } = useVIntl()
 
@@ -347,6 +348,21 @@ const slides = computed<Slide[]>(() => {
 	if (current.revenue >= 0.01) {
 		list.push(
 			slide('revenue', RevenueSlide, withStats, background(TickerBackground, { items: ['$'] })),
+		)
+	}
+	if (current.twin) {
+		list.push(
+			slide(
+				'twin',
+				TwinSlide,
+				{ twin: current.twin, username: user.username, avatarUrl: user.avatarUrl },
+				// The ticker needs at least one item to fill its rows
+				current.twin.shared.length
+					? background(TickerBackground, {
+							items: current.twin.shared.map((tag) => formatTag(formatMessage, tag)),
+						})
+					: undefined,
+			),
 		)
 	}
 	list.push(slide('archetype', ArchetypeSlide, withStats, background(ArchetypeBackground)))

@@ -4,6 +4,7 @@ import { storage } from '@wxt-dev/storage'
 import { modrinthClient } from '../../api/client'
 import { chunk } from '../../utils/array'
 import { DAY_MS } from '../../utils/time'
+import { type CreatorTwin, findCreatorTwin } from './twin'
 
 export interface WrappedProject {
 	id: string
@@ -47,6 +48,7 @@ export interface WrappedStats {
 	// Public modpacks that include a project now, since search can't look back in time
 	modpackCount: number
 	topModpacks: RankedProject[]
+	twin: CreatorTwin | null
 }
 
 // The website sends at most this many projects per analytics request
@@ -198,6 +200,7 @@ async function computeStats(userId: string, year: number): Promise<WrappedStats>
 		modpackDownloads: 0,
 		modpackCount: 0,
 		topModpacks: [],
+		twin: null,
 	}
 	if (!projectIds.length) return stats
 
@@ -298,12 +301,23 @@ async function computeStats(userId: string, year: number): Promise<WrappedStats>
 	stats.modpackCount = modpacks.count
 	stats.topModpacks = modpacks.top
 
+	// A bonus slide, so a failed search only skips it
+	stats.twin = await findCreatorTwin(
+		userId,
+		owned,
+		stats.topProjects.map(({ project }) => project.id),
+		stats.gameVersions.map(({ key }) => key),
+	).catch((err) => {
+		console.error('[Modrinth Extras] Failed to find the creator twin:', err)
+		return null
+	})
+
 	return stats
 }
 
 export async function loadWrappedStats(userId: string, year: number): Promise<WrappedStats> {
 	// Bumped when the stats change shape
-	const key = `4:${userId}:${year}`
+	const key = `9:${userId}:${year}`
 	const cached = await cacheItem.getValue()
 	const fresh = !!cached && Date.now() - cached.savedAt < CACHE_MAX_AGE
 	// Older versions also saved empty results

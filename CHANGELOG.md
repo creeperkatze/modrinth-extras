@@ -4,7 +4,7 @@
 
 ### Added
 
-- Wrapped: look back on your year as a creator. See your downloads, biggest day, top projects, downloads from modpacks, where your players come from, hours played and more, and find out which kind of creator you were this year, with music you can mute. At the end you get a card to copy, download or post on X, Bluesky, Mastodon, Threads, Reddit and Facebook, without your revenue on it. Open it from your projects in the dashboard or the Creator tab in the popup during December and January. Turn it off in the settings under Wrapped.
+- Wrapped: look back on your year as a creator. See your downloads, biggest day, top projects, downloads from modpacks, where your players come from, hours played, your creator twin, who gets you as theirs too, and more, and find out which kind of creator you were this year, with music you can mute. At the end you get a card to copy, download or post on X, Bluesky, Mastodon, Threads, Reddit and Facebook, without your revenue on it. Open it from your projects in the dashboard or the Creator tab in the popup during December and January. Turn it off in the settings under Wrapped.
 
 ### Fixed
 

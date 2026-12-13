@@ -62,8 +62,8 @@ export default defineConfig({
 		// The Wrapped music, fetched by the content script only when Wrapped opens
 		web_accessible_resources:
 			manifestVersion === 2
-				? ['audio/*']
-				: [{ resources: ['audio/*'], matches: ['https://modrinth.com/*'] }],
+				? ['audio/*', 'data/*']
+				: [{ resources: ['audio/*', 'data/*'], matches: ['https://modrinth.com/*'] }],
 
 		browser_specific_settings: {
 			gecko: {

@@ -1148,6 +1148,21 @@
   "wrapped.topProjects.only": {
     "defaultMessage": "Downloaded {downloads} times this year."
   },
+  "wrapped.twin.caption": {
+    "defaultMessage": "Their {project} is the closest match to your {ownProject}."
+  },
+  "wrapped.twin.eyebrow": {
+    "defaultMessage": "Your creator twin"
+  },
+  "wrapped.twin.mutual": {
+    "defaultMessage": "And you're their twin too."
+  },
+  "wrapped.twin.theirs": {
+    "defaultMessage": "Theirs"
+  },
+  "wrapped.twin.yours": {
+    "defaultMessage": "Yours"
+  },
   "wrapped.unmute": {
     "defaultMessage": "Play music"
   }
