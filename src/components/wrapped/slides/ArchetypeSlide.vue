@@ -62,11 +62,11 @@ export const archetypeFacts = defineMessages({
 	},
 	workshop: {
 		id: 'wrapped.archetype.workshop.fact',
-		defaultMessage: '{count} projects sharing the spotlight',
+		defaultMessage: 'Downloads spread across {count} projects',
 	},
 	globetrotter: {
 		id: 'wrapped.archetype.globetrotter.fact',
-		defaultMessage: 'Players from all over the world',
+		defaultMessage: 'Downloads from all over the world',
 	},
 	loyalist: {
 		id: 'wrapped.archetype.loyalist.fact',
@@ -74,7 +74,7 @@ export const archetypeFacts = defineMessages({
 	},
 	builder: {
 		id: 'wrapped.archetype.builder.fact',
-		defaultMessage: '{downloads} downloads, block by block',
+		defaultMessage: '{downloads} downloads this year',
 	},
 } satisfies Record<ArchetypeId, unknown>)
 
@@ -131,42 +131,40 @@ const messages = defineMessages({
 	modpack: {
 		id: 'wrapped.archetype.modpack.description',
 		defaultMessage:
-			'{percent}% of your downloads came from modpacks. Pack makers keep reaching for your work.',
+			'{percent}% of your downloads came from modpacks. Plenty of players have your work installed without knowing it.',
 	},
 	viral: {
 		id: 'wrapped.archetype.viral.description',
 		defaultMessage:
-			'On {date} you got {times}x your usual daily downloads. Something you made took off.',
+			'On {date} you got {times}x your usual daily downloads. Someone, somewhere, shared a link.',
 	},
 	rising: {
 		id: 'wrapped.archetype.rising.description',
 		defaultMessage:
-			'From July on you got {times}x the monthly downloads of the first half. You are on your way up.',
+			'From July on you got {times}x the monthly downloads of the first half. Whatever you did over the summer, it worked.',
 	},
 	specialist: {
 		id: 'wrapped.archetype.specialist.description',
 		defaultMessage:
-			'{project} brought in {percent}% of your downloads. One project, done really well.',
+			'{project} brought in {percent}% of your downloads. It is what most people know you for.',
 	},
 	workshop: {
 		id: 'wrapped.archetype.workshop.description',
 		defaultMessage:
-			'{count} projects and no single one carries the rest. Players come for your whole catalog.',
+			'Your downloads were spread across {count} projects, with no single one carrying the rest.',
 	},
 	globetrotter: {
 		id: 'wrapped.archetype.globetrotter.description',
 		defaultMessage:
-			'Even your top country was only {percent}% of your downloads. Players all over the world found you.',
+			'Even your top country was only {percent}% of your downloads. The rest came from just about everywhere.',
 	},
 	loyalist: {
 		id: 'wrapped.archetype.loyalist.description',
-		defaultMessage:
-			'{percent}% of your downloads were for {loader}. You know exactly who you are building for.',
+		defaultMessage: '{percent}% of your downloads were for {loader}. You clearly have a favorite.',
 	},
 	builder: {
 		id: 'wrapped.archetype.builder.description',
-		defaultMessage:
-			'{downloads} downloads, earned one update at a time. Steady work, block by block.',
+		defaultMessage: '{downloads} downloads this year. Not bad at all.',
 	},
 })
 

@@ -75,8 +75,7 @@ const messages = defineMessages({
 	reveal: { id: 'wrapped.revenue.reveal', defaultMessage: 'Show my revenue' },
 	coffee: {
 		id: 'wrapped.revenue.coffee',
-		defaultMessage:
-			'{count, plural, one {cup of coffee to fuel the next update} other {cups of coffee to fuel the next update}}',
+		defaultMessage: '{count, plural, one {cup of coffee} other {cups of coffee}}',
 	},
 	realms: {
 		id: 'wrapped.revenue.realms',
@@ -85,27 +84,23 @@ const messages = defineMessages({
 	},
 	minecraft: {
 		id: 'wrapped.revenue.minecraft',
-		defaultMessage:
-			'{count, plural, one {copy of Minecraft for a friend} other {copies of Minecraft for your friends}}',
+		defaultMessage: '{count, plural, one {copy of Minecraft} other {copies of Minecraft}}',
 	},
 	keyboard: {
 		id: 'wrapped.revenue.keyboard',
-		defaultMessage:
-			'{count, plural, one {very clicky mechanical keyboard} other {very clicky mechanical keyboards}}',
+		defaultMessage: '{count, plural, one {mechanical keyboard} other {mechanical keyboards}}',
 	},
 	pc: {
 		id: 'wrapped.revenue.pc',
-		defaultMessage:
-			'{count, plural, one {gaming PC to test your mods on} other {gaming PCs to test your mods on}}',
+		defaultMessage: '{count, plural, one {gaming PC} other {gaming PCs}}',
 	},
 	gpu: {
 		id: 'wrapped.revenue.gpu',
-		defaultMessage:
-			'{count, plural, one {top end graphics card for your shaders} other {top end graphics cards for your shaders}}',
+		defaultMessage: '{count, plural, one {high-end graphics card} other {high-end graphics cards}}',
 	},
 	coffeeShare: {
 		id: 'wrapped.revenue.coffeeShare',
-		defaultMessage: 'of a cup of coffee. Every sip counts.',
+		defaultMessage: "of a cup of coffee. It's a start.",
 	},
 })
 

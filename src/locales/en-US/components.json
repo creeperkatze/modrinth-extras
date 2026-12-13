@@ -855,10 +855,10 @@
     "defaultMessage": "What's new"
   },
   "wrapped.archetype.builder.description": {
-    "defaultMessage": "{downloads} downloads, earned one update at a time. Steady work, block by block."
+    "defaultMessage": "{downloads} downloads this year. Not bad at all."
   },
   "wrapped.archetype.builder.fact": {
-    "defaultMessage": "{downloads} downloads, block by block"
+    "defaultMessage": "{downloads} downloads this year"
   },
   "wrapped.archetype.builder.title": {
     "defaultMessage": "The Builder"
@@ -867,16 +867,16 @@
     "defaultMessage": "This year you were"
   },
   "wrapped.archetype.globetrotter.description": {
-    "defaultMessage": "Even your top country was only {percent}% of your downloads. Players all over the world found you."
+    "defaultMessage": "Even your top country was only {percent}% of your downloads. The rest came from just about everywhere."
   },
   "wrapped.archetype.globetrotter.fact": {
-    "defaultMessage": "Players from all over the world"
+    "defaultMessage": "Downloads from all over the world"
   },
   "wrapped.archetype.globetrotter.title": {
     "defaultMessage": "The Globetrotter"
   },
   "wrapped.archetype.loyalist.description": {
-    "defaultMessage": "{percent}% of your downloads were for {loader}. You know exactly who you are building for."
+    "defaultMessage": "{percent}% of your downloads were for {loader}. You clearly have a favorite."
   },
   "wrapped.archetype.loyalist.fact": {
     "defaultMessage": "{percent}% of downloads for {loader}"
@@ -885,7 +885,7 @@
     "defaultMessage": "The Loyalist"
   },
   "wrapped.archetype.modpack.description": {
-    "defaultMessage": "{percent}% of your downloads came from modpacks. Pack makers keep reaching for your work."
+    "defaultMessage": "{percent}% of your downloads came from modpacks. Plenty of players have your work installed without knowing it."
   },
   "wrapped.archetype.modpack.fact": {
     "defaultMessage": "{percent}% of downloads came from modpacks"
@@ -894,7 +894,7 @@
     "defaultMessage": "The Modpack Essential"
   },
   "wrapped.archetype.rising.description": {
-    "defaultMessage": "From July on you got {times}x the monthly downloads of the first half. You are on your way up."
+    "defaultMessage": "From July on you got {times}x the monthly downloads of the first half. Whatever you did over the summer, it worked."
   },
   "wrapped.archetype.rising.fact": {
     "defaultMessage": "{times}x the monthly downloads since July"
@@ -903,7 +903,7 @@
     "defaultMessage": "The Rising Star"
   },
   "wrapped.archetype.specialist.description": {
-    "defaultMessage": "{project} brought in {percent}% of your downloads. One project, done really well."
+    "defaultMessage": "{project} brought in {percent}% of your downloads. It is what most people know you for."
   },
   "wrapped.archetype.specialist.fact": {
     "defaultMessage": "{project} brought in {percent}% of downloads"
@@ -912,7 +912,7 @@
     "defaultMessage": "The Specialist"
   },
   "wrapped.archetype.viral.description": {
-    "defaultMessage": "On {date} you got {times}x your usual daily downloads. Something you made took off."
+    "defaultMessage": "On {date} you got {times}x your usual daily downloads. Someone, somewhere, shared a link."
   },
   "wrapped.archetype.viral.fact": {
     "defaultMessage": "{times}x the usual downloads on {date}"
@@ -921,10 +921,10 @@
     "defaultMessage": "The Overnight Hit"
   },
   "wrapped.archetype.workshop.description": {
-    "defaultMessage": "{count} projects and no single one carries the rest. Players come for your whole catalog."
+    "defaultMessage": "Your downloads were spread across {count} projects, with no single one carrying the rest."
   },
   "wrapped.archetype.workshop.fact": {
-    "defaultMessage": "{count} projects sharing the spotlight"
+    "defaultMessage": "Downloads spread across {count} projects"
   },
   "wrapped.archetype.workshop.title": {
     "defaultMessage": "The Workshop"
@@ -1062,25 +1062,25 @@
     "defaultMessage": "from ads on your project pages."
   },
   "wrapped.revenue.coffee": {
-    "defaultMessage": "{count, plural, one {cup of coffee to fuel the next update} other {cups of coffee to fuel the next update}}"
+    "defaultMessage": "{count, plural, one {cup of coffee} other {cups of coffee}}"
   },
   "wrapped.revenue.coffeeShare": {
-    "defaultMessage": "of a cup of coffee. Every sip counts."
+    "defaultMessage": "of a cup of coffee. It's a start."
   },
   "wrapped.revenue.eyebrow": {
     "defaultMessage": "Your projects earned"
   },
   "wrapped.revenue.gpu": {
-    "defaultMessage": "{count, plural, one {top end graphics card for your shaders} other {top end graphics cards for your shaders}}"
+    "defaultMessage": "{count, plural, one {high-end graphics card} other {high-end graphics cards}}"
   },
   "wrapped.revenue.keyboard": {
-    "defaultMessage": "{count, plural, one {very clicky mechanical keyboard} other {very clicky mechanical keyboards}}"
+    "defaultMessage": "{count, plural, one {mechanical keyboard} other {mechanical keyboards}}"
   },
   "wrapped.revenue.minecraft": {
-    "defaultMessage": "{count, plural, one {copy of Minecraft for a friend} other {copies of Minecraft for your friends}}"
+    "defaultMessage": "{count, plural, one {copy of Minecraft} other {copies of Minecraft}}"
   },
   "wrapped.revenue.pc": {
-    "defaultMessage": "{count, plural, one {gaming PC to test your mods on} other {gaming PCs to test your mods on}}"
+    "defaultMessage": "{count, plural, one {gaming PC} other {gaming PCs}}"
   },
   "wrapped.revenue.realms": {
     "defaultMessage": "{count, plural, one {month of Minecraft Realms} other {months of Minecraft Realms}}"
