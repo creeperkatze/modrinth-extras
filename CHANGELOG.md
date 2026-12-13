@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The collection download setting now uses the same collection icon as Modrinth.
+
 ## [2.6.0] - 2026-12-13
 
 ### Added
