@@ -473,6 +473,11 @@ onUnmounted(() => {
 	mask-image: linear-gradient(to right, transparent, black 55%);
 }
 
+.wrapped-fade-edge {
+	-webkit-mask-image: linear-gradient(to right, transparent, black 30%);
+	mask-image: linear-gradient(to right, transparent, black 30%);
+}
+
 .wrapped-segment {
 	transition: background-color 0.3s ease;
 }

@@ -1,5 +1,8 @@
 <template>
-	<div class="wrapped-fade-left absolute inset-0 overflow-hidden" aria-hidden="true">
+	<div
+		class="wrapped-fade-edge absolute inset-y-0 left-[40%] right-0 overflow-hidden"
+		aria-hidden="true"
+	>
 		<div
 			class="wrapped-tilt flex h-full justify-around"
 			:class="vertical ? 'flex-row' : 'flex-col'"

@@ -1,6 +1,6 @@
 <template>
 	<svg
-		class="wrapped-fade-left absolute inset-0 h-full w-full"
+		class="wrapped-fade-edge absolute inset-0 h-full w-full"
 		:viewBox="`0 0 ${map.width} ${map.height}`"
 		preserveAspectRatio="xMidYMid slice"
 		aria-hidden="true"
@@ -48,7 +48,7 @@ function countryStyle(code: string) {
 	fill: transparent;
 	stroke: var(--color-text-tertiary);
 	stroke-opacity: 0.16;
-	stroke-width: 0.8;
+	stroke-width: 1.8;
 	stroke-linejoin: round;
 	vector-effect: non-scaling-stroke;
 }

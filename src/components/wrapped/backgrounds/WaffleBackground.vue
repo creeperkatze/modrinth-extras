@@ -1,5 +1,8 @@
 <template>
-	<div class="wrapped-fade-left absolute inset-0 overflow-hidden" aria-hidden="true">
+	<div
+		class="wrapped-fade-edge absolute inset-y-0 left-[40%] right-0 overflow-hidden"
+		aria-hidden="true"
+	>
 		<div
 			class="wrapped-waffle absolute grid gap-2"
 			:style="{
@@ -61,7 +64,7 @@ const props = withDefaults(
 	{ share: 1, images: () => [], groups: () => [], icon: () => PackageIcon },
 )
 
-const COLUMNS = 16
+const COLUMNS = 10
 const ROWS = 10
 const TOTAL = COLUMNS * ROWS
 
