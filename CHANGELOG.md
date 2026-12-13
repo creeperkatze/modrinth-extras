@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-13
+
 ### Added
 
 - Wrapped, your year as a creator on Modrinth. Look back on your downloads, top projects, where your players come from and more, find out what kind of creator you were, and share a card of it at the end. Open it from your projects in the dashboard during December and January.
@@ -781,7 +783,8 @@ Thanks for using Modrinth Extras, and a big thank you to everyone helping transl
 
 Initial release
 
-[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.5.1...HEAD
+[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.0...HEAD
+[2.6.0]: https://github.com/creeperkatze/modrinth-extras/compare/v2.5.1...v2.6.0
 [2.5.1]: https://github.com/creeperkatze/modrinth-extras/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/creeperkatze/modrinth-extras/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/creeperkatze/modrinth-extras/compare/v2.3.0...v2.4.0
