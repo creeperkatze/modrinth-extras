@@ -20,7 +20,7 @@
 						class="wrapped-waffle-group flex size-full items-center justify-center"
 						:style="{ '--wrapped-tile': tile.group.color }"
 					>
-						<component :is="tile.group.icon" class="size-4/5" />
+						<component :is="tile.group.icon" style="width: 65%; height: 65%" />
 					</div>
 					<img
 						v-else-if="tile.image"
