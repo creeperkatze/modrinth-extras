@@ -23,8 +23,6 @@ export interface CreatorTwin {
 	ownProject: WrappedProject
 	// Categories first, then loaders
 	shared: string[]
-	// They got you as their twin too
-	mutual: boolean
 }
 
 type OwnedProject = Labrinth.Projects.v3.Project
@@ -58,7 +56,6 @@ interface Pairing {
 	id: string
 	ownProjectId: string
 	projectId: string
-	mutual: boolean
 }
 
 const isLoader = (tag: string) => getLoaderMessage(tag) !== undefined
@@ -104,10 +101,9 @@ function findPairing(list: string, userId: string): Pairing | null {
 	for (const line of list.split('\n')) {
 		const [a, b, projectA, projectB, oneWay] = line.split(' ')
 		if (!a || !b || !projectA || !projectB) continue
-		if (a === userId) return { id: b, ownProjectId: projectA, projectId: projectB, mutual: !oneWay }
-		if (b === userId && !oneWay) {
-			return { id: a, ownProjectId: projectB, projectId: projectA, mutual: true }
-		}
+		if (a === userId) return { id: b, ownProjectId: projectA, projectId: projectB }
+		// The one-way line at the end belongs to its first creator only
+		if (b === userId && !oneWay) return { id: a, ownProjectId: projectB, projectId: projectA }
 	}
 	return null
 }
@@ -138,7 +134,6 @@ async function pairedTwin(userId: string, owned: OwnedProject[]): Promise<Creato
 			ownProject,
 			new Set([...project.categories, ...project.additional_categories, ...project.loaders]),
 		),
-		mutual: pairing.mutual,
 	}
 }
 
@@ -275,7 +270,6 @@ async function searchedTwin(
 		},
 		ownProject: toWrappedProject(seed.project),
 		shared: sharedTags(seed.project, new Set(hit.categories)),
-		mutual: false,
 	}
 }
 

@@ -1154,9 +1154,6 @@
   "wrapped.twin.eyebrow": {
     "defaultMessage": "Your creator twin"
   },
-  "wrapped.twin.mutual": {
-    "defaultMessage": "And you're their twin too."
-  },
   "wrapped.twin.theirs": {
     "defaultMessage": "Theirs"
   },

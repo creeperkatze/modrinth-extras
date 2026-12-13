@@ -22,7 +22,6 @@
 					ownProject: twin.ownProject.name,
 				})
 			}}
-			<template v-if="twin.mutual">{{ formatMessage(messages.mutual) }}</template>
 		</span>
 		<div
 			v-if="tags.length"
@@ -98,7 +97,6 @@ const messages = defineMessages({
 		id: 'wrapped.twin.caption',
 		defaultMessage: 'Their {project} is the closest match to your {ownProject}.',
 	},
-	mutual: { id: 'wrapped.twin.mutual', defaultMessage: "And you're their twin too." },
 	yours: { id: 'wrapped.twin.yours', defaultMessage: 'Yours' },
 	theirs: { id: 'wrapped.twin.theirs', defaultMessage: 'Theirs' },
 })
