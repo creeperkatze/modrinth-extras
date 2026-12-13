@@ -1,11 +1,9 @@
 <template>
 	<Admonition
-		v-if="visible && variant === 'page'"
+		v-if="year && variant === 'page'"
 		type="info"
 		:header="formatMessage(messages.title, { year })"
 		show-actions-underneath
-		dismissible
-		@dismiss="dismiss"
 	>
 		<template #icon="{ iconClass }">
 			<GiftIcon :class="iconClass" aria-hidden="true" />
@@ -19,7 +17,7 @@
 		</template>
 	</Admonition>
 	<div
-		v-else-if="visible"
+		v-else-if="popupVisible"
 		class="wrapped-promo-card relative flex gap-3 rounded-2xl border border-solid p-3 pr-10"
 	>
 		<GiftIcon class="!size-6 shrink-0 text-brand" aria-hidden="true" />
@@ -59,14 +57,10 @@ import {
 	IconButton,
 	useVIntl,
 } from '@modrinth/ui'
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 
-import {
-	dismissWrappedPromo,
-	isPromoDismissed,
-	wrappedPromoItem,
-	wrappedYear,
-} from '../../features/wrapped/state'
+import { useFlag } from '../../core/flags'
+import { dismissWrappedPopupCard, wrappedYear } from '../../features/wrapped/state'
 
 // The popup is smaller than the site, so the page gets a full size admonition
 const { variant = 'popup' } = defineProps<{ variant?: 'popup' | 'page' }>()
@@ -90,23 +84,17 @@ const messages = defineMessages({
 })
 
 const year = wrappedYear()
-const dismissed = ref(true)
-const visible = computed(() => !!year && !dismissed.value)
-
-let unwatch: (() => void) | undefined
-
-onMounted(async () => {
-	if (!year) return
-	unwatch = wrappedPromoItem.watch((state) => (dismissed.value = isPromoDismissed(state, year)))
-	dismissed.value = isPromoDismissed(await wrappedPromoItem.getValue(), year)
-})
-
-onUnmounted(() => unwatch?.())
+const dismissed = useFlag('dismissedWrappedPopupCard')
+const closed = ref(false)
+// Only the popup card closes, the one on the dashboard stays for the whole season
+const popupVisible = computed(
+	() => !!year && !closed.value && dismissed.value !== undefined && dismissed.value !== year,
+)
 
 function dismiss() {
-	dismissed.value = true
+	closed.value = true
 	if (!year) return
-	dismissWrappedPromo(year).catch((err) =>
+	dismissWrappedPopupCard(year).catch((err) =>
 		console.error('[Modrinth Extras] Failed to dismiss the Wrapped card:', err),
 	)
 }

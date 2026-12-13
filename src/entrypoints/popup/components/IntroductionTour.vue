@@ -40,7 +40,7 @@
 						{{ formatMessage(step.title) }}
 					</h2>
 					<span
-						v-if="state.updated && step.newFeature"
+						v-if="updated && step.newFeature"
 						class="rounded-full bg-brand-highlight px-2 py-0.5 text-xs font-bold text-brand"
 					>
 						{{ formatMessage(commonMessages.newBadge) }}
@@ -49,7 +49,7 @@
 				<p class="m-0 text-sm leading-normal text-secondary">
 					{{
 						formatMessage(
-							state.updated && step.updatedDescription ? step.updatedDescription : step.description,
+							updated && step.updatedDescription ? step.updatedDescription : step.description,
 						)
 					}}
 				</p>
@@ -79,11 +79,8 @@ import {
 } from '@modrinth/ui'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 
-import {
-	markTourStepsSeen,
-	introductionTourItem,
-	type IntroductionTourState,
-} from '../../../features/tour/state'
+import { getFlag } from '../../../core/flags'
+import { markTourStepsSeen } from '../../../features/tour/state'
 
 export type IntroductionTourTarget = 'search' | 'notifications' | 'creator' | 'hosting' | 'settings'
 
@@ -205,7 +202,7 @@ const STEPS: IntroductionTourStep[] = [
 	},
 ]
 
-const state = ref<IntroductionTourState>({ updated: false, seenSteps: [] })
+const updated = ref(false)
 // Picked once so the progress count stays the same while clicking through
 const steps = shallowRef<IntroductionTourStep[]>([])
 const index = ref(0)
@@ -271,8 +268,12 @@ watch(
 
 onMounted(async () => {
 	try {
-		state.value = await introductionTourItem.getValue()
-		steps.value = STEPS.filter((s) => !state.value.seenSteps.includes(s.id))
+		const [wasUpdated, seen] = await Promise.all([
+			getFlag('extensionUpdated'),
+			getFlag('seenTourSteps'),
+		])
+		updated.value = wasUpdated
+		steps.value = STEPS.filter((s) => !seen.includes(s.id))
 	} catch (err) {
 		console.error('[Modrinth Extras] Failed to load the tour:', err)
 	}

@@ -37,15 +37,13 @@ import {
 	PagewideBanner,
 	useVIntl,
 } from '@modrinth/ui'
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
+import { useFlag } from '../../core/flags'
 import {
 	dismissWrappedBanner,
-	isPromoDismissed,
 	isWrappedCreator,
 	openWrapped,
-	wrappedBannerItem,
-	wrappedPromoItem,
 	wrappedYear,
 } from '../../features/wrapped/state'
 
@@ -62,35 +60,31 @@ const messages = defineMessages({
 })
 
 const year = wrappedYear()
-const isCreator = ref(false)
-const bannerDismissed = ref(true)
-// Closing the promo cards means no banner either
-const promoDismissed = ref(true)
-const visible = computed(
-	() => !!year && isCreator.value && !bannerDismissed.value && !promoDismissed.value,
+const bannerDismissed = useFlag('dismissedWrappedBanner')
+// Closing the popup card means no banner either
+const popupCardDismissed = useFlag('dismissedWrappedPopupCard')
+const closed = ref(false)
+const shown = computed(
+	() =>
+		!!year &&
+		!closed.value &&
+		bannerDismissed.value !== undefined &&
+		bannerDismissed.value !== year &&
+		popupCardDismissed.value !== undefined &&
+		popupCardDismissed.value !== year,
 )
+const isCreator = ref(false)
+const visible = computed(() => shown.value && isCreator.value)
 
-const unwatchers: (() => void)[] = []
-
-onMounted(async () => {
-	if (!year) return
-	unwatchers.push(
-		wrappedBannerItem.watch((state) => (bannerDismissed.value = isPromoDismissed(state, year))),
-		wrappedPromoItem.watch((state) => (promoDismissed.value = isPromoDismissed(state, year))),
-	)
-	const [banner, promo] = await Promise.all([
-		wrappedBannerItem.getValue(),
-		wrappedPromoItem.getValue(),
-	])
-	bannerDismissed.value = isPromoDismissed(banner, year)
-	promoDismissed.value = isPromoDismissed(promo, year)
-	if (!bannerDismissed.value && !promoDismissed.value) isCreator.value = await isWrappedCreator()
+// Only asked once the flags allow the banner, since it costs a request
+const stopCheck = watch(shown, async (value) => {
+	if (!value) return
+	stopCheck()
+	isCreator.value = await isWrappedCreator()
 })
 
-onUnmounted(() => unwatchers.forEach((unwatch) => unwatch()))
-
 function dismiss() {
-	bannerDismissed.value = true
+	closed.value = true
 	if (!year) return
 	dismissWrappedBanner(year).catch((err) =>
 		console.error('[Modrinth Extras] Failed to dismiss the Wrapped banner:', err),

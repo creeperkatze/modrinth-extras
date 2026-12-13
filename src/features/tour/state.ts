@@ -1,27 +1,11 @@
-import { storage } from '@wxt-dev/storage'
-
-export interface IntroductionTourState {
-	updated: boolean
-	seenSteps: string[]
-}
-
-export const introductionTourItem = storage.defineItem<IntroductionTourState>(
-	'sync:introductionTour',
-	{
-		defaultValue: { updated: false, seenSteps: [] },
-	},
-)
+import { getFlag, setFlag } from '../../core/flags'
 
 // Writing only once keeps the steps another browser saved
 export async function markExtensionUpdated() {
-	const state = await introductionTourItem.getValue()
-	if (!state.updated) await introductionTourItem.setValue({ ...state, updated: true })
+	if (!(await getFlag('extensionUpdated'))) await setFlag('extensionUpdated', true)
 }
 
 export async function markTourStepsSeen(ids: string[]) {
-	const state = await introductionTourItem.getValue()
-	await introductionTourItem.setValue({
-		...state,
-		seenSteps: [...new Set([...state.seenSteps, ...ids])],
-	})
+	const seen = await getFlag('seenTourSteps')
+	await setFlag('seenTourSteps', [...new Set([...seen, ...ids])])
 }

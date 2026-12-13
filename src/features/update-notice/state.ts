@@ -1,13 +1,5 @@
-import { storage } from '@wxt-dev/storage'
-
+import { getFlag, setFlag } from '../../core/flags'
 import { getSettings, saveSettings } from '../../core/settings'
-
-interface UpdateNoticeState {
-	version: string
-	dismissed: boolean
-}
-
-export const updateNoticeItem = storage.defineItem<UpdateNoticeState>('sync:updateNotice')
 
 export const releaseUrl = (version: string) =>
 	`https://github.com/creeperkatze/modrinth-extras/releases/tag/v${version}`
@@ -23,15 +15,15 @@ export function isNoticeworthyUpdate(previousVersion: string | undefined, versio
 	return !previousVersion || !isSameNotice(previousVersion, version)
 }
 
-// Another browser may already have dismissed this notice
+// Another browser may already have saved this notice
 export async function saveExtensionUpdate(version: string) {
-	const state = await updateNoticeItem.getValue()
-	if (state && isSameNotice(state.version, version)) return
-	await updateNoticeItem.setValue({ version: noticeVersion(version), dismissed: false })
+	const waiting = await getFlag('updateNoticeVersion')
+	if (waiting && isSameNotice(waiting, version)) return
+	await setFlag('updateNoticeVersion', noticeVersion(version))
 }
 
 export async function dismissUpdateNotice(version: string) {
-	await updateNoticeItem.setValue({ version, dismissed: true })
+	await setFlag('dismissedUpdateNotice', version)
 }
 
 // Also dismissed, so turning notices back on doesn't bring this one back

@@ -122,15 +122,10 @@ import {
 } from 'vue'
 
 import { setHash } from '../../content/page-router'
+import { getFlag, setFlag } from '../../core/flags'
 import { type Account, accountItem } from '../../features/account/account'
 import { startWrappedMusic, stopWrappedMusic } from '../../features/wrapped/music'
-import {
-	openWrapped,
-	WRAPPED_HASH,
-	wrappedMutedItem,
-	wrappedOpen,
-	wrappedYear,
-} from '../../features/wrapped/state'
+import { openWrapped, WRAPPED_HASH, wrappedOpen, wrappedYear } from '../../features/wrapped/state'
 import {
 	loadWrappedStats,
 	type RankedProject,
@@ -431,11 +426,13 @@ function openFromHash() {
 }
 
 const muted = ref(false)
-const mutedLoaded = wrappedMutedItem.getValue().then((value) => (muted.value = value))
+const mutedLoaded = getFlag('wrappedMuted').then((value) => (muted.value = value))
 
 function toggleMusic() {
 	muted.value = !muted.value
-	void wrappedMutedItem.setValue(muted.value)
+	setFlag('wrappedMuted', muted.value).catch((err) =>
+		console.error('[Modrinth Extras] Failed to save the Wrapped music choice:', err),
+	)
 	if (muted.value) stopWrappedMusic()
 	else if (wrappedOpen.value) void startWrappedMusic()
 }

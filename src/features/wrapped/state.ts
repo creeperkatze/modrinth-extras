@@ -1,9 +1,9 @@
 import type { Labrinth } from '@modrinth/api-client'
-import { storage } from '@wxt-dev/storage'
 import { ref } from 'vue'
 import { browser } from 'wxt/browser'
 
 import { modrinthClient } from '../../api/client'
+import { setFlag } from '../../core/flags'
 import { accountItem } from '../account/account'
 
 export type WrappedSource = 'dashboard' | 'popup' | 'banner'
@@ -22,37 +22,14 @@ export function wrappedYear(now = new Date()): number | null {
 	return null
 }
 
-interface WrappedPromoState {
-	year: number
-	dismissed: boolean
+// The dashboard card can't be closed, so Wrapped always has a place to open from
+export async function dismissWrappedPopupCard(year: number): Promise<void> {
+	await setFlag('dismissedWrappedPopupCard', year)
 }
 
-// The promo cards in the popup and on the dashboard, closed once per year
-export const wrappedPromoItem = storage.defineItem<WrappedPromoState | null>('sync:wrappedPromo', {
-	defaultValue: null,
-})
-
-// The banner across the site, closed once per year on its own so the cards stay
-export const wrappedBannerItem = storage.defineItem<WrappedPromoState | null>(
-	'sync:wrappedBanner',
-	{ defaultValue: null },
-)
-
-// Muting the music sticks for every later visit
-export const wrappedMutedItem = storage.defineItem<boolean>('local:wrappedMuted', {
-	defaultValue: false,
-})
-
-export function isPromoDismissed(state: WrappedPromoState | null, year: number): boolean {
-	return state?.year === year && state.dismissed
-}
-
-export async function dismissWrappedPromo(year: number): Promise<void> {
-	await wrappedPromoItem.setValue({ year, dismissed: true })
-}
-
+// The banner across the site, closed once per year on its own so the popup card stays
 export async function dismissWrappedBanner(year: number): Promise<void> {
-	await wrappedBannerItem.setValue({ year, dismissed: true })
+	await setFlag('dismissedWrappedBanner', year)
 }
 
 let creator: Promise<boolean> | null = null

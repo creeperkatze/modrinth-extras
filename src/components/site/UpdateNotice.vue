@@ -52,15 +52,15 @@ import {
 	PagewideBanner,
 	useVIntl,
 } from '@modrinth/ui'
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 
+import { useFlag } from '../../core/flags'
 import {
 	dismissUpdateNotice,
 	isSameNotice,
 	noticeVersion,
 	releaseUrl,
 	turnOffUpdateNotices,
-	updateNoticeItem,
 } from '../../features/update-notice/state'
 
 const { formatMessage } = useVIntl()
@@ -86,31 +86,29 @@ const messages = defineMessages({
 
 const installed = browser.runtime.getManifest().version
 const version = noticeVersion(installed)
-const state = ref<{ version: string; dismissed: boolean } | null>(null)
+const waiting = useFlag('updateNoticeVersion')
+const dismissedVersion = useFlag('dismissedUpdateNotice')
+const closed = ref(false)
 
 // Only the version this browser runs, since another one may have saved a newer update
 const visible = computed(
-	() => !!state.value && isSameNotice(state.value.version, installed) && !state.value.dismissed,
+	() =>
+		!closed.value &&
+		!!waiting.value &&
+		isSameNotice(waiting.value, installed) &&
+		dismissedVersion.value !== undefined &&
+		!(dismissedVersion.value && isSameNotice(dismissedVersion.value, installed)),
 )
 
-let unwatch: (() => void) | undefined
-
-onMounted(async () => {
-	unwatch = updateNoticeItem.watch((value) => (state.value = value))
-	state.value = await updateNoticeItem.getValue()
-})
-
-onUnmounted(() => unwatch?.())
-
 function dismiss() {
-	state.value = { version, dismissed: true }
+	closed.value = true
 	dismissUpdateNotice(version).catch((err) =>
 		console.error('[Modrinth Extras] Failed to dismiss the update notice:', err),
 	)
 }
 
 function turnOff() {
-	state.value = { version, dismissed: true }
+	closed.value = true
 	turnOffUpdateNotices(version).catch((err) =>
 		console.error('[Modrinth Extras] Failed to turn off update notices:', err),
 	)

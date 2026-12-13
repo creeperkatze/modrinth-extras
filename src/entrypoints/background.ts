@@ -28,6 +28,7 @@ import {
 } from '../background/external/platforms/spigot'
 import { fetchRepositoryStats } from '../background/external/repositories'
 import { handleNotificationClick } from '../background/notifications'
+import { moveToFlags } from '../core/flags'
 import {
 	analytics,
 	initTelemetry,
@@ -37,7 +38,7 @@ import {
 import { refreshAccount } from '../features/account/account'
 import type { MatchableProject } from '../features/platforms/matching'
 import type { CurseForgePage } from '../features/platforms/pages'
-import { movePromptsToSync, saveInstallDate } from '../features/prompts/state'
+import { saveInstallDate } from '../features/prompts/state'
 import type { RepositoryPlatform } from '../features/repository/links'
 import { markExtensionUpdated } from '../features/tour/state'
 import { isNoticeworthyUpdate, saveExtensionUpdate } from '../features/update-notice/state'
@@ -227,6 +228,22 @@ export default defineBackground(() => {
 		await pollNotifications()
 	}
 
+	// The old keys move first, so the flags saved here start from what they held
+	async function saveExtensionUpdateFlags(previousVersion: string | undefined) {
+		await moveToFlags().catch((err) =>
+			console.error('[Modrinth Extras] Failed to move the old flags:', err),
+		)
+		markExtensionUpdated().catch((err) =>
+			console.error('[Modrinth Extras] Failed to save the extension update:', err),
+		)
+		const { version } = browser.runtime.getManifest()
+		if (isNoticeworthyUpdate(previousVersion, version)) {
+			saveExtensionUpdate(version).catch((err) =>
+				console.error('[Modrinth Extras] Failed to save the update notice:', err),
+			)
+		}
+	}
+
 	browser.runtime.onInstalled.addListener((details) => {
 		void refreshAccountAndNotifications()
 		if (details.reason === 'install') {
@@ -236,18 +253,7 @@ export default defineBackground(() => {
 			)
 		} else if (details.reason === 'update') {
 			void analytics.track('extension_updated', { from_extension_version: details.previousVersion })
-			markExtensionUpdated().catch((err) =>
-				console.error('[Modrinth Extras] Failed to save the extension update:', err),
-			)
-			const { version } = browser.runtime.getManifest()
-			if (isNoticeworthyUpdate(details.previousVersion, version)) {
-				saveExtensionUpdate(version).catch((err) =>
-					console.error('[Modrinth Extras] Failed to save the update notice:', err),
-				)
-			}
-			movePromptsToSync().catch((err) =>
-				console.error('[Modrinth Extras] Failed to move the prompts to sync:', err),
-			)
+			void saveExtensionUpdateFlags(details.previousVersion)
 			removeOldNotificationCache().catch((err) =>
 				console.error('[Modrinth Extras] Failed to remove the old notification cache:', err),
 			)

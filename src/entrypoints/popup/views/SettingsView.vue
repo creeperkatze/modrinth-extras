@@ -563,7 +563,7 @@ const messages = defineMessages({
 	'feature.wrapped.description': {
 		id: 'feature.wrapped.description',
 		defaultMessage:
-			'Your year as a creator in a few slides, with a card to share. Open it from your dashboard projects or the Creator tab in December and January.',
+			'Your year as a creator in a few slides, with a card to share. Open it from your projects in the dashboard any time in December and January.',
 	},
 	'feature.curseforgeIntegration.title': {
 		id: 'feature.curseforgeIntegration.title',

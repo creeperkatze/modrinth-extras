@@ -18,6 +18,16 @@ Things the user makes, like custom themes, aren't settings. Each gets its own li
 
 Any setting that holds a credential, like an API token, must be listed in `SECRET_SETTINGS`. Use `withoutSecrets()` whenever settings are logged or sent anywhere.
 
+## Flags
+
+What the extension remembers about the user is a flag, not a setting: a closed card, a seen tour step, the install date. Add it to `Flags` in `src/core/flags.ts` with a default, and never define your own storage item for it. Components use `useFlag()`, which stays `undefined` until loaded so a closed card never flashes. Other code uses `getFlag()` and `setFlag()`.
+
+- A dismissal that should come back later stores what it was closed for, like a year or a version, instead of `true`.
+- A condition for showing something is its own flag too, like `installedAt` for the donate and Discord cards.
+- Never let a dismissal hide the only way to a feature. Keep one place that can't be closed, and let its setting turn the feature off.
+- Each flag is its own sync item, so contexts saving different flags never overwrite each other.
+- Where the popup left off, like its tab, stays in the popup's `localStorage`, since it has to be read before the first render.
+
 ## Logging
 
 - Prefix every log message with `[Modrinth Extras]`, plus a subsystem sub-prefix where relevant (e.g. `[Modrinth Extras] Badge:`).

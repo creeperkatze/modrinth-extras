@@ -1,56 +1,32 @@
-import { storage } from '@wxt-dev/storage'
-
-interface PromptState {
-	dismissed: boolean
-	installedAt?: number
-}
+import { getFlag, setFlag } from '../../core/flags'
 
 const DAY = 24 * 60 * 60 * 1000
 
-export const donatePrompt = {
-	item: storage.defineItem<PromptState>('sync:donatePrompt'),
-	delay: 3 * DAY,
+interface Prompt {
+	flag: 'dismissedDonatePrompt' | 'dismissedDiscordPrompt'
+	delay: number
 }
 
-export const discordPrompt = {
-	item: storage.defineItem<PromptState>('sync:discordPrompt'),
-	delay: 7 * DAY,
-}
+export const donatePrompt: Prompt = { flag: 'dismissedDonatePrompt', delay: 3 * DAY }
 
-type Prompt = typeof donatePrompt
-
-const PROMPTS = [donatePrompt, discordPrompt]
+export const discordPrompt: Prompt = { flag: 'dismissedDiscordPrompt', delay: 7 * DAY }
 
 // Another browser may have saved an earlier one
 export async function saveInstallDate() {
-	for (const { item } of PROMPTS) {
-		if (!(await item.getValue())) await item.setValue({ dismissed: false, installedAt: Date.now() })
-	}
+	if (!(await getFlag('installedAt'))) await setFlag('installedAt', Date.now())
 }
 
 // Without a saved install date, like after updating from an older version, the delay starts now
-export async function shouldShowPrompt({ item, delay }: Prompt): Promise<boolean> {
-	const state = await item.getValue()
-	if (state?.dismissed) return false
-	if (!state?.installedAt) {
-		await item.setValue({ dismissed: false, installedAt: Date.now() })
+export async function shouldShowPrompt({ flag, delay }: Prompt): Promise<boolean> {
+	if (await getFlag(flag)) return false
+	const installedAt = await getFlag('installedAt')
+	if (!installedAt) {
+		await saveInstallDate()
 		return false
 	}
-	return Date.now() - state.installedAt >= delay
+	return Date.now() - installedAt >= delay
 }
 
-export async function dismissPrompt({ item }: Prompt) {
-	await item.setValue({ dismissed: true })
-}
-
-// A dismissal always wins, so one from another browser is never undone
-export async function movePromptsToSync() {
-	for (const { item } of PROMPTS) {
-		const localKey = item.key.replace('sync:', 'local:') as `local:${string}`
-		const old = await storage.getItem<PromptState>(localKey)
-		if (!old) continue
-		const synced = await item.getValue()
-		if (old.dismissed || (!synced?.dismissed && !synced?.installedAt)) await item.setValue(old)
-		await storage.removeItem(localKey)
-	}
+export async function dismissPrompt({ flag }: Prompt) {
+	await setFlag(flag, true)
 }
