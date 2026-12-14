@@ -2,13 +2,16 @@
 	<div class="wrapped-fade-left absolute inset-0 overflow-hidden" aria-hidden="true">
 		<!-- Sized inline, since the site's own svg rule beats our layered styles -->
 		<svg
+			v-for="layout in layouts"
+			:key="layout.columns"
 			class="absolute inset-0"
-			:viewBox="`0 0 ${WIDTH} ${HEIGHT}`"
-			preserveAspectRatio="xMidYMid slice"
+			:class="layout.class"
+			:viewBox="`0 0 ${layout.width} ${layout.height}`"
+			:preserveAspectRatio="`xMidYMid ${layout.fit}`"
 			style="width: 100%; height: 100%"
 		>
 			<rect
-				v-for="cell in cells"
+				v-for="cell in layout.cells"
 				:key="cell.day"
 				:x="cell.x"
 				:y="cell.y"
@@ -17,18 +20,18 @@
 				rx="2"
 				:style="cell.style"
 			/>
-			<template v-if="best">
+			<template v-if="layout.best">
 				<rect
-					:x="best.x"
-					:y="best.y"
+					:x="layout.best.x"
+					:y="layout.best.y"
 					:width="CELL"
 					:height="CELL"
 					rx="2"
 					class="wrapped-heatmap-ripple"
 				/>
 				<rect
-					:x="best.x"
-					:y="best.y"
+					:x="layout.best.x"
+					:y="layout.best.y"
 					:width="CELL"
 					:height="CELL"
 					rx="2"
@@ -46,23 +49,21 @@ import { DAY_MS } from '../../../utils/time'
 
 const props = defineProps<{ daily: number[]; year: number; bestDate: string | null }>()
 
-// Twelve small month calendars, four across and three down, so they fill a wide slide
-const MONTH_COLUMNS = 4
-const MONTH_ROWS = 3
+// Twelve small month calendars
+const LAYOUTS = [
+	{ columns: 4, fit: 'slice', class: 'max-md:hidden' },
+	{ columns: 3, fit: 'meet', class: 'md:hidden' },
+]
 const CELL = 10
 const STEP = 12
 const MONTH_WIDTH = 7 * STEP
 const MONTH_HEIGHT = 6 * STEP
 const MONTH_GAP = 16
-// Gaps around the edge too, so the slide crops into them first
-const WIDTH = MONTH_COLUMNS * MONTH_WIDTH + (MONTH_COLUMNS + 1) * MONTH_GAP
-const HEIGHT = MONTH_ROWS * MONTH_HEIGHT + (MONTH_ROWS + 1) * MONTH_GAP
-
-const cells = computed(() => {
+const days = computed(() => {
 	const start = Date.UTC(props.year, 0, 1)
 	const max = Math.max(1, ...props.daily)
-	const days = Math.round((Date.UTC(props.year + 1, 0, 1) - start) / DAY_MS)
-	return Array.from({ length: days }, (_, day) => {
+	const count = Math.round((Date.UTC(props.year + 1, 0, 1) - start) / DAY_MS)
+	return Array.from({ length: count }, (_, day) => {
 		const date = new Date(start + day * DAY_MS)
 		const month = date.getUTCMonth()
 		const firstWeekday = new Date(Date.UTC(props.year, month, 1)).getUTCDay()
@@ -72,11 +73,8 @@ const cells = computed(() => {
 		const level = value ? Math.sqrt(value / max) : 0
 		return {
 			day,
-			x: MONTH_GAP + (month % MONTH_COLUMNS) * (MONTH_WIDTH + MONTH_GAP) + (slot % 7) * STEP,
-			y:
-				MONTH_GAP +
-				Math.floor(month / MONTH_COLUMNS) * (MONTH_HEIGHT + MONTH_GAP) +
-				Math.floor(slot / 7) * STEP,
+			month,
+			slot,
 			style: {
 				fill: level > 0 ? 'var(--color-brand)' : 'var(--surface-4)',
 				// Days still to come are barely there
@@ -86,13 +84,34 @@ const cells = computed(() => {
 	})
 })
 
-const best = computed(() => {
-	if (!props.bestDate) return null
-	const day = Math.round(
-		(Date.parse(`${props.bestDate}T00:00:00Z`) - Date.UTC(props.year, 0, 1)) / DAY_MS,
-	)
-	return cells.value[day] ?? null
-})
+const bestDay = computed(() =>
+	props.bestDate
+		? Math.round((Date.parse(`${props.bestDate}T00:00:00Z`) - Date.UTC(props.year, 0, 1)) / DAY_MS)
+		: -1,
+)
+
+const layouts = computed(() =>
+	LAYOUTS.map((layout) => {
+		const rows = 12 / layout.columns
+		const cells = days.value.map(({ day, month, slot, style }) => ({
+			day,
+			x: MONTH_GAP + (month % layout.columns) * (MONTH_WIDTH + MONTH_GAP) + (slot % 7) * STEP,
+			y:
+				MONTH_GAP +
+				Math.floor(month / layout.columns) * (MONTH_HEIGHT + MONTH_GAP) +
+				Math.floor(slot / 7) * STEP,
+			style,
+		}))
+		return {
+			...layout,
+			cells,
+			best: cells[bestDay.value] ?? null,
+			// Gaps around the edge too, so the slide crops into them first
+			width: layout.columns * MONTH_WIDTH + (layout.columns + 1) * MONTH_GAP,
+			height: rows * MONTH_HEIGHT + (rows + 1) * MONTH_GAP,
+		}
+	}),
+)
 </script>
 
 <style>

@@ -2,7 +2,7 @@
 	<div class="wrapped-fade-left absolute inset-0 overflow-hidden" aria-hidden="true">
 		<!-- Sized inline, since the site's own svg rule beats our layered styles -->
 		<svg
-			class="wrapped-art absolute"
+			class="wrapped-art absolute max-md:!h-[110vw]"
 			viewBox="0 0 200 200"
 			style="--wrapped-art-right: -12%; height: 135%; width: auto; aspect-ratio: 1"
 		>

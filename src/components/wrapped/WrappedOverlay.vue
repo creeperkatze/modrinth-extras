@@ -6,6 +6,7 @@
 		:header="formatMessage(messages.title)"
 		no-padding
 		actions-divider
+		mobile-sheet
 		:on-hide="() => (wrappedOpen = false)"
 	>
 		<template #header-actions>
@@ -18,7 +19,10 @@
 				<Volume2Icon v-else aria-hidden="true" />
 			</IconButton>
 		</template>
-		<div class="relative h-[min(548px,62vh)] overflow-hidden" @pointerup="onPointerUp">
+		<div
+			class="relative overflow-hidden max-sm:min-h-0 max-sm:flex-1 sm:h-[min(548px,62vh)]"
+			@pointerup="onPointerUp"
+		>
 			<div
 				v-if="state === 'loading'"
 				class="flex h-full items-center justify-center gap-2 p-6 text-secondary"
@@ -42,13 +46,16 @@
 			<!-- The background moves with its slide -->
 			<Transition v-else :name="`wrapped-slide-${direction}`">
 				<div :key="currentSlide!.id" class="absolute inset-0">
-					<div v-if="currentSlide!.background" class="pointer-events-none absolute inset-0">
+					<div
+						v-if="currentSlide!.background"
+						class="pointer-events-none absolute inset-0 overflow-hidden max-md:opacity-40"
+					>
 						<component
 							:is="currentSlide!.background.component"
 							v-bind="currentSlide!.background.props"
 						/>
 					</div>
-					<div class="relative h-full p-6">
+					<div class="relative h-full max-md:p-5 md:p-6">
 						<component
 							:is="currentSlide!.component"
 							class="relative h-full"
@@ -60,19 +67,19 @@
 		</div>
 
 		<template v-if="slides.length" #actions>
-			<div class="flex items-center gap-4">
+			<div class="flex max-sm:flex-col max-sm:gap-3 sm:items-center sm:gap-4">
 				<div class="flex flex-1 gap-1.5">
 					<button
 						v-for="(slide, slideIndex) in slides"
 						:key="slide.id"
 						type="button"
-						class="wrapped-segment h-1.5 max-w-10 flex-1 cursor-pointer rounded-full border-0 p-0"
+						class="wrapped-segment h-1.5 flex-1 cursor-pointer rounded-full border-0 p-0 sm:max-w-10"
 						:class="slideIndex <= index ? 'bg-brand' : 'bg-surface-5'"
 						:aria-label="formatMessage(messages.goTo, { number: slideIndex + 1 })"
 						@click="index = slideIndex"
 					/>
 				</div>
-				<div class="flex shrink-0 gap-2">
+				<div class="flex shrink-0 justify-end gap-2">
 					<Button v-if="index > 0" @click="previous">
 						<LeftArrowIcon aria-hidden="true" />
 						{{ formatMessage(messages.previous) }}

@@ -1,6 +1,6 @@
 <template>
 	<div class="wrapped-fade-left absolute inset-0 overflow-hidden" aria-hidden="true">
-		<div class="wrapped-orbit-center absolute">
+		<div class="wrapped-orbit-center absolute max-md:scale-[0.65]">
 			<div
 				v-for="ring in rings"
 				:key="`line-${ring.id}`"

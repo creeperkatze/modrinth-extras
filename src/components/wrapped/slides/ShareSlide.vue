@@ -1,10 +1,12 @@
 <template>
 	<div
-		class="grid min-h-full content-center items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-14"
+		class="min-h-full max-md:flex max-md:flex-col max-md:gap-5 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-14 md:[align-content:center]"
 	>
-		<div class="wrapped-pop order-2 flex justify-center md:order-1">
+		<div
+			class="wrapped-pop flex items-center justify-center max-md:min-h-0 max-md:flex-1 max-md:[container-type:size]"
+		>
 			<div
-				class="aspect-[4/5] h-56 rounded-3xl border border-solid border-surface-5 bg-surface-1 p-3 shadow-card md:h-[27rem] md:p-4"
+				class="aspect-[4/5] rounded-3xl border border-solid border-surface-5 bg-surface-1 shadow-card max-md:w-[min(100cqw,80cqh)] max-md:p-2 md:h-[27rem] md:p-4"
 			>
 				<img
 					v-if="previewUrl"
@@ -18,8 +20,8 @@
 			</div>
 		</div>
 
-		<div class="order-1 flex min-w-0 flex-col gap-5 md:order-2">
-			<span class="wrapped-rise text-4xl font-extrabold text-contrast md:text-5xl">
+		<div class="flex min-w-0 shrink-0 flex-col max-md:gap-3 md:gap-5">
+			<span class="wrapped-rise font-extrabold text-contrast max-md:text-2xl md:text-5xl">
 				{{ formatMessage(messages.title) }}
 			</span>
 

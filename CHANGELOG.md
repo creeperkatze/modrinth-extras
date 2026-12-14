@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Wrapped looks much better on phones. It fills the screen, the animated backgrounds stay out of the way of the text, and the share card is shown much larger.
+
 ## [2.6.1] - 2026-12-14
 
 ### Changed

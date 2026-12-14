@@ -1,12 +1,13 @@
 <template>
 	<div class="relative h-full">
-		<img
-			:src="cubeUrl"
-			alt=""
-			aria-hidden="true"
-			class="wrapped-pop pointer-events-none absolute -right-24 top-1/2 w-[30rem] max-w-none -translate-y-1/2 select-none md:-right-16 md:w-[38rem]"
-		/>
-		<div class="relative flex h-full max-w-lg flex-col justify-center gap-5">
+		<div
+			class="pointer-events-none absolute select-none max-md:-bottom-8 max-md:left-1/2 max-md:w-[24rem] max-md:-translate-x-1/2 md:-right-16 md:top-1/2 md:w-[38rem] md:-translate-y-1/2"
+		>
+			<img :src="cubeUrl" alt="" aria-hidden="true" class="wrapped-pop block w-full max-w-none" />
+		</div>
+		<div
+			class="relative flex h-full max-w-lg flex-col gap-5 [justify-content:safe_center] max-md:pb-60"
+		>
 			<div class="wrapped-rise flex items-center gap-4">
 				<Avatar
 					:src="avatarUrl"

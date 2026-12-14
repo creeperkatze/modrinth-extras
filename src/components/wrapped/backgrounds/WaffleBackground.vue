@@ -147,8 +147,8 @@ const tiles = computed(() => {
 		inset: auto;
 		left: 50%;
 		top: 50%;
-		width: 224vh;
-		height: 140vh;
+		width: 120vh;
+		height: 75vh;
 		translate: -50% -50%;
 	}
 }

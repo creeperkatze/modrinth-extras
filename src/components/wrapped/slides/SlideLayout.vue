@@ -1,6 +1,6 @@
 <template>
 	<div
-		class="grid min-h-full content-center items-center gap-8 md:gap-14"
+		class="grid min-h-full items-center [align-content:safe_center] max-md:gap-6 md:gap-14"
 		:class="
 			wide
 				? 'md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]'

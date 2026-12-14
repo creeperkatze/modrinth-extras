@@ -7,7 +7,7 @@
 			:href="`https://modrinth.com/user/${twin.username}`"
 			target="_blank"
 			rel="noopener"
-			class="wrapped-rise truncate text-5xl font-extrabold leading-tight text-contrast no-underline hover:underline md:text-6xl"
+			class="wrapped-rise truncate font-extrabold leading-tight text-contrast no-underline hover:underline max-md:text-4xl md:text-6xl"
 			style="animation-delay: 150ms"
 		>
 			{{ twin.username }}
@@ -38,15 +38,27 @@
 		</div>
 
 		<template #visual>
-			<div class="flex flex-col items-center gap-6">
+			<div class="flex flex-col items-center max-md:gap-4 md:gap-6">
 				<div class="flex items-center">
-					<Avatar :src="avatarUrl" :alt="username" size="7rem" circle class="shrink-0" />
+					<Avatar
+						:src="avatarUrl"
+						:alt="username"
+						size="clamp(5rem, 24vw, 7rem)"
+						circle
+						class="shrink-0"
+					/>
 					<span
 						class="wrapped-twin-link z-10 -mx-4 flex size-12 shrink-0 items-center justify-center rounded-full text-brand"
 					>
 						<LinkIcon aria-hidden="true" style="width: 1.5rem; height: 1.5rem" />
 					</span>
-					<Avatar :src="twin.avatarUrl" :alt="twin.username" size="7rem" circle class="shrink-0" />
+					<Avatar
+						:src="twin.avatarUrl"
+						:alt="twin.username"
+						size="clamp(5rem, 24vw, 7rem)"
+						circle
+						class="shrink-0"
+					/>
 				</div>
 				<div class="grid w-full grid-cols-2 gap-3">
 					<div

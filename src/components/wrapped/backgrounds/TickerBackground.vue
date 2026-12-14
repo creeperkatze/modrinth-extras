@@ -7,18 +7,19 @@
 			<div
 				v-for="row in rows"
 				:key="row.id"
-				class="wrapped-ticker flex"
+				class="wrapped-ticker"
 				:data-strong="strong || undefined"
 				:class="[
 					vertical ? 'wrapped-ticker-vertical h-max flex-col items-center' : 'w-max',
 					row.reverse ? 'wrapped-ticker-reverse' : '',
+					!vertical && row.id >= 4 ? 'max-md:flex md:hidden' : 'flex',
 				]"
 				:style="{ animationDuration: `${row.duration}s` }"
 			>
 				<span
 					v-for="(item, index) in row.items"
 					:key="index"
-					class="wrapped-ticker-item text-7xl font-black leading-none md:text-8xl"
+					class="wrapped-ticker-item font-black leading-none max-md:text-6xl md:text-8xl"
 					:class="[vertical ? 'py-1' : 'px-6', { 'wrapped-ticker-highlight': item === highlight }]"
 				>
 					{{ item }}
@@ -49,7 +50,7 @@ const rows = computed(() => {
 	while (length() < 60) base.push(...props.items)
 	// Timed by length, so long words scroll as slowly as short ones
 	const seconds = length() * 0.85
-	return Array.from({ length: props.vertical ? 8 : 4 }, (_, id) => {
+	return Array.from({ length: 8 }, (_, id) => {
 		const shift = (id * 3) % base.length
 		const row = [...base.slice(shift), ...base.slice(0, shift)]
 		return {
