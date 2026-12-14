@@ -48,7 +48,7 @@ const ALARM_NAME = 'modrinth-extras-poll'
 const POLL_INTERVAL_MINUTES = 5
 
 export default defineBackground(() => {
-	void initTelemetry()
+	const telemetryReady = initTelemetry()
 	initCurseForgeScripts()
 
 	browser.storage.onChanged.addListener((changes, area) => {
@@ -261,7 +261,8 @@ export default defineBackground(() => {
 	browser.runtime.onInstalled.addListener((details) => {
 		void refreshAccountAndNotifications()
 		if (details.reason === 'install') {
-			void analytics.track('extension_installed')
+			// A fresh install has no stored enabled flag until telemetry is set up
+			void telemetryReady.then(() => analytics.track('extension_installed'))
 			saveInstallDate().catch((err) =>
 				console.error('[Modrinth Extras] Failed to save the install date:', err),
 			)
