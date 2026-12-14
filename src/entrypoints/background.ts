@@ -42,6 +42,7 @@ import { saveInstallDate } from '../features/prompts/state'
 import type { RepositoryPlatform } from '../features/repository/links'
 import { markExtensionUpdated } from '../features/tour/state'
 import { isNoticeworthyUpdate, saveExtensionUpdate } from '../features/update-notice/state'
+import { fetchImageDataUrl } from '../utils/image'
 
 const ALARM_NAME = 'modrinth-extras-poll'
 const POLL_INTERVAL_MINUTES = 5
@@ -212,6 +213,20 @@ export default defineBackground(() => {
 				.then((invite) => sendResponse({ ok: true, invite }))
 				.catch((err) => {
 					console.error('[Modrinth Extras] Failed to fetch Discord invite:', err)
+					sendResponse({ ok: false, error: err instanceof Error ? err.message : String(err) })
+				})
+			return true
+		}
+		if (message.type === 'image-data-url') {
+			const url = message.url as string
+			if (!url.startsWith('https://')) {
+				sendResponse({ ok: false, error: 'Only https images can be fetched' })
+				return
+			}
+			fetchImageDataUrl(url)
+				.then((dataUrl) => sendResponse({ ok: true, dataUrl }))
+				.catch((err) => {
+					console.error(`[Modrinth Extras] Failed to fetch image ${url}:`, err)
 					sendResponse({ ok: false, error: err instanceof Error ? err.message : String(err) })
 				})
 			return true

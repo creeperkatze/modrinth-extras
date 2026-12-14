@@ -1,5 +1,17 @@
+import { queryBackground } from '../../core/query'
 import { rgba } from '../../utils/color'
 import { loadImage } from '../../utils/image'
+
+// Firefox content scripts can't read images from other origins, so the background fetches them
+async function loadRemoteImage(url: string): Promise<HTMLImageElement | null> {
+	try {
+		const { dataUrl } = await queryBackground<{ dataUrl: string }>({ type: 'image-data-url', url })
+		return await loadImage(dataUrl)
+	} catch (err) {
+		console.error('[Modrinth Extras] Failed to load a Wrapped card image:', err)
+		return null
+	}
+}
 
 interface Area {
 	x: number
@@ -220,12 +232,12 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 	if (!ctx) throw new Error('Canvas is not supported')
 	const font = fontFamily()
 	const [avatar, twinAvatar, twinIcon, illustration, logo, icons] = await Promise.all([
-		content.avatarUrl ? loadImage(content.avatarUrl) : null,
-		content.twin?.avatarUrl ? loadImage(content.twin.avatarUrl) : null,
-		content.twin?.projectIconUrl ? loadImage(content.twin.projectIconUrl) : null,
+		content.avatarUrl ? loadRemoteImage(content.avatarUrl) : null,
+		content.twin?.avatarUrl ? loadRemoteImage(content.twin.avatarUrl) : null,
+		content.twin?.projectIconUrl ? loadRemoteImage(content.twin.projectIconUrl) : null,
 		loadImage(content.illustrationUrl),
 		loadImage(content.logoUrl),
-		Promise.all(content.tiles.map((tile) => (tile.iconUrl ? loadImage(tile.iconUrl) : null))),
+		Promise.all(content.tiles.map((tile) => (tile.iconUrl ? loadRemoteImage(tile.iconUrl) : null))),
 	])
 
 	ctx.fillStyle = BACKGROUND

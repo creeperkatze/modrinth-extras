@@ -6,6 +6,10 @@
 
 - The collection download setting now uses the same collection icon as Modrinth.
 
+### Fixed
+
+- Avatars and project icons now show up on the Wrapped share card in Firefox.
+
 ## [2.6.0] - 2026-12-13
 
 ### Added

@@ -18,3 +18,18 @@ export function loadImage(url: string): Promise<HTMLImageElement | null> {
 		image.src = url
 	})
 }
+
+function blobToDataUrl(blob: Blob): Promise<string> {
+	return new Promise((resolve, reject) => {
+		const reader = new FileReader()
+		reader.onload = () => resolve(reader.result as string)
+		reader.onerror = () => reject(reader.error)
+		reader.readAsDataURL(blob)
+	})
+}
+
+export async function fetchImageDataUrl(url: string): Promise<string> {
+	const response = await fetch(url, { signal: AbortSignal.timeout(IMAGE_TIMEOUT_MS) })
+	if (!response.ok) throw new Error(`HTTP ${response.status}`)
+	return blobToDataUrl(await response.blob())
+}
