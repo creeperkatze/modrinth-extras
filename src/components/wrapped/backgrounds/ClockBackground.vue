@@ -2,9 +2,9 @@
 	<div class="wrapped-fade-left absolute inset-0 overflow-hidden" aria-hidden="true">
 		<!-- Sized inline, since the site's own svg rule beats our layered styles -->
 		<svg
-			class="wrapped-art absolute max-md:!h-[110vw]"
+			class="wrapped-art absolute max-md:!h-[min(85%,85vw)]"
 			viewBox="0 0 200 200"
-			style="--wrapped-art-right: -12%; height: 135%; width: auto; aspect-ratio: 1"
+			style="--wrapped-art-right: 6%; height: 88%; width: auto; aspect-ratio: 1"
 		>
 			<circle cx="100" cy="100" r="94" class="wrapped-clock-face" />
 			<line
