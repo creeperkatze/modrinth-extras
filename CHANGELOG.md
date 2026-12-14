@@ -9,6 +9,7 @@
 ### Fixed
 
 - Avatars and project icons now show up on the Wrapped share card in Firefox.
+- Unmuting the Wrapped music right after muting it no longer plays the track twice or cuts it off.
 
 ## [2.6.0] - 2026-12-13
 

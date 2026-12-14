@@ -10,6 +10,14 @@ let gain: GainNode | null = null
 let source: AudioBufferSourceNode | null = null
 let track: Promise<AudioBuffer | null> | null = null
 let wanted = false
+let stopTimer: ReturnType<typeof setTimeout> | undefined
+
+function rampTo(audio: AudioContext, volume: GainNode, value: number, seconds: number) {
+	const now = audio.currentTime
+	volume.gain.cancelScheduledValues(now)
+	volume.gain.setValueAtTime(volume.gain.value, now)
+	volume.gain.linearRampToValueAtTime(value, now + seconds)
+}
 
 function loadTrack(audio: AudioContext): Promise<AudioBuffer | null> {
 	track ??= fetch(browser.runtime.getURL('/audio/wrapped.ogg'))
@@ -58,26 +66,27 @@ export async function startWrappedMusic(): Promise<void> {
 		resumeOnInteraction(audio)
 	}
 	const buffer = await loadTrack(audio)
-	if (!buffer || !wanted || source) return
+	if (!buffer || !wanted) return
 
-	source = audio.createBufferSource()
-	source.buffer = buffer
-	source.loop = true
-	source.connect(volume)
-	source.start()
-	const now = audio.currentTime
-	volume.gain.cancelScheduledValues(now)
-	volume.gain.setValueAtTime(volume.gain.value, now)
-	volume.gain.linearRampToValueAtTime(VOLUME, now + FADE_IN_SECONDS)
+	// Starting again during a fade out picks the same track back up
+	clearTimeout(stopTimer)
+	if (!source) {
+		source = audio.createBufferSource()
+		source.buffer = buffer
+		source.loop = true
+		source.connect(volume)
+		source.start()
+	}
+	rampTo(audio, volume, VOLUME, FADE_IN_SECONDS)
 }
 
 export function stopWrappedMusic(): void {
 	wanted = false
 	if (!context || !gain || !source) return
-	const now = context.currentTime
-	gain.gain.cancelScheduledValues(now)
-	gain.gain.setValueAtTime(gain.gain.value, now)
-	gain.gain.linearRampToValueAtTime(0, now + FADE_OUT_SECONDS)
-	source.stop(now + FADE_OUT_SECONDS)
-	source = null
+	rampTo(context, gain, 0, FADE_OUT_SECONDS)
+	clearTimeout(stopTimer)
+	stopTimer = setTimeout(() => {
+		source?.stop()
+		source = null
+	}, FADE_OUT_SECONDS * 1000)
 }
