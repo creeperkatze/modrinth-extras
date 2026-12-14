@@ -2,7 +2,7 @@
 	<svg
 		class="wrapped-fade-left absolute inset-0 h-full w-full"
 		:viewBox="`0 0 ${map.width} ${map.height}`"
-		preserveAspectRatio="xMidYMid slice"
+		preserveAspectRatio="xMidYMid meet"
 		aria-hidden="true"
 	>
 		<path

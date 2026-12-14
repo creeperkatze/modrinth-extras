@@ -10,6 +10,7 @@
 
 - Avatars and project icons now show up on the Wrapped share card in Firefox.
 - Unmuting the Wrapped music right after muting it no longer plays the track twice or cuts it off.
+- The Wrapped world map now shows the whole world. New Zealand is back on the map.
 
 ## [2.6.0] - 2026-12-13
 
