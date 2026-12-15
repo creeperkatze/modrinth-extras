@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.6.3] - 2026-12-15
+
 ### Added
 
 - Projects, modpacks and your creator twin in Wrapped now link to their Modrinth pages.
@@ -815,7 +817,8 @@ Thanks for using Modrinth Extras, and a big thank you to everyone helping transl
 
 Initial release
 
-[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.2...HEAD
+[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.3...HEAD
+[2.6.3]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.2...v2.6.3
 [2.6.2]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.1...v2.6.2
 [2.6.1]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.0...v2.6.1
 [2.6.0]: https://github.com/creeperkatze/modrinth-extras/compare/v2.5.1...v2.6.0
