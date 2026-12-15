@@ -18,7 +18,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import worldMap from '../../../assets/world-map.json'
+import worldMap from '../../../assets/data/world.json'
 import type { RankedEntry } from '../../../features/wrapped/stats'
 
 const props = defineProps<{ countries: RankedEntry[] }>()

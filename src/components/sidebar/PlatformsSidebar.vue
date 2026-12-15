@@ -72,10 +72,10 @@ import { useQuery } from '@tanstack/vue-query'
 import { computed } from 'vue'
 
 import { modrinthClient } from '../../api/client'
-import CurseForgeIcon from '../../assets/icons/platforms/curseforge.svg?component'
-import HangarIcon from '../../assets/icons/platforms/hangar.svg?component'
-import SmithedIcon from '../../assets/icons/platforms/smithed.svg?component'
-import SpigotIcon from '../../assets/icons/platforms/spigot.svg?component'
+import CurseForgeIcon from '../../assets/icons/curseforge.svg?component'
+import HangarIcon from '../../assets/icons/hangar.svg?component'
+import SmithedIcon from '../../assets/icons/smithed.svg?component'
+import SpigotIcon from '../../assets/icons/spigot.svg?component'
 import { queryBackground } from '../../core/query'
 import {
 	getMatchableProject,

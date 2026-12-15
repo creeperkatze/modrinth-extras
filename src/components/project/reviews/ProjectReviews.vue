@@ -53,9 +53,9 @@ import { type Component, computed, onMounted, onUnmounted, ref, shallowRef, watc
 import { browser } from 'wxt/browser'
 
 import { modrinthClient } from '../../../api/client'
-import CurseForgeIcon from '../../../assets/icons/curseforge.svg?component'
-import ModdexLogo from '../../../assets/icons/moddex.svg?component'
-import SpigotIcon from '../../../assets/icons/spigot.svg?component'
+import CurseForgeIcon from '../../../assets/icons/styled/curseforge.svg?component'
+import ModdexLogo from '../../../assets/icons/styled/moddex.svg?component'
+import SpigotIcon from '../../../assets/icons/styled/spigot.svg?component'
 import { setHash } from '../../../content/page-router'
 import { i18n } from '../../../core/i18n/i18n'
 import { useSettings } from '../../../core/settings-store'

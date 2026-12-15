@@ -1,4 +1,4 @@
-import '../assets/tailwind.css'
+import '../assets/styles/tailwind.css'
 
 import { watch } from 'vue'
 import { browser } from 'wxt/browser'
