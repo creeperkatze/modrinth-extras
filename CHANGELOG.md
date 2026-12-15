@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The notifications dropdown in Modrinth's header no longer has a divider between its buttons and your notifications.
+
+### Fixed
+
+- Notifications in the dropdown in Modrinth's header have their border again.
+
 ## [2.6.3] - 2026-12-15
 
 ### Added
