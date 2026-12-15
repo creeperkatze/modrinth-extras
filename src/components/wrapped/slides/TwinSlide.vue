@@ -7,7 +7,7 @@
 			:href="`https://modrinth.com/user/${twin.username}`"
 			target="_blank"
 			rel="noopener"
-			class="wrapped-rise truncate font-extrabold leading-tight text-contrast no-underline hover:underline max-md:text-4xl md:text-6xl"
+			class="wrapped-rise break-words font-extrabold leading-tight text-contrast no-underline hover:underline max-md:text-4xl md:text-6xl"
 			style="animation-delay: 150ms"
 		>
 			{{ twin.username }}

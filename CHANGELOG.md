@@ -13,6 +13,7 @@
 ### Fixed
 
 - Creators and projects without a picture now show Modrinth's default icon on the Wrapped share card, instead of an empty circle.
+- The bottoms of letters are no longer cut off in your creator twin's name in Wrapped.
 
 ## [2.6.2] - 2026-12-14
 
