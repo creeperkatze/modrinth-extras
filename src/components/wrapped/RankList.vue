@@ -1,14 +1,22 @@
 <template>
 	<div class="flex flex-col gap-3">
-		<div
+		<component
+			:is="entry.href ? 'a' : 'div'"
 			v-for="(entry, index) in entries"
 			:key="entry.key"
-			class="wrapped-rise items-center gap-3"
+			v-bind="entry.href ? { href: entry.href, target: '_blank', rel: 'noopener' } : {}"
+			class="wrapped-rise group items-center gap-3 no-underline"
 			:class="index < 3 ? 'flex' : 'hidden md:flex'"
 			:style="{ animationDelay: `${300 + index * 120}ms` }"
 		>
 			<span class="w-5 shrink-0 text-right text-sm font-bold text-secondary">{{ index + 1 }}</span>
-			<Avatar v-if="entry.iconUrl !== undefined" :src="entry.iconUrl" size="2.5rem" />
+			<Avatar
+				v-if="entry.iconUrl !== undefined"
+				:src="entry.iconUrl"
+				:alt="entry.label"
+				size="3rem"
+				class="shrink-0"
+			/>
 			<img
 				v-else-if="entry.flagUrl"
 				:src="entry.flagUrl"
@@ -25,16 +33,12 @@
 			/>
 			<div class="flex min-w-0 flex-1 flex-col gap-1">
 				<div class="flex items-baseline justify-between gap-2">
-					<a
-						v-if="entry.href"
-						:href="entry.href"
-						target="_blank"
-						rel="noopener"
-						class="truncate font-semibold text-contrast no-underline hover:underline"
+					<span
+						class="truncate font-bold text-contrast"
+						:class="{ 'group-hover:underline': entry.href }"
 					>
 						{{ entry.label }}
-					</a>
-					<span v-else class="truncate font-semibold text-contrast">{{ entry.label }}</span>
+					</span>
 					<span class="shrink-0 text-sm text-secondary">{{ entry.value }}</span>
 				</div>
 				<div class="h-1.5 overflow-hidden rounded-full bg-surface-4">
@@ -44,7 +48,7 @@
 					/>
 				</div>
 			</div>
-		</div>
+		</component>
 	</div>
 </template>
 

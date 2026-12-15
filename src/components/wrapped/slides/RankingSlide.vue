@@ -1,8 +1,10 @@
 <template>
 	<SlideLayout>
 		<span class="wrapped-rise text-lg font-semibold text-brand md:text-xl">{{ eyebrow }}</span>
-		<span
-			class="wrapped-rise flex items-center break-words font-extrabold leading-tight text-contrast max-md:gap-3 max-md:text-3xl md:gap-4 md:text-5xl"
+		<component
+			:is="top?.href ? 'a' : 'span'"
+			v-bind="top?.href ? { href: top.href, target: '_blank', rel: 'noopener' } : {}"
+			class="wrapped-rise group flex items-center break-words font-extrabold leading-tight text-contrast no-underline max-md:gap-3 max-md:text-3xl md:gap-4 md:text-5xl"
 			style="animation-delay: 150ms"
 		>
 			<Avatar
@@ -25,17 +27,10 @@
 				:style="top.iconColor ? { color: top.iconColor } : undefined"
 				aria-hidden="true"
 			/>
-			<a
-				v-if="top?.href"
-				:href="top.href"
-				target="_blank"
-				rel="noopener"
-				class="min-w-0 break-words text-contrast no-underline hover:underline"
-			>
-				{{ top.label }}
-			</a>
-			<span v-else class="min-w-0 break-words">{{ top?.label }}</span>
-		</span>
+			<span class="min-w-0 break-words" :class="{ 'group-hover:underline': top?.href }">
+				{{ top?.label }}
+			</span>
+		</component>
 		<span class="wrapped-rise text-lg text-secondary md:text-xl" style="animation-delay: 300ms">
 			{{ caption }}
 		</span>
