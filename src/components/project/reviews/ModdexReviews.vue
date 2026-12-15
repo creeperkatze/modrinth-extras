@@ -210,13 +210,11 @@
 					<div v-if="review.title" class="text-base font-semibold text-contrast">
 						{{ review.title }}
 					</div>
-					<!-- eslint-disable vue/no-v-html -->
-					<div
+					<MarkdownBody
 						v-if="review.content"
-						class="markdown-body break-words text-primary"
-						v-html="renderReview(review.content)"
+						:html="renderReview(review.content)"
+						class="break-words text-primary"
 					/>
-					<!-- eslint-enable vue/no-v-html -->
 
 					<PageHeaderMetadata
 						v-if="review.minecraft_version || review.playtime_hours || review.helpful_votes > 0"
@@ -244,12 +242,10 @@
 						<span class="font-semibold text-contrast">{{
 							formatMessage(messages.developerResponse)
 						}}</span>
-						<!-- eslint-disable vue/no-v-html -->
-						<div
-							class="markdown-body break-words text-secondary"
-							v-html="renderReview(review.developer_response.content)"
+						<MarkdownBody
+							:html="renderReview(review.developer_response.content)"
+							class="break-words text-secondary"
 						/>
-						<!-- eslint-enable vue/no-v-html -->
 					</div>
 
 					<div
@@ -284,6 +280,7 @@ import {
 	defineMessages,
 	EmptyState,
 	IntlFormatted,
+	MarkdownBody,
 	PageHeaderMetadata,
 	PageHeaderMetadataItem,
 	PageHeaderMetadataTagsItem,

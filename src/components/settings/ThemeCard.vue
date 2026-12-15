@@ -1,7 +1,7 @@
 <template>
 	<button
 		type="button"
-		class="preview-radio button-base h-full"
+		class="preview-radio h-full"
 		:class="{ selected }"
 		:aria-pressed="selected"
 		@click="$emit('select')"
@@ -46,9 +46,46 @@ defineEmits<{
 }>()
 </script>
 
-<style scoped lang="scss">
-// The preview card from the website's theme selector, whose styles are scoped to it
-.preview .example-card {
+<style scoped>
+/* The website's theme selector card, whose styles are scoped to its own component */
+.preview-radio {
+	width: 100%;
+	border-radius: var(--radius-md);
+	padding: 0;
+	overflow: hidden;
+	border: 1px solid var(--color-divider);
+	background-color: var(--color-button-bg);
+	color: var(--color-base);
+	display: flex;
+	flex-direction: column;
+	outline: 2px solid transparent;
+	font-weight: 500;
+	cursor: pointer;
+	transition:
+		filter 0.2s ease-in-out,
+		scale 0.05s ease-in-out;
+}
+
+.preview-radio:is(:hover, :focus-visible) {
+	filter: brightness(var(--hover-brightness, 0.85));
+}
+
+.preview-radio:active {
+	scale: 0.95;
+}
+
+.preview-radio.selected {
+	color: var(--color-contrast);
+}
+
+.preview {
+	background-color: var(--color-bg);
+	padding: 1.5rem;
+	outline: 2px solid transparent;
+	width: 100%;
+}
+
+.example-card {
 	margin: 0;
 	padding: 1rem;
 	display: grid;
@@ -56,33 +93,50 @@ defineEmits<{
 	grid-template-columns: auto 1fr;
 	gap: 0.5rem;
 	outline: 2px solid transparent;
+	min-height: 0;
+}
 
-	.example-icon {
-		grid-area: icon;
-		width: 2rem;
-		height: 2rem;
-		background-color: var(--color-button-bg);
-		border-radius: var(--radius-sm);
-		outline: 2px solid transparent;
-	}
+.example-icon {
+	grid-area: icon;
+	width: 2rem;
+	height: 2rem;
+	background-color: var(--color-button-bg);
+	border-radius: var(--radius-sm);
+	outline: 2px solid transparent;
+}
 
-	.example-text-1,
-	.example-text-2 {
-		height: 0.5rem;
-		border-radius: var(--radius-sm);
-		outline: 2px solid transparent;
-	}
+.example-text-1,
+.example-text-2 {
+	height: 0.5rem;
+	border-radius: var(--radius-sm);
+	outline: 2px solid transparent;
+}
 
-	.example-text-1 {
-		grid-area: text1;
-		width: 100%;
-		background-color: var(--color-base);
-	}
+.example-text-1 {
+	grid-area: text1;
+	width: 100%;
+	background-color: var(--color-base);
+}
 
-	.example-text-2 {
-		grid-area: text2;
-		width: 60%;
-		background-color: var(--color-secondary);
-	}
+.example-text-2 {
+	grid-area: text2;
+	width: 60%;
+	background-color: var(--color-secondary);
+}
+
+.label {
+	display: flex;
+	align-items: center;
+	text-align: left;
+	flex-grow: 1;
+	padding: var(--gap-md) var(--gap-lg);
+}
+
+.radio {
+	margin-right: 0.5rem;
+}
+
+.selected .radio {
+	color: var(--color-brand);
 }
 </style>

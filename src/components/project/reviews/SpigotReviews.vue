@@ -131,11 +131,7 @@
 						</div>
 					</header>
 
-					<!-- eslint-disable vue/no-v-html -->
-					<div
-						class="markdown-body break-words text-primary"
-						v-html="renderReview(review.message)"
-					/>
+					<MarkdownBody :html="renderReview(review.message)" class="break-words text-primary" />
 
 					<PageHeaderMetadata v-if="version">
 						<PageHeaderMetadataItem :icon="VersionIcon">
@@ -160,12 +156,11 @@
 						<span class="font-semibold text-contrast">{{
 							formatMessage(messages.authorResponse)
 						}}</span>
-						<div
-							class="markdown-body break-words text-secondary"
-							v-html="renderReview(review.response)"
+						<MarkdownBody
+							:html="renderReview(review.response)"
+							class="break-words text-secondary"
 						/>
 					</div>
-					<!-- eslint-enable vue/no-v-html -->
 				</article>
 			</template>
 
@@ -189,6 +184,7 @@ import {
 	defineMessages,
 	EmptyState,
 	IntlFormatted,
+	MarkdownBody,
 	PageHeaderMetadata,
 	PageHeaderMetadataItem,
 	Pagination,

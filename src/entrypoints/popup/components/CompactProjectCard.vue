@@ -10,7 +10,7 @@
 				/>
 			</template>
 			<div
-				class="flex h-full w-full items-start gap-3 rounded-2xl border border-solid bg-surface-3 p-3 transition-all smart-clickable:outline-on-focus smart-clickable:highlight-on-hover"
+				class="flex h-full w-full items-start gap-3 rounded-2xl border bg-surface-3 p-3 transition-all smart-clickable:outline-on-focus smart-clickable:highlight-on-hover"
 				:class="selected ? 'border-brand' : 'border-surface-4'"
 			>
 				<Avatar :src="iconUrl" :alt="name" size="3rem" no-shadow class="ease-brightness shrink-0" />

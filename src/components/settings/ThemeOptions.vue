@@ -320,31 +320,31 @@ onBeforeUnmount(() => {
 	scale: 0.95;
 }
 
-/* Repeated class, so this always outranks Modrinth's own press rule */
-.custom-theme > .preview-radio.preview-radio:active {
+/* The wrapper shrinks instead, so the card itself must not */
+.custom-theme > .preview-radio:active {
 	scale: 1;
 }
 </style>
 
-<style lang="scss">
-// The website still marks the base theme as selected while one of ours is, so it is drawn unselected
+<style>
+/* The website still marks the base theme as selected while one of ours is, so it is drawn unselected */
 .theme-options[data-modrinth-extras-theme-selected] > .preview-radio.selected {
 	color: var(--color-base);
+}
 
-	.label .radio {
-		display: none;
-	}
+.theme-options[data-modrinth-extras-theme-selected] > .preview-radio.selected .label .radio {
+	display: none;
+}
 
-	// Modrinth's unchecked radio icon
-	.label::before {
-		content: '';
-		flex-shrink: 0;
-		width: 1em;
-		height: 1em;
-		margin-right: 0.5rem;
-		background-color: currentColor;
-		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8s8 3.58 8 8s-3.58 8-8 8z'/%3E%3C/svg%3E")
-			center / contain no-repeat;
-	}
+/* Modrinth's unchecked radio icon */
+.theme-options[data-modrinth-extras-theme-selected] > .preview-radio.selected .label::before {
+	content: '';
+	flex-shrink: 0;
+	width: 1em;
+	height: 1em;
+	margin-right: 0.5rem;
+	background-color: currentColor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8s8 3.58 8 8s-3.58 8-8 8z'/%3E%3C/svg%3E")
+		center / contain no-repeat;
 }
 </style>

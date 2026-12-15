@@ -47,6 +47,7 @@ const entries = computed(() =>
 		value: formatCompactNumber(downloads),
 		share: downloads / Math.max(1, top.value.downloads),
 		iconUrl: project.iconUrl,
+		href: `https://modrinth.com/project/${project.slug}`,
 	})),
 )
 </script>

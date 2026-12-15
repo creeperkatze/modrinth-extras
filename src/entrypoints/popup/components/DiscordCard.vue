@@ -1,6 +1,6 @@
 <template>
 	<div v-if="visible">
-		<div class="discord-card relative flex gap-3 rounded-2xl border border-solid p-3 pr-10">
+		<div class="discord-card relative flex gap-3 rounded-2xl border p-3 pr-10">
 			<DiscordIcon class="!size-6 shrink-0 text-[#5865F2]" aria-hidden="true" />
 			<div class="min-w-0 flex-1">
 				<h3 class="m-0 text-sm font-semibold text-contrast">

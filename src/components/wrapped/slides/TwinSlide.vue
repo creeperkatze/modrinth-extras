@@ -7,7 +7,7 @@
 			:href="`https://modrinth.com/user/${twin.username}`"
 			target="_blank"
 			rel="noopener"
-			class="wrapped-rise truncate font-extrabold leading-tight text-contrast no-underline hover:underline max-md:text-4xl md:text-6xl"
+			class="wrapped-rise break-words font-extrabold leading-tight text-contrast no-underline hover:underline max-md:text-4xl md:text-6xl"
 			style="animation-delay: 150ms"
 		>
 			{{ twin.username }}
@@ -24,22 +24,16 @@
 			}}
 		</span>
 		<div
-			v-if="tags.length"
-			class="wrapped-rise flex flex-wrap gap-2"
+			v-if="twin.shared.length"
+			class="wrapped-rise flex flex-wrap gap-1"
 			style="animation-delay: 450ms"
 		>
-			<span
-				v-for="tag in tags"
-				:key="tag"
-				class="rounded-full bg-surface-4 px-3 py-1 text-sm font-semibold text-primary"
-			>
-				{{ tag }}
-			</span>
+			<TagTagItem v-for="tag in twin.shared" :key="tag" :tag="tag" />
 		</div>
 
 		<template #visual>
-			<div class="flex flex-col items-center max-md:gap-4 md:gap-6">
-				<div class="flex items-center">
+			<div class="flex flex-col gap-5">
+				<div class="flex items-center justify-center gap-4">
 					<Avatar
 						:src="avatarUrl"
 						:alt="username"
@@ -47,31 +41,58 @@
 						circle
 						class="shrink-0"
 					/>
-					<span
-						class="wrapped-twin-link z-10 -mx-4 flex size-12 shrink-0 items-center justify-center rounded-full text-brand"
-					>
-						<LinkIcon aria-hidden="true" style="width: 1.5rem; height: 1.5rem" />
-					</span>
-					<Avatar
-						:src="twin.avatarUrl"
-						:alt="twin.username"
-						size="clamp(5rem, 24vw, 7rem)"
-						circle
-						class="shrink-0"
+					<LinkIcon
+						aria-hidden="true"
+						class="shrink-0 text-brand"
+						style="width: 2rem; height: 2rem"
 					/>
+					<a
+						:href="`https://modrinth.com/user/${twin.username}`"
+						target="_blank"
+						rel="noopener"
+						class="shrink-0 rounded-full"
+					>
+						<Avatar
+							:src="twin.avatarUrl"
+							:alt="twin.username"
+							size="clamp(5rem, 24vw, 7rem)"
+							circle
+						/>
+					</a>
 				</div>
-				<div class="grid w-full grid-cols-2 gap-3">
-					<div
+				<hr class="m-0 w-full border-0 border-t border-solid border-surface-5" />
+				<div class="flex flex-col gap-4">
+					<a
 						v-for="item in projects"
 						:key="item.project.id"
-						class="flex min-w-0 flex-col items-center gap-2 text-center"
+						:href="`https://modrinth.com/project/${item.project.slug}`"
+						target="_blank"
+						rel="noopener"
+						class="group flex min-w-0 items-center gap-3 no-underline"
 					>
-						<Avatar :src="item.project.iconUrl" :alt="item.project.name" size="3rem" />
-						<span class="w-full truncate text-sm font-semibold text-contrast">
-							{{ item.project.name }}
-						</span>
-						<span class="text-xs text-secondary">{{ item.label }}</span>
-					</div>
+						<Avatar
+							:src="item.project.iconUrl"
+							:alt="item.project.name"
+							size="3.5rem"
+							class="shrink-0"
+						/>
+						<div class="flex min-w-0 flex-col gap-1">
+							<span class="truncate text-lg font-bold text-contrast group-hover:underline">
+								{{ item.project.name }}
+							</span>
+							<span class="flex min-w-0 items-center gap-1.5 text-secondary">
+								<Avatar
+									:src="item.avatarUrl"
+									:alt="item.username"
+									size="1.25rem"
+									circle
+									no-shadow
+									class="shrink-0"
+								/>
+								<span class="truncate">{{ item.username }}</span>
+							</span>
+						</div>
+					</a>
 				</div>
 			</div>
 		</template>
@@ -80,7 +101,7 @@
 
 <script setup lang="ts">
 import { LinkIcon } from '@modrinth/assets'
-import { Avatar, defineMessages, formatTag, useVIntl } from '@modrinth/ui'
+import { Avatar, defineMessages, TagTagItem, useVIntl } from '@modrinth/ui'
 import { computed } from 'vue'
 
 import type { CreatorTwin } from '../../../features/wrapped/twin'
@@ -96,22 +117,10 @@ const messages = defineMessages({
 		id: 'wrapped.twin.caption',
 		defaultMessage: 'Their {project} is the closest match to your {ownProject}.',
 	},
-	yours: { id: 'wrapped.twin.yours', defaultMessage: 'Yours' },
-	theirs: { id: 'wrapped.twin.theirs', defaultMessage: 'Theirs' },
 })
 
-const tags = computed(() => props.twin.shared.map((tag) => formatTag(formatMessage, tag)))
-
 const projects = computed(() => [
-	{ project: props.twin.ownProject, label: formatMessage(messages.yours) },
-	{ project: props.twin.project, label: formatMessage(messages.theirs) },
+	{ project: props.twin.ownProject, username: props.username, avatarUrl: props.avatarUrl },
+	{ project: props.twin.project, username: props.twin.username, avatarUrl: props.twin.avatarUrl },
 ])
 </script>
-
-<style>
-.wrapped-twin-link {
-	background:
-		linear-gradient(var(--color-brand-highlight), var(--color-brand-highlight)),
-		var(--color-raised-bg);
-}
-</style>

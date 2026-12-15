@@ -68,6 +68,7 @@ const entries = computed(() => {
 		value: formatCompactNumber(downloads),
 		share: downloads / Math.max(1, top),
 		iconUrl: project.iconUrl,
+		href: `https://modrinth.com/modpack/${project.slug}`,
 	}))
 })
 </script>

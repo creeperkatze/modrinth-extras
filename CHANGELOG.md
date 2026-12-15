@@ -2,9 +2,21 @@
 
 ## [Unreleased]
 
+## [2.6.3] - 2026-12-15
+
+### Added
+
+- Projects, modpacks and your creator twin in Wrapped now link to their Modrinth pages.
+
+### Changed
+
+- The creator twin slide in Wrapped lists both projects with their creators, the way Modrinth lists projects.
+- The shared categories and loaders on the creator twin slide now look like the ones on Modrinth.
+
 ### Fixed
 
 - Creators and projects without a picture now show Modrinth's default icon on the Wrapped share card, instead of an empty circle.
+- The bottoms of letters are no longer cut off in your creator twin's name in Wrapped.
 
 ## [2.6.2] - 2026-12-14
 
@@ -805,7 +817,8 @@ Thanks for using Modrinth Extras, and a big thank you to everyone helping transl
 
 Initial release
 
-[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.2...HEAD
+[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.3...HEAD
+[2.6.3]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.2...v2.6.3
 [2.6.2]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.1...v2.6.2
 [2.6.1]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.0...v2.6.1
 [2.6.0]: https://github.com/creeperkatze/modrinth-extras/compare/v2.5.1...v2.6.0

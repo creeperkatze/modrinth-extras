@@ -1163,12 +1163,6 @@
   "wrapped.twin.eyebrow": {
     "defaultMessage": "Your creator twin"
   },
-  "wrapped.twin.theirs": {
-    "defaultMessage": "Theirs"
-  },
-  "wrapped.twin.yours": {
-    "defaultMessage": "Yours"
-  },
   "wrapped.unmute": {
     "defaultMessage": "Play music"
   }
