@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Creators and projects without a picture now show Modrinth's default icon on the Wrapped share card, instead of an empty circle.
+
 ## [2.6.2] - 2026-12-14
 
 ### Changed

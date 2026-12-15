@@ -1,6 +1,7 @@
 import { queryBackground } from '../../core/query'
 import { rgba } from '../../utils/color'
 import { loadImage } from '../../utils/image'
+import { avatarFallbackUrl } from './share-art'
 
 // Firefox content scripts can't read images from other origins, so the background fetches them
 async function loadRemoteImage(url: string): Promise<HTMLImageElement | null> {
@@ -189,10 +190,11 @@ function drawIcon(
 	x: number,
 	y: number,
 	size: number,
+	radius = size * 0.25,
 ) {
 	ctx.save()
 	ctx.beginPath()
-	ctx.roundRect(x, y, size, size, size * 0.25)
+	ctx.roundRect(x, y, size, size, radius)
 	ctx.fillStyle = BORDER
 	ctx.fill()
 	if (image) {
@@ -231,12 +233,13 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 	const ctx = canvas.getContext('2d')
 	if (!ctx) throw new Error('Canvas is not supported')
 	const font = fontFamily()
-	const [avatar, twinAvatar, twinIcon, illustration, logo, icons] = await Promise.all([
+	const [avatar, twinAvatar, twinIcon, illustration, logo, fallback, icons] = await Promise.all([
 		content.avatarUrl ? loadRemoteImage(content.avatarUrl) : null,
 		content.twin?.avatarUrl ? loadRemoteImage(content.twin.avatarUrl) : null,
 		content.twin?.projectIconUrl ? loadRemoteImage(content.twin.projectIconUrl) : null,
 		loadImage(content.illustrationUrl),
 		loadImage(content.logoUrl),
+		loadImage(avatarFallbackUrl()),
 		Promise.all(content.tiles.map((tile) => (tile.iconUrl ? loadRemoteImage(tile.iconUrl) : null))),
 	])
 
@@ -256,7 +259,7 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 	// The creator sits in a pill, so it reads as a profile and not as a second title
 	const avatarSize = 64
 	const inset = (headerHeight - avatarSize) / 2
-	const nameLeftGap = avatar ? inset + avatarSize + 18 : 32
+	const nameLeftGap = inset + avatarSize + 18
 	ctx.font = `600 38px ${font}`
 	const maxName = INNER - titleWidth - GAP * 2 - nameLeftGap - 32
 	const name = fitText(ctx, content.username, maxName)
@@ -269,14 +272,14 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 	ctx.lineWidth = 2
 	ctx.strokeStyle = BORDER
 	ctx.stroke()
-	if (avatar) {
-		ctx.save()
-		ctx.beginPath()
-		ctx.arc(pillLeft + inset + avatarSize / 2, headerMiddle, avatarSize / 2, 0, Math.PI * 2)
-		ctx.clip()
-		ctx.drawImage(avatar, pillLeft + inset, headerMiddle - avatarSize / 2, avatarSize, avatarSize)
-		ctx.restore()
-	}
+	drawIcon(
+		ctx,
+		avatar ?? fallback,
+		pillLeft + inset,
+		headerMiddle - avatarSize / 2,
+		avatarSize,
+		avatarSize / 2,
+	)
 	ctx.fillStyle = TEXT
 	ctx.fillText(name, pillLeft + nameLeftGap, headerMiddle + 13)
 
@@ -350,16 +353,7 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 		)
 		const size = 128
 		const avatarTop = chartY + chartHeight - CARD_PADDING - size
-		ctx.save()
-		ctx.beginPath()
-		ctx.arc(x + CARD_PADDING + size / 2, avatarTop + size / 2, size / 2, 0, Math.PI * 2)
-		ctx.fillStyle = BORDER
-		ctx.fill()
-		if (twinAvatar) {
-			ctx.clip()
-			ctx.drawImage(twinAvatar, x + CARD_PADDING, avatarTop, size, size)
-		}
-		ctx.restore()
+		drawIcon(ctx, twinAvatar ?? fallback, x + CARD_PADDING, avatarTop, size, size / 2)
 		const textLeft = x + CARD_PADDING + size + 28
 		const textWidth = x + chartWidth - CARD_PADDING - textLeft
 		// The name at the top of the avatar, their project with its icon at the bottom
@@ -368,7 +362,7 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 		ctx.fillText(fitText(ctx, content.twin.username, textWidth), textLeft, avatarTop + 44)
 		const iconSize = 48
 		const iconTop = avatarTop + size - iconSize
-		drawIcon(ctx, twinIcon, textLeft, iconTop, iconSize)
+		drawIcon(ctx, twinIcon ?? fallback, textLeft, iconTop, iconSize)
 		const projectLeft = textLeft + iconSize + 16
 		ctx.fillStyle = SECONDARY
 		ctx.font = `600 28px ${font}`
@@ -398,7 +392,7 @@ export async function renderShareCard(content: ShareCardContent): Promise<Blob> 
 		let textLeft = x + CARD_PADDING
 		if (tile.iconUrl !== undefined) {
 			const iconTop = tileY + (tileHeight - iconSize) / 2
-			drawIcon(ctx, icons[index] ?? null, x + CARD_PADDING, iconTop, iconSize)
+			drawIcon(ctx, icons[index] ?? fallback, x + CARD_PADDING, iconTop, iconSize)
 			textLeft = x + CARD_PADDING + iconSize + 20
 		}
 		const textWidth = x + tileWidth - CARD_PADDING - textLeft
