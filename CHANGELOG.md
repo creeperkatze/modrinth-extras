@@ -9,6 +9,7 @@
 ### Changed
 
 - The creator twin slide in Wrapped lists both projects with their creators, the way Modrinth lists projects.
+- The shared categories and loaders on the creator twin slide now look like the ones on Modrinth.
 
 ### Fixed
 

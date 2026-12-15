@@ -24,17 +24,11 @@
 			}}
 		</span>
 		<div
-			v-if="tags.length"
-			class="wrapped-rise flex flex-wrap gap-2"
+			v-if="twin.shared.length"
+			class="wrapped-rise flex flex-wrap gap-1"
 			style="animation-delay: 450ms"
 		>
-			<span
-				v-for="tag in tags"
-				:key="tag"
-				class="rounded-full bg-surface-4 px-3 py-1 text-sm font-semibold text-primary"
-			>
-				{{ tag }}
-			</span>
+			<TagTagItem v-for="tag in twin.shared" :key="tag" :tag="tag" />
 		</div>
 
 		<template #visual>
@@ -96,7 +90,7 @@
 
 <script setup lang="ts">
 import { LinkIcon } from '@modrinth/assets'
-import { Avatar, defineMessages, formatTag, useVIntl } from '@modrinth/ui'
+import { Avatar, defineMessages, TagTagItem, useVIntl } from '@modrinth/ui'
 import { computed } from 'vue'
 
 import type { CreatorTwin } from '../../../features/wrapped/twin'
@@ -113,8 +107,6 @@ const messages = defineMessages({
 		defaultMessage: 'Their {project} is the closest match to your {ownProject}.',
 	},
 })
-
-const tags = computed(() => props.twin.shared.map((tag) => formatTag(formatMessage, tag)))
 
 const AVATAR_SIZE = 'clamp(5rem, 24vw, 7rem)'
 
