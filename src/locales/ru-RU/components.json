@@ -861,7 +861,7 @@
     "defaultMessage": "{downloads, plural, one {# скачивание} few {# скачивания} other {# скачиваний}} за год"
   },
   "wrapped.archetype.builder.title": {
-    "defaultMessage": "Строитель"
+    "defaultMessage": "Творец"
   },
   "wrapped.archetype.explorer.description": {
     "defaultMessage": "На главную страну пришлось лишь {percent}% скачиваний. Остальные были практически отовсюду."
@@ -870,10 +870,10 @@
     "defaultMessage": "Скачивают по всему миру"
   },
   "wrapped.archetype.explorer.title": {
-    "defaultMessage": "Исследователь"
+    "defaultMessage": "Турист"
   },
   "wrapped.archetype.eyebrow": {
-    "defaultMessage": "В это году вы"
+    "defaultMessage": "В этом году вы"
   },
   "wrapped.archetype.loyalist.description": {
     "defaultMessage": "{percent}% скачиваний пришлось на {loader}. У вас явно есть любимчик."
@@ -882,7 +882,7 @@
     "defaultMessage": "{percent}% скачиваний для {loader}"
   },
   "wrapped.archetype.loyalist.title": {
-    "defaultMessage": "Сторонник"
+    "defaultMessage": "Лоялист"
   },
   "wrapped.archetype.modpack.description": {
     "defaultMessage": "{percent}% скачиваний пришлось на сборки. Многие игроки установили ваши работы, даже не зная об этом."
@@ -900,7 +900,7 @@
     "defaultMessage": "Ежемесячные скачивания выросли в {times, number} раз с июля"
   },
   "wrapped.archetype.rising.title": {
-    "defaultMessage": "Возводящая звезда"
+    "defaultMessage": "Молодой талант"
   },
   "wrapped.archetype.specialist.description": {
     "defaultMessage": "{project} принёс {percent}% скачиваний. Именно этот проект принёс тебе имя."
@@ -909,7 +909,7 @@
     "defaultMessage": "На {project} пришлось {percent}% скачиваний"
   },
   "wrapped.archetype.specialist.title": {
-    "defaultMessage": "Специалист"
+    "defaultMessage": "Виртуоз"
   },
   "wrapped.archetype.viral.description": {
     "defaultMessage": "{date} скачивания выросли в {times, number} раз по сравнению с остальными днями. Кто-то где-то поделился ссылкой."
@@ -918,7 +918,7 @@
     "defaultMessage": "Прирост скачиваний в {times, number} раз {date}"
   },
   "wrapped.archetype.viral.title": {
-    "defaultMessage": "Внезапный успех"
+    "defaultMessage": "Сенсация"
   },
   "wrapped.archetype.workshop.description": {
     "defaultMessage": "Скачивания распределены между {count, plural, one {# проектом} other {# проектами}}, и ни один из них не вытягивает остальные."
@@ -942,7 +942,7 @@
     "defaultMessage": "скачиваний за день. Это в {times, number} раз больше среднего."
   },
   "wrapped.bestDay.eyebrow": {
-    "defaultMessage": "Важнейшим днём был {date}"
+    "defaultMessage": "Важнейшим днём было {date}"
   },
   "wrapped.card.archetype": {
     "defaultMessage": "В этом году я"
@@ -969,7 +969,7 @@
     "defaultMessage": "Главный проект"
   },
   "wrapped.card.twin": {
-    "defaultMessage": "Мой близнец по творчеству"
+    "defaultMessage": "Близнец по творчеству"
   },
   "wrapped.card.views": {
     "defaultMessage": "Просмотры"
@@ -1155,16 +1155,16 @@
     "defaultMessage": "Ваш самый скачиваемый проект"
   },
   "wrapped.topProjects.only": {
-    "defaultMessage": "Скачано {count, plural, few {{downloads} раза} other {{downloads} раз}} за год."
+    "defaultMessage": "{count, plural, few {{downloads} скачивание} few {{downloads} скачивания} other {{downloads} скачиваний}} за год."
   },
   "wrapped.twin.caption": {
-    "defaultMessage": "Его {project} сильно сход с вашим {ownProject}."
+    "defaultMessage": "{project} сильно схож с вашим {ownProject}."
   },
   "wrapped.twin.eyebrow": {
     "defaultMessage": "Ваш близнец по творчеству"
   },
   "wrapped.twin.theirs": {
-    "defaultMessage": "Его"
+    "defaultMessage": "Близнеца"
   },
   "wrapped.twin.yours": {
     "defaultMessage": "Ваш"
