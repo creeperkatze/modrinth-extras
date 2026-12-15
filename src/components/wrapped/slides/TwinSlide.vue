@@ -33,20 +33,31 @@
 
 		<template #visual>
 			<div class="flex flex-col gap-5">
-				<div class="flex items-center justify-center">
-					<Avatar :src="avatarUrl" :alt="username" :size="AVATAR_SIZE" circle class="shrink-0" />
-					<span
-						class="wrapped-twin-link z-10 -mx-4 flex size-12 shrink-0 items-center justify-center rounded-full text-brand"
-					>
-						<LinkIcon aria-hidden="true" style="width: 1.5rem; height: 1.5rem" />
-					</span>
+				<div class="flex items-center justify-center gap-4">
+					<Avatar
+						:src="avatarUrl"
+						:alt="username"
+						size="clamp(5rem, 24vw, 7rem)"
+						circle
+						class="shrink-0"
+					/>
+					<LinkIcon
+						aria-hidden="true"
+						class="shrink-0 text-brand"
+						style="width: 2rem; height: 2rem"
+					/>
 					<a
 						:href="`https://modrinth.com/user/${twin.username}`"
 						target="_blank"
 						rel="noopener"
 						class="shrink-0 rounded-full"
 					>
-						<Avatar :src="twin.avatarUrl" :alt="twin.username" :size="AVATAR_SIZE" circle />
+						<Avatar
+							:src="twin.avatarUrl"
+							:alt="twin.username"
+							size="clamp(5rem, 24vw, 7rem)"
+							circle
+						/>
 					</a>
 				</div>
 				<hr class="m-0 w-full border-0 border-t border-solid border-surface-5" />
@@ -108,18 +119,8 @@ const messages = defineMessages({
 	},
 })
 
-const AVATAR_SIZE = 'clamp(5rem, 24vw, 7rem)'
-
 const projects = computed(() => [
 	{ project: props.twin.ownProject, username: props.username, avatarUrl: props.avatarUrl },
 	{ project: props.twin.project, username: props.twin.username, avatarUrl: props.twin.avatarUrl },
 ])
 </script>
-
-<style>
-.wrapped-twin-link {
-	background:
-		linear-gradient(var(--color-brand-highlight), var(--color-brand-highlight)),
-		var(--color-raised-bg);
-}
-</style>
