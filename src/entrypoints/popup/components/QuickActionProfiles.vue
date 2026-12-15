@@ -53,7 +53,7 @@
 				</IconButton>
 			</div>
 		</div>
-		<hr class="m-0 border-0 border-t border-solid border-surface-4" />
+		<hr class="m-0 border-t border-surface-4" />
 	</div>
 </template>
 

@@ -19,7 +19,7 @@
 			ref="bubble"
 			role="dialog"
 			aria-labelledby="tour-title"
-			class="absolute flex flex-col gap-3 rounded-2xl border border-solid border-surface-4 bg-surface-3 p-4 shadow-xl transition-all duration-200"
+			class="absolute flex flex-col gap-3 rounded-2xl border border-surface-4 bg-surface-3 p-4 shadow-xl transition-all duration-200"
 			:style="{
 				top: `${bubblePosition.top}px`,
 				left: `${bubblePosition.left}px`,
@@ -28,7 +28,7 @@
 		>
 			<div
 				aria-hidden="true"
-				class="absolute size-3 rotate-45 border-0 border-solid border-surface-4 bg-surface-3"
+				class="absolute size-3 rotate-45 border-surface-4 bg-surface-3"
 				:class="
 					bubblePosition.below ? '-top-1.5 border-l border-t' : '-bottom-1.5 border-b border-r'
 				"

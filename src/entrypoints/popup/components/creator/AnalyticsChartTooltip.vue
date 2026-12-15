@@ -3,12 +3,10 @@
 		<div
 			v-show="visible"
 			ref="tooltipElement"
-			class="pointer-events-none fixed left-0 top-0 z-[9999] flex max-w-[220px] flex-col overflow-hidden rounded-lg border border-solid border-surface-5 bg-surface-3 py-2 text-sm shadow-lg"
+			class="pointer-events-none fixed left-0 top-0 z-[9999] flex max-w-[220px] flex-col overflow-hidden rounded-lg border border-surface-5 bg-surface-3 py-2 text-sm shadow-lg"
 			:style="positionStyle"
 		>
-			<div
-				class="mb-1.5 border-0 border-b border-solid border-surface-5 px-3 pb-1.5 font-medium text-contrast"
-			>
+			<div class="mb-1.5 border-b border-surface-5 px-3 pb-1.5 font-medium text-contrast">
 				<span class="block truncate">{{ title }}</span>
 			</div>
 			<div class="flex flex-col px-3">
@@ -25,7 +23,7 @@
 						<span
 							:class="
 								entry.isPreviousPeriod
-									? 'h-0 w-2 rounded-none border-0 border-t-2 border-dashed bg-transparent'
+									? 'h-0 w-2 rounded-none border-t-2 border-dashed bg-transparent'
 									: 'size-2 rounded-full'
 							"
 							class="shrink-0"

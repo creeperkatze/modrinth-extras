@@ -14,7 +14,7 @@
 		</div>
 		<div
 			v-else
-			class="flex flex-col overflow-clip rounded-2xl border border-solid border-surface-4 bg-surface-3 [&>*+*]:border-0 [&>*+*]:border-t [&>*+*]:border-solid [&>*+*]:border-surface-4"
+			class="flex flex-col overflow-clip rounded-2xl border border-surface-4 bg-surface-3 [&>*+*]:border-t [&>*+*]:border-surface-4"
 		>
 			<slot />
 		</div>

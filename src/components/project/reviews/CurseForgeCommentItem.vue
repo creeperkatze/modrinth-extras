@@ -63,8 +63,7 @@
 				</div>
 			</div>
 
-			<!-- eslint-disable-next-line vue/no-v-html -->
-			<div class="markdown-body break-words text-primary" v-html="renderComment(comment.html)" />
+			<MarkdownBody :html="renderComment(comment.html)" class="break-words text-primary" />
 
 			<div
 				v-if="comment.replies.length"
@@ -105,7 +104,7 @@
 
 <script setup lang="ts">
 import { ChevronDownIcon, ChevronUpIcon, CrownIcon, PinIcon } from '@modrinth/assets'
-import { defineMessages, useRelativeTime, useVIntl } from '@modrinth/ui'
+import { defineMessages, MarkdownBody, useRelativeTime, useVIntl } from '@modrinth/ui'
 import { configuredXss } from '@modrinth/utils'
 import { computed, ref } from 'vue'
 

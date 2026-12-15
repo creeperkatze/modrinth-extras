@@ -62,7 +62,7 @@
 						/>
 					</div>
 
-					<div class="rounded-2xl border border-solid border-surface-4 bg-surface-3 p-2">
+					<div class="rounded-2xl border border-surface-4 bg-surface-3 p-2">
 						<div ref="plotElement" class="relative h-[180px] select-none">
 							<template v-if="range">
 								<AnalyticsChart
@@ -74,7 +74,7 @@
 								<div
 									v-if="hover.visible"
 									aria-hidden="true"
-									class="pointer-events-none absolute bottom-0 left-0 top-0 z-10 mb-[1.8rem] mt-2.5 border-0 border-l border-solid border-contrast opacity-25"
+									class="pointer-events-none absolute bottom-0 left-0 top-0 z-10 mb-[1.8rem] mt-2.5 border-l border-contrast opacity-25"
 									:style="{ transform: `translate(${hover.x}px, 0)` }"
 								/>
 								<AnalyticsChartTooltip

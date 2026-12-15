@@ -1,7 +1,7 @@
 <template>
 	<button
 		type="button"
-		class="m-0 flex h-full min-w-0 appearance-none flex-col gap-2.5 rounded-2xl border border-solid p-3 text-left transition-colors"
+		class="m-0 flex h-full min-w-0 appearance-none flex-col gap-2.5 rounded-2xl border p-3 text-left transition-colors"
 		:class="
 			active
 				? 'cursor-default border-brand bg-brand-highlight'

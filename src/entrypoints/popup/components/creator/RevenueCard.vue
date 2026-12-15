@@ -1,7 +1,5 @@
 <template>
-	<div
-		class="flex flex-col gap-3 rounded-2xl border border-solid border-surface-4 bg-surface-3 p-3"
-	>
+	<div class="flex flex-col gap-3 rounded-2xl border border-surface-4 bg-surface-3 p-3">
 		<div class="flex flex-col gap-0.5">
 			<span class="text-sm font-semibold text-contrast">
 				{{ formatMessage(messages['popup.creator.balance']) }}
@@ -41,7 +39,7 @@
 			<div
 				v-for="part in parts"
 				:key="part.key"
-				class="flex flex-row items-center justify-between border-0 border-b-2 border-solid border-divider p-1.5 last:border-b-0"
+				class="flex flex-row items-center justify-between border-b-2 border-divider p-1.5 last:border-b-0"
 			>
 				<span class="flex items-center gap-2 text-sm leading-none">
 					<span class="block size-4 shrink-0 rounded-full" :class="part.dotClass" />
@@ -93,10 +91,10 @@ const messages = defineMessages({
 })
 
 const STRIPE_CLASSES = [
-	'zone--striped--blue bg-gradient-to-b from-[#4E9CFF] to-[#4181D3]',
-	'zone--striped--purple bg-gradient-to-b from-[#c084fc] to-[#a855f7]',
-	'zone--striped--orange bg-gradient-to-b from-[#fb923c] to-[#f97316]',
-	'zone--striped--red bg-gradient-to-b from-[#f87171] to-[#ef4444]',
+	'zone--striped [--_zone-color:var(--color-blue)] bg-gradient-to-b from-[#4E9CFF] to-[#4181D3]',
+	'zone--striped [--_zone-color:var(--color-purple)] bg-gradient-to-b from-[#c084fc] to-[#a855f7]',
+	'zone--striped [--_zone-color:var(--color-orange)] bg-gradient-to-b from-[#fb923c] to-[#f97316]',
+	'zone--striped [--_zone-color:var(--color-red)] bg-gradient-to-b from-[#f87171] to-[#ef4444]',
 ]
 const HIGHLIGHT_CLASSES = [
 	'bg-highlight-blue',
@@ -105,7 +103,7 @@ const HIGHLIGHT_CLASSES = [
 	'bg-highlight-red',
 ]
 const TEXT_CLASSES = ['!text-brand-blue', '!text-purple', '!text-orange', '!text-red']
-const PROCESSING_CLASS = 'zone--striped--gray bg-button-bg'
+const PROCESSING_CLASS = 'zone--striped [--_zone-color:var(--color-divider-dark)] bg-button-bg'
 
 const hoveredPart = ref<string | null>(null)
 
@@ -181,45 +179,19 @@ const segments = computed(() => {
 })
 </script>
 
-<style scoped lang="scss">
-// Copied from the revenue page on Modrinth's website
-%zone--striped-common {
+<style scoped>
+/* Copied from the revenue page on Modrinth's website */
+.zone--striped {
 	background-attachment: scroll;
 	background-position: 0 0;
 	background-size: 9.38px 9.38px;
-}
-
-@mixin striped-background($color-variable) {
 	background-image: linear-gradient(
 		135deg,
-		$color-variable 11.54%,
+		var(--_zone-color) 11.54%,
 		transparent 11.54%,
 		transparent 50%,
-		$color-variable 50%,
-		$color-variable 61.54%,
-		transparent 61.54%,
-		transparent 100%
-	);
-}
-
-$striped-colors: 'green', 'blue', 'purple', 'orange', 'red';
-
-@each $color in $striped-colors {
-	.zone--striped--#{$color} {
-		@include striped-background(var(--color-#{$color}));
-		@extend %zone--striped-common;
-	}
-}
-
-.zone--striped--gray {
-	@extend %zone--striped-common;
-	background-image: linear-gradient(
-		135deg,
-		var(--color-divider-dark) 11.54%,
-		transparent 11.54%,
-		transparent 50%,
-		var(--color-divider-dark) 50%,
-		var(--color-divider-dark) 61.54%,
+		var(--_zone-color) 50%,
+		var(--_zone-color) 61.54%,
 		transparent 61.54%,
 		transparent 100%
 	);
@@ -233,19 +205,19 @@ $striped-colors: 'green', 'blue', 'purple', 'orange', 'red';
 
 .gradient-border {
 	position: relative;
+}
 
-	&::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
-		border-radius: inherit;
-		mask:
-			linear-gradient(#fff 0 0) content-box,
-			linear-gradient(#fff 0 0);
-		mask-composite: xor;
-		padding: 2px;
-		pointer-events: none;
-	}
+.gradient-border::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
+	border-radius: inherit;
+	mask:
+		linear-gradient(#fff 0 0) content-box,
+		linear-gradient(#fff 0 0);
+	mask-composite: xor;
+	padding: 2px;
+	pointer-events: none;
 }
 </style>

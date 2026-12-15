@@ -72,7 +72,7 @@ const compactOptions = computed<CompactComboboxEntry[]>(() =>
 )
 </script>
 
-<style lang="scss">
+<style>
 .compact-combobox-trigger {
 	min-height: 2rem;
 	padding: 0.375rem 0.75rem;

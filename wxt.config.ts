@@ -99,11 +99,7 @@ export default defineConfig({
 			}),
 			dropUnusedImages(),
 		],
-		css: {
-			postcss: { plugins: [tailwindcss()] },
-			// Modrinth's stylesheets still use @import
-			preprocessorOptions: { scss: { silenceDeprecations: ['import'] } },
-		},
+		css: { postcss: { plugins: [tailwindcss()] } },
 		build: {
 			// Extension files load from disk, so big chunks cost nothing
 			chunkSizeWarningLimit: 4096,

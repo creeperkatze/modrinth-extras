@@ -1,5 +1,5 @@
 <template>
-	<div class="overflow-clip rounded-2xl border border-solid border-surface-4 bg-surface-3">
+	<div class="overflow-clip rounded-2xl border border-surface-4 bg-surface-3">
 		<div class="flex items-center justify-between gap-4 p-3">
 			<div class="flex min-w-0 gap-3">
 				<component :is="icon" class="size-5 shrink-0 text-primary" aria-hidden="true" />

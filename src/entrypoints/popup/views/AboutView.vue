@@ -5,7 +5,7 @@
 		>
 			<div class="flex flex-col gap-3 px-3 pb-3">
 				<section
-					class="flex flex-col items-center rounded-2xl border border-solid border-surface-4 bg-surface-3 px-4 pb-4 pt-5 text-center"
+					class="flex flex-col items-center rounded-2xl border border-surface-4 bg-surface-3 px-4 pb-4 pt-5 text-center"
 				>
 					<h2 class="m-0 flex">
 						<Logo role="img" aria-label="Modrinth Extras" class="!h-14 !w-auto text-brand" />
@@ -73,7 +73,7 @@
 					</div>
 				</section>
 
-				<nav class="overflow-clip rounded-2xl border border-solid border-surface-4 bg-surface-3">
+				<nav class="overflow-clip rounded-2xl border border-surface-4 bg-surface-3">
 					<a
 						v-for="link in links"
 						:key="link.href"

@@ -11,7 +11,7 @@
 				/>
 			</template>
 			<div
-				class="flex flex-col gap-3 rounded-2xl border border-solid border-surface-4 bg-surface-3 p-3 transition-all smart-clickable:outline-on-focus smart-clickable:highlight-on-hover"
+				class="flex flex-col gap-3 rounded-2xl border border-surface-4 bg-surface-3 p-3 transition-all smart-clickable:outline-on-focus smart-clickable:highlight-on-hover"
 			>
 				<div class="flex items-center gap-3">
 					<ServerIcon
@@ -188,7 +188,7 @@
 						v-if="server.address"
 						v-tooltip="formatMessage(messages['popup.hosting.copyAddress'])"
 						type="button"
-						class="flex w-fit min-w-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 text-sm font-medium text-primary hover:underline smart-clickable:allow-pointer-events"
+						class="flex w-fit min-w-0 cursor-pointer items-center gap-1.5 bg-transparent p-0 text-sm font-medium text-primary hover:underline smart-clickable:allow-pointer-events"
 						@click="copyAddress"
 					>
 						<CheckIcon

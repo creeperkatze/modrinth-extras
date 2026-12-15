@@ -12,9 +12,7 @@
 			</span>
 		</template>
 		<Collapsible v-if="hasOptionsSlot || actionIcon" :collapsed="!modelValue">
-			<div
-				class="flex flex-col gap-3 border-0 border-t border-solid border-surface-4 bg-surface-2 p-3 text-sm"
-			>
+			<div class="flex flex-col gap-3 border-t border-surface-4 bg-surface-2 p-3 text-sm">
 				<slot />
 				<Button v-if="actionIcon" size="sm" class="w-fit" @click="$emit('action')">
 					<component :is="actionIcon" aria-hidden="true" />
