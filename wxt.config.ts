@@ -80,7 +80,10 @@ export default defineConfig({
 		sourcesTemplate: 'modrinth-extras-{{version}}-sources.zip',
 	},
 	vite: () => ({
-		define: { 'import.meta.env.MOCK_HOSTING': JSON.stringify(!!process.env.MOCK_HOSTING) },
+		define: {
+			'import.meta.env.MOCK_HOSTING': JSON.stringify(!!process.env.MOCK_HOSTING),
+			'import.meta.env.MOCK_NOTIFICATIONS': JSON.stringify(!!process.env.MOCK_NOTIFICATIONS),
+		},
 		plugins: [
 			svgLoader({
 				svgoConfig: {
