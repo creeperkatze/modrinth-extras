@@ -1,4 +1,4 @@
-import styles from '../../assets/styles/external-tailwind.css?inline'
+import styles from '../../assets/styles/external.css?inline'
 
 export function injectStyles(): HTMLStyleElement {
 	const style = document.createElement('style')

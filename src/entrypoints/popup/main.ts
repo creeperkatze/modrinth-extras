@@ -1,5 +1,5 @@
-import '../../assets/styles/popup-tailwind.css'
-import '../../assets/styles/popup.scss'
+import '../../assets/styles/popup.css'
+import '../../assets/styles/popup-base.scss'
 
 import { installTooltipDirective, TooltipDirective } from '@modrinth/ui'
 import { createApp, h } from 'vue'
