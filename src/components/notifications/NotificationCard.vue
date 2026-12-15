@@ -10,7 +10,7 @@
 				></a>
 			</template>
 			<div
-				class="smart-clickable:outline-on-focus smart-clickable:highlight-on-hover group flex gap-2 rounded-2xl border-[1px] border-solid border-surface-4 !p-4 transition-all"
+				class="smart-clickable:outline-on-focus smart-clickable:highlight-on-hover group flex gap-2 rounded-2xl border border-solid border-surface-4 !p-4 transition-all"
 				:class="raised ? 'bg-surface-3' : 'bg-bg'"
 			>
 				<DoubleIcon class="flex-shrink-0">
