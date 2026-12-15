@@ -47,7 +47,7 @@
         "moddex-js": "^2.0.1",
         "spiget-js": "^1.0.4",
         "vue": "^3.5.47",
-        "vue-i18n": "^11.5.0"
+        "vue-i18n": "^11.5.1"
     },
     "devDependencies": {
         "@formatjs/cli": "^6.23.4",
