@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Projects, modpacks and your creator twin in Wrapped now link to their Modrinth pages.
+
 ### Fixed
 
 - Creators and projects without a picture now show Modrinth's default icon on the Wrapped share card, instead of an empty circle.

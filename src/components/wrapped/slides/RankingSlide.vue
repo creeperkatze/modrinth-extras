@@ -25,7 +25,16 @@
 				:style="top.iconColor ? { color: top.iconColor } : undefined"
 				aria-hidden="true"
 			/>
-			<span class="min-w-0 break-words">{{ top?.label }}</span>
+			<a
+				v-if="top?.href"
+				:href="top.href"
+				target="_blank"
+				rel="noopener"
+				class="min-w-0 break-words text-contrast no-underline hover:underline"
+			>
+				{{ top.label }}
+			</a>
+			<span v-else class="min-w-0 break-words">{{ top?.label }}</span>
 		</span>
 		<span class="wrapped-rise text-lg text-secondary md:text-xl" style="animation-delay: 300ms">
 			{{ caption }}

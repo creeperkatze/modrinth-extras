@@ -52,26 +52,35 @@
 					>
 						<LinkIcon aria-hidden="true" style="width: 1.5rem; height: 1.5rem" />
 					</span>
-					<Avatar
-						:src="twin.avatarUrl"
-						:alt="twin.username"
-						size="clamp(5rem, 24vw, 7rem)"
-						circle
+					<a
+						:href="`https://modrinth.com/user/${twin.username}`"
+						target="_blank"
+						rel="noopener"
 						class="shrink-0"
-					/>
+					>
+						<Avatar
+							:src="twin.avatarUrl"
+							:alt="twin.username"
+							size="clamp(5rem, 24vw, 7rem)"
+							circle
+						/>
+					</a>
 				</div>
 				<div class="grid w-full grid-cols-2 gap-3">
-					<div
+					<a
 						v-for="item in projects"
 						:key="item.project.id"
-						class="flex min-w-0 flex-col items-center gap-2 text-center"
+						:href="`https://modrinth.com/project/${item.project.slug}`"
+						target="_blank"
+						rel="noopener"
+						class="group flex min-w-0 flex-col items-center gap-2 text-center no-underline"
 					>
 						<Avatar :src="item.project.iconUrl" :alt="item.project.name" size="3rem" />
-						<span class="w-full truncate text-sm font-semibold text-contrast">
+						<span class="w-full truncate text-sm font-semibold text-contrast group-hover:underline">
 							{{ item.project.name }}
 						</span>
 						<span class="text-xs text-secondary">{{ item.label }}</span>
-					</div>
+					</a>
 				</div>
 			</div>
 		</template>

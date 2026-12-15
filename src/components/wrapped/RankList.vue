@@ -25,7 +25,16 @@
 			/>
 			<div class="flex min-w-0 flex-1 flex-col gap-1">
 				<div class="flex items-baseline justify-between gap-2">
-					<span class="truncate font-semibold text-contrast">{{ entry.label }}</span>
+					<a
+						v-if="entry.href"
+						:href="entry.href"
+						target="_blank"
+						rel="noopener"
+						class="truncate font-semibold text-contrast no-underline hover:underline"
+					>
+						{{ entry.label }}
+					</a>
+					<span v-else class="truncate font-semibold text-contrast">{{ entry.label }}</span>
 					<span class="shrink-0 text-sm text-secondary">{{ entry.value }}</span>
 				</div>
 				<div class="h-1.5 overflow-hidden rounded-full bg-surface-4">
@@ -53,6 +62,7 @@ export interface RankListEntry {
 	flagUrl?: string
 	icon?: Component
 	iconColor?: string
+	href?: string
 }
 
 defineProps<{ entries: RankListEntry[] }>()
