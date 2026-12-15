@@ -21,7 +21,7 @@
 		</template>
 		<template #panel>
 			<div class="notifications-dropdown flex flex-col">
-				<div class="flex items-center justify-between gap-2 rounded-lg">
+				<div class="mb-4 flex items-center justify-between gap-2">
 					<Button @click="handleViewAllNotifications">
 						<BellIcon aria-hidden="true" />
 						{{ formatMessage(messages['notificationsIndicator.viewAll']) }}
@@ -35,11 +35,7 @@
 						{{ formatMessage(messages['notificationsIndicator.markAllAsRead']) }}
 					</Button>
 				</div>
-				<div class="mt-4 border-t border-divider"></div>
-				<div
-					v-if="recentNotifications.length === 0"
-					class="flex items-center justify-center rounded-lg bg-transparent py-4 text-secondary"
-				>
+				<div v-if="recentNotifications.length === 0" class="flex justify-center text-secondary">
 					{{ formatMessage(messages['notificationsIndicator.noUnread']) }}
 				</div>
 				<ScrollablePanel style="--_fade-height: 1rem" class="[&__.scrollable-pane]:max-h-[500px]">
