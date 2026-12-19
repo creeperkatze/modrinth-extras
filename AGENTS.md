@@ -10,7 +10,9 @@ This project uses pnpm workspaces. The Modrinth upstream packages (`@modrinth/ui
 - `pnpm zip` packages a zip for Chrome/Edge, `pnpm zip:firefox` for Firefox.
 - `pnpm lint` lints with oxlint, `pnpm lint:fix` lints and auto-fixes.
 - `pnpm fmt` formats with oxfmt, `pnpm fmt:check` checks formatting.
+- `pnpm typecheck` checks the types.
 - There is no automated test suite; testing is manual in the browser.
+- Never run the `release` script or push tags. Releases are done by the maintainer.
 
 ## Rules
 
@@ -20,8 +22,8 @@ This project uses pnpm workspaces. The Modrinth upstream packages (`@modrinth/ui
 
 ## Changelog
 
-- Add every user-facing change to `## [Unreleased]` in `CHANGELOG.md`, under `### Added`, `### Changed`, `### Fixed` or `### Security`, written for users. Never edit released sections.
-- `pnpm release patch|minor|major` moves those entries into the new version, and that section becomes the GitHub release notes. It refuses to run while Unreleased is empty.
+- Add every user-facing change to `## [Unreleased]` in `CHANGELOG.md`, under `### Added`, `### Changed`, `### Fixed` or `### Security`. Write entries for users, so describe what changes for them instead of repeating what you were told to change. Never edit released sections.
+- `pnpm release patch|minor|major` moves the entries into the new version. That section becomes the GitHub release notes. It refuses to run while Unreleased is empty.
 
 For the content-script worlds, background worker and injection helpers, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 For code style, API/settings access and logging conventions, see [docs/CONVENTIONS.md](docs/CONVENTIONS.md).
