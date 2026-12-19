@@ -69,11 +69,10 @@
 					<span class="font-semibold text-contrast">
 						{{ formatMessage(messages['customTheme.base']) }}
 					</span>
-					<Chips
+					<SegmentedControl
 						:model-value="draft.base"
 						:items="BASES"
 						:format-label="baseLabel"
-						:capitalize="false"
 						@update:model-value="(base) => base && update((next) => (next.base = base))"
 					/>
 				</div>
@@ -159,12 +158,12 @@
 import { DownloadIcon, SaveIcon, TrashIcon, XIcon } from '@modrinth/assets'
 import {
 	Button,
-	Chips,
 	ColorPicker,
 	Combobox,
 	defineMessages,
 	Input,
 	NewModal,
+	SegmentedControl,
 	useVIntl,
 } from '@modrinth/ui'
 import { computed, ref, shallowRef, useTemplateRef } from 'vue'
