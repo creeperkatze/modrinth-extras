@@ -18,12 +18,16 @@
 				<LeftArrowIcon aria-hidden="true" />
 			</IconButton>
 			<template v-else>
-				<IconButton
-					v-tooltip="formatMessage(messages['popup.nav.about'])"
-					:label="formatMessage(messages['popup.nav.about'])"
-					@click="view = 'about'"
-				>
-					<InfoIcon aria-hidden="true" />
+				<IconButton v-tooltip="aboutLabel" :label="aboutLabel" @click="view = 'about'">
+					<span class="relative flex">
+						<InfoIcon aria-hidden="true" />
+						<span
+							v-if="update.status === 'available'"
+							class="absolute -top-2 left-3 flex h-4 min-w-4 items-center justify-center rounded-full bg-yellow px-1 text-black"
+						>
+							<DownloadIcon class="!size-2.5" aria-hidden="true" />
+						</span>
+					</span>
 				</IconButton>
 				<IconButton
 					ref="settingsButton"
@@ -93,6 +97,7 @@ import {
 	ArrowUpRightIcon,
 	BellIcon,
 	DashboardIcon,
+	DownloadIcon,
 	InfoIcon,
 	LeftArrowIcon,
 	SearchIcon,
@@ -118,6 +123,7 @@ import DonateCard from './components/DonateCard.vue'
 import IntroductionTour, { type IntroductionTourTarget } from './components/IntroductionTour.vue'
 import { loadAccount } from './state/account'
 import { loadPopupSettings, settings, settingsLoaded } from './state/settings'
+import { checkForUpdate, update } from './state/update'
 import AboutView from './views/AboutView.vue'
 import CreatorView from './views/CreatorView.vue'
 import HostingView from './views/HostingView.vue'
@@ -137,6 +143,10 @@ const messages = defineMessages({
 	'popup.nav.hosting': { id: 'popup.nav.hosting', defaultMessage: 'Hosting' },
 	'popup.nav.settings': { id: 'popup.nav.settings', defaultMessage: 'Settings' },
 	'popup.nav.about': { id: 'popup.nav.about', defaultMessage: 'About' },
+	'popup.about.updateAvailable': {
+		id: 'popup.about.updateAvailable',
+		defaultMessage: 'v{version} available',
+	},
 	'popup.nav.back': { id: 'popup.nav.back', defaultMessage: 'Back' },
 })
 
@@ -252,8 +262,15 @@ watch(
 	{ deep: true, immediate: true },
 )
 
+const aboutLabel = computed(() =>
+	update.value.status === 'available'
+		? `${formatMessage(messages['popup.nav.about'])}\n${formatMessage(messages['popup.about.updateAvailable'], { version: update.value.latest })}`
+		: formatMessage(messages['popup.nav.about']),
+)
+
 onMounted(() => {
 	void loadPopupSettings()
 	void loadAccount()
+	void checkForUpdate()
 })
 </script>

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- The popup now shows when a new version is available, with a badge on the About button.
+
 ### Changed
 
 - The notifications dropdown in Modrinth's header no longer has a divider between its buttons and your notifications.
