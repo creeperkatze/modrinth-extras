@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.6.4] - 2026-12-19
+
 ### Added
 
 - The popup now shows when a new version is available, with a badge on the About button.
@@ -829,7 +831,8 @@ Thanks for using Modrinth Extras, and a big thank you to everyone helping transl
 
 Initial release
 
-[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.3...HEAD
+[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.4...HEAD
+[2.6.4]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.3...v2.6.4
 [2.6.3]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.2...v2.6.3
 [2.6.2]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.1...v2.6.2
 [2.6.1]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.0...v2.6.1
