@@ -9,23 +9,31 @@
 				class="qs-panel w-[min(760px,calc(100vw-32px))] overflow-hidden rounded-2xl p-4 border border-solid border-surface-5 bg-bg-raised shadow-[var(--shadow-raised),var(--shadow-inset)]"
 			>
 				<div
-					class="flex min-h-12 cursor-text flex-wrap items-center gap-2 rounded-[14px] border border-solid border-surface-5 bg-surface-4 px-4 py-2 font-medium shadow-[0_1px_1px_rgba(0,0,0,0.12)] transition-shadow focus-within:text-contrast focus-within:ring-4 focus-within:ring-brand-shadow"
+					class="flex min-h-12 cursor-text flex-wrap items-center gap-2 rounded-[14px] border border-solid border-surface-5 bg-surface-4 px-4 py-2.5 font-medium shadow-[0_1px_1px_rgba(0,0,0,0.12)] transition-shadow focus-within:text-contrast focus-within:ring-4 focus-within:ring-brand-shadow"
 					@click="inputEl?.focus()"
 				>
-					<div
+					<span
 						v-for="tag in tags"
 						:key="`${tag.facet}:${tag.value}`"
-						class="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-solid border-highlight bg-highlight px-2 text-sm font-semibold text-brand"
+						class="box-border inline-flex h-7 max-w-full shrink-0 items-stretch overflow-hidden rounded-lg border border-solid border-surface-5 text-sm font-semibold text-primary"
 					>
-						<component :is="FACET_ICONS[tag.facet]" aria-hidden="true" class="size-4 shrink-0" />
-						<span>{{ tag.value }}</span>
+						<span class="flex min-w-0 items-center gap-1.5 px-2">
+							<component
+								:is="FACET_ICONS[tag.facet]"
+								aria-hidden="true"
+								class="size-4 shrink-0 text-secondary"
+							/>
+							<span class="truncate">{{ tag.value }}</span>
+						</span>
 						<button
-							class="flex cursor-pointer items-center rounded-full border-0 bg-transparent p-0 text-brand hover:brightness-75"
+							type="button"
+							class="grid w-7 shrink-0 cursor-pointer place-items-center border-0 border-l border-solid border-inherit bg-transparent p-0 text-secondary transition-[background-color,color] duration-150 hover:bg-surface-5 hover:text-contrast"
+							:aria-label="formatMessage(commonMessages.removeButton)"
 							@click.stop="removeTag(tag.facet, tag.value)"
 						>
-							<XIcon class="size-3.5" />
+							<XIcon class="size-4" aria-hidden="true" />
 						</button>
-					</div>
+					</span>
 					<input
 						ref="inputEl"
 						v-model="query"
@@ -35,14 +43,16 @@
 					/>
 				</div>
 
-				<ul v-if="suggestions.length" class="m-0 p-0 list-none mt-4">
+				<ul v-if="suggestions.length" class="m-0 mt-4 flex list-none flex-col gap-2 p-0">
 					<li
 						v-for="(s, i) in suggestions"
 						:key="s.id"
 						:ref="(el) => (suggestionEls[i] = el as HTMLElement | null)"
 						:class="[
-							'flex min-h-9 cursor-pointer items-center gap-3 rounded-[10px] px-3 py-1.5 font-medium text-contrast',
-							i === selectedIndex ? 'bg-surface-4' : 'hover:bg-surface-4',
+							'flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-solid px-4 py-2 text-base font-semibold text-contrast',
+							i === selectedIndex
+								? 'border-surface-5 bg-surface-4'
+								: 'border-surface-4 bg-surface-3 hover:bg-surface-4',
 						]"
 						@click="selectSuggestion(s)"
 						@mouseenter="selectedIndex = i"
@@ -59,7 +69,7 @@
 						</span>
 						<kbd
 							:class="[
-								'flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded border border-solid border-surface-5 bg-surface-3 px-1 font-sans text-[10px] font-medium text-primary',
+								'flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md border border-solid border-surface-5 bg-surface-3 px-1.5 font-sans text-xs font-medium text-primary',
 								i !== selectedIndex && 'invisible',
 							]"
 							>↵</kbd
@@ -67,15 +77,15 @@
 					</li>
 				</ul>
 
-				<div v-else-if="!query && !tags.length">
-					<p
-						class="flex items-center justify-between px-2 pt-1 py-0 text-sm font-semibold text-secondary"
-					>
-						<span>{{
-							recentSearches.length
-								? formatMessage(messages['quickSearch.recent'])
-								: formatMessage(messages['quickSearch.examples'])
-						}}</span>
+				<div v-else-if="!query && !tags.length" class="mt-4 flex flex-col gap-2">
+					<div class="flex h-9 items-center justify-between gap-2 px-1">
+						<h3 class="m-0 text-base font-semibold text-contrast">
+							{{
+								recentSearches.length
+									? formatMessage(messages['quickSearch.recent'])
+									: formatMessage(messages['quickSearch.examples'])
+							}}
+						</h3>
 						<IconButton
 							v-if="recentSearches.length"
 							v-tooltip="formatMessage(messages['quickSearch.clearRecent'])"
@@ -84,27 +94,33 @@
 							:label="formatMessage(messages['quickSearch.clearRecent'])"
 							@click="clearRecentSearches"
 						>
-							<TrashIcon />
+							<TrashIcon aria-hidden="true" />
 						</IconButton>
-					</p>
+					</div>
 					<div
 						v-for="(ex, i) in recentSearches.length ? recentSearches : EXAMPLES"
 						:key="ex.label"
 						:class="[
-							'flex min-h-9 cursor-pointer items-center gap-3 rounded-[10px] px-3 py-1.5',
-							i === selectedIndex ? 'bg-surface-4' : 'hover:bg-surface-4',
+							'flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-solid px-4 py-2',
+							i === selectedIndex
+								? 'border-surface-5 bg-surface-4'
+								: 'border-surface-4 bg-surface-3 hover:bg-surface-4',
 						]"
 						@click="applyExample(ex)"
 						@mouseenter="selectedIndex = i"
 					>
 						<SearchIcon aria-hidden="true" class="size-5 shrink-0 text-secondary" />
-						<span class="font-medium text-secondary">{{ ex.label }}</span>
+						<span class="text-base font-semibold text-secondary">{{ ex.label }}</span>
 						<div class="ml-auto flex flex-wrap justify-end gap-1.5">
 							<span
 								v-for="t in ex.tags"
 								:key="`${t.facet}:${t.value}`"
-								class="inline-flex h-7 items-center gap-1.5 rounded-lg border border-solid border-highlight bg-highlight px-2 text-sm font-semibold text-brand"
-								><component :is="FACET_ICONS[t.facet]" aria-hidden="true" class="size-4 shrink-0" />
+								class="box-border inline-flex h-7 items-center gap-1.5 rounded-lg border border-solid border-surface-5 bg-transparent px-2 text-sm font-semibold text-primary"
+								><component
+									:is="FACET_ICONS[t.facet]"
+									aria-hidden="true"
+									class="size-4 shrink-0 text-secondary"
+								/>
 								{{ t.value }}
 							</span>
 						</div>
@@ -113,13 +129,13 @@
 
 				<div v-else-if="tags.length" class="mt-4">
 					<div
-						class="flex min-h-9 cursor-pointer items-center gap-3 rounded-[10px] bg-surface-4 px-3 py-1.5 font-medium text-contrast"
+						class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-solid border-surface-5 bg-surface-4 px-4 py-2 text-base font-semibold text-contrast"
 						@click="executeSearch"
 					>
 						<SearchIcon aria-hidden="true" class="size-5 shrink-0 text-secondary" />
 						<span class="flex-1">{{ formatMessage(messages['quickSearch.search']) }}</span>
 						<kbd
-							class="flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded border border-solid border-surface-5 bg-surface-3 px-1 font-sans text-[10px] font-medium text-primary"
+							class="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md border border-solid border-surface-5 bg-surface-3 px-1.5 font-sans text-xs font-medium text-primary"
 							>↵</kbd
 						>
 					</div>
@@ -142,7 +158,7 @@ import {
 	TrashIcon,
 	XIcon,
 } from '@modrinth/assets'
-import { defineMessages, IconButton, useVIntl } from '@modrinth/ui'
+import { commonMessages, defineMessages, IconButton, useVIntl } from '@modrinth/ui'
 import { type Component, computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 import { fetchCategoryTags, fetchGameVersionTags, fetchLoaderTags } from '../../api/tags'

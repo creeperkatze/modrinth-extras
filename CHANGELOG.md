@@ -8,7 +8,7 @@
 
 ### Changed
 
-- Quick search now looks more like the rest of Modrinth, using the new square-cornered filter tags.
+- Quick search now looks more like the rest of Modrinth, using the new bordered filter tags.
 
 ## [2.6.4] - 2026-12-19
 
