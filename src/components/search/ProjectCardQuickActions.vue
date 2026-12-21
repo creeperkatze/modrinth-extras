@@ -4,6 +4,7 @@
 			:project-slug="projectSlug"
 			:project-type="projectType"
 			:logged-in="loggedIn"
+			:filters="settings.projectCardActions.useSearchFilters ? searchFilters : undefined"
 			@navigate="navigate"
 		/>
 	</div>
@@ -15,7 +16,9 @@ import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 import { getAuthToken } from '../../api/client'
 import { pageState } from '../../content/injection'
 import { navigate } from '../../content/page-router'
+import { useSettings } from '../../core/settings-store'
 import { fitCardTags } from '../../features/quick-actions/card-tags'
+import { searchFilters } from '../../features/quick-actions/search-filters'
 import QuickActions from './QuickActions.vue'
 
 defineProps<{
@@ -23,6 +26,7 @@ defineProps<{
 	projectType: string
 }>()
 
+const settings = useSettings()
 const loggedIn = !!getAuthToken()
 const root = useTemplateRef<HTMLElement>('root')
 let releaseTags: ((restore: boolean) => void) | null = null

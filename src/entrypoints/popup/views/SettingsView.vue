@@ -320,6 +320,10 @@ const messages = defineMessages({
 		id: 'feature.quickActions.downloadDependencies',
 		defaultMessage: 'Download dependencies',
 	},
+	'feature.quickActions.useSearchFilters': {
+		id: 'feature.quickActions.useSearchFilters',
+		defaultMessage: 'Match search page filters',
+	},
 	'feature.themes.title': {
 		id: 'feature.themes.title',
 		defaultMessage: 'Themes',
@@ -735,6 +739,11 @@ const generalFeatures = computed<FeatureDef[]>(() => [
 				key: 'downloadDependencies',
 				type: 'toggle',
 				label: formatMessage(messages['feature.quickActions.downloadDependencies']),
+			},
+			{
+				key: 'useSearchFilters',
+				type: 'toggle',
+				label: formatMessage(messages['feature.quickActions.useSearchFilters']),
 			},
 		],
 	},

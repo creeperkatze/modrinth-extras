@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- The download button on search results now uses the game version and loader you picked in the search filters. You can turn this off in the quick actions settings to always use your saved defaults.
+
 ## [2.6.4] - 2026-12-19
 
 ### Added

@@ -38,7 +38,7 @@ export interface ExtensionSettings {
 	locale: { value: string }
 	notificationsIndicator: { enabled: boolean }
 	quickSearch: { enabled: boolean }
-	projectCardActions: { enabled: boolean } & QuickDownloadSettings
+	projectCardActions: { enabled: boolean; useSearchFilters: boolean } & QuickDownloadSettings
 	activitySparkline: { enabled: boolean; days: string }
 	toolsSidebar: { enabled: boolean; modManager: string; decompiler: string }
 	compareVersions: { enabled: boolean }
@@ -72,6 +72,7 @@ export const DEFAULTS: ExtensionSettings = {
 	quickSearch: { enabled: true },
 	projectCardActions: {
 		enabled: true,
+		useSearchFilters: true,
 		modLoader: '',
 		pluginLoader: '',
 		shaderLoader: '',

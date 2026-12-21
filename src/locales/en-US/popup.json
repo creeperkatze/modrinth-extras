@@ -143,6 +143,9 @@
   "feature.quickActions.title": {
     "defaultMessage": "Quick actions"
   },
+  "feature.quickActions.useSearchFilters": {
+    "defaultMessage": "Match search page filters"
+  },
   "feature.quickSearch.description": {
     "defaultMessage": "Ctrl+K or / for a command palette style search with faceted tags for loaders, versions, categories, and types."
   },

@@ -163,7 +163,15 @@ import {
 import { getRequiredDependencyFiles } from '../../features/quick-actions/dependencies'
 import { saveFiles } from '../../features/quick-actions/download'
 import { followedSlugs, toggleFollow } from '../../features/quick-actions/follow'
+import { pickFilter, type SearchFilters } from '../../features/quick-actions/search-filters'
 import { getQuickDownload } from '../../features/quick-actions/version'
+
+const LOADER_KEYS: Record<string, 'modLoader' | 'pluginLoader' | 'shaderLoader'> = {
+	mod: 'modLoader',
+	modpack: 'modLoader',
+	plugin: 'pluginLoader',
+	shader: 'shaderLoader',
+}
 
 const { formatMessage } = useVIntl()
 const messages = defineMessages({
@@ -211,6 +219,7 @@ const props = defineProps<{
 	projectType: string
 	loggedIn: boolean
 	small?: boolean
+	filters?: SearchFilters
 }>()
 
 const buttonSize = computed(() => (props.small ? 'xs' : 'md'))
@@ -223,8 +232,18 @@ const emit = defineEmits<{
 const settings = useSettings()
 // A plain copy, since queued version lookups read it later
 const downloadSettings = computed<QuickDownloadSettings>(() => {
-	const { enabled: _enabled, ...download } = settings.projectCardActions
-	return download
+	const { enabled: _enabled, useSearchFilters: _use, ...download } = settings.projectCardActions
+	const { filters } = props
+	if (!filters) return download
+
+	const result = { ...download }
+	result.gameVersion =
+		pickFilter(filters.gameVersions, download.gameVersion) || download.gameVersion
+	const loaderKey = LOADER_KEYS[props.projectType]
+	if (loaderKey) {
+		result[loaderKey] = pickFilter(filters.loaders, download[loaderKey]) || download[loaderKey]
+	}
+	return result
 })
 
 const isFollowed = computed(() => followedSlugs.value?.has(props.projectSlug) ?? false)
@@ -267,17 +286,8 @@ const downloadTooltip = computed(() => {
 })
 
 function getSelectedLoader(): string {
-	switch (props.projectType) {
-		case 'mod':
-		case 'modpack':
-			return downloadSettings.value.modLoader
-		case 'plugin':
-			return downloadSettings.value.pluginLoader
-		case 'shader':
-			return downloadSettings.value.shaderLoader
-		default:
-			return ''
-	}
+	const key = LOADER_KEYS[props.projectType]
+	return key ? downloadSettings.value[key] : ''
 }
 
 const filteredCollections = computed(() => {

@@ -100,7 +100,7 @@ export function updateOption(
 ) {
 	;(settings[featureKey] as Record<string, unknown>)[optionKey] = value
 	// Changing a download option while a profile is picked edits that profile
-	if (featureKey === 'projectCardActions') {
+	if (featureKey === 'projectCardActions' && optionKey !== 'useSearchFilters') {
 		const profile = selectedQuickActionProfile()
 		if (profile) (profile as unknown as Record<string, unknown>)[optionKey] = value
 	}
@@ -122,7 +122,11 @@ export function selectQuickActionProfile(id: string) {
 }
 
 export function createQuickActionProfile(name: string): string {
-	const { enabled: _enabled, ...downloadSettings } = settings.projectCardActions
+	const {
+		enabled: _enabled,
+		useSearchFilters: _use,
+		...downloadSettings
+	} = settings.projectCardActions
 	const id = `profile-${crypto.randomUUID()}`
 	profiles.items.push({ ...downloadSettings, id, name })
 	profiles.selected = id
