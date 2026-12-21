@@ -25,6 +25,11 @@ describe('parseExcludedCategories', () => {
 		assert.deepEqual([...parseExcludedCategories(params)], ['folia'])
 	})
 
+	test('ignores free-text parameters that merely mention a facet', () => {
+		const params = new URLSearchParams('query=categories!=folia&q=categories!=folia')
+		assert.equal(parseExcludedCategories(params).size, 0)
+	})
+
 	test('ignores positive facets and unsupported fields', () => {
 		const params = new URLSearchParams(
 			'f=categories:folia&l=open_source!=true&v=game_versions:26.4',

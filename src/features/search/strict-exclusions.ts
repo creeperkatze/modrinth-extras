@@ -26,10 +26,16 @@ function addFacet(out: Set<string>, facet: string) {
 	if (value) out.add(value)
 }
 
+// Only the parameters the discover UI writes category facets into:
+// `f` (categories) and `g` (loaders and other category-backed groups).
+// Anything else can be free text, e.g. a search query mentioning `!=`.
+const FACET_PARAMS = new Set(['f', 'g'])
+
 /** Category/loader values the current route excludes, normalized to lowercase. */
 export function parseExcludedCategories(search: URLSearchParams): Set<string> {
 	const excluded = new Set<string>()
 	for (const [key, value] of search) {
+		if (key !== 'nf' && !FACET_PARAMS.has(key)) continue
 		for (const facet of value.split(',')) {
 			const trimmed = facet.trim()
 			if (key === 'nf') {

@@ -5,7 +5,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 
-import { pageState } from '../../content/injection'
 import { isExcludedProject } from '../../features/search/exclusion-lookup'
 import { parseExcludedCategories } from '../../features/search/strict-exclusions'
 
@@ -29,10 +28,12 @@ onMounted(async () => {
 	card.dataset.strictExcluded = [...excluded].join(',')
 })
 
-// Navigating away unmounts us while the old page still shows, and its cards leave with it
+// Cards can be retained across navigations (for example when only the
+// filters change), so always restore a still-connected card instead of
+// leaving a stale display behind that lazy mounting could never undo
 onBeforeUnmount(() => {
 	cancelled = true
-	if (!card || pageState.navigating) return
+	if (!card || !card.isConnected) return
 	card.style.display = previousDisplay ?? ''
 	delete card.dataset.strictExcluded
 })
