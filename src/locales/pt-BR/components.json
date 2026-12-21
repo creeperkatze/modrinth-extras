@@ -1,0 +1,207 @@
+{
+  "collectionDownload.button": {
+    "defaultMessage": "Baixar"
+  },
+  "collectionDownload.cancel": {
+    "defaultMessage": "Cancelar"
+  },
+  "collectionDownload.datapack": {
+    "defaultMessage": "Pacote de dados"
+  },
+  "collectionDownload.dependencies": {
+    "defaultMessage": "Incluir dependências"
+  },
+  "collectionDownload.dependenciesDescription": {
+    "defaultMessage": "Adiciona os modos que os modos inclusos precisam para funcionar."
+  },
+  "collectionDownload.dependency": {
+    "defaultMessage": "Dependência"
+  },
+  "collectionDownload.download": {
+    "defaultMessage": "Baixar {count, plural, one {# projeto} other {# projetos}}"
+  },
+  "collectionDownload.downloading": {
+    "defaultMessage": "Baixando {done} de {total}"
+  },
+  "collectionDownload.exportFailed": {
+    "defaultMessage": "Não foi possível baixar a coleção"
+  },
+  "collectionDownload.exportFailedText": {
+    "defaultMessage": "Alguns arquivos não puderam ser baixados. Tente novamente em alguns instantes."
+  },
+  "collectionDownload.failed": {
+    "defaultMessage": "Não foi possível baixar os projetos dessa coleção."
+  },
+  "collectionDownload.gameVersion": {
+    "defaultMessage": "Versão do jogo"
+  },
+  "collectionDownload.included": {
+    "defaultMessage": "Incluso(s)"
+  },
+  "collectionDownload.incompatible": {
+    "defaultMessage": "Não compatível(is)"
+  },
+  "collectionDownload.incompatibleDescription": {
+    "defaultMessage": "Nenhuma versão para {loader} {gameVersion}."
+  },
+  "collectionDownload.incompatibleVersionDescription": {
+    "defaultMessage": "Nenhuma versão para {gameVersion}."
+  },
+  "collectionDownload.loader": {
+    "defaultMessage": "Plataforma"
+  },
+  "collectionDownload.loading": {
+    "defaultMessage": "Carregando projetos…"
+  },
+  "collectionDownload.mod": {
+    "defaultMessage": "Mod"
+  },
+  "collectionDownload.mrpack": {
+    "defaultMessage": "Pacote de mods"
+  },
+  "collectionDownload.mrpackDescription": {
+    "defaultMessage": "Um arquivo .mrpack para importar no Modrinth App, Prism Launcher, entre outros."
+  },
+  "collectionDownload.noLoaderVersion": {
+    "defaultMessage": "Não existe uma versão de {loader} para {gameVersion} ainda."
+  },
+  "collectionDownload.noneIncluded": {
+    "defaultMessage": "Nenhum projeto tem uma versão para essa versão e plataforma."
+  },
+  "collectionDownload.nothing": {
+    "defaultMessage": "Nenhum dos projetos nessa coleção podem ser baixados juntos."
+  },
+  "collectionDownload.projectCount": {
+    "defaultMessage": "{count, plural, one {# projeto compatível} other {# projetos compatíveis}}"
+  },
+  "collectionDownload.resolvingProgress": {
+    "defaultMessage": "Encontrando as versões certas… {done, number} de {total, number}"
+  },
+  "collectionDownload.resourcepack": {
+    "defaultMessage": "Pacote de recursos"
+  },
+  "collectionDownload.retry": {
+    "defaultMessage": "Tentar novamente"
+  },
+  "collectionDownload.shader": {
+    "defaultMessage": "Sombreador"
+  },
+  "collectionDownload.title": {
+    "defaultMessage": "Baixar coleção"
+  },
+  "collectionDownload.unsupported": {
+    "defaultMessage": "Não pode(m) ser incluído(s)"
+  },
+  "collectionDownload.unsupportedDescription": {
+    "defaultMessage": "Plugins e pacotes de mods não podem ser unidos em uma instância."
+  },
+  "collectionDownload.zip": {
+    "defaultMessage": "Arquivo zip"
+  },
+  "collectionDownload.zipDescription": {
+    "defaultMessage": "Todos os arquivos organizados em suas pastas, pronto para ser colocado em uma instância."
+  },
+  "compareVersions.compareWith": {
+    "defaultMessage": "Comparar com"
+  },
+  "compareVersions.label": {
+    "defaultMessage": "Comparar com anterior"
+  },
+  "compareVersions.tooltip": {
+    "defaultMessage": "Comparar com {version} em modsrc"
+  },
+  "curseforgeComments.author": {
+    "defaultMessage": "Autor"
+  },
+  "curseforgeComments.commentCount": {
+    "defaultMessage": "{count, plural, one {# comentário} other {# comentários}}"
+  },
+  "curseforgeComments.credit": {
+    "defaultMessage": "Comentários da <link>CurseForge</link>, escritos pela sua comunidade."
+  },
+  "curseforgeComments.edited": {
+    "defaultMessage": "Editado"
+  },
+  "curseforgeComments.empty": {
+    "defaultMessage": "Sem comentários ainda"
+  },
+  "curseforgeComments.hideReplies": {
+    "defaultMessage": "{count, plural, one {Esconder # resposta} other {Esconder # respostas}}"
+  },
+  "curseforgeComments.loadError": {
+    "defaultMessage": "Não foi possível carregar comentários da CurseForge"
+  },
+  "curseforgeComments.loading": {
+    "defaultMessage": "Carregando comentários…"
+  },
+  "curseforgeComments.notFound": {
+    "defaultMessage": "Esse projeto não foi encontrado na CurseForge."
+  },
+  "curseforgeComments.pinned": {
+    "defaultMessage": "Fixado"
+  },
+  "curseforgeComments.posted": {
+    "defaultMessage": "Publicado {time}"
+  },
+  "curseforgeComments.showReplies": {
+    "defaultMessage": "{count, plural, one {Mostrar # resposta} other {Mostrar # respostas}}"
+  },
+  "curseforgeComments.title": {
+    "defaultMessage": "Comentários da comunidade"
+  },
+  "curseforgeComments.writeComment": {
+    "defaultMessage": "Escrever um comentário"
+  },
+  "curseforgeIntegrationButton.open": {
+    "defaultMessage": "Abrir no Modrinth"
+  },
+  "customTheme.accent": {
+    "defaultMessage": "Destaque"
+  },
+  "customTheme.accentColor": {
+    "defaultMessage": "Cor de destaque"
+  },
+  "customTheme.accentText": {
+    "defaultMessage": "Texto em destaque"
+  },
+  "customTheme.base": {
+    "defaultMessage": "Base"
+  },
+  "customTheme.blue": {
+    "defaultMessage": "Azul"
+  },
+  "moddexReviews.aesthetics": {
+    "defaultMessage": "Estética"
+  },
+  "moddexReviews.credit": {
+    "defaultMessage": "Avaliações da <link>ModDex</link>, escritas pela sua comunidade."
+  },
+  "moddexReviews.developer": {
+    "defaultMessage": "Desenvolvedor"
+  },
+  "moddexReviews.developerResponse": {
+    "defaultMessage": "Resposta do desenvolvedor:"
+  },
+  "moddexReviews.edited": {
+    "defaultMessage": "Editado"
+  },
+  "moddexReviews.empty": {
+    "defaultMessage": "Nenhuma avaliação escrita ainda"
+  },
+  "moddexReviews.gameplay": {
+    "defaultMessage": "Jogabilidade"
+  },
+  "moddexReviews.helpful": {
+    "defaultMessage": "{count, plural, one {# pessoa achou isso útil} other {# pessoas acharam isso útil}}"
+  },
+  "moddexReviews.loadError": {
+    "defaultMessage": "Não foi possível carregar as avaliações da ModDex"
+  },
+  "moddexReviews.loading": {
+    "defaultMessage": "Carregando avaliações…"
+  },
+  "moddexReviews.moderatorNote": {
+    "defaultMessage": "Nota do moderador:"
+  }
+}
+

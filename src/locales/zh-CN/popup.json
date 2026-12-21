@@ -227,6 +227,12 @@
   "feature.updateNotice.title": {
     "defaultMessage": "更新通知"
   },
+  "feature.wrapped.description": {
+    "defaultMessage": "用几张幻灯片回顾您作为创作者的一年，并附上一张可分享的卡片。12月和1月期间，你随时都可以从仪表盘中的“项目”中打开它。"
+  },
+  "feature.wrapped.title": {
+    "defaultMessage": "年度总结"
+  },
   "popup.about.bug": {
     "defaultMessage": "报告问题"
   },
@@ -694,6 +700,9 @@
   },
   "quickActionProfiles.delete": {
     "defaultMessage": "删除配置方案"
+  },
+  "quickActionProfiles.limit": {
+    "defaultMessage": "最多可保存 {max, plural, other {# 个自定义主题}}。"
   },
   "quickActionProfiles.name": {
     "defaultMessage": "配置方案名称"

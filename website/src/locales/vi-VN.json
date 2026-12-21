@@ -1,0 +1,49 @@
+{
+	"meta": {
+		"summary": "Một tiện ích mở rộng trình duyệt giúp nâng cao trải nghiệm sử dụng Modrinth trên trang web và hơn thế nữa.",
+		"feature": {
+			"galleryBackground": {
+				"title": "Một trang phù hợp với dự án",
+				"description": "Hiển thị hình ảnh nổi bật trong thư viện ảnh của dự án dưới dạng nền banner đầy đủ, phù hợp cho shader và resource packs."
+			},
+			"themes": {
+				"title": "Biến Modrinth thành của riêng bạn",
+				"description": "Lựa chọn trong hàng chục chủ đề màu sắc mới, từ Cherry Grove và The End đến Catppuccin, Nord và Dracula. Hoặc tự thiết kế chủ đề của riêng bạn với mọi màu sắc và chia sẻ với bạn bè."
+			},
+			"dependencyExplorer": {
+				"title": "Khám phá sơ đồ phụ thuộc đầy đủ",
+				"description": "Một biểu đồ tương tác cho phép bạn tìm hiểu chi tiết các phụ thuộc bắt buộc, tùy chọn và nhúng của một dự án, đến mức độ sâu nào tùy ý."
+			},
+			"popupTabs": {
+				"title": "Modrinth, từ bất kỳ tab nào",
+				"description": "Tìm kiếm các dự án và máy chủ, đọc thông báo, chấp nhận lời mời, đồng thời kiểm tra doanh thu và số liệu thống kê của người sáng tạo — tất cả đều có thể thực hiện ngay từ cửa sổ bật lên của tiện ích mở rộng."
+			},
+			"quickSearch": {
+				"title": "Tìm bất cứ thứ gì chỉ trong vài giây",
+				"description": "Nhấn Ctrl+K hoặc / để mở tính năng tìm kiếm theo kiểu bảng lệnh, với các thẻ phân loại theo trình tải, phiên bản, danh mục và loại được thêm sẵn ngay trong truy vấn tìm kiếm của bạn."
+			},
+			"quickActions": {
+				"title": "Trực tiếp từ kết quả tìm kiếm",
+				"description": "Tải xuống, theo dõi và lưu các dự án ngay từ các thẻ của chúng. Lưu phiên bản trò chơi và trình tải của bạn dưới dạng hồ sơ, rồi chuyển đổi giữa các hồ sơ đó từ cửa sổ bật lên."
+			},
+			"collectionDownload": {
+				"title": "Toàn bộ bộ sưu tập chỉ với một lần tải xuống",
+				"description": "Biến bất kỳ bộ sưu tập nào thành modpack hoặc file zip với mỗi dự án hỗ trợ phiên bản game và trình tải, đã bao gồm các phụ thuộc bắt buộc."
+			},
+			"notifications": {
+				"title": "Thông báo, ngay trong phần đầu trang",
+				"description": "Xem, quản lý và xóa các thông báo chưa đọc mà không cần rời khỏi trang hiện tại, kèm theo tùy chọn nhận thông báo trên trình duyệt và biểu tượng chỉ báo chưa đọc trên biểu tượng tiện ích mở rộng."
+			}
+		}
+	},
+	"nav": {
+		"translate": "Dịch"
+	},
+	"stats": {
+		"users": "{browser} người dùng"
+	},
+	"footer": {
+		"notAffiliated": "Không liên kết với Modrinth",
+		"privacy": "Bảo mật dữ liệu"
+	}
+}

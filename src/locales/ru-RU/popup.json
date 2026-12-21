@@ -633,7 +633,7 @@
     "defaultMessage": "Проекты не найдены"
   },
   "popup.search.placeholder": {
-    "defaultMessage": "Поиск в Modrinth"
+    "defaultMessage": "Поиск на Modrinth"
   },
   "popup.search.placeholder.datapack": {
     "defaultMessage": "Поиск наборов данные"

@@ -1,0 +1,44 @@
+{
+	"meta": {
+		"summary": "Una extensión de navegador que mejora la experiencia con Modrinth en el sitio web y más.",
+		"feature": {
+			"galleryBackground": {
+				"title": "Una página que encaja con el proyecto"
+			},
+			"themes": {
+				"description": "Elige entre docenas de nuevos temas de color, desde Cherry Grove y The End hasta Catppuccin, Nord y Dracula. O crea el tuyo propio ajustando cada color a tu gusto, y compártelo con tus amigos."
+			},
+			"dependencyExplorer": {
+				"description": "Un gráfico interactivo te permite mirar las dependencias obligatorias, opcionales e integradas de un proyecto, tan a fondo como quieras."
+			},
+			"popupTabs": {
+				"title": "Modrinth, desde cualquier pestaña"
+			},
+			"quickSearch": {
+				"title": "Encuentra todo en segundos",
+				"description": "Pulsa Ctrl+K o / para abrir una paleta de comandos de busqueda, con filtros para cargadores, versiones, categorías y tipos, integrado en tu búsqueda."
+			},
+			"quickActions": {
+				"title": "Directo desde los resultados",
+				"description": "Descarga, sigue y guarda proyectos directamente desde sus tarjetas. Guarda tu versión y tus cargadores como perfiles, y cambia entre ellos desde la ventana emergente."
+			},
+			"collectionDownload": {
+				"title": "Toda la colección en solo una descarga",
+				"description": "Convierte cualquier colección en un modpack o un archivo zip con todos los proyectos compatibles con la versión de tu juego y tu cargador, incluyendo las dependencias necesarias."
+			},
+			"notifications": {
+				"title": "Notificaciones, directo en el encabezado"
+			}
+		}
+	},
+	"nav": {
+		"translate": "Traducir"
+	},
+	"stats": {
+		"users": "Usuarios {browser}"
+	},
+	"footer": {
+		"notAffiliated": "No afiliado a Modrinth",
+		"privacy": "Privacidad"
+	}
+}

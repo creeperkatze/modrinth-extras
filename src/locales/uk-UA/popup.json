@@ -227,6 +227,12 @@
   "feature.updateNotice.title": {
     "defaultMessage": "Сповіщення про оновлення"
   },
+  "feature.wrapped.description": {
+    "defaultMessage": "Ваш рік як творця — у кількох слайдах, разом із карткою, якою можна поділитися. Відкрийте її в розділі проєктів на панелі керування — це можна зробити будь-коли протягом грудня та січня."
+  },
+  "feature.wrapped.title": {
+    "defaultMessage": "Wrapped"
+  },
   "popup.about.bug": {
     "defaultMessage": "Повідомити про помилку"
   },
@@ -694,6 +700,9 @@
   },
   "quickActionProfiles.delete": {
     "defaultMessage": "Видалити профіль"
+  },
+  "quickActionProfiles.limit": {
+    "defaultMessage": "Ви можете зберегти не більше {max, plural, one {# профілю} few {# профілів} many {# профілів} other {# профілів}}."
   },
   "quickActionProfiles.name": {
     "defaultMessage": "Назва профілю"
