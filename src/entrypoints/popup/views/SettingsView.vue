@@ -212,6 +212,7 @@ import {
 	ImageIcon,
 	LanguagesIcon,
 	LibraryIcon,
+	ListFilterIcon,
 	MegaphoneIcon,
 	MonitorIcon,
 	PackageIcon,
@@ -291,6 +292,15 @@ const messages = defineMessages({
 		id: 'feature.quickSearch.description',
 		defaultMessage:
 			'Ctrl+K or / for a command palette style search with faceted tags for loaders, versions, categories, and types.',
+	},
+	'feature.strictExclusions.title': {
+		id: 'feature.strictExclusions.title',
+		defaultMessage: 'Strict exclusions',
+	},
+	'feature.strictExclusions.description': {
+		id: 'feature.strictExclusions.description',
+		defaultMessage:
+			'Apply excluded loaders and categories to whole projects. Modrinth only excludes per version, so a project still appears when any version lacks the excluded tag; this hides it when the tag appears on the project at all. Result counts are not adjusted.',
 	},
 	'feature.quickActions.title': {
 		id: 'feature.quickActions.title',
@@ -699,6 +709,12 @@ const generalFeatures = computed<FeatureDef[]>(() => [
 		icon: SearchIcon,
 		title: formatMessage(messages['feature.quickSearch.title']),
 		description: formatMessage(messages['feature.quickSearch.description']),
+	},
+	{
+		key: 'strictExclusions',
+		icon: ListFilterIcon,
+		title: formatMessage(messages['feature.strictExclusions.title']),
+		description: formatMessage(messages['feature.strictExclusions.description']),
 	},
 	{
 		key: 'projectCardActions',
