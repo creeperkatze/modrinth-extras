@@ -1,4 +1,7 @@
 {
+	"meta": {
+		"summary": "Rozszerzenie do przeglądarki, które ulepsza stronę Modrinth i więcej."
+	},
 	"footer": {
 		"notAffiliated": "Nie powiązany z Modrinth",
 		"privacy": "Prywatność"

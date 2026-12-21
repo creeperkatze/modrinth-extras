@@ -165,7 +165,7 @@
     "defaultMessage": "Текст с акцентом"
   },
   "customTheme.base": {
-    "defaultMessage": "Стандартный"
+    "defaultMessage": "Основа"
   },
   "customTheme.blue": {
     "defaultMessage": "Синий"
@@ -180,7 +180,7 @@
     "defaultMessage": "Цвета"
   },
   "customTheme.createTitle": {
-    "defaultMessage": "Создать тему"
+    "defaultMessage": "Создание темы"
   },
   "customTheme.dark": {
     "defaultMessage": "Тёмная"
@@ -210,7 +210,7 @@
     "defaultMessage": "Моя тема"
   },
   "customTheme.orange": {
-    "defaultMessage": "Оранжевая"
+    "defaultMessage": "Оранжевый"
   },
   "customTheme.previewButton": {
     "defaultMessage": "Скачать"
@@ -222,10 +222,10 @@
     "defaultMessage": "Пример проекта"
   },
   "customTheme.purple": {
-    "defaultMessage": "Фиолетовая"
+    "defaultMessage": "Фиолетовый"
   },
   "customTheme.red": {
-    "defaultMessage": "Красная"
+    "defaultMessage": "Красный"
   },
   "customTheme.save": {
     "defaultMessage": "Сохранить"
@@ -1002,7 +1002,7 @@
     "defaultMessage": "Modrinth нагружен. Повторите попытку позже."
   },
   "wrapped.failed.title": {
-    "defaultMessage": "Не удалось загрузить год"
+    "defaultMessage": "Не удалось загрузить итоги года"
   },
   "wrapped.gameVersions.caption": {
     "defaultMessage": "{percent}% скачиваний пришлось на эту версию Minecraft."
@@ -1162,12 +1162,6 @@
   },
   "wrapped.twin.eyebrow": {
     "defaultMessage": "Ваш близнец по творчеству"
-  },
-  "wrapped.twin.theirs": {
-    "defaultMessage": "Близнеца"
-  },
-  "wrapped.twin.yours": {
-    "defaultMessage": "Ваш"
   },
   "wrapped.unmute": {
     "defaultMessage": "Включить музыку"

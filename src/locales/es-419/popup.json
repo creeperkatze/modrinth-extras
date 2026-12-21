@@ -8,6 +8,21 @@
   "feature.activitySparkline.title": {
     "defaultMessage": "Gráfico de tendencia de actividad"
   },
+  "feature.browserNotifications.description": {
+    "defaultMessage": "Notificaciones del navegador para tus notificaciones de Modrinth."
+  },
+  "feature.browserNotifications.exampleMessage": {
+    "defaultMessage": "¡Este es un ejemplo de notificación de Modrinth Extras!"
+  },
+  "feature.browserNotifications.sendTest": {
+    "defaultMessage": "Enviar prueba"
+  },
+  "feature.browserNotifications.title": {
+    "defaultMessage": "Notificaciones del navegador"
+  },
+  "feature.collectionDownload.description": {
+    "defaultMessage": "Descarga una colección como modpack o archivo zip, con todos los proyectos compatibles con tu versión del juego y tu cargador."
+  },
   "feature.dependencyExplorer.description": {
     "defaultMessage": "Gráfico interactivo para explorar el árbol completo de dependencias."
   },
@@ -52,6 +67,9 @@
   },
   "feature.telemetry.title": {
     "defaultMessage": "Telemetría"
+  },
+  "feature.themes.title": {
+    "defaultMessage": "Temas"
   },
   "feature.toolsSidebar.modManager": {
     "defaultMessage": "Administrador de mods"

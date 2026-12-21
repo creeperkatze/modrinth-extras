@@ -1,0 +1,25 @@
+{
+	"meta": {
+		"summary": "Selainlaajennus, joka parantaa Modrinthia verkkosivustolla ja sen ulkopuolella",
+		"feature": {
+			"galleryBackground": {
+				"title": "Sivu, joka vastaa projektia"
+			},
+			"themes": {
+				"title": "Tee Modrinthista omasi"
+			},
+			"quickSearch": {
+				"title": "Löydä mitä tahansa sekuneissa"
+			}
+		}
+	},
+	"nav": {
+		"translate": "Käännä"
+	},
+	"stats": {
+		"users": "{browser} Käyttäjät"
+	},
+	"footer": {
+		"privacy": "Yksityisyys"
+	}
+}

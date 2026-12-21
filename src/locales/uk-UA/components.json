@@ -800,6 +800,9 @@
   "themes.importNewer": {
     "defaultMessage": "Ця тема створена з використанням нової версії Modrinth Extras. Щоб імпортувати її, оновіть розширення."
   },
+  "themes.limit": {
+    "defaultMessage": "Ви можете мати не більше {max, plural, one {# власної теми} few {# власних тем} many {# власних тем} other {# власних тем}}."
+  },
   "themes.newTheme": {
     "defaultMessage": "Моя тема"
   },
@@ -850,6 +853,318 @@
   },
   "updateNotice.whatsNew": {
     "defaultMessage": "Що нового"
+  },
+  "wrapped.archetype.builder.description": {
+    "defaultMessage": "{downloads, plural, one {# завантаження} few {# завантаження} many {# завантажень} other {# завантажень}} цього року. Зовсім непогано."
+  },
+  "wrapped.archetype.builder.fact": {
+    "defaultMessage": "{downloads, plural, one {# завантаження} few {# завантаження} many {# завантажень} other {# завантажень}} цього року"
+  },
+  "wrapped.archetype.builder.title": {
+    "defaultMessage": "Будівельник"
+  },
+  "wrapped.archetype.explorer.description": {
+    "defaultMessage": "Навіть у вашій країні-лідера припадає лише {percent}% ваших завантажень. Решта — практично з усіх куточків світу."
+  },
+  "wrapped.archetype.explorer.fact": {
+    "defaultMessage": "Завантаження з усього світу"
+  },
+  "wrapped.archetype.explorer.title": {
+    "defaultMessage": "Дослідник"
+  },
+  "wrapped.archetype.eyebrow": {
+    "defaultMessage": "Цього року ви були"
+  },
+  "wrapped.archetype.loyalist.description": {
+    "defaultMessage": "{percent}% ваших завантажень припадає на {loader}. У вас, очевидно, є улюблений."
+  },
+  "wrapped.archetype.loyalist.fact": {
+    "defaultMessage": "{percent}% завантажень для {loader}"
+  },
+  "wrapped.archetype.loyalist.title": {
+    "defaultMessage": "Лояліст"
+  },
+  "wrapped.archetype.modpack.description": {
+    "defaultMessage": "{percent}% ваших завантажень припадає на збірки. Багато гравців використовують ваші роботи, навіть не підозрюючи про це."
+  },
+  "wrapped.archetype.modpack.fact": {
+    "defaultMessage": "{percent}% завантажень припадає на збірки"
+  },
+  "wrapped.archetype.modpack.title": {
+    "defaultMessage": "Стовп збірок"
+  },
+  "wrapped.archetype.rising.description": {
+    "defaultMessage": "Починаючи з липня ви отримали у {times, number} разів більше щомісячних завантажень, ніж за перше півріччя. Що б ви не робили влітку, це спрацювало."
+  },
+  "wrapped.archetype.rising.fact": {
+    "defaultMessage": "У {times, number} разів більше завантажень за місяць, починаючи з липня"
+  },
+  "wrapped.archetype.rising.title": {
+    "defaultMessage": "Висхідна зірка"
+  },
+  "wrapped.archetype.specialist.description": {
+    "defaultMessage": "{project} забезпечив {percent}% ваших завантажень. Саме завдяки цьому вас знає більшість людей."
+  },
+  "wrapped.archetype.specialist.fact": {
+    "defaultMessage": "{project} забезпечив {percent}% завантажень"
+  },
+  "wrapped.archetype.specialist.title": {
+    "defaultMessage": "Спеціаліст"
+  },
+  "wrapped.archetype.viral.description": {
+    "defaultMessage": "{date} кількість завантажень склала у {times, number} разів більше від вашої звичайної щоденної кількості завантажень. Хтось десь поділився посиланням."
+  },
+  "wrapped.archetype.viral.fact": {
+    "defaultMessage": "У {times, number} разів більше за звичайні завантаження {date}"
+  },
+  "wrapped.archetype.viral.title": {
+    "defaultMessage": "Занічний хіт"
+  },
+  "wrapped.archetype.workshop.description": {
+    "defaultMessage": "Ваші завантаження розподілилися між {count, plural, one {# проєктом} few {# проєктами} many {# проєктами} other {# проєктами}}, причому жоден із них не переважав за кількістю над іншими."
+  },
+  "wrapped.archetype.workshop.fact": {
+    "defaultMessage": "Завантаження розподілилися між {count, plural, one {# проєктом} few {# проєктами} many {# проєктами} other {# проєктами}}"
+  },
+  "wrapped.archetype.workshop.title": {
+    "defaultMessage": "Майстерня"
+  },
+  "wrapped.banner.description": {
+    "defaultMessage": "Modrinth Extras підбив підсумки вашого року як творця: кількість завантажень, ваші найпопулярніші проєкти, географія гравців та багато іншого."
+  },
+  "wrapped.banner.open": {
+    "defaultMessage": "Відкрити мій Wrapped"
+  },
+  "wrapped.banner.title": {
+    "defaultMessage": "Ваш Wrapped {year} вже тут"
+  },
+  "wrapped.bestDay.caption": {
+    "defaultMessage": "завантажень за один день. Це у {times, number} разів більше за ваш середньоденний показник."
+  },
+  "wrapped.bestDay.eyebrow": {
+    "defaultMessage": "Ваш найбільший день був {date}"
+  },
+  "wrapped.card.archetype": {
+    "defaultMessage": "Цього року я"
+  },
+  "wrapped.card.bestDay": {
+    "defaultMessage": "Найбільший день"
+  },
+  "wrapped.card.country": {
+    "defaultMessage": "Країна-лідер"
+  },
+  "wrapped.card.downloads": {
+    "defaultMessage": "Завантаження"
+  },
+  "wrapped.card.hours": {
+    "defaultMessage": "{count, plural, one {{hours} година} few {{hours} години} many {{hours} годин} other {{hours} годин}}"
+  },
+  "wrapped.card.name": {
+    "defaultMessage": "Wrapped"
+  },
+  "wrapped.card.playtime": {
+    "defaultMessage": "Зіграно іншими"
+  },
+  "wrapped.card.topProject": {
+    "defaultMessage": "Найкращий проєкт"
+  },
+  "wrapped.card.twin": {
+    "defaultMessage": "Мій творчий близнюк"
+  },
+  "wrapped.card.views": {
+    "defaultMessage": "Перегляди сторінок"
+  },
+  "wrapped.countries.caption": {
+    "defaultMessage": "{percent}% від ваших завантажень. Ваші проєкти об’їхали весь світ:"
+  },
+  "wrapped.countries.eyebrow": {
+    "defaultMessage": "Більшість ваших завантажень надійшла з:"
+  },
+  "wrapped.done": {
+    "defaultMessage": "Завершити"
+  },
+  "wrapped.downloads.caption": {
+    "defaultMessage": "разів — усього {count, plural, one {# проєкт} few {# проєкти} many {# проєктів} other {# проєктів}}, — а переглянули їх {views, plural, one {# раз} few {# рази} many {# разів} other {# разів}}."
+  },
+  "wrapped.downloads.eyebrow": {
+    "defaultMessage": "У {year} році ваші проєкти завантажили"
+  },
+  "wrapped.downloads.monthTooltip": {
+    "defaultMessage": "{month}: {downloads, plural, one {# завантаження} few {# завантаження} many {# завантажень} other {# завантажень}}"
+  },
+  "wrapped.empty.description": {
+    "defaultMessage": "Wrapped — для творців. Опублікуйте проєкт і повертайтеся наступного грудня!"
+  },
+  "wrapped.empty.title": {
+    "defaultMessage": "Цього року завантажень поки не було"
+  },
+  "wrapped.failed.description": {
+    "defaultMessage": "Modrinth зараз може бути перевантажений. Спробуйте ще раз трохи згодом."
+  },
+  "wrapped.failed.title": {
+    "defaultMessage": "Не вдалося завантажити дані за цей рік"
+  },
+  "wrapped.gameVersions.caption": {
+    "defaultMessage": "{percent}% ваших завантажень припадало на цю версію Minecraft."
+  },
+  "wrapped.gameVersions.eyebrow": {
+    "defaultMessage": "Версія, в яку грали всі"
+  },
+  "wrapped.goTo": {
+    "defaultMessage": "Перейти до слайда {number}"
+  },
+  "wrapped.intro.description": {
+    "defaultMessage": "Згадаймо все, чого досягли ваші проєкти у {year} році."
+  },
+  "wrapped.intro.greeting": {
+    "defaultMessage": "Вітаємо"
+  },
+  "wrapped.intro.heading": {
+    "defaultMessage": "Wrapped"
+  },
+  "wrapped.loaders.caption": {
+    "defaultMessage": "{percent}% ваших завантажень припадало на цей завантажувач."
+  },
+  "wrapped.loaders.eyebrow": {
+    "defaultMessage": "Ваші гравці люблять"
+  },
+  "wrapped.loading": {
+    "defaultMessage": "Підбиваємо підсумки року..."
+  },
+  "wrapped.modpacks.caption": {
+    "defaultMessage": "завантажень від гравців, що встановлювали збірки з вашими роботами."
+  },
+  "wrapped.modpacks.captionWithList": {
+    "defaultMessage": "завантажень. Ваші роботи включені до {count, plural, one {# публічної збірки} few {# публічних збірок} many {# публічних збірок} other {# публічних збірок}}, наприклад:"
+  },
+  "wrapped.modpacks.eyebrow": {
+    "defaultMessage": "Збірки принесли вам"
+  },
+  "wrapped.modpacks.includedCaption": {
+    "defaultMessage": "{count, plural, one {публічній збірці. Ось вона:} few {публічних збірках. Ось найбільші з них:} many {публічних збірках. Ось найбільші з них:} other {публічних збірках. Ось найбільші з них:}}"
+  },
+  "wrapped.modpacks.includedEyebrow": {
+    "defaultMessage": "Ваша робота у"
+  },
+  "wrapped.mute": {
+    "defaultMessage": "Вимкнути музику"
+  },
+  "wrapped.next": {
+    "defaultMessage": "Далі"
+  },
+  "wrapped.playtime.caption": {
+    "defaultMessage": "годин у Modrinth App, взаємодіючи з вашими проєктами. Це понад {days, plural, one {# день} few {# дні} many {# днів} other {# днів}}."
+  },
+  "wrapped.playtime.eyebrow": {
+    "defaultMessage": "Гравці провели"
+  },
+  "wrapped.previous": {
+    "defaultMessage": "Назад"
+  },
+  "wrapped.promo.description": {
+    "defaultMessage": "Озирніться на рік своєї творчої діяльності: кількість завантажень, ваші найуспішніші проєкти, географія гравців та багато іншого."
+  },
+  "wrapped.promo.open": {
+    "defaultMessage": "Відкрити мій Wrapped"
+  },
+  "wrapped.promo.pageDescription": {
+    "defaultMessage": "Modrinth Extras підбив підсумки вашого року як творця: кількість завантажень, ваші найпопулярніші проєкти, географія гравців та багато іншого."
+  },
+  "wrapped.promo.title": {
+    "defaultMessage": "Ваш Wrapped {year} вже тут"
+  },
+  "wrapped.retry": {
+    "defaultMessage": "Спробуйте ще раз"
+  },
+  "wrapped.revenue.caption": {
+    "defaultMessage": "завдяки рекламі на сторінках вашого проєкту."
+  },
+  "wrapped.revenue.coffee": {
+    "defaultMessage": "{count, plural, one {чашка кави} few {чашки кави} many {чашок кави} other {чашок кави}}"
+  },
+  "wrapped.revenue.coffeeShare": {
+    "defaultMessage": "чашки кави. Це вже щось."
+  },
+  "wrapped.revenue.eyebrow": {
+    "defaultMessage": "Ваші проекти принесли"
+  },
+  "wrapped.revenue.gpu": {
+    "defaultMessage": "{count, plural, one {відеокарта високого класу} few {відеокарти високого класу} many {відеокарт високого класу} other {відеокарт високого класу}}"
+  },
+  "wrapped.revenue.keyboard": {
+    "defaultMessage": "{count, plural, one {механічна клавіатура} few {механічні клавіатури} many {механічних клавіатур} other {механічних клавіатур}}"
+  },
+  "wrapped.revenue.minecraft": {
+    "defaultMessage": "{count, plural, one {копія Minecraft} few {копії Minecraft} many {копій Minecraft} other {копій Minecraft}}"
+  },
+  "wrapped.revenue.pc": {
+    "defaultMessage": "{count, plural, one {ігровий ПК} few {ігрові ПК} many {ігрових ПК} other {ігрових ПК}}"
+  },
+  "wrapped.revenue.realms": {
+    "defaultMessage": "{count, plural, one {місяць Minecraft Realms} few {місяці Minecraft Realms} many {місяців Minecraft Realms} other {місяців Minecraft Realms}}"
+  },
+  "wrapped.revenue.reveal": {
+    "defaultMessage": "Показати мій дохід"
+  },
+  "wrapped.share.copied": {
+    "defaultMessage": "Скопійовано"
+  },
+  "wrapped.share.copy": {
+    "defaultMessage": "Скопіювати зображення"
+  },
+  "wrapped.share.copyFailed": {
+    "defaultMessage": "Копіювання не вдалося, тому замість цього було завантажено зображення."
+  },
+  "wrapped.share.download": {
+    "defaultMessage": "Завантажити"
+  },
+  "wrapped.share.more": {
+    "defaultMessage": "Більше"
+  },
+  "wrapped.share.pasteHint": {
+    "defaultMessage": "Зображення скопійовано, вставте його у свій допис."
+  },
+  "wrapped.share.postOn": {
+    "defaultMessage": "Опублікувати на"
+  },
+  "wrapped.share.postText": {
+    "defaultMessage": "Мій {year} на Modrinth. Отримайте власний підсумок року за допомогою Modrinth Extras:"
+  },
+  "wrapped.share.previewAlt": {
+    "defaultMessage": "Ваша картка Wrapped"
+  },
+  "wrapped.share.title": {
+    "defaultMessage": "Поділитись своїм роком"
+  },
+  "wrapped.signedOut.description": {
+    "defaultMessage": "Wrapped показує результати ваших проєктів, тож спершу увійдіть у Modrinth."
+  },
+  "wrapped.signedOut.title": {
+    "defaultMessage": "Увійдіть, щоб переглянути свій рік"
+  },
+  "wrapped.start": {
+    "defaultMessage": "Почати"
+  },
+  "wrapped.title": {
+    "defaultMessage": "Wrapped"
+  },
+  "wrapped.topProjects.caption": {
+    "defaultMessage": "Цього року він забезпечив {percent}% усіх ваших завантажень."
+  },
+  "wrapped.topProjects.eyebrow": {
+    "defaultMessage": "Ваш проєкт із найбільшою кількістю завантажень"
+  },
+  "wrapped.topProjects.only": {
+    "defaultMessage": "Завантажено {count, plural, one {{downloads} раз} few {{downloads} рази} many {{downloads} разів} other {{downloads} разів}} цього року."
+  },
+  "wrapped.twin.caption": {
+    "defaultMessage": "Його {project} найбільше відповідає вашому {ownProject}."
+  },
+  "wrapped.twin.eyebrow": {
+    "defaultMessage": "Ваш творчий близнюк"
+  },
+  "wrapped.unmute": {
+    "defaultMessage": "Увімкнути музику"
   }
 }
 

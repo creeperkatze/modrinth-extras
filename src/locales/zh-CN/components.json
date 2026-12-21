@@ -800,6 +800,9 @@
   "themes.importNewer": {
     "defaultMessage": "该主题是使用较新版本的 Modrinth Extras 制作的。请更新此扩展程序以导入该主题。"
   },
+  "themes.limit": {
+    "defaultMessage": "最多可拥有 {max, plural, other {# 个自定义主题}}。"
+  },
   "themes.newTheme": {
     "defaultMessage": "我的主题"
   },
@@ -850,6 +853,318 @@
   },
   "updateNotice.whatsNew": {
     "defaultMessage": "新增功能"
+  },
+  "wrapped.archetype.builder.description": {
+    "defaultMessage": "今年您的项目有 {downloads, plural, other {# 次下载}}。还挺不错的。"
+  },
+  "wrapped.archetype.builder.fact": {
+    "defaultMessage": "今年您的项目有 {downloads, plural, other {# 次下载}}"
+  },
+  "wrapped.archetype.builder.title": {
+    "defaultMessage": "建造者"
+  },
+  "wrapped.archetype.explorer.description": {
+    "defaultMessage": "即使是下载量最高的国家，其占比也仅为 {percent}%。其余下载量则来自世界各地。"
+  },
+  "wrapped.archetype.explorer.fact": {
+    "defaultMessage": "来自世界各地的下载"
+  },
+  "wrapped.archetype.explorer.title": {
+    "defaultMessage": "探索者"
+  },
+  "wrapped.archetype.eyebrow": {
+    "defaultMessage": "今年你是"
+  },
+  "wrapped.archetype.loyalist.description": {
+    "defaultMessage": "您的项目的下载中有 {percent}% 选择了 {loader}。看来你确实有偏爱的加载器。"
+  },
+  "wrapped.archetype.loyalist.fact": {
+    "defaultMessage": "{loader} 占下载量的 {percent}%"
+  },
+  "wrapped.archetype.loyalist.title": {
+    "defaultMessage": "忠诚者"
+  },
+  "wrapped.archetype.modpack.description": {
+    "defaultMessage": "你的下载量中有 {percent}% 来自整合包。许多玩家在无意间安装了你的作品。"
+  },
+  "wrapped.archetype.modpack.fact": {
+    "defaultMessage": "来自整合包的下载占下载量的 {percent}%"
+  },
+  "wrapped.archetype.modpack.title": {
+    "defaultMessage": "整合包必备"
+  },
+  "wrapped.archetype.rising.description": {
+    "defaultMessage": "从七月开始，你每月的下载量达到了上半年月均下载量的 {times, number} 倍。看来你在夏天做的那些事确实奏效了。"
+  },
+  "wrapped.archetype.rising.fact": {
+    "defaultMessage": "自七月以来的月均下载量是之前的 {times, number} 倍"
+  },
+  "wrapped.archetype.rising.title": {
+    "defaultMessage": "新星"
+  },
+  "wrapped.archetype.specialist.description": {
+    "defaultMessage": "{project} 项目占您下载量的 {percent}%。看来它就是你的招牌作品。"
+  },
+  "wrapped.archetype.specialist.fact": {
+    "defaultMessage": "{project} 占下载量的 {percent}%"
+  },
+  "wrapped.archetype.specialist.title": {
+    "defaultMessage": "专家"
+  },
+  "wrapped.archetype.viral.description": {
+    "defaultMessage": "在 {date} 这一天，您的下载量达到了平日的 {times, number} 倍。看来有人在某处分享了一个链接。"
+  },
+  "wrapped.archetype.viral.fact": {
+    "defaultMessage": "{date} 当天的下载量达到平日的 {times, number} 倍"
+  },
+  "wrapped.archetype.viral.title": {
+    "defaultMessage": "一夜爆红"
+  },
+  "wrapped.archetype.workshop.description": {
+    "defaultMessage": "您的下载量分布在 {count, plural, other {# 项目}}等处，没有哪一个项目占据了绝大多数。"
+  },
+  "wrapped.archetype.workshop.fact": {
+    "defaultMessage": "下载量分布于 {count, plural, other {# 项目}}"
+  },
+  "wrapped.archetype.workshop.title": {
+    "defaultMessage": "创意工坊"
+  },
+  "wrapped.banner.description": {
+    "defaultMessage": "Modrinth Extras 回顾了您作为创作者的这一年：下载量、您的热门项目、玩家地理位置等等。"
+  },
+  "wrapped.banner.open": {
+    "defaultMessage": "打开我的年度总结"
+  },
+  "wrapped.banner.title": {
+    "defaultMessage": "你的 {year} 年年度总结在这里"
+  },
+  "wrapped.bestDay.caption": {
+    "defaultMessage": "单日下载量。这是您的日平均下载量的 {times, number} 倍。"
+  },
+  "wrapped.bestDay.eyebrow": {
+    "defaultMessage": "你的下载量最高的一天是 {date}"
+  },
+  "wrapped.card.archetype": {
+    "defaultMessage": "今年我是"
+  },
+  "wrapped.card.bestDay": {
+    "defaultMessage": "下载量最高的一天"
+  },
+  "wrapped.card.country": {
+    "defaultMessage": "主要下载来源国家/地区"
+  },
+  "wrapped.card.downloads": {
+    "defaultMessage": "下载量"
+  },
+  "wrapped.card.hours": {
+    "defaultMessage": "{count, plural, one {{hours} 小时} other {{hours} 小时}}"
+  },
+  "wrapped.card.name": {
+    "defaultMessage": "年度总结"
+  },
+  "wrapped.card.playtime": {
+    "defaultMessage": "被他人游玩"
+  },
+  "wrapped.card.topProject": {
+    "defaultMessage": "最受欢迎的项目"
+  },
+  "wrapped.card.twin": {
+    "defaultMessage": "和我最像的创作者"
+  },
+  "wrapped.card.views": {
+    "defaultMessage": "页面浏览量"
+  },
+  "wrapped.countries.caption": {
+    "defaultMessage": "占您下载总量的 {percent}%。您的项目已传遍世界各地："
+  },
+  "wrapped.countries.eyebrow": {
+    "defaultMessage": "您的下载量大部分来自"
+  },
+  "wrapped.done": {
+    "defaultMessage": "完成"
+  },
+  "wrapped.downloads.caption": {
+    "defaultMessage": "次在{count, plural, one {# 个项目} other {# 个项目}}中，被查看{views, plural, one {# 次} other {# 次}}。"
+  },
+  "wrapped.downloads.eyebrow": {
+    "defaultMessage": "在 {year} 年，您的项目已被下载"
+  },
+  "wrapped.downloads.monthTooltip": {
+    "defaultMessage": "{month}: {downloads, plural, one {# 次下载} other {# 次下载}}"
+  },
+  "wrapped.empty.description": {
+    "defaultMessage": "年度总结专为创作者打造。发布一个项目，明年十二月再来！"
+  },
+  "wrapped.empty.title": {
+    "defaultMessage": "今年尚未有下载"
+  },
+  "wrapped.failed.description": {
+    "defaultMessage": "Modrinth 现在可能繁忙。请稍后再试。"
+  },
+  "wrapped.failed.title": {
+    "defaultMessage": "无法加载您的年度总结"
+  },
+  "wrapped.gameVersions.caption": {
+    "defaultMessage": "您的下载中，有 {percent}% 是针对此 Minecraft 版本的。"
+  },
+  "wrapped.gameVersions.eyebrow": {
+    "defaultMessage": "大家都在玩的版本"
+  },
+  "wrapped.goTo": {
+    "defaultMessage": "转到幻灯片 {number}"
+  },
+  "wrapped.intro.description": {
+    "defaultMessage": "让我们回顾一下您的项目在 {year} 年的成就。"
+  },
+  "wrapped.intro.greeting": {
+    "defaultMessage": "欢迎"
+  },
+  "wrapped.intro.heading": {
+    "defaultMessage": "年度总结"
+  },
+  "wrapped.loaders.caption": {
+    "defaultMessage": "您的下载中，有 {percent}% 是针对此加载器的。"
+  },
+  "wrapped.loaders.eyebrow": {
+    "defaultMessage": "您的玩家们喜欢"
+  },
+  "wrapped.loading": {
+    "defaultMessage": "总结您的这一年……"
+  },
+  "wrapped.modpacks.caption": {
+    "defaultMessage": "来自玩家安装含有您的作品的整合包所产生的下载量。"
+  },
+  "wrapped.modpacks.captionWithList": {
+    "defaultMessage": "来自整合包的下载量。您的作品被收录在 {count, plural, one {# 个公开的整合包} other {# 个公开的整合包}}，比如这些："
+  },
+  "wrapped.modpacks.eyebrow": {
+    "defaultMessage": "整合包包带给您"
+  },
+  "wrapped.modpacks.includedCaption": {
+    "defaultMessage": "{count, plural, other {公开的整合包。以下是规模最大的几个：}}"
+  },
+  "wrapped.modpacks.includedEyebrow": {
+    "defaultMessage": "您的作品在"
+  },
+  "wrapped.mute": {
+    "defaultMessage": "静音音乐"
+  },
+  "wrapped.next": {
+    "defaultMessage": "下一页"
+  },
+  "wrapped.playtime.caption": {
+    "defaultMessage": "小时使用 Modrinth App 启动并游玩含有你项目的游戏，相当于超过 {days, plural, one {# 天} other {# 天}}。"
+  },
+  "wrapped.playtime.eyebrow": {
+    "defaultMessage": "玩家花费了"
+  },
+  "wrapped.previous": {
+    "defaultMessage": "返回"
+  },
+  "wrapped.promo.description": {
+    "defaultMessage": "回顾您作为创作者的这一年：下载量、您的热门项目、玩家地理位置等等。"
+  },
+  "wrapped.promo.open": {
+    "defaultMessage": "打开我的年度总结"
+  },
+  "wrapped.promo.pageDescription": {
+    "defaultMessage": "Modrinth Extras 回顾了您作为创作者的这一年：下载量、您的热门项目、玩家地理位置等等。"
+  },
+  "wrapped.promo.title": {
+    "defaultMessage": "您的年度总结 {year} 在这里"
+  },
+  "wrapped.retry": {
+    "defaultMessage": "重试"
+  },
+  "wrapped.revenue.caption": {
+    "defaultMessage": "来自您项目页面上的广告。"
+  },
+  "wrapped.revenue.coffee": {
+    "defaultMessage": "{count, plural, other {杯咖啡}}"
+  },
+  "wrapped.revenue.coffeeShare": {
+    "defaultMessage": "一杯咖啡的钱。至少是个开始。"
+  },
+  "wrapped.revenue.eyebrow": {
+    "defaultMessage": "您的项目赚取了"
+  },
+  "wrapped.revenue.gpu": {
+    "defaultMessage": "{count, plural, other {高端显卡}}"
+  },
+  "wrapped.revenue.keyboard": {
+    "defaultMessage": "{count, plural, other {机械键盘}}"
+  },
+  "wrapped.revenue.minecraft": {
+    "defaultMessage": "{count, plural, other {Minecraft 副本}}"
+  },
+  "wrapped.revenue.pc": {
+    "defaultMessage": "{count, plural, other {游戏电脑}}"
+  },
+  "wrapped.revenue.realms": {
+    "defaultMessage": "{count, plural, one {个月的 Minecraft Realms} other {个月的 Minecraft Realms}}"
+  },
+  "wrapped.revenue.reveal": {
+    "defaultMessage": "显示我的收入"
+  },
+  "wrapped.share.copied": {
+    "defaultMessage": "已复制"
+  },
+  "wrapped.share.copy": {
+    "defaultMessage": "复制图片"
+  },
+  "wrapped.share.copyFailed": {
+    "defaultMessage": "复制失败，因此已下载该图片。"
+  },
+  "wrapped.share.download": {
+    "defaultMessage": "下载"
+  },
+  "wrapped.share.more": {
+    "defaultMessage": "其他选项"
+  },
+  "wrapped.share.pasteHint": {
+    "defaultMessage": "图像已复制，将其粘贴到您的帖子。"
+  },
+  "wrapped.share.postOn": {
+    "defaultMessage": "发布到"
+  },
+  "wrapped.share.postText": {
+    "defaultMessage": "我的 {year} 年 Modrinth 年度回顾。使用 Modrinth Extras，生成你自己的年度总结："
+  },
+  "wrapped.share.previewAlt": {
+    "defaultMessage": "您的年度总结卡片"
+  },
+  "wrapped.share.title": {
+    "defaultMessage": "分享您的这一年"
+  },
+  "wrapped.signedOut.description": {
+    "defaultMessage": "年度总结会显示您的项目表现如何，因此请先登录 Modrinth。"
+  },
+  "wrapped.signedOut.title": {
+    "defaultMessage": "登录以查看您的这一年"
+  },
+  "wrapped.start": {
+    "defaultMessage": "让我们开始吧"
+  },
+  "wrapped.title": {
+    "defaultMessage": "年度总结"
+  },
+  "wrapped.topProjects.caption": {
+    "defaultMessage": "它占您今年总下载量的 {percent}%。"
+  },
+  "wrapped.topProjects.eyebrow": {
+    "defaultMessage": "您下载量最高的项目"
+  },
+  "wrapped.topProjects.only": {
+    "defaultMessage": "今年您的项目被下载了 {count, plural, other {{downloads} 次}}。"
+  },
+  "wrapped.twin.caption": {
+    "defaultMessage": "他们的 {project} 与您的 {ownProject} 最为接近。"
+  },
+  "wrapped.twin.eyebrow": {
+    "defaultMessage": "和我最像的创作者"
+  },
+  "wrapped.unmute": {
+    "defaultMessage": "播放音乐"
   }
 }
 

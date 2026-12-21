@@ -1,4 +1,91 @@
 {
+  "collectionDownload.button": {
+    "defaultMessage": "Pobierz"
+  },
+  "collectionDownload.cancel": {
+    "defaultMessage": "Anuluj"
+  },
+  "collectionDownload.datapack": {
+    "defaultMessage": "Paczka danych"
+  },
+  "collectionDownload.dependencies": {
+    "defaultMessage": "Dodaj zależności"
+  },
+  "collectionDownload.dependenciesDescription": {
+    "defaultMessage": "Dodaj mody, których zawarte mody potrzebują do funkcjonowania."
+  },
+  "collectionDownload.dependency": {
+    "defaultMessage": "Zależność"
+  },
+  "collectionDownload.downloading": {
+    "defaultMessage": "Pobieranie {done} z {total}"
+  },
+  "collectionDownload.exportFailed": {
+    "defaultMessage": "Nie udało się pobrać kolekcji"
+  },
+  "collectionDownload.exportFailedText": {
+    "defaultMessage": "Niektóre pliki nie mogły zostać pobrane. Spróbuj ponownie za chwilę."
+  },
+  "collectionDownload.failed": {
+    "defaultMessage": "Nie udało się załadować projektów z tej kolekcji."
+  },
+  "collectionDownload.gameVersion": {
+    "defaultMessage": "Wersja gry"
+  },
+  "collectionDownload.included": {
+    "defaultMessage": "Zawarte"
+  },
+  "collectionDownload.incompatible": {
+    "defaultMessage": "Niekompatybilne"
+  },
+  "collectionDownload.incompatibleDescription": {
+    "defaultMessage": "Nie ma wersji dla {loader} {gameVersion}."
+  },
+  "collectionDownload.incompatibleVersionDescription": {
+    "defaultMessage": "Nie ma wersji dla {gameVersion}."
+  },
+  "collectionDownload.loader": {
+    "defaultMessage": "Loader"
+  },
+  "collectionDownload.loading": {
+    "defaultMessage": "Ładowanie projektów..."
+  },
+  "collectionDownload.mod": {
+    "defaultMessage": "Modyfikacja"
+  },
+  "collectionDownload.mrpack": {
+    "defaultMessage": "Paczka modów"
+  },
+  "collectionDownload.mrpackDescription": {
+    "defaultMessage": "Plik .mrpack do zaimportowania w Modrinth App, Prism Launcher i innych."
+  },
+  "collectionDownload.noLoaderVersion": {
+    "defaultMessage": "Nie ma jeszcze wersji {loader} na {gameVersion}."
+  },
+  "collectionDownload.noneIncluded": {
+    "defaultMessage": "Żaden projekt nie ma wersji na tę wersję gry i loader."
+  },
+  "collectionDownload.nothing": {
+    "defaultMessage": "Żadnych projektów z tej kolekcji nie można pobrać razem."
+  },
+  "collectionDownload.resolvingProgress": {
+    "defaultMessage": "Znajdywanie poprawnych wersji... {done, number} z {total, number}"
+  },
+  "collectionDownload.resourcepack": {
+    "defaultMessage": "Paczka zasobów"
+  },
+  "collectionDownload.retry": {
+    "defaultMessage": "Spróbuj ponownie"
+  },
+  "collectionDownload.shader": {
+    "defaultMessage": "Shader"
+  },
+  "collectionDownload.title": {
+    "defaultMessage": "Pobierz kolekcję"
+  },
+  "collectionDownload.zip": {
+    "defaultMessage": "Plik zip"
+  },
   "compareVersions.compareWith": {
     "defaultMessage": "Porównaj z"
   },
@@ -11,8 +98,14 @@
   "curseforgeComments.author": {
     "defaultMessage": "Autor"
   },
+  "curseforgeComments.credit": {
+    "defaultMessage": "Komentarze z <link>CurseForge</link>, napisane przez społeczność."
+  },
   "curseforgeComments.edited": {
     "defaultMessage": "Edytowane"
+  },
+  "curseforgeComments.empty": {
+    "defaultMessage": "Jeszcze nie ma komentarzy"
   },
   "curseforgeComments.loadError": {
     "defaultMessage": "Nie udało się załadować komentarzy z CurseForge"
@@ -34,6 +127,12 @@
   },
   "curseforgeComments.writeComment": {
     "defaultMessage": "Napisz komentarz"
+  },
+  "curseforgeIntegrationButton.open": {
+    "defaultMessage": "Otwórz w Modrinth"
+  },
+  "customTheme.dark": {
+    "defaultMessage": "Ciemny"
   },
   "dependencyExplorer.centerView": {
     "defaultMessage": "Wyśrodkuj widok"
@@ -310,6 +409,9 @@
   },
   "reviewStars.rating": {
     "defaultMessage": "Oceniono na {rating} z 5"
+  },
+  "sidebarLayout.done": {
+    "defaultMessage": "Gotowe"
   },
   "sidebarLayout.drag": {
     "defaultMessage": "Przeciągnij, aby zmienić kolejność"
