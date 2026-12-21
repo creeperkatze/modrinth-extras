@@ -1,20 +1,21 @@
 <template>
-	<button
+	<Button
 		v-if="candidate"
-		type="button"
-		class="mb-2 inline-flex items-center gap-1.5 text-sm text-secondary hover:text-contrast hover:underline"
+		type="quiet"
+		size="sm"
+		class="mb-2"
 		:disabled="translating"
 		@click="toggle"
 	>
-		<LoaderCircleIcon v-if="translating" aria-hidden="true" class="size-4 animate-spin" />
-		<LanguagesIcon v-else aria-hidden="true" class="size-4" />
+		<LoaderCircleIcon v-if="translating" aria-hidden="true" class="animate-spin" />
+		<LanguagesIcon v-else aria-hidden="true" />
 		{{ formatMessage(buttonLabel) }}
-	</button>
+	</Button>
 </template>
 
 <script setup lang="ts">
 import { LanguagesIcon, LoaderCircleIcon } from '@modrinth/assets'
-import { defineMessages, useVIntl } from '@modrinth/ui'
+import { Button, defineMessages, useVIntl } from '@modrinth/ui'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 import { i18n } from '../../core/i18n/i18n'
