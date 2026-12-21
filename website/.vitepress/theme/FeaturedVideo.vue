@@ -16,7 +16,14 @@ const embed = `https://www.youtube-nocookie.com/embed/${props.id}?rel=0`
 					class="player"
 					:src="embed"
 					:title="title"
-					allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+					allow="
+						accelerometer;
+						clipboard-write;
+						encrypted-media;
+						gyroscope;
+						picture-in-picture;
+						web-share;
+					"
 					referrerpolicy="strict-origin-when-cross-origin"
 					loading="lazy"
 					allowfullscreen
