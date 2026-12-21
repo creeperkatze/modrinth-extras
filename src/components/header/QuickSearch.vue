@@ -6,16 +6,16 @@
 			@mousedown.self="close"
 		>
 			<div
-				class="qs-panel w-[min(760px,calc(100vw-32px))] overflow-hidden rounded-2xl p-4 border border-solid border-surface-4 bg-surface-3 shadow-[var(--shadow-raised),var(--shadow-inset)]"
+				class="qs-panel w-[min(760px,calc(100vw-32px))] overflow-hidden rounded-2xl p-4 border border-solid border-surface-5 bg-bg-raised shadow-[var(--shadow-raised),var(--shadow-inset)]"
 			>
 				<div
-					class="flex min-h-[52px] cursor-text flex-wrap items-center gap-2 rounded-xl border-2 border-solid border-surface-4 bg-surface-4 px-2 py-2.5 focus-within:border-brand"
+					class="flex min-h-12 cursor-text flex-wrap items-center gap-2 rounded-[14px] border border-solid border-surface-5 bg-surface-4 px-4 py-2 font-medium shadow-[0_1px_1px_rgba(0,0,0,0.12)] transition-shadow focus-within:text-contrast focus-within:ring-4 focus-within:ring-brand-shadow"
 					@click="inputEl?.focus()"
 				>
 					<div
 						v-for="tag in tags"
 						:key="`${tag.facet}:${tag.value}`"
-						class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-solid border-highlight bg-highlight px-3 py-2 text-[13px] font-semibold text-brand"
+						class="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-solid border-highlight bg-highlight px-2 text-sm font-semibold text-brand"
 					>
 						<component :is="FACET_ICONS[tag.facet]" aria-hidden="true" class="size-4 shrink-0" />
 						<span>{{ tag.value }}</span>
@@ -30,7 +30,7 @@
 						ref="inputEl"
 						v-model="query"
 						:placeholder="activePlaceholder"
-						class="min-w-[80px] flex-1 caret-brand !border-0 !bg-transparent p-0 text-base font-semibold text-primary !shadow-none !outline-none focus:!border-0 focus:!ring-0 focus:!shadow-none [font-family:inherit]"
+						class="min-w-[80px] flex-1 caret-brand !border-0 !bg-transparent p-0 text-base font-medium text-primary !shadow-none !outline-none focus:!border-0 focus:!ring-0 focus:!shadow-none [font-family:inherit]"
 						@keydown="onKeydown"
 					/>
 				</div>
@@ -41,7 +41,7 @@
 						:key="s.id"
 						:ref="(el) => (suggestionEls[i] = el as HTMLElement | null)"
 						:class="[
-							'flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold text-primary',
+							'flex min-h-9 cursor-pointer items-center gap-3 rounded-[10px] px-3 py-1.5 font-medium text-contrast',
 							i === selectedIndex ? 'bg-surface-4' : 'hover:bg-surface-4',
 						]"
 						@click="selectSuggestion(s)"
@@ -59,7 +59,7 @@
 						</span>
 						<kbd
 							:class="[
-								'shrink-0 rounded-md border-2 border-solid border-surface-5 bg-transparent px-2.5 py-1 text-[13px] text-secondary',
+								'flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded border border-solid border-surface-5 bg-surface-3 px-1 font-sans text-[10px] font-medium text-primary',
 								i !== selectedIndex && 'invisible',
 							]"
 							>↵</kbd
@@ -69,7 +69,7 @@
 
 				<div v-else-if="!query && !tags.length">
 					<p
-						class="flex items-center justify-between px-2 pt-1 py-0 text-xs font-bold uppercase tracking-wide text-secondary"
+						class="flex items-center justify-between px-2 pt-1 py-0 text-sm font-semibold text-secondary"
 					>
 						<span>{{
 							recentSearches.length
@@ -91,19 +91,19 @@
 						v-for="(ex, i) in recentSearches.length ? recentSearches : EXAMPLES"
 						:key="ex.label"
 						:class="[
-							'flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5',
+							'flex min-h-9 cursor-pointer items-center gap-3 rounded-[10px] px-3 py-1.5',
 							i === selectedIndex ? 'bg-surface-4' : 'hover:bg-surface-4',
 						]"
 						@click="applyExample(ex)"
 						@mouseenter="selectedIndex = i"
 					>
 						<SearchIcon aria-hidden="true" class="size-5 shrink-0 text-secondary" />
-						<span class="text-[15px] font-semibold text-secondary">{{ ex.label }}</span>
+						<span class="font-medium text-secondary">{{ ex.label }}</span>
 						<div class="ml-auto flex flex-wrap justify-end gap-1.5">
 							<span
 								v-for="t in ex.tags"
 								:key="`${t.facet}:${t.value}`"
-								class="inline-flex items-center gap-1.5 rounded-full border border-solid border-highlight bg-highlight px-3 py-2 text-[13px] font-semibold text-brand"
+								class="inline-flex h-7 items-center gap-1.5 rounded-lg border border-solid border-highlight bg-highlight px-2 text-sm font-semibold text-brand"
 								><component :is="FACET_ICONS[t.facet]" aria-hidden="true" class="size-4 shrink-0" />
 								{{ t.value }}
 							</span>
@@ -113,13 +113,13 @@
 
 				<div v-else-if="tags.length" class="mt-4">
 					<div
-						class="flex cursor-pointer items-center gap-3 rounded-xl bg-surface-4 px-3 py-2.5 text-[15px] font-semibold text-primary"
+						class="flex min-h-9 cursor-pointer items-center gap-3 rounded-[10px] bg-surface-4 px-3 py-1.5 font-medium text-contrast"
 						@click="executeSearch"
 					>
 						<SearchIcon aria-hidden="true" class="size-5 shrink-0 text-secondary" />
 						<span class="flex-1">{{ formatMessage(messages['quickSearch.search']) }}</span>
 						<kbd
-							class="shrink-0 rounded-md border-2 border-solid border-surface-5 bg-transparent px-2.5 py-1 text-[13px] text-secondary"
+							class="flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded border border-solid border-surface-5 bg-surface-3 px-1 font-sans text-[10px] font-medium text-primary"
 							>↵</kbd
 						>
 					</div>
