@@ -19,6 +19,15 @@ export default createTheme({
 	),
 	logo: Logo,
 	showcase: showcase.map(({ key, image }) => ({ key, image: `/screenshots/${image}` })),
+	featured: [
+		{
+			publication: 'KasaiSora',
+			title: 'Make Modrinth BETTER With Extras',
+			icon: '/kasaisora.jpg',
+			date: '2026-12-21',
+			link: 'https://www.youtube.com/watch?v=4S6x7NiooM4',
+		},
+	],
 	slots: {
 		// Replaces the built-in stats slot so the video can sit right below it
 		'home-features-before': () => [

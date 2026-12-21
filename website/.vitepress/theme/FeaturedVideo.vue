@@ -11,7 +11,7 @@ const embed = `https://www.youtube-nocookie.com/embed/${props.id}?rel=0`
 	<section class="featured-video">
 		<div class="container">
 			<div class="card">
-				<h3 class="heading">As seen on Kasaisora</h3>
+				<h3 class="heading">As seen on KasaiSora</h3>
 				<iframe
 					class="player"
 					:src="embed"
