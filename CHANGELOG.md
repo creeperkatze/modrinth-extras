@@ -8,12 +8,11 @@
 
 ### Changed
 
-- Quick search now looks more like the rest of Modrinth, using the new bordered filter tags.
-- Quick search suggestions now show what each one is, such as a loader or a category.
+- Quick search has a new look that matches Modrinth, and labels what each suggestion is.
 
 ### Fixed
 
-- Quick search no longer loses its highlighted row after using the arrow keys with only tags entered, and long result lists scroll on short screens.
+- Arrow key selection and long result lists in quick search now work properly.
 
 ## [2.6.4] - 2026-12-19
 
