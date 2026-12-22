@@ -64,64 +64,36 @@ Prefer to build from source? See [🔒 Building from source](#-building-from-sou
 
 ## 🔒 Building from source
 
-If you don't want to trust the store release, you can build the extension yourself directly from the source code and verify it matches what's in the release.
-
-**Prerequisites:** [Node.js](https://nodejs.org) and [pnpm](https://pnpm.io)
+You can build any release yourself and compare it with the published one. You need [Node.js](https://nodejs.org) and [pnpm](https://pnpm.io).
 
 ```bash
-# Clone and check out the version you want to verify (e.g. v1.3.3)
-git clone --recurse-submodules https://github.com/creeperkatze/modrinth-extras.git
+git clone --branch v2.6.4 --recurse-submodules https://github.com/creeperkatze/modrinth-extras.git
 cd modrinth-extras
-git checkout v1.3.3
-
 pnpm install
-
-# Chrome / Edge
-pnpm zip
-
-# Firefox
-pnpm zip:firefox
+pnpm zip          # Chrome, Edge
+pnpm zip:firefox  # Firefox
 ```
 
-The resulting zips in `.output/` are identical to those attached to the [GitHub release](https://github.com/creeperkatze/modrinth-extras/releases) for that tag.
+Compare the zips in `.output/` with the ones on the [releases page](https://github.com/creeperkatze/modrinth-extras/releases).
 
-To install the extension manually:
-
-- **Chrome / Edge:** go to `chrome://extensions/`, enable **Developer mode**, then drag and drop the zip onto the page.
-- **Firefox:** go to `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select the zip. Note that Firefox removes the extension on browser restart since it is loaded as a temporary add-on.
+To install your build, enable **Developer mode** on `chrome://extensions` and drop the zip onto the page. In Firefox, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and select the zip.
 
 ## 👨‍💻 Development
 
-### Setup
-
-> [!IMPORTANT]
-> The `--recurse-submodules` flag is required as the project imports packages from the [modrinth](https://github.com/modrinth/code) monorepo as a git submodule.
-
 ```bash
 git clone --recurse-submodules https://github.com/creeperkatze/modrinth-extras.git
 cd modrinth-extras
-
 pnpm install
 ```
 
-### Chrome
+Build the extension, then load it in your browser:
 
-```bash
-pnpm build
-```
+| Browser      | Build                | Load                                                                                                                       |
+| ------------ | -------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Chrome, Edge | `pnpm build`         | On `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select `.output/chrome-mv3`               |
+| Firefox      | `pnpm build:firefox` | On `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and select `.output/firefox-mv2/manifest.json` |
 
-Then go to `chrome://extensions/`, enable **Developer mode**, click **Load unpacked**, and select the `.output/chrome-mv3` folder. After rebuilding, just click on the reload icon.
-
-### Firefox
-
-```bash
-pnpm zip:firefox
-```
-
-Then go to `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select the zip from the `.output/` folder. After rebuilding, repeat this process.
-
-> [!NOTE]
-> `pnpm dev` can also be used during development to automatically create a temporary browser with the extension pre-loaded. Keep in mind that this browser profile is isolated, requiring you to log in each time. This method also causes issues with Modrinth's dependencies.
+After rebuilding, reload the extension on the same page. Firefox removes temporary add-ons when it restarts.
 
 ## 🌐 Translating
 
@@ -129,7 +101,8 @@ Translations are managed on [Crowdin](https://crowdin.com/project/modrinth-extra
 
 New translations are automatically pulled every Monday.
 
-### Translators ❤️
+<details>
+<summary>Translators ❤️</summary>
 
 | Language               | Translators                                                                                                                                                                                        |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -149,6 +122,8 @@ New translations are automatically pulled every Monday.
 | German                 | [Johan](https://crowdin.com/profile/myxoraptor), [An Otte](https://crowdin.com/profile/a_otte)                                                                                                     |
 | Dutch                  | [Jethro](https://crowdin.com/profile/jethromeow)                                                                                                                                                   |
 | Thai                   | [Cathrinth](https://crowdin.com/profile/fryrvo)                                                                                                                                                    |
+
+</details>
 
 ## 🤝 Contributing
 
