@@ -8,6 +8,7 @@
 - Collection downloads now include plugins for the server software you pick.
 - Collection downloads now default to "Everything", a zip file with the newest version of every project.
 - The download button on search results now uses the game version and loader you picked in the search filters. You can turn this off in the quick actions settings to always use your saved defaults ([#108](https://github.com/creeperkatze/modrinth-extras/issues/108)).
+- The Notifications tab in the popup now shows how many unread notifications you have.
 
 ### Changed
 

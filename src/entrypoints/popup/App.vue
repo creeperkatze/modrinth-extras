@@ -95,7 +95,6 @@
 <script setup lang="ts">
 import {
 	ArrowUpRightIcon,
-	BellIcon,
 	DashboardIcon,
 	DownloadIcon,
 	InfoIcon,
@@ -121,6 +120,7 @@ import Logo from '../../public/logo.svg?component'
 import DiscordCard from './components/DiscordCard.vue'
 import DonateCard from './components/DonateCard.vue'
 import IntroductionTour, { type IntroductionTourTarget } from './components/IntroductionTour.vue'
+import NotificationsTabIcon from './components/NotificationsTabIcon.vue'
 import { loadAccount } from './state/account'
 import { loadPopupSettings, settings, settingsLoaded } from './state/settings'
 import { checkForUpdate, update } from './state/update'
@@ -161,7 +161,7 @@ const tabs = computed(() => [
 	{
 		value: 'notifications',
 		label: formatMessage(messages['popup.nav.notifications']),
-		icon: BellIcon,
+		icon: NotificationsTabIcon,
 	},
 	{ value: 'creator', label: formatMessage(messages['popup.nav.creator']), icon: DashboardIcon },
 	{ value: 'hosting', label: formatMessage(messages['popup.nav.hosting']), icon: ServerStackIcon },
