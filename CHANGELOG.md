@@ -25,7 +25,7 @@
 - Snow on cards no longer shows on top of sticky headers while you scroll.
 - The confirmation for resetting your settings now mentions that your quick action profiles are deleted too.
 
-A huge thank you to KasaiSora for [his video](https://www.youtube.com/watch?v=4S6x7NiooM4) about Modrinth Extras, and a warm welcome to everyone who came here from it <3
+A huge thank you to @KasaiSora for [his video](https://www.youtube.com/watch?v=4S6x7NiooM4) about Modrinth Extras, and a warm welcome to everyone who came here from it <3
 
 ## [2.6.4] - 2026-12-19
 
