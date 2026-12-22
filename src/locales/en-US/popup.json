@@ -173,6 +173,12 @@
   "feature.reviews.title": {
     "defaultMessage": "Reviews"
   },
+  "feature.snow.description": {
+    "defaultMessage": "Let it snow on Modrinth. Snow piles up on cards and buttons until you brush it off with your cursor."
+  },
+  "feature.snow.title": {
+    "defaultMessage": "Snow"
+  },
   "feature.telemetry.description": {
     "defaultMessage": "Help improve the extension by anonymously sharing statistics like the extension version and which features are enabled. No Modrinth data, activity, or personal information is ever collected."
   },

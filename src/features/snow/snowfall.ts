@@ -33,8 +33,8 @@ const FLOATING_SELECTOR = [
 	'[role="alertdialog"]',
 	'[role="tooltip"]',
 ].join(',')
-// Just below the falling flakes
-const TOP_LAYER = 2147482999
+// Above everything on the page itself, below Modrinth's menus, notifications and dialogs
+const SNOW_LEVEL = 90
 const MAX_SURFACES = 200
 const DISCOVER_INTERVAL = 700
 const QUICK_DISCOVER_INTERVAL = 100
@@ -46,6 +46,8 @@ const MASK_STEP = 24
 const MASK_BUDGET = 3
 // Covers that appear without anything moving are still noticed after this many milliseconds
 const MASK_REFRESH = 3000
+// Edges hidden behind something in front of the snow are checked again this often
+const MASK_RETRY = 250
 // Round buttons have no flat top for snow to settle on
 const MIN_FLAT_TOP = 12
 // Seconds an empty pile takes to fill up on its own
@@ -98,6 +100,8 @@ interface Surface {
 	pile: Pile
 	// Columns of the top edge that nothing else on the page covers
 	mask: Uint8Array
+	// Whether something in front of the snow hid part of the edge from the last check
+	uncertain: boolean
 	// When and where on the page the mask was last checked, 0 when it needs a check
 	maskedAt: number
 	maskedX: number
@@ -110,8 +114,8 @@ interface Surface {
 	canvas: HTMLCanvasElement
 	placed: string
 	dirty: boolean
-	// Whether a floating layer was cut out of the last paint
-	cut: boolean
+	// Where things in front were cut out of the last paint
+	cutouts: string
 }
 
 interface Cover {
@@ -216,6 +220,38 @@ function paintsBox(style: CSSStyleDeclaration, minAlpha: number): boolean {
 	)
 }
 
+// The z-index of the stacking context an element creates, null when it doesn't create one
+function contextLevel(el: Element): number | null {
+	const style = getComputedStyle(el)
+	if (style.zIndex !== 'auto') {
+		const applies =
+			style.position !== 'static' ||
+			(!!el.parentElement && /flex|grid/.test(getComputedStyle(el.parentElement).display))
+		if (applies) return Number(style.zIndex) || 0
+	}
+	const createsContext =
+		style.position === 'fixed' ||
+		style.position === 'sticky' ||
+		style.isolation === 'isolate' ||
+		style.transform !== 'none' ||
+		style.filter !== 'none' ||
+		Number(style.opacity) < 1
+	return createsContext ? 0 : null
+}
+
+function createAncestorFinder(position: 'fixed' | 'sticky') {
+	const cache = new Map<Element, HTMLElement | null>()
+	return function find(node: Element | null): HTMLElement | null {
+		if (!node || node === document.body) return null
+		let found = cache.get(node)
+		if (found !== undefined) return found
+		const matches = node instanceof HTMLElement && getComputedStyle(node).position === position
+		found = matches ? node : find(node.parentElement)
+		cache.set(node, found)
+		return found
+	}
+}
+
 function isLightPage(): boolean {
 	for (const el of [document.body, document.documentElement]) {
 		const color = colord(getComputedStyle(el).backgroundColor)
@@ -256,8 +292,8 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	layer.setAttribute('aria-hidden', 'true')
 	layer.style.cssText =
 		'position:absolute;top:0;left:0;width:100%;height:0;overflow-x:clip;pointer-events:none'
-	layer.style.zIndex = String(TOP_LAYER)
-	document.body.append(layer)
+	// Shares its level with the falling flakes, which come after it and so end up on top
+	canvas.before(layer)
 
 	const piles = new WeakMap<HTMLElement, Pile>()
 	let surfaces: Surface[] = []
@@ -267,8 +303,14 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	let covers: Cover[] = []
 	// Whether an element is a box that hides the background, checked again on each discover
 	const boxes = new Map<Element, boolean>()
+	// The stacking level each element is drawn at, checked again on each discover
+	const levels = new Map<Element, number | null>()
+	let level = SNOW_LEVEL
+	// Things the snow can't be layered behind, so they are cut out of it
 	let floating: Floating[] = []
-	let floatingKey = ''
+	// Sticky headers, which cover the piles that scroll under them but not the ones on their own buttons
+	let stickyBars: HTMLElement[] = []
+	let bars: Floating[] = []
 	const flakes: Flake[] = []
 	const puffs: Puff[] = []
 	let pointer: { x: number; y: number; vx: number; time: number } | null = null
@@ -323,8 +365,31 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		})
 	}
 
+	// Only the outermost stacking context decides how an element is layered against the snow
+	function outerLevel(el: Element | null): number | null {
+		if (!el || el === document.body) return null
+		let found = levels.get(el)
+		if (found !== undefined) return found
+		found = outerLevel(el.parentElement) ?? contextLevel(el)
+		levels.set(el, found)
+		return found
+	}
+
+	function stackLevel(el: Element): number {
+		return outerLevel(el) ?? 0
+	}
+
+	function updateLevel() {
+		// Bars fixed to the page itself, like the mobile navbar, can sit lower than the usual level
+		const low = pinned.map(stackLevel).filter((value) => value > 1 && value <= SNOW_LEVEL)
+		level = low.length ? Math.min(...low) - 1 : SNOW_LEVEL
+		canvas.style.zIndex = layer.style.zIndex = String(level)
+	}
+
 	// Background layers also have boxes, but only something the cursor can reach is in front
 	function isInFront(el: Element, rect: DOMRect): boolean {
+		// Tooltips let the cursor through, so hit testing never finds them
+		if (getComputedStyle(el).pointerEvents === 'none') return stackLevel(el) > 0
 		const x = clamp(rect.left + rect.width / 2, 0, width - 1)
 		const y = clamp(rect.top + rect.height / 2, 0, height - 1)
 		const hit = document.elementFromPoint(x, y)
@@ -335,6 +400,8 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	function collectFloating(el: Element, depth: number, found: Floating[]) {
 		if (el.id === '__nuxt' || el === layer) return
 		if (found.some((f) => f.el.contains(el))) return
+		// Already drawn over the snow by the browser
+		if (stackLevel(el) > level) return
 		const style = getComputedStyle(el)
 		if (style.display === 'none' || style.visibility === 'hidden') return
 		if (Number(style.opacity) < 0.1) return
@@ -361,27 +428,15 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			if (el.isConnected) collectFloating(el, 0, found)
 		}
 		floating = found
-
-		// Cutouts lag a frame behind a scroll, so piles sit below floating layers where they can
-		const levels = found.map(({ el }) => stackLevel(el)).filter((level) => level > 1)
-		const zIndex = String(levels.length ? Math.min(...levels) - 1 : TOP_LAYER)
-		if (layer.style.zIndex !== zIndex) layer.style.zIndex = zIndex
+		bars = stickyBars
+			.filter((el) => el.isConnected)
+			.map((el) => ({ el, rect: el.getBoundingClientRect(), radius: 0 }))
 	}
 
-	// The z-index an element is drawn at among the page's top level layers
-	function stackLevel(el: Element): number {
-		let level = 0
-		for (let node: Element | null = el; node && node !== document.body; node = node.parentElement) {
-			const style = getComputedStyle(node)
-			if (style.position !== 'static' && style.zIndex !== 'auto') level = Number(style.zIndex) || 0
-		}
-		return level
-	}
-
-	function overlapsFloating(surface: Surface): boolean {
-		const { left, top, pile } = surface
-		const bottom = top + Math.max(...surface.radii) + 3
-		return floating.some(
+	// Everything drawn into a pile's canvas that has to be cut out of it again
+	function cutoutsFor({ el, left, top, pile, radii }: Surface): Floating[] {
+		const bottom = top + Math.max(...radii) + 3
+		return [...floating, ...bars.filter((bar) => !bar.el.contains(el))].filter(
 			({ rect }) =>
 				rect.left < left + pile.width + 1 &&
 				rect.right > left - 1 &&
@@ -390,9 +445,20 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		)
 	}
 
-	function isFloatingAt(x: number, y: number): boolean {
-		return floating.some(
-			({ rect }) => x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom,
+	// Whether an element is part of something in front of a surface's snow
+	function isInFrontOf(surface: Surface, el: Element): boolean {
+		if (stackLevel(el) > level || floating.some((f) => f.el.contains(el))) return true
+		return bars.some((bar) => bar.el.contains(el) && !bar.el.contains(surface.el))
+	}
+
+	function isUnderBar(surface: Surface, x: number, y: number): boolean {
+		return bars.some(
+			({ el, rect }) =>
+				x >= rect.left &&
+				x <= rect.right &&
+				y >= rect.top &&
+				y <= rect.bottom &&
+				!el.contains(surface.el),
 		)
 	}
 
@@ -403,13 +469,10 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		return !!app && !app.contains(el)
 	}
 
-	function isOwnHit(el: HTMLElement, hit: Element | null): boolean {
-		if (!hit) return false
+	function isOwnHit(el: HTMLElement, hit: Element): boolean {
 		if (el.contains(hit)) return true
 		// Project cards are covered by their own link
-		if (hit.closest('.smart-clickable')?.contains(el)) return true
-		// Floating layers are cut out of the snow instead
-		return floating.some((f) => f.el.contains(hit))
+		return !!hit.closest('.smart-clickable')?.contains(el)
 	}
 
 	// Full width sections, like the homepage hero, are background, everything else is a box
@@ -424,9 +487,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	}
 
 	// Snow only settles where the spot just above an edge is background, so stacked rows get none
-	function isOpenAbove(el: HTMLElement, x: number, y: number): boolean {
-		const hit = document.elementFromPoint(x, y)
-		if (!hit || floating.some((f) => f.el.contains(hit))) return true
+	function isOpenAbove(el: HTMLElement, hit: Element): boolean {
 		// Square children can poke out of a rounded corner, but they don't cover their own parent
 		if (el.contains(hit)) return true
 		for (
@@ -439,24 +500,26 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		return true
 	}
 
-	function isNearFloating({ left, top, pile }: Surface): boolean {
-		return floating.some(
-			({ rect }) =>
-				rect.left < left + pile.width &&
-				rect.right > left &&
-				rect.top < top + 8 &&
-				rect.bottom > top - pile.peak - 8,
-		)
+	// Null when the spot is off screen or behind something in front of the snow
+	function isEdgeVisible(surface: Surface, x: number, y: number): boolean | null {
+		const hit = document.elementFromPoint(x, y)
+		if (!hit || isInFrontOf(surface, hit)) return null
+		if (!isOwnHit(surface.el, hit)) return false
+		const above = document.elementFromPoint(x, y - 5)
+		if (!above) return true
+		if (isInFrontOf(surface, above)) return null
+		return isOpenAbove(surface.el, above)
 	}
 
-	// Scrolling alone doesn't change what covers page content, so only moved, new or overlapped edges need a check
+	// Scrolling alone doesn't change what covers page content, so only moved, new or hidden edges need a check
 	function needsMask(surface: Surface, now: number): boolean {
 		if (surface.top + 2 < 0 || surface.top + 2 > height) return false
-		if (now - surface.maskedAt > MASK_REFRESH) return true
-		const moved =
+		const sinceCheck = now - surface.maskedAt
+		if (sinceCheck > (surface.uncertain ? MASK_RETRY : MASK_REFRESH)) return true
+		return (
 			Math.abs(surface.left + window.scrollX - surface.maskedX) > 1 ||
 			Math.abs(surface.top + window.scrollY - surface.maskedY) > 1
-		return moved || isNearFloating(surface)
+		)
 	}
 
 	function updateMask(surface: Surface, rect: DOMRect, now: number) {
@@ -470,10 +533,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 				const x = 3 + (span * s) / (count - 1)
 				// Follows the corner curve, since hit testing skips the cut off corners
 				const y = rect.top + cornerDrop(x, rect.width, surface.radii) + 2
-				return (
-					isOwnHit(surface.el, document.elementFromPoint(rect.left + x, y)) &&
-					isOpenAbove(surface.el, rect.left + x, y - 5)
-				)
+				return isEdgeVisible(surface, rect.left + x, y)
 			})
 		// Most edges are open or covered all along, so only edges the ends and middle disagree on get the full check
 		let samples = 3
@@ -482,10 +542,12 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			samples = Math.max(2, Math.ceil(rect.width / MASK_STEP) + 1)
 			visible = check(samples)
 		}
+		surface.uncertain = visible.includes(null)
 		let any = false
 		for (let i = 0; i < mask.length; i++) {
 			const s = Math.round((((i + 0.5) * COLUMN - 3) / span) * (samples - 1))
-			const shown = visible[clamp(s, 0, samples - 1)] ? 1 : 0
+			// Hidden spots keep their last state, so snow doesn't flicker as something passes over it
+			const shown = Number(visible[clamp(s, 0, samples - 1)] ?? mask[i])
 			if (mask[i] !== shown) surface.dirty = true
 			mask[i] = shown
 			any ||= !!shown
@@ -503,6 +565,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			pile,
 			// Assumed uncovered until checked, so new piles don't flicker on
 			mask: new Uint8Array(pile.heights.length).fill(1),
+			uncertain: false,
 			maskedAt: 0,
 			maskedX: 0,
 			maskedY: 0,
@@ -514,7 +577,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			canvas: pileCanvas,
 			placed: '',
 			dirty: true,
-			cut: false,
+			cutouts: '',
 		}
 	}
 
@@ -528,19 +591,13 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			sprite = createSprite(palette.flake)
 		}
 
-		const fixedCache = new Map<Element, HTMLElement | null>()
-		const fixedAncestor = (node: Element | null): HTMLElement | null => {
-			if (!node || node === document.body) return null
-			let found = fixedCache.get(node)
-			if (found !== undefined) return found
-			const fixed = node instanceof HTMLElement && getComputedStyle(node).position === 'fixed'
-			found = fixed ? node : fixedAncestor(node.parentElement)
-			fixedCache.set(node, found)
-			return found
-		}
+		const fixedAncestor = createAncestorFinder('fixed')
+		const stickyAncestor = createAncestorFinder('sticky')
 		const nextPinned = new Set<HTMLElement>()
+		const nextStickyBars = new Set<HTMLElement>()
 		const nextCovers: Cover[] = []
 		boxes.clear()
+		levels.clear()
 
 		// Snow on something inside a box, like a table row in a card, would sit in front of the box
 		const insideBox = (el: HTMLElement, rect: DOMRect): boolean => {
@@ -572,6 +629,10 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			if (bar) {
 				nextPinned.add(bar)
 				continue
+			}
+			const stickyBar = stickyAncestor(el)
+			if (stickyBar && paintsBackground(getComputedStyle(stickyBar), 0.5)) {
+				nextStickyBars.add(stickyBar)
 			}
 			const distance = rect.top < 0 ? -rect.top : Math.max(0, rect.top - height)
 			candidates.push({ el, rect, distance })
@@ -642,7 +703,9 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		}
 		surfaces = found
 		pinned = [...nextPinned]
+		stickyBars = [...nextStickyBars]
 		covers = nextCovers
+		updateLevel()
 	}
 
 	// Returns the element's box when it's still on the page
@@ -711,6 +774,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			if (!surface.mask[index]) continue
 			const top = surface.top + cornerDrop(x, pileWidth, surface.radii) - heights[index]!
 			if (previousY >= top || flake.y < top) continue
+			if (isUnderBar(surface, flake.x, top)) continue
 
 			const offset = Math.floor(DEPOSIT_KERNEL.length / 2)
 			for (let k = 0; k < DEPOSIT_KERNEL.length; k++) {
@@ -725,11 +789,11 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		return false
 	}
 
-	function brush(x: number, y: number, push: number) {
-		if (isFloatingAt(x, y)) return
+	function brush(x: number, y: number, push: number, target: Element) {
 		for (const surface of surfaces) {
 			if (!surface.exposed) continue
 			if (y < surface.top - 22 || y > surface.top + 6) continue
+			if (isInFrontOf(surface, target)) continue
 			const relative = x - surface.left
 			const { heights, width: pileWidth } = surface.pile
 			if (relative < -BRUSH_RADIUS || relative > pileWidth + BRUSH_RADIUS) continue
@@ -755,13 +819,13 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	}
 
 	// A click shakes all the snow off the smallest thing under the cursor
-	function shake(x: number, y: number) {
-		if (isFloatingAt(x, y)) return
+	function shake(x: number, y: number, clicked: Element) {
 		let target: Surface | null = null
 		for (const surface of surfaces) {
 			if (!surface.exposed) continue
 			const rect = surface.el.getBoundingClientRect()
 			if (x < rect.left || x > rect.right || y < rect.top - 16 || y > rect.bottom) continue
+			if (isInFrontOf(surface, clicked)) continue
 			if (!target || rect.width < target.pile.width) target = surface
 		}
 		if (!target) return
@@ -779,11 +843,15 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		const now = performance.now()
 		const vx = pointer ? ((event.clientX - pointer.x) / Math.max(1, now - pointer.time)) * 1000 : 0
 		pointer = { x: event.clientX, y: event.clientY, vx, time: now }
-		if (!stopping) brush(event.clientX, event.clientY, vx)
+		if (!stopping && event.target instanceof Element) {
+			brush(event.clientX, event.clientY, vx, event.target)
+		}
 	}
 
 	function onPointerDown(event: PointerEvent) {
-		if (!stopping) shake(event.clientX, event.clientY)
+		if (!stopping && event.target instanceof Element) {
+			shake(event.clientX, event.clientY, event.target)
+		}
 	}
 
 	function onPointerLeave() {
@@ -912,10 +980,15 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		target.globalAlpha = 1
 	}
 
-	function cutOutFloating(target: CanvasRenderingContext2D, offsetX: number, offsetY: number) {
-		if (floating.length === 0) return
+	function cutOut(
+		target: CanvasRenderingContext2D,
+		cutouts: Floating[],
+		offsetX: number,
+		offsetY: number,
+	) {
+		if (cutouts.length === 0) return
 		const cutout = new Path2D()
-		for (const { rect, radius } of floating) {
+		for (const { rect, radius } of cutouts) {
 			cutout.roundRect(rect.left - offsetX, rect.top - offsetY, rect.width, rect.height, radius)
 		}
 		target.globalCompositeOperation = 'destination-out'
@@ -955,8 +1028,18 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 			surface.placed = placed
 		}
 		pileCanvas.style.display = ''
-		if (!surface.dirty) return
+		const cutouts = cutoutsFor(surface)
+		// Relative to the pile, so they're redone when either of the two moves
+		const cutoutKey = cutouts
+			.map(({ rect }) =>
+				[rect.left - surface.left, rect.top - surface.top, rect.width, rect.height]
+					.map((value) => value.toFixed(1))
+					.join(),
+			)
+			.join('|')
+		if (!surface.dirty && cutoutKey === surface.cutouts) return
 		surface.dirty = false
+		surface.cutouts = cutoutKey
 
 		const canvasWidth = Math.ceil(pile.width) + 2
 		const canvasHeight = pile.peak + Math.ceil(Math.max(...surface.radii)) + 3
@@ -972,8 +1055,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		pileCtx.setTransform(ratio, 0, 0, ratio, 0, 0)
 		pileCtx.clearRect(0, 0, canvasWidth, canvasHeight)
 		paintPile(pileCtx, surface, pile.peak)
-		surface.cut = overlapsFloating(surface)
-		if (surface.cut) cutOutFloating(pileCtx, surface.left - 1, surface.top - pile.peak)
+		cutOut(pileCtx, cutouts, surface.left - 1, surface.top - pile.peak)
 	}
 
 	function draw() {
@@ -990,22 +1072,11 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		}
 		ctx.globalAlpha = 1
 		cutOutContent()
-		cutOutFloating(ctx, 0, 0)
+		cutOut(ctx, floating, 0, 0)
 
-		// Floating layers stay put while piles scroll, so a scroll redoes the cutouts too
 		const layerRect = layer.getBoundingClientRect()
-		const key = floating.length
-			? [layerRect, ...floating.map((f) => f.rect)]
-					.map((rect) => `${rect.left},${rect.top},${rect.width},${rect.height}`)
-					.join('|')
-			: ''
-		const floatingMoved = key !== floatingKey
-		floatingKey = key
 		for (const surface of surfaces) {
-			// Only piles a floating layer covers, or used to cover, need their cutouts redone
-			if (stopping || (floatingMoved && (surface.cut || overlapsFloating(surface)))) {
-				surface.dirty = true
-			}
+			if (stopping) surface.dirty = true
 			placePile(surface, layerRect)
 		}
 	}

@@ -12,11 +12,14 @@
 ### Changed
 
 - Quick search has a new look that matches Modrinth, and labels what each suggestion is.
+- Snow is now a regular option in the popup, under the general settings.
 
 ### Fixed
 
 - Arrow key selection and long result lists in quick search now work properly.
 - The Dependency Explorer no longer cuts off its bottom controls on small windows or with high display scaling ([#113](https://github.com/creeperkatze/modrinth-extras/issues/113)).
+- Snow no longer covers tooltips, like the ones on profile badges, or flickers when a notification sits on top of the moving project cards on the homepage.
+- Snow on cards no longer shows on top of sticky headers while you scroll.
 
 ## [2.6.4] - 2026-12-19
 

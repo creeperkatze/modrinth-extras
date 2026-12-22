@@ -3,14 +3,7 @@
 		v-if="active"
 		ref="canvas"
 		aria-hidden="true"
-		style="
-			position: fixed;
-			inset: 0;
-			width: 100vw;
-			height: 100vh;
-			pointer-events: none;
-			z-index: 2147483000;
-		"
+		style="position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none"
 	/>
 </template>
 

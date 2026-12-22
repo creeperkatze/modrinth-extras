@@ -202,7 +202,7 @@
 </template>
 
 <script setup lang="ts">
-import { GitBranch, Network } from '@lucide/vue'
+import { GitBranch, Network, Snowflake } from '@lucide/vue'
 import {
 	BellIcon,
 	BellRingIcon,
@@ -573,6 +573,15 @@ const messages = defineMessages({
 		defaultMessage:
 			'Your year as a creator in a few slides, with a card to share. Open it from your projects in the dashboard any time in December and January.',
 	},
+	'feature.snow.title': {
+		id: 'feature.snow.title',
+		defaultMessage: 'Snow',
+	},
+	'feature.snow.description': {
+		id: 'feature.snow.description',
+		defaultMessage:
+			'Let it snow on Modrinth. Snow piles up on cards and buttons until you brush it off with your cursor.',
+	},
 	'feature.curseforgeIntegration.title': {
 		id: 'feature.curseforgeIntegration.title',
 		defaultMessage: 'CurseForge integration',
@@ -782,6 +791,12 @@ const generalFeatures = computed<FeatureDef[]>(() => [
 		icon: GiftIcon,
 		title: formatMessage(messages['feature.wrapped.title']),
 		description: formatMessage(messages['feature.wrapped.description']),
+	},
+	{
+		key: 'snow',
+		icon: Snowflake,
+		title: formatMessage(messages['feature.snow.title']),
+		description: formatMessage(messages['feature.snow.description']),
 	},
 ])
 
