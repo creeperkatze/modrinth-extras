@@ -638,11 +638,35 @@
   "quickSearch.examples": {
     "defaultMessage": "Examples"
   },
+  "quickSearch.facet.category": {
+    "defaultMessage": "Category"
+  },
+  "quickSearch.facet.env": {
+    "defaultMessage": "Environment"
+  },
+  "quickSearch.facet.license": {
+    "defaultMessage": "License"
+  },
+  "quickSearch.facet.loader": {
+    "defaultMessage": "Loader"
+  },
+  "quickSearch.facet.sort": {
+    "defaultMessage": "Sort by"
+  },
+  "quickSearch.facet.type": {
+    "defaultMessage": "Project type"
+  },
+  "quickSearch.facet.version": {
+    "defaultMessage": "Game version"
+  },
   "quickSearch.recent": {
     "defaultMessage": "Recent"
   },
   "quickSearch.search": {
     "defaultMessage": "Search"
+  },
+  "quickSearch.searchFor": {
+    "defaultMessage": "Search for “{query}”"
   },
   "repositorySidebar.forks": {
     "defaultMessage": "{count, plural, one {# fork} other {# forks}}"

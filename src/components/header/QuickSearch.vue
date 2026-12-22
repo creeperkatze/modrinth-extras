@@ -15,19 +15,15 @@
 					<span
 						v-for="tag in tags"
 						:key="`${tag.facet}:${tag.value}`"
-						class="box-border inline-flex h-7 max-w-full shrink-0 items-stretch overflow-hidden rounded-lg border border-solid border-surface-5 text-sm font-semibold text-primary"
+						class="box-border inline-flex h-7 max-w-full shrink-0 items-stretch overflow-hidden rounded-lg border border-solid border-brand bg-brand-highlight text-sm font-semibold text-brand"
 					>
 						<span class="flex min-w-0 items-center gap-1.5 px-2">
-							<component
-								:is="FACET_ICONS[tag.facet]"
-								aria-hidden="true"
-								class="size-4 shrink-0 text-secondary"
-							/>
+							<component :is="FACET_ICONS[tag.facet]" aria-hidden="true" class="size-4 shrink-0" />
 							<span class="truncate">{{ tag.value }}</span>
 						</span>
 						<button
 							type="button"
-							class="grid w-7 shrink-0 cursor-pointer place-items-center border-0 border-l border-solid border-inherit bg-transparent p-0 text-secondary transition-[background-color,color] duration-150 hover:bg-surface-5 hover:text-contrast"
+							class="grid w-7 shrink-0 cursor-pointer place-items-center border-0 border-l border-solid border-inherit bg-transparent p-0 text-inherit transition-[background-color] duration-150 hover:bg-brand-highlight"
 							:aria-label="formatMessage(commonMessages.removeButton)"
 							@click.stop="removeTag(tag.facet, tag.value)"
 						>
@@ -43,13 +39,16 @@
 					/>
 				</div>
 
-				<ul v-if="suggestions.length" class="m-0 mt-4 flex list-none flex-col gap-2 p-0">
+				<ul
+					v-if="suggestions.length"
+					class="m-0 mt-4 flex max-h-[50vh] list-none flex-col gap-2 overflow-y-auto p-0"
+				>
 					<li
 						v-for="(s, i) in suggestions"
 						:key="s.id"
 						:ref="(el) => (suggestionEls[i] = el as HTMLElement | null)"
 						:class="[
-							'flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-solid px-4 py-2 text-base font-semibold text-contrast',
+							'flex min-h-12 shrink-0 cursor-pointer items-center gap-3 rounded-xl border border-solid px-4 py-2 text-base font-semibold text-contrast',
 							i === selectedIndex
 								? 'border-surface-5 bg-surface-4'
 								: 'border-surface-4 bg-surface-3 hover:bg-surface-4',
@@ -58,14 +57,20 @@
 						@mouseenter="selectedIndex = i"
 					>
 						<component :is="s.icon" aria-hidden="true" class="size-5 shrink-0 text-secondary" />
-						<span class="min-w-0 flex-1">
-							<template v-if="s.matchStart !== undefined"
+						<span class="min-w-0 flex-1 truncate">
+							<template v-if="s.action === 'search'">{{
+								formatMessage(messages['quickSearch.searchFor'], { query: s.label })
+							}}</template>
+							<template v-else-if="s.matchStart !== undefined"
 								>{{ s.label.slice(0, s.matchStart)
 								}}<span class="font-semibold text-brand">{{
 									s.label.slice(s.matchStart, s.matchEnd)
 								}}</span
 								>{{ s.label.slice(s.matchEnd) }}</template
 							><template v-else>{{ s.label }}</template>
+						</span>
+						<span v-if="s.facet" class="shrink-0 text-sm font-medium text-secondary">
+							{{ formatMessage(FACET_LABELS[s.facet]!) }}
 						</span>
 						<kbd
 							:class="[
@@ -77,8 +82,11 @@
 					</li>
 				</ul>
 
-				<div v-else-if="!query && !tags.length" class="mt-4 flex flex-col gap-2">
-					<div class="flex h-9 items-center justify-between gap-2 px-1">
+				<div
+					v-else-if="!query && !tags.length"
+					class="mt-4 flex max-h-[50vh] flex-col gap-2 overflow-y-auto"
+				>
+					<div class="flex h-9 shrink-0 items-center justify-between gap-2 px-1">
 						<h3 class="m-0 text-base font-semibold text-contrast">
 							{{
 								recentSearches.length
@@ -101,7 +109,7 @@
 						v-for="(ex, i) in recentSearches.length ? recentSearches : EXAMPLES"
 						:key="ex.label"
 						:class="[
-							'flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-solid px-4 py-2',
+							'flex min-h-12 shrink-0 cursor-pointer items-center gap-3 rounded-xl border border-solid px-4 py-2',
 							i === selectedIndex
 								? 'border-surface-5 bg-surface-4'
 								: 'border-surface-4 bg-surface-3 hover:bg-surface-4',
@@ -158,7 +166,13 @@ import {
 	TrashIcon,
 	XIcon,
 } from '@modrinth/assets'
-import { commonMessages, defineMessages, IconButton, useVIntl } from '@modrinth/ui'
+import {
+	commonMessages,
+	defineMessages,
+	IconButton,
+	type MessageDescriptor,
+	useVIntl,
+} from '@modrinth/ui'
 import { type Component, computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 import { fetchCategoryTags, fetchGameVersionTags, fetchLoaderTags } from '../../api/tags'
@@ -171,7 +185,18 @@ const messages = defineMessages({
 	'quickSearch.examples': { id: 'quickSearch.examples', defaultMessage: 'Examples' },
 	'quickSearch.search': { id: 'quickSearch.search', defaultMessage: 'Search' },
 	'quickSearch.clearRecent': { id: 'quickSearch.clearRecent', defaultMessage: 'Clear recent' },
+	'quickSearch.searchFor': { id: 'quickSearch.searchFor', defaultMessage: 'Search for “{query}”' },
 })
+
+const FACET_LABELS = defineMessages({
+	loader: { id: 'quickSearch.facet.loader', defaultMessage: 'Loader' },
+	category: { id: 'quickSearch.facet.category', defaultMessage: 'Category' },
+	version: { id: 'quickSearch.facet.version', defaultMessage: 'Game version' },
+	type: { id: 'quickSearch.facet.type', defaultMessage: 'Project type' },
+	sort: { id: 'quickSearch.facet.sort', defaultMessage: 'Sort by' },
+	license: { id: 'quickSearch.facet.license', defaultMessage: 'License' },
+	env: { id: 'quickSearch.facet.env', defaultMessage: 'Environment' },
+}) as Record<string, MessageDescriptor>
 
 const FACET_ICONS = {
 	loader: CpuIcon,
@@ -197,7 +222,6 @@ interface Suggestion {
 	action: 'add-tag' | 'search'
 	matchStart?: number
 	matchEnd?: number
-	facetMatchEnd?: number
 }
 
 interface Example {
@@ -408,11 +432,6 @@ function matchPos(label: string, q: string): { matchStart: number; matchEnd: num
 	return { matchStart: idx, matchEnd: idx + q.length }
 }
 
-function facetMatch(facet: string, q: string): { facetMatchEnd: number } | undefined {
-	if (!q || !facet.toLowerCase().startsWith(q.toLowerCase())) return undefined
-	return { facetMatchEnd: q.length }
-}
-
 const isServerMode = computed(() => {
 	if (tags.value.some((t) => t.facet === 'type' && t.value === 'server')) return true
 	const serverCatSet = new Set(serverCategories.value)
@@ -445,7 +464,6 @@ const suggestions = computed<Suggestion[]>(() => {
 						value: t,
 						action: 'add-tag',
 						...matchPos(t, q),
-						...facetMatch('type', q),
 					})
 				}
 			}
@@ -462,7 +480,6 @@ const suggestions = computed<Suggestion[]>(() => {
 						value: l,
 						action: 'add-tag',
 						...matchPos(l, q),
-						...facetMatch('loader', q),
 					})
 				}
 			}
@@ -479,7 +496,6 @@ const suggestions = computed<Suggestion[]>(() => {
 						value: c,
 						action: 'add-tag',
 						...matchPos(c, q),
-						...facetMatch('category', q),
 					})
 				}
 			}
@@ -496,7 +512,6 @@ const suggestions = computed<Suggestion[]>(() => {
 						value: c,
 						action: 'add-tag',
 						...matchPos(c, q),
-						...facetMatch('category', q),
 					})
 				}
 			}
@@ -514,7 +529,6 @@ const suggestions = computed<Suggestion[]>(() => {
 				value: v,
 				action: 'add-tag',
 				...matchPos(v, q),
-				...facetMatch('version', q),
 			})
 		}
 
@@ -569,7 +583,7 @@ const suggestions = computed<Suggestion[]>(() => {
 	return results.slice(0, 8)
 })
 
-watch(query, () => {
+watch([query, () => tags.value.length], () => {
 	selectedIndex.value = 0
 })
 
@@ -666,7 +680,7 @@ function onKeydown(e: KeyboardEvent) {
 		close()
 	} else if (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey)) {
 		e.preventDefault()
-		selectedIndex.value = Math.min(selectedIndex.value + 1, listLength - 1)
+		selectedIndex.value = Math.max(0, Math.min(selectedIndex.value + 1, listLength - 1))
 		if (!inExamples) suggestionEls.value[selectedIndex.value]?.scrollIntoView({ block: 'nearest' })
 	} else if (e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey)) {
 		e.preventDefault()
