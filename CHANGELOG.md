@@ -21,6 +21,8 @@
 - Snow no longer covers tooltips, like the ones on profile badges, or flickers when a notification sits on top of the moving project cards on the homepage.
 - Snow on cards no longer shows on top of sticky headers while you scroll.
 
+A huge thank you to KasaiSora for [his video](https://www.youtube.com/watch?v=4S6x7NiooM4) about Modrinth Extras, and a warm welcome to everyone who came here from it <3
+
 ## [2.6.4] - 2026-12-19
 
 ### Added
