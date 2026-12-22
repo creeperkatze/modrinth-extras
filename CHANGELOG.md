@@ -4,7 +4,7 @@
 
 ### Added
 
-- The download button on search results now uses the game version and loader you picked in the search filters. You can turn this off in the quick actions settings to always use your saved defaults.
+- The download button on search results now uses the game version and loader you picked in the search filters. You can turn this off in the quick actions settings to always use your saved defaults ([#108](https://github.com/creeperkatze/modrinth-extras/issues/108)).
 
 ### Changed
 
