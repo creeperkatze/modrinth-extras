@@ -32,20 +32,28 @@ Prefer to build from source? See [🔒 Building from source](#-building-from-sou
 <td width="50%"><h3>A page that matches the project</h3>Display a project's featured gallery image as a full banner background, so shaders and resource packs look the part.</td>
 </tr>
 <tr>
+<td width="50%"><h3>Straight from the search results</h3>Download, follow, and save projects right from their cards. Save your game version and loaders as profiles, and switch between them from the popup.</td>
+<td width="50%"><img src="website/public/screenshots/quick-actions.png"></td>
+</tr>
+<tr>
+<td width="50%"><img src="website/public/screenshots/reviews.png"></td>
+<td width="50%"><h3>Know what others think</h3>A new Reviews tab on project pages brings together ratings and reviews from ModDex and SpigotMC with comments from CurseForge, so you can read real opinions before you download.</td>
+</tr>
+<tr>
 <td width="50%"><h3>Make Modrinth your own</h3>Pick from dozens of new color themes, from Cherry Grove and The End to Catppuccin, Nord and Dracula. Or build your own with every color adjustable, and share it with friends.</td>
 <td width="50%"><img src="website/public/screenshots/themes.png"></td>
 </tr>
 <tr>
-<td width="50%"><img src="website/public/screenshots/quick-actions.png"></td>
-<td width="50%"><h3>Straight from the search results</h3>Download, follow, and save projects right from their cards. Save your game version and loaders as profiles, and switch between them from the popup.</td>
-</tr>
-<tr>
-<td width="50%"><h3>Explore the full dependency tree</h3>An interactive graph lets you dig through a project's required, optional, and embedded dependencies, as deep as you want to go.</td>
 <td width="50%"><img src="website/public/screenshots/dependency-explorer.png"></td>
+<td width="50%"><h3>Explore the full dependency tree</h3>An interactive graph lets you dig through a project's required, optional, and embedded dependencies, as deep as you want to go.</td>
 </tr>
 <tr>
-<td width="50%"><img src="website/public/screenshots/popup-creator.png"></td>
 <td width="50%"><h3>Modrinth, from any tab</h3>Search for projects and servers, read your notifications, accept invites, and check your creator revenue and stats, all from the extension popup.</td>
+<td width="50%"><img src="website/public/screenshots/popup-creator.png"></td>
+</tr>
+<tr>
+<td width="50%"><img src="website/public/screenshots/wrapped.png"></td>
+<td width="50%"><h3>Your year as a creator</h3>Every December and January, Wrapped looks back on your downloads, your top projects, and where your players come from. Find out what kind of creator you were, and share it all on a card.</td>
 </tr>
 <tr>
 <td width="50%"><h3>A whole collection in one download</h3>Turn any collection into a modpack or zip file with every project that supports your game version and loader, required dependencies included.</td>
