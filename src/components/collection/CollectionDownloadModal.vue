@@ -23,40 +23,53 @@
 			</Button>
 		</div>
 
-		<div v-else-if="state === 'ready' && !selection" class="p-8 text-center text-secondary">
+		<div
+			v-else-if="state === 'ready' && installable.length === 0"
+			class="p-8 text-center text-secondary"
+		>
 			{{ formatMessage(messages['collectionDownload.nothing']) }}
 		</div>
 
-		<div v-else-if="selection" class="flex flex-col gap-6">
-			<div class="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup">
-				<button
-					v-for="option in formats"
-					:key="option.format"
-					type="button"
-					role="radio"
-					:aria-checked="format === option.format"
-					class="m-0 flex appearance-none flex-col gap-2 rounded-2xl border-2 border-solid p-4 text-left transition-colors"
-					:class="
-						format === option.format
-							? 'cursor-default border-brand bg-brand-highlight'
-							: 'cursor-pointer border-surface-5 bg-surface-2 hover:bg-surface-3'
-					"
-					@click="format = option.format"
-				>
-					<span class="flex items-center gap-2 font-semibold text-contrast">
-						<component
-							:is="option.icon"
-							class="size-5 shrink-0"
-							:class="format === option.format ? 'text-brand' : 'text-secondary'"
-							aria-hidden="true"
-						/>
-						{{ option.title }}
-					</span>
-					<span class="text-sm text-secondary">{{ option.description }}</span>
-				</button>
+		<div v-else-if="state === 'ready'" class="flex flex-col gap-6">
+			<div class="flex flex-col gap-2">
+				<span class="font-semibold text-contrast">
+					{{ formatMessage(messages['collectionDownload.mode']) }}
+				</span>
+				<SegmentedControl
+					v-model="mode"
+					:items="MODES"
+					:format-label="modeLabel"
+					:disabled-items="selection ? [] : ['compatible']"
+					:disabled-tooltip="formatMessage(messages['collectionDownload.noneIncluded'])"
+					:aria-label="formatMessage(messages['collectionDownload.mode'])"
+				/>
+				<span class="text-sm text-secondary">
+					{{ formatMessage(messages[`collectionDownload.${mode}Description`]) }}
+				</span>
 			</div>
 
-			<div class="grid grid-cols-1 gap-6" :class="{ 'sm:grid-cols-2': hasMods }">
+			<div v-if="mode === 'compatible'" class="flex flex-col gap-2">
+				<span class="font-semibold text-contrast">
+					{{ formatMessage(messages['collectionDownload.format']) }}
+				</span>
+				<SegmentedControl
+					v-model="format"
+					:items="FORMATS"
+					:format-label="formatLabel"
+					:disabled-items="onlyPlugins ? ['mrpack'] : []"
+					:disabled-tooltip="formatMessage(messages['collectionDownload.zipOnlyDescription'])"
+					:aria-label="formatMessage(messages['collectionDownload.format'])"
+				/>
+				<span class="text-sm text-secondary">
+					{{ formatMessage(messages[`collectionDownload.${format}Description`]) }}
+				</span>
+			</div>
+
+			<div
+				v-if="mode === 'compatible' && selection"
+				class="grid grid-cols-1 gap-6"
+				:class="{ 'sm:grid-cols-2': hasMods || hasPlugins }"
+			>
 				<div class="flex flex-col gap-2">
 					<span class="font-semibold text-contrast">
 						{{ formatMessage(messages['collectionDownload.gameVersion']) }}
@@ -79,9 +92,23 @@
 						@update:model-value="(loader) => select({ loader })"
 					/>
 				</div>
+				<div v-if="hasPlugins" class="flex flex-col gap-2">
+					<span class="font-semibold text-contrast">
+						{{ formatMessage(messages['collectionDownload.pluginLoader']) }}
+					</span>
+					<Combobox
+						:model-value="selection.pluginLoader"
+						:options="pluginLoaderOptions"
+						show-icon-in-selected
+						@update:model-value="(pluginLoader) => select({ pluginLoader })"
+					/>
+				</div>
 			</div>
 
-			<label v-if="hasMods" class="flex cursor-pointer items-center justify-between gap-4">
+			<label
+				v-if="mode === 'compatible' && (hasMods || hasPlugins)"
+				class="flex cursor-pointer items-center justify-between gap-4"
+			>
 				<span class="flex flex-col gap-0.5">
 					<span class="font-semibold text-contrast">
 						{{ formatMessage(messages['collectionDownload.dependencies']) }}
@@ -104,16 +131,20 @@
 				<div v-if="resolving" class="flex items-center gap-2 text-sm text-secondary">
 					{{ formatMessage(messages['collectionDownload.resolvingProgress'], progress) }}
 				</div>
-				<span v-else-if="included.length === 0" class="text-sm text-secondary">
+				<span v-else-if="resolved.length === 0" class="text-sm text-secondary">
 					{{ formatMessage(messages['collectionDownload.noneIncluded']) }}
 				</span>
 				<ul v-else class="m-0 flex list-none flex-col gap-3 p-0">
-					<li v-for="entry in included" :key="entry.project.id" class="flex items-center gap-3">
+					<li
+						v-for="entry in included"
+						:key="`${entry.project.id}-${entry.kind}`"
+						class="flex items-center gap-3"
+					>
 						<Avatar :src="entry.project.iconUrl" :alt="entry.project.name" size="2.25rem" />
 						<div class="flex min-w-0 flex-1 flex-col">
 							<span class="truncate font-medium text-contrast">{{ entry.project.name }}</span>
 							<span class="truncate text-sm text-secondary">
-								{{ kindLabel(entry.kind) }} · {{ entry.versionNumber }}
+								{{ entryDetails(entry) }}
 							</span>
 						</div>
 						<TagItem v-if="entry.dependency" class="shrink-0 border-surface-3 bg-surface-3">
@@ -127,7 +158,15 @@
 				<div class="flex flex-col gap-0.5">
 					<div class="flex items-center gap-2">
 						<span class="font-semibold text-contrast">
-							{{ formatMessage(messages['collectionDownload.incompatible']) }}
+							{{
+								formatMessage(
+									messages[
+										mode === 'compatible'
+											? 'collectionDownload.incompatible'
+											: 'collectionDownload.notIncluded'
+									],
+								)
+							}}
 						</span>
 						<TagItem class="border-surface-3 bg-surface-3">{{ incompatible.length }}</TagItem>
 					</div>
@@ -137,6 +176,26 @@
 					<li v-for="project in incompatible" :key="project.id" class="flex items-center gap-3">
 						<Avatar :src="project.iconUrl" :alt="project.name" size="2.25rem" />
 						<span class="min-w-0 truncate font-medium text-contrast">{{ project.name }}</span>
+					</li>
+				</ul>
+			</section>
+
+			<section v-if="zipOnly.length > 0" :class="sectionClass">
+				<div class="flex flex-col gap-0.5">
+					<div class="flex items-center gap-2">
+						<span class="font-semibold text-contrast">
+							{{ formatMessage(messages['collectionDownload.zipOnly']) }}
+						</span>
+						<TagItem class="border-surface-3 bg-surface-3">{{ zipOnly.length }}</TagItem>
+					</div>
+					<span class="text-sm text-secondary">
+						{{ formatMessage(messages['collectionDownload.zipOnlyDescription']) }}
+					</span>
+				</div>
+				<ul class="m-0 flex list-none flex-col gap-3 p-0 opacity-60">
+					<li v-for="entry in zipOnly" :key="entry.project.id" class="flex items-center gap-3">
+						<Avatar :src="entry.project.iconUrl" :alt="entry.project.name" size="2.25rem" />
+						<span class="min-w-0 truncate font-medium text-contrast">{{ entry.project.name }}</span>
 					</li>
 				</ul>
 			</section>
@@ -171,7 +230,7 @@
 				<Button
 					type="colored"
 					color="brand"
-					:disabled="!selection || resolving || exporting || included.length === 0"
+					:disabled="resolving || exporting || included.length === 0"
 					@click="download"
 				>
 					<SpinnerIcon v-if="exporting" class="animate-spin" aria-hidden="true" />
@@ -184,15 +243,7 @@
 </template>
 
 <script setup lang="ts">
-import {
-	DownloadIcon,
-	FolderArchiveIcon,
-	getLoaderIcon,
-	PackageIcon,
-	RefreshCwIcon,
-	SpinnerIcon,
-	XIcon,
-} from '@modrinth/assets'
+import { DownloadIcon, getLoaderIcon, RefreshCwIcon, SpinnerIcon, XIcon } from '@modrinth/assets'
 import {
 	Avatar,
 	Button,
@@ -201,6 +252,7 @@ import {
 	defineMessages,
 	formatLoader,
 	NewModal,
+	SegmentedControl,
 	TagItem,
 	Toggle,
 	useVIntl,
@@ -217,6 +269,8 @@ import {
 	MOD_LOADERS,
 	type ModLoader,
 	mightSupport,
+	PLUGIN_LOADERS,
+	type PluginLoader,
 	type Selection,
 } from '../../features/collection-download/collection'
 import {
@@ -226,7 +280,12 @@ import {
 	exportFileName,
 	MissingLoaderVersionError,
 } from '../../features/collection-download/export'
-import { type Resolution, resolveCollection } from '../../features/collection-download/resolve'
+import {
+	type Resolution,
+	type ResolvedEntry,
+	resolveCollection,
+	resolveEverything,
+} from '../../features/collection-download/resolve'
 import { saveBlob } from '../../utils/dom'
 
 const props = defineProps<{
@@ -254,21 +313,52 @@ const messages = defineMessages({
 		id: 'collectionDownload.nothing',
 		defaultMessage: 'None of the projects in this collection can be downloaded together.',
 	},
+	'collectionDownload.mode': { id: 'collectionDownload.mode', defaultMessage: 'Download' },
+	'collectionDownload.compatible': {
+		id: 'collectionDownload.compatible',
+		defaultMessage: 'Compatible set',
+	},
+	'collectionDownload.compatibleDescription': {
+		id: 'collectionDownload.compatibleDescription',
+		defaultMessage: 'One game version and loader.',
+	},
+	'collectionDownload.everything': {
+		id: 'collectionDownload.everything',
+		defaultMessage: 'Everything',
+	},
+	'collectionDownload.everythingDescription': {
+		id: 'collectionDownload.everythingDescription',
+		defaultMessage: 'The newest version of every project.',
+	},
+	'collectionDownload.format': { id: 'collectionDownload.format', defaultMessage: 'Format' },
 	'collectionDownload.mrpack': { id: 'collectionDownload.mrpack', defaultMessage: 'Modpack' },
 	'collectionDownload.mrpackDescription': {
 		id: 'collectionDownload.mrpackDescription',
-		defaultMessage: 'A .mrpack file to import into the Modrinth App, Prism Launcher and others.',
+		defaultMessage: 'For the Modrinth App and other launchers.',
 	},
 	'collectionDownload.zip': { id: 'collectionDownload.zip', defaultMessage: 'Zip file' },
 	'collectionDownload.zipDescription': {
 		id: 'collectionDownload.zipDescription',
-		defaultMessage: 'Every file sorted into its folder, ready to drop into an instance.',
+		defaultMessage: 'Files sorted into folders.',
 	},
 	'collectionDownload.gameVersion': {
 		id: 'collectionDownload.gameVersion',
 		defaultMessage: 'Game version',
 	},
 	'collectionDownload.loader': { id: 'collectionDownload.loader', defaultMessage: 'Loader' },
+	'collectionDownload.pluginLoader': {
+		id: 'collectionDownload.pluginLoader',
+		defaultMessage: 'Server software',
+	},
+	'collectionDownload.zipOnly': {
+		id: 'collectionDownload.zipOnly',
+		defaultMessage: 'Only in the zip file',
+	},
+	'collectionDownload.zipOnlyDescription': {
+		id: 'collectionDownload.zipOnlyDescription',
+		defaultMessage: "A modpack can't contain plugins.",
+	},
+	'collectionDownload.plugin': { id: 'collectionDownload.plugin', defaultMessage: 'Plugin' },
 	'collectionDownload.projectCount': {
 		id: 'collectionDownload.projectCount',
 		defaultMessage: '{count, plural, one {# compatible project} other {# compatible projects}}',
@@ -279,7 +369,7 @@ const messages = defineMessages({
 	},
 	'collectionDownload.dependenciesDescription': {
 		id: 'collectionDownload.dependenciesDescription',
-		defaultMessage: 'Adds the mods that the included mods need to run.',
+		defaultMessage: 'Adds what the included mods and plugins need to run.',
 	},
 	'collectionDownload.included': {
 		id: 'collectionDownload.included',
@@ -305,6 +395,14 @@ const messages = defineMessages({
 		id: 'collectionDownload.incompatibleDescription',
 		defaultMessage: 'No version for {loader} {gameVersion}.',
 	},
+	'collectionDownload.notIncluded': {
+		id: 'collectionDownload.notIncluded',
+		defaultMessage: 'Not included',
+	},
+	'collectionDownload.noVersion': {
+		id: 'collectionDownload.noVersion',
+		defaultMessage: 'No file could be found.',
+	},
 	'collectionDownload.incompatibleVersionDescription': {
 		id: 'collectionDownload.incompatibleVersionDescription',
 		defaultMessage: 'No version for {gameVersion}.',
@@ -315,7 +413,7 @@ const messages = defineMessages({
 	},
 	'collectionDownload.unsupportedDescription': {
 		id: 'collectionDownload.unsupportedDescription',
-		defaultMessage: "Plugins and modpacks don't go into an instance.",
+		defaultMessage: "Modpacks and servers can't be combined with other projects.",
 	},
 	'collectionDownload.mod': { id: 'collectionDownload.mod', defaultMessage: 'Mod' },
 	'collectionDownload.resourcepack': {
@@ -357,6 +455,8 @@ const projects = shallowRef<CollectionProject[]>([])
 const releases = shallowRef<string[]>([])
 const selection = ref<Selection | null>(null)
 const format = ref<ExportFormat>('mrpack')
+type Mode = 'compatible' | 'everything'
+const mode = ref<Mode>('compatible')
 const withDependencies = ref(true)
 const resolution = shallowRef<Resolution | null>(null)
 const resolving = ref(false)
@@ -364,24 +464,38 @@ const progress = ref({ done: 0, total: 0 })
 const exporting = ref(false)
 const exported = ref(0)
 
-const formats = computed(() => [
-	{
-		format: 'mrpack' as const,
-		icon: PackageIcon,
-		title: formatMessage(messages['collectionDownload.mrpack']),
-		description: formatMessage(messages['collectionDownload.mrpackDescription']),
-	},
-	{
-		format: 'zip' as const,
-		icon: FolderArchiveIcon,
-		title: formatMessage(messages['collectionDownload.zip']),
-		description: formatMessage(messages['collectionDownload.zipDescription']),
-	},
-])
+const FORMATS: ExportFormat[] = ['mrpack', 'zip']
+const MODES: Mode[] = ['compatible', 'everything']
+
+function modeLabel(item: Mode): string {
+	return formatMessage(messages[`collectionDownload.${item}`])
+}
+
+// Files for different versions and loaders can't make up a modpack
+const exportFormat = computed(() => (mode.value === 'everything' ? 'zip' : format.value))
+
+function entryDetails(entry: ResolvedEntry): string {
+	const details = [kindLabel(entry.kind)]
+	if (mode.value === 'compatible') details.push(entry.versionNumber)
+	else {
+		if (entry.kind === 'mod' || entry.kind === 'plugin') {
+			details.push(entry.loaders.map((name) => formatLoader(formatMessage, name)).join(', '))
+		}
+		if (entry.gameVersion) details.push(entry.gameVersion)
+	}
+	return details.join(' · ')
+}
+
+function formatLabel(item: ExportFormat): string {
+	return formatMessage(messages[`collectionDownload.${item}`])
+}
 
 const installable = computed(() => projects.value.filter((project) => project.kind))
 const unsupported = computed(() => projects.value.filter((project) => !project.kind))
 const hasMods = computed(() => installable.value.some((project) => project.kind === 'mod'))
+const hasPlugins = computed(() => installable.value.some((project) => project.kind === 'plugin'))
+// Nothing could go into a modpack then
+const onlyPlugins = computed(() => installable.value.every((project) => project.kind === 'plugin'))
 
 function countFor(next: Selection): number {
 	return installable.value.filter((project) => mightSupport(project, next)).length
@@ -394,9 +508,9 @@ function projectCount(count: number): string {
 // Only versions at least one project supports, each with how many do
 const gameVersionOptions = computed<ComboboxOption<string>[]>(() => {
 	if (!selection.value) return []
-	const loader = selection.value.loader
+	const current = selection.value
 	return releases.value.flatMap((gameVersion) => {
-		const count = countFor({ gameVersion, loader })
+		const count = countFor({ ...current, gameVersion })
 		return count > 0
 			? [{ value: gameVersion, label: gameVersion, subLabel: projectCount(count) }]
 			: []
@@ -412,40 +526,64 @@ function loaderIcon(loader: string) {
 
 const loaderOptions = computed<ComboboxOption<ModLoader>[]>(() => {
 	if (!selection.value) return []
-	const gameVersion = selection.value.gameVersion
+	const current = selection.value
 	return MOD_LOADERS.map((loader) => ({
 		value: loader,
 		label: formatLoader(formatMessage, loader),
-		subLabel: projectCount(countFor({ gameVersion, loader })),
+		subLabel: projectCount(countFor({ ...current, loader })),
 		icon: loaderIcon(loader),
 	}))
 })
 
-const included = computed(() => resolution.value?.included ?? [])
+const pluginLoaderOptions = computed<ComboboxOption<PluginLoader>[]>(() => {
+	if (!selection.value) return []
+	const current = selection.value
+	return PLUGIN_LOADERS.map((pluginLoader) => ({
+		value: pluginLoader,
+		label: formatLoader(formatMessage, pluginLoader),
+		subLabel: projectCount(countFor({ ...current, pluginLoader })),
+		icon: loaderIcon(pluginLoader),
+	}))
+})
+
+const resolved = computed(() => resolution.value?.included ?? [])
+
+// A .mrpack is a client modpack, so plugins are left out of it
+const zipOnly = computed(() =>
+	exportFormat.value === 'mrpack' ? resolved.value.filter((entry) => entry.kind === 'plugin') : [],
+)
+const included = computed(() => resolved.value.filter((entry) => !zipOnly.value.includes(entry)))
 
 const incompatible = computed(() => {
-	const ids = new Set(included.value.map((entry) => entry.project.id))
+	const ids = new Set(resolved.value.map((entry) => entry.project.id))
 	return installable.value.filter((project) => !ids.has(project.id))
 })
 
 const incompatibleDescription = computed(() => {
+	if (mode.value === 'everything') return formatMessage(messages['collectionDownload.noVersion'])
 	if (!selection.value) return ''
-	const { gameVersion, loader } = selection.value
-	return hasMods.value
+	const { gameVersion, loader, pluginLoader } = selection.value
+	const loaders = [hasMods.value && loader, hasPlugins.value && pluginLoader].filter(
+		(name) => name !== false,
+	)
+	return loaders.length > 0
 		? formatMessage(messages['collectionDownload.incompatibleDescription'], {
-				loader: formatLoader(formatMessage, loader),
+				loader: loaders.map((name) => formatLoader(formatMessage, name)).join(' / '),
 				gameVersion,
 			})
 		: formatMessage(messages['collectionDownload.incompatibleVersionDescription'], { gameVersion })
 })
 
 const downloadLabel = computed(() =>
-	exporting.value && format.value === 'zip'
+	exporting.value && exportFormat.value === 'zip'
 		? formatMessage(messages['collectionDownload.downloading'], {
 				done: exported.value,
 				total: included.value.length,
 			})
-		: formatMessage(messages['collectionDownload.download'], { count: included.value.length }),
+		: formatMessage(messages['collectionDownload.download'], {
+				// A project that is both a mod and a plugin has two files
+				count: new Set(included.value.map((entry) => entry.project.id)).size,
+			}),
 )
 
 function kindLabel(kind: ContentKind): string {
@@ -461,6 +599,8 @@ async function load() {
 		])
 		projects.value = loaded
 		releases.value = versions
+		if (onlyPlugins.value) format.value = 'zip'
+		if (!selection.value) mode.value = 'everything'
 		selection.value = bestSelection(
 			loaded.filter((project) => project.kind),
 			versions,
@@ -479,22 +619,22 @@ function select(change: Partial<Selection>) {
 // A newer pick cancels the lookups of the one before
 let controller: AbortController | null = null
 
-watch([selection, withDependencies], async ([next, dependencies]) => {
+watch([selection, withDependencies, mode], async ([next, dependencies, nextMode], previous) => {
 	controller?.abort()
-	if (!next) return
+	if (nextMode === 'compatible' && !next) return
+	// The other mode's list would be wrong until this one is ready
+	if (nextMode !== previous[2]) resolution.value = null
 	const current = new AbortController()
 	controller = current
 	resolving.value = true
 	try {
-		const result = await resolveCollection(
-			projects.value,
-			next,
-			dependencies,
-			current.signal,
-			(done, total) => {
-				if (controller === current) progress.value = { done, total }
-			},
-		)
+		const onProgress = (done: number, total: number) => {
+			if (controller === current) progress.value = { done, total }
+		}
+		const result =
+			nextMode === 'everything'
+				? await resolveEverything(projects.value, current.signal, onProgress)
+				: await resolveCollection(projects.value, next!, dependencies, current.signal, onProgress)
 		if (current.signal.aborted) return
 		resolution.value = result
 	} catch (err) {
@@ -507,19 +647,19 @@ watch([selection, withDependencies], async ([next, dependencies]) => {
 })
 
 async function download() {
-	if (!selection.value || included.value.length === 0) return
+	if (included.value.length === 0) return
 	exporting.value = true
 	exported.value = 0
 	try {
 		const blob =
-			format.value === 'mrpack'
-				? await buildMrpack(props.collectionName, selection.value, included.value)
+			exportFormat.value === 'mrpack'
+				? await buildMrpack(props.collectionName, selection.value!, included.value)
 				: await buildZip(included.value, (done) => (exported.value = done))
-		saveBlob(blob, exportFileName(props.collectionName, format.value))
+		saveBlob(blob, exportFileName(props.collectionName, exportFormat.value))
 		modal.value?.hide()
 	} catch (err) {
 		console.error('[Modrinth Extras] Failed to download collection:', err)
-		const { loader, gameVersion } = selection.value
+		const { loader = 'fabric', gameVersion = '' } = selection.value ?? {}
 		showNotification({
 			type: 'error',
 			title: formatMessage(messages['collectionDownload.exportFailed']),

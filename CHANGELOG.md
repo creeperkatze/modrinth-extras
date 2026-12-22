@@ -5,6 +5,8 @@
 ### Added
 
 - Export your settings, custom themes and quick action profiles to a file, and import it in another browser. You find it in the new Data card under the extension settings in the popup, together with the reset button ([#112](https://github.com/creeperkatze/modrinth-extras/issues/112)).
+- Downloading a collection now includes plugins. Pick your server software, they are put in a plugins folder in the zip file.
+- Collections can be downloaded as "Everything", which puts the newest version of every project in one zip file, whether or not they work together.
 - The download button on search results now uses the game version and loader you picked in the search filters. You can turn this off in the quick actions settings to always use your saved defaults ([#108](https://github.com/creeperkatze/modrinth-extras/issues/108)).
 
 ### Changed

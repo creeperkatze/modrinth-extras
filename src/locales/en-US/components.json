@@ -5,6 +5,12 @@
   "collectionDownload.cancel": {
     "defaultMessage": "Cancel"
   },
+  "collectionDownload.compatible": {
+    "defaultMessage": "Compatible set"
+  },
+  "collectionDownload.compatibleDescription": {
+    "defaultMessage": "One game version and loader."
+  },
   "collectionDownload.datapack": {
     "defaultMessage": "Data pack"
   },
@@ -12,7 +18,7 @@
     "defaultMessage": "Include dependencies"
   },
   "collectionDownload.dependenciesDescription": {
-    "defaultMessage": "Adds the mods that the included mods need to run."
+    "defaultMessage": "Adds what the included mods and plugins need to run."
   },
   "collectionDownload.dependency": {
     "defaultMessage": "Dependency"
@@ -23,6 +29,12 @@
   "collectionDownload.downloading": {
     "defaultMessage": "Downloading {done} of {total}"
   },
+  "collectionDownload.everything": {
+    "defaultMessage": "Everything"
+  },
+  "collectionDownload.everythingDescription": {
+    "defaultMessage": "The newest version of every project."
+  },
   "collectionDownload.exportFailed": {
     "defaultMessage": "Couldn't download the collection"
   },
@@ -31,6 +43,9 @@
   },
   "collectionDownload.failed": {
     "defaultMessage": "Couldn't load the projects of this collection."
+  },
+  "collectionDownload.format": {
+    "defaultMessage": "Format"
   },
   "collectionDownload.gameVersion": {
     "defaultMessage": "Game version"
@@ -56,20 +71,35 @@
   "collectionDownload.mod": {
     "defaultMessage": "Mod"
   },
+  "collectionDownload.mode": {
+    "defaultMessage": "Download"
+  },
   "collectionDownload.mrpack": {
     "defaultMessage": "Modpack"
   },
   "collectionDownload.mrpackDescription": {
-    "defaultMessage": "A .mrpack file to import into the Modrinth App, Prism Launcher and others."
+    "defaultMessage": "For the Modrinth App and other launchers."
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "There is no {loader} release for {gameVersion} yet."
   },
+  "collectionDownload.noVersion": {
+    "defaultMessage": "No file could be found."
+  },
   "collectionDownload.noneIncluded": {
     "defaultMessage": "No project has a version for this game version and loader."
   },
+  "collectionDownload.notIncluded": {
+    "defaultMessage": "Not included"
+  },
   "collectionDownload.nothing": {
     "defaultMessage": "None of the projects in this collection can be downloaded together."
+  },
+  "collectionDownload.plugin": {
+    "defaultMessage": "Plugin"
+  },
+  "collectionDownload.pluginLoader": {
+    "defaultMessage": "Server software"
   },
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# compatible project} other {# compatible projects}}"
@@ -93,13 +123,19 @@
     "defaultMessage": "Can't be included"
   },
   "collectionDownload.unsupportedDescription": {
-    "defaultMessage": "Plugins and modpacks don't go into an instance."
+    "defaultMessage": "Modpacks and servers can't be combined with other projects."
   },
   "collectionDownload.zip": {
     "defaultMessage": "Zip file"
   },
   "collectionDownload.zipDescription": {
-    "defaultMessage": "Every file sorted into its folder, ready to drop into an instance."
+    "defaultMessage": "Files sorted into folders."
+  },
+  "collectionDownload.zipOnly": {
+    "defaultMessage": "Only in the zip file"
+  },
+  "collectionDownload.zipOnlyDescription": {
+    "defaultMessage": "A modpack can't contain plugins."
   },
   "compareVersions.compareWith": {
     "defaultMessage": "Compare with"

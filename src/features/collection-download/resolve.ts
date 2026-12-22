@@ -6,8 +6,10 @@ import { getPrimaryFile, listProjectVersions } from '../quick-actions/version'
 import {
 	type CollectionProject,
 	type ContentKind,
+	everyTarget,
 	fetchProjects,
 	mightSupport,
+	PLUGIN_COMPATIBILITY,
 	type Selection,
 } from './collection'
 
@@ -17,6 +19,8 @@ export interface ResolvedEntry {
 	project: CollectionProject
 	kind: ContentKind
 	versionNumber: string
+	loaders: string[]
+	gameVersion: string | undefined
 	file: Labrinth.Versions.v3.VersionFile
 	dependency: boolean
 }
@@ -68,6 +72,7 @@ async function paced<T>(request: () => Promise<T>, signal: AbortSignal): Promise
 
 function loadersFor(kind: ContentKind, selection: Selection): string[] {
 	if (kind === 'mod') return [selection.loader]
+	if (kind === 'plugin') return PLUGIN_COMPATIBILITY[selection.pluginLoader]
 	if (kind === 'resourcepack') return ['minecraft']
 	if (kind === 'datapack') return ['datapack']
 	// Shaders are listed under the shader loader they need, any of them works
@@ -106,17 +111,31 @@ async function versionById(id: string, signal: AbortSignal): Promise<Version | n
 	return version
 }
 
-function entry(project: CollectionProject, version: Version, dependency: boolean) {
+function entry(
+	project: CollectionProject,
+	version: Version,
+	dependency: boolean,
+	kind = project.kind,
+) {
 	const file = getPrimaryFile(version)
-	if (!file || !project.kind) return null
-	return { project, kind: project.kind, versionNumber: version.version_number, file, dependency }
+	if (!file || !kind) return null
+	return {
+		project,
+		kind,
+		versionNumber: version.version_number,
+		loaders: version.loaders,
+		gameVersion: version.game_versions?.at(-1),
+		file,
+		dependency,
+	}
 }
 
-// Follows required dependencies of mods until none are left, skipping what is already included
+// Follows required dependencies until none are left, skipping what is already included
 async function resolveDependencies(
 	roots: Version[],
 	included: Set<string>,
-	selection: Selection,
+	loaders: string[],
+	gameVersion: string,
 	signal: AbortSignal,
 ): Promise<Version[]> {
 	const found: Version[] = []
@@ -141,10 +160,10 @@ async function resolveDependencies(
 					const [version] = await paced(
 						() =>
 							listProjectVersions(dependency.project_id!, {
-								loaders: [selection.loader],
-								gameVersions: [selection.gameVersion],
+								loaders,
+								gameVersions: [gameVersion],
 								limit: 1,
-								// Mods can only depend on public projects
+								// Versions can only depend on public projects
 								skipAuth: true,
 								signal,
 							}),
@@ -197,24 +216,99 @@ export async function resolveCollection(
 	)
 
 	const included: ResolvedEntry[] = []
-	const roots: Version[] = []
+	const roots: Record<'mod' | 'plugin', Version[]> = { mod: [], plugin: [] }
 	for (const { project, version } of found) {
 		const resolved = version && entry(project, version, false)
 		if (!version || !resolved) continue
 		included.push(resolved)
-		if (resolved.kind === 'mod') roots.push(version)
+		if (resolved.kind === 'mod' || resolved.kind === 'plugin') roots[resolved.kind].push(version)
 	}
 
-	if (withDependencies && roots.length > 0) {
+	if (withDependencies) {
 		const ids = new Set(included.map((item) => item.project.id))
-		const dependencies = await resolveDependencies(roots, ids, selection, signal)
-		const dependencyProjects = await fetchProjects(dependencies.map((v) => v.project_id))
-		for (const version of dependencies) {
-			const project = dependencyProjects.find((candidate) => candidate.id === version.project_id)
-			const resolved = project && entry(project, version, true)
-			if (resolved) included.push(resolved)
+		for (const kind of ['mod', 'plugin'] as const) {
+			if (roots[kind].length === 0) continue
+			const loaders = loadersFor(kind, selection)
+			const dependencies = await resolveDependencies(
+				roots[kind],
+				ids,
+				loaders,
+				selection.gameVersion,
+				signal,
+			)
+			const dependencyProjects = await fetchProjects(dependencies.map((v) => v.project_id))
+			for (const version of dependencies) {
+				const project = dependencyProjects.find((candidate) => candidate.id === version.project_id)
+				// A plugin's dependency may also be a mod, but it goes with the plugins
+				const resolved =
+					project && entry(project, version, true, kind === 'plugin' ? kind : project.kind)
+				if (resolved) included.push(resolved)
+			}
 		}
 	}
 
 	return { included }
+}
+
+// The newest release, or failing that a beta or alpha
+async function newestVersion(
+	project: CollectionProject,
+	loaders: string[],
+	signal: AbortSignal,
+): Promise<Version | null> {
+	const key = `newest|${project.id}|${loaders.join()}`
+	if (versions.has(key)) return versions.get(key)!
+	let newest: Version | null = null
+	for (const versionType of ['release', 'beta', 'alpha'] as const) {
+		const [version] = await paced(
+			() =>
+				listProjectVersions(project.id, {
+					loaders,
+					gameVersions: [],
+					versionType,
+					limit: 1,
+					skipAuth: project.public,
+					signal,
+				}),
+			signal,
+		)
+		if (!version) continue
+		newest = version
+		break
+	}
+	versions.set(key, newest)
+	return newest
+}
+
+// Every project regardless of whether the files work together, so no dependencies are added
+export async function resolveEverything(
+	projects: CollectionProject[],
+	signal: AbortSignal,
+	onProgress?: ResolveProgress,
+): Promise<Resolution> {
+	nextSlot = 0
+	const targets = projects.flatMap((project) =>
+		everyTarget(project).map((target) => ({ project, ...target })),
+	)
+	let done = 0
+	onProgress?.(done, targets.length)
+	const found = await Promise.all(
+		targets.map(async ({ project, kind, loaders }) => {
+			let version: Version | null = null
+			try {
+				version = await newestVersion(project, loaders, signal)
+			} catch (err) {
+				if (signal.aborted) throw err
+				console.error(`[Modrinth Extras] Failed to find a version of ${project.slug}:`, err)
+			}
+			onProgress?.(++done, targets.length)
+			const resolved = version && entry(project, version, false, kind)
+			// Only the loaders this file is downloaded for are worth showing
+			if (resolved && loaders.length > 0) {
+				resolved.loaders = resolved.loaders.filter((loader) => loaders.includes(loader))
+			}
+			return resolved
+		}),
+	)
+	return { included: found.filter((item) => item !== null) }
 }

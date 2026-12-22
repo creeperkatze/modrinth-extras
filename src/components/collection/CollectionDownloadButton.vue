@@ -1,5 +1,5 @@
 <template>
-	<Button size="xl" @click="modal?.open()">
+	<Button size="xl" type="colored" color="brand" @click="modal?.open()">
 		<DownloadIcon aria-hidden="true" />
 		{{ formatMessage(messages['collectionDownload.button']) }}
 	</Button>
