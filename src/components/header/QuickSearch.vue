@@ -48,7 +48,7 @@
 						:key="s.id"
 						:ref="(el) => (suggestionEls[i] = el as HTMLElement | null)"
 						:class="[
-							'flex min-h-12 shrink-0 cursor-pointer items-center gap-3 rounded-xl border border-solid px-4 py-2 text-base font-semibold text-contrast',
+							'flex min-h-12 shrink-0 cursor-pointer items-center gap-3 rounded-xl border border-solid px-4 py-2 text-base font-semibold text-secondary',
 							i === selectedIndex
 								? 'border-surface-5 bg-surface-4'
 								: 'border-surface-4 bg-surface-3 hover:bg-surface-4',
@@ -68,9 +68,6 @@
 								}}</span
 								>{{ s.label.slice(s.matchEnd) }}</template
 							><template v-else>{{ s.label }}</template>
-						</span>
-						<span v-if="s.facet" class="shrink-0 text-sm font-medium text-secondary">
-							{{ formatMessage(FACET_LABELS[s.facet]!) }}
 						</span>
 						<kbd
 							:class="[
@@ -137,7 +134,7 @@
 
 				<div v-else-if="tags.length" class="mt-4">
 					<div
-						class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-solid border-surface-5 bg-surface-4 px-4 py-2 text-base font-semibold text-contrast"
+						class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-solid border-surface-5 bg-surface-4 px-4 py-2 text-base font-semibold text-secondary"
 						@click="executeSearch"
 					>
 						<SearchIcon aria-hidden="true" class="size-5 shrink-0 text-secondary" />
@@ -166,13 +163,7 @@ import {
 	TrashIcon,
 	XIcon,
 } from '@modrinth/assets'
-import {
-	commonMessages,
-	defineMessages,
-	IconButton,
-	type MessageDescriptor,
-	useVIntl,
-} from '@modrinth/ui'
+import { commonMessages, defineMessages, IconButton, useVIntl } from '@modrinth/ui'
 import { type Component, computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 import { fetchCategoryTags, fetchGameVersionTags, fetchLoaderTags } from '../../api/tags'
@@ -187,16 +178,6 @@ const messages = defineMessages({
 	'quickSearch.clearRecent': { id: 'quickSearch.clearRecent', defaultMessage: 'Clear recent' },
 	'quickSearch.searchFor': { id: 'quickSearch.searchFor', defaultMessage: 'Search for “{query}”' },
 })
-
-const FACET_LABELS = defineMessages({
-	loader: { id: 'quickSearch.facet.loader', defaultMessage: 'Loader' },
-	category: { id: 'quickSearch.facet.category', defaultMessage: 'Category' },
-	version: { id: 'quickSearch.facet.version', defaultMessage: 'Game version' },
-	type: { id: 'quickSearch.facet.type', defaultMessage: 'Project type' },
-	sort: { id: 'quickSearch.facet.sort', defaultMessage: 'Sort by' },
-	license: { id: 'quickSearch.facet.license', defaultMessage: 'License' },
-	env: { id: 'quickSearch.facet.env', defaultMessage: 'Environment' },
-}) as Record<string, MessageDescriptor>
 
 const FACET_ICONS = {
 	loader: CpuIcon,

@@ -11,7 +11,7 @@
 
 ### Changed
 
-- Quick search has a new look that matches Modrinth, and labels what each suggestion is.
+- Quick search has a new look that matches Modrinth.
 - Snow is now a regular option in the popup, under the general settings.
 
 ### Fixed
