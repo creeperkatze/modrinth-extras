@@ -166,7 +166,7 @@ const messages = defineMessages({
 	'popup.resetSettings.confirmMessage': {
 		id: 'popup.resetSettings.confirmMessage',
 		defaultMessage:
-			'All settings go back to their defaults, including the language and sidebar layout, and your custom themes are deleted. This cannot be undone.',
+			'All settings go back to their defaults, including the language and sidebar layout, and your custom themes and quick action profiles are deleted. This cannot be undone.',
 	},
 	'popup.resetSettings.cancel': {
 		id: 'popup.resetSettings.cancel',

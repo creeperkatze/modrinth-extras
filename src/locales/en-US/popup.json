@@ -657,7 +657,7 @@
     "defaultMessage": "Cancel"
   },
   "popup.resetSettings.confirmMessage": {
-    "defaultMessage": "All settings go back to their defaults, including the language and sidebar layout, and your custom themes are deleted. This cannot be undone."
+    "defaultMessage": "All settings go back to their defaults, including the language and sidebar layout, and your custom themes and quick action profiles are deleted. This cannot be undone."
   },
   "popup.resetSettings.confirmTitle": {
     "defaultMessage": "Reset all settings?"
