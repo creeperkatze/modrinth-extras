@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-22
+
 ### Added
 
 - Export your settings, custom themes and quick action profiles to a file, and import it in another browser. You find it in the new Data card under the extension settings in the popup, together with the reset button ([#112](https://github.com/creeperkatze/modrinth-extras/issues/112)).
@@ -854,7 +856,8 @@ Thanks for using Modrinth Extras, and a big thank you to everyone helping transl
 
 Initial release
 
-[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.4...HEAD
+[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.0...HEAD
+[2.7.0]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.4...v2.7.0
 [2.6.4]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.3...v2.6.4
 [2.6.3]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.2...v2.6.3
 [2.6.2]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.1...v2.6.2
