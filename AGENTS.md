@@ -23,6 +23,8 @@ This project uses pnpm workspaces. The Modrinth upstream packages (`@modrinth/ui
 ## Changelog
 
 - Add every user-facing change to `## [Unreleased]` in `CHANGELOG.md`, under `### Added`, `### Changed`, `### Fixed` or `### Security`. Write entries for users, so describe what changes for them instead of repeating what you were told to change. Never edit released sections.
+- If an entry solves a GitHub issue, end it with a short link in parentheses before the period, like `... display scaling ([#113](https://github.com/creeperkatze/modrinth-extras/issues/113)).`
+- If an entry was contributed through a pull request, link it and credit the author the same way, like `Added new modpacks sidebar ([#15](https://github.com/creeperkatze/modrinth-extras/pull/15) by @username).`
 - `pnpm release patch|minor|major` moves the entries into the new version. That section becomes the GitHub release notes. It refuses to run while Unreleased is empty.
 
 For the content-script worlds, background worker and injection helpers, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

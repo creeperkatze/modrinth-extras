@@ -13,6 +13,7 @@
 ### Fixed
 
 - Arrow key selection and long result lists in quick search now work properly.
+- The Dependency Explorer no longer cuts off its bottom controls on small windows or with high display scaling ([#113](https://github.com/creeperkatze/modrinth-extras/issues/113)).
 
 ## [2.6.4] - 2026-12-19
 

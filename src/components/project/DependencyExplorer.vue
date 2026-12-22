@@ -9,7 +9,7 @@
 	>
 		<div
 			class="relative overflow-hidden"
-			style="height: 640px"
+			style="height: min(640px, 100dvh - 12rem)"
 			@mousemove="onMouseMove"
 			@mouseup="onMouseUp"
 			@mouseleave="onCanvasMouseLeave"
