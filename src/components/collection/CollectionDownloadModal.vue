@@ -316,7 +316,7 @@ const messages = defineMessages({
 	'collectionDownload.mode': { id: 'collectionDownload.mode', defaultMessage: 'Download' },
 	'collectionDownload.compatible': {
 		id: 'collectionDownload.compatible',
-		defaultMessage: 'Compatible set',
+		defaultMessage: 'Compatible',
 	},
 	'collectionDownload.compatibleDescription': {
 		id: 'collectionDownload.compatibleDescription',
@@ -676,9 +676,10 @@ async function download() {
 	}
 }
 
-// Projects only load once the modal is opened, so visiting a collection costs no requests
 function open() {
 	modal.value?.show()
+	// Everything is only picked for one visit, unless there is no compatible set at all
+	if (selection.value) mode.value = 'compatible'
 	if (state.value === 'idle' || state.value === 'error') void load()
 }
 
