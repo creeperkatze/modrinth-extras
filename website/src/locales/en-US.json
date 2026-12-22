@@ -10,6 +10,10 @@
 				"title": "Make Modrinth your own",
 				"description": "Pick from dozens of new color themes, from Cherry Grove and The End to Catppuccin, Nord and Dracula. Or build your own with every color adjustable, and share it with friends."
 			},
+			"reviews": {
+				"title": "Know what others think",
+				"description": "A new Reviews tab on project pages brings together ratings and reviews from ModDex and SpigotMC with comments from CurseForge, so you can read real opinions before you download."
+			},
 			"dependencyExplorer": {
 				"title": "Explore the full dependency tree",
 				"description": "An interactive graph lets you dig through a project's required, optional, and embedded dependencies, as deep as you want to go."

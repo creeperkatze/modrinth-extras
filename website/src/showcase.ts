@@ -3,6 +3,7 @@
 export const showcase = [
 	{ key: 'galleryBackground', image: 'project.png', emoji: '🖼️' },
 	{ key: 'themes', image: 'themes.png', emoji: '🎨' },
+	{ key: 'reviews', image: 'reviews.png', emoji: '⭐' },
 	{ key: 'quickActions', image: 'quick-actions.png', emoji: '⚡' },
 	{ key: 'dependencyExplorer', image: 'dependency-explorer.png', emoji: '🌳' },
 	{ key: 'popupTabs', image: 'popup-creator.png', emoji: '🧩' },
