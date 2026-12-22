@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.7.1] - 2026-12-22
+
 ### Fixed
 
 - Empty pages in the popup and the reviews tab show an image again.
@@ -860,7 +862,8 @@ Thanks for using Modrinth Extras, and a big thank you to everyone helping transl
 
 Initial release
 
-[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.0...HEAD
+[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.1...HEAD
+[2.7.1]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.0...v2.7.1
 [2.7.0]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.4...v2.7.0
 [2.6.4]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.3...v2.6.4
 [2.6.3]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.2...v2.6.3
