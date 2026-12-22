@@ -456,7 +456,7 @@ const releases = shallowRef<string[]>([])
 const selection = ref<Selection | null>(null)
 const format = ref<ExportFormat>('mrpack')
 type Mode = 'compatible' | 'everything'
-const mode = ref<Mode>('compatible')
+const mode = ref<Mode>('everything')
 const withDependencies = ref(true)
 const resolution = shallowRef<Resolution | null>(null)
 const resolving = ref(false)
@@ -465,7 +465,7 @@ const exporting = ref(false)
 const exported = ref(0)
 
 const FORMATS: ExportFormat[] = ['mrpack', 'zip']
-const MODES: Mode[] = ['compatible', 'everything']
+const MODES: Mode[] = ['everything', 'compatible']
 
 function modeLabel(item: Mode): string {
 	return formatMessage(messages[`collectionDownload.${item}`])
@@ -600,7 +600,6 @@ async function load() {
 		projects.value = loaded
 		releases.value = versions
 		if (onlyPlugins.value) format.value = 'zip'
-		if (!selection.value) mode.value = 'everything'
 		selection.value = bestSelection(
 			loaded.filter((project) => project.kind),
 			versions,
@@ -619,32 +618,35 @@ function select(change: Partial<Selection>) {
 // A newer pick cancels the lookups of the one before
 let controller: AbortController | null = null
 
-watch([selection, withDependencies, mode], async ([next, dependencies, nextMode], previous) => {
-	controller?.abort()
-	if (nextMode === 'compatible' && !next) return
-	// The other mode's list would be wrong until this one is ready
-	if (nextMode !== previous[2]) resolution.value = null
-	const current = new AbortController()
-	controller = current
-	resolving.value = true
-	try {
-		const onProgress = (done: number, total: number) => {
-			if (controller === current) progress.value = { done, total }
+watch(
+	[mode, selection, withDependencies, projects],
+	async ([nextMode, next, dependencies], [previousMode]) => {
+		controller?.abort()
+		if (nextMode === 'compatible' && !next) return
+		// The other mode's list would be wrong until this one is ready
+		if (nextMode !== previousMode) resolution.value = null
+		const current = new AbortController()
+		controller = current
+		resolving.value = true
+		try {
+			const onProgress = (done: number, total: number) => {
+				if (controller === current) progress.value = { done, total }
+			}
+			const result =
+				nextMode === 'everything'
+					? await resolveEverything(projects.value, current.signal, onProgress)
+					: await resolveCollection(projects.value, next!, dependencies, current.signal, onProgress)
+			if (current.signal.aborted) return
+			resolution.value = result
+		} catch (err) {
+			if (current.signal.aborted) return
+			console.error('[Modrinth Extras] Failed to resolve collection versions:', err)
+			resolution.value = { included: [] }
+		} finally {
+			if (controller === current) resolving.value = false
 		}
-		const result =
-			nextMode === 'everything'
-				? await resolveEverything(projects.value, current.signal, onProgress)
-				: await resolveCollection(projects.value, next!, dependencies, current.signal, onProgress)
-		if (current.signal.aborted) return
-		resolution.value = result
-	} catch (err) {
-		if (current.signal.aborted) return
-		console.error('[Modrinth Extras] Failed to resolve collection versions:', err)
-		resolution.value = { included: [] }
-	} finally {
-		if (controller === current) resolving.value = false
-	}
-})
+	},
+)
 
 async function download() {
 	if (included.value.length === 0) return
@@ -678,8 +680,8 @@ async function download() {
 
 function open() {
 	modal.value?.show()
-	// Everything is only picked for one visit, unless there is no compatible set at all
-	if (selection.value) mode.value = 'compatible'
+	// Compatible is only picked for one visit
+	mode.value = 'everything'
 	if (state.value === 'idle' || state.value === 'error') void load()
 }
 
