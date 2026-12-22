@@ -14,6 +14,10 @@
 				"title": "Know what others think",
 				"description": "A new Reviews tab on project pages brings together ratings and reviews from ModDex and SpigotMC with comments from CurseForge, so you can read real opinions before you download."
 			},
+			"wrapped": {
+				"title": "Your year as a creator",
+				"description": "Every December and January, Wrapped looks back on your downloads, your top projects, and where your players come from. Find out what kind of creator you were, and share it all on a card."
+			},
 			"dependencyExplorer": {
 				"title": "Explore the full dependency tree",
 				"description": "An interactive graph lets you dig through a project's required, optional, and embedded dependencies, as deep as you want to go."
