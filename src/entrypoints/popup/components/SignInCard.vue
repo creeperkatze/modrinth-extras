@@ -1,6 +1,6 @@
 <template>
 	<EmptyState
-		type="no-connection"
+		:icon="CircleUserIcon"
 		:heading="formatMessage(messages['popup.signIn.title'])"
 		:description="description"
 	>
@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import { LogInIcon } from '@modrinth/assets'
+import { CircleUserIcon, LogInIcon } from '@modrinth/assets'
 import { Button, defineMessages, useVIntl } from '@modrinth/ui'
 
 import { openModrinth } from '../utils/tabs'

@@ -8,7 +8,7 @@
 		<template v-else-if="account && loaded">
 			<EmptyState
 				v-if="!unread && failed"
-				type="error"
+				:icon="CloudAlertIcon"
 				:heading="formatMessage(messages['popup.notifications.failed'])"
 			>
 				<template #actions>
@@ -30,7 +30,7 @@
 			<template v-else>
 				<EmptyState
 					v-if="unread.length === 0"
-					type="empty-inbox"
+					:icon="BellIcon"
 					:heading="formatMessage(messages['popup.notifications.emptyTitle'])"
 					:description="formatMessage(messages['popup.notifications.emptyDescription'])"
 				>
@@ -94,7 +94,9 @@
 <script setup lang="ts">
 import {
 	ArrowUpRightIcon,
+	BellIcon,
 	CheckCheckIcon,
+	CloudAlertIcon,
 	HistoryIcon,
 	RefreshCwIcon,
 	SpinnerIcon,

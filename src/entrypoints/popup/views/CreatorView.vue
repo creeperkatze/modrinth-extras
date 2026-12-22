@@ -22,7 +22,7 @@
 
 				<EmptyState
 					v-if="!hasProjects"
-					type="no-documents"
+					:icon="BoxesIcon"
 					:heading="formatMessage(messages['popup.creator.noProjectsTitle'])"
 					:description="formatMessage(messages['popup.creator.noProjectsDescription'])"
 				>
@@ -127,6 +127,7 @@
 <script setup lang="ts">
 import {
 	ArrowUpRightIcon,
+	BoxesIcon,
 	CurrencyIcon,
 	DownloadIcon,
 	EyeIcon,

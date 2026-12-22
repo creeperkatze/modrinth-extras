@@ -16,7 +16,7 @@
 
 			<EmptyState
 				v-else-if="!servers && failed"
-				type="error"
+				:icon="CloudAlertIcon"
 				:heading="formatMessage(messages['popup.hosting.failed'])"
 			>
 				<template #actions>
@@ -30,7 +30,7 @@
 			<template v-else-if="servers">
 				<EmptyState
 					v-if="servers.length === 0"
-					type="no-items-cart"
+					:icon="ServerStackIcon"
 					:heading="formatMessage(messages['popup.hosting.emptyTitle'])"
 					:description="formatMessage(messages['popup.hosting.emptyDescription'])"
 				>
@@ -67,7 +67,13 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowUpRightIcon, RefreshCwIcon, ServerStackIcon, SpinnerIcon } from '@modrinth/assets'
+import {
+	ArrowUpRightIcon,
+	CloudAlertIcon,
+	RefreshCwIcon,
+	ServerStackIcon,
+	SpinnerIcon,
+} from '@modrinth/assets'
 import { Button, commonMessages, defineMessages, IconButton, useVIntl } from '@modrinth/ui'
 
 import { fetchHostingServers, type HostingServer } from '../../../features/hosting/servers'

@@ -64,7 +64,7 @@
 			<template v-else-if="data">
 				<EmptyState
 					v-if="!data.comments.length"
-					type="no-messages"
+					:icon="MessagesSquareIcon"
 					:heading="formatMessage(messages.empty)"
 				/>
 
@@ -86,7 +86,7 @@
 </template>
 
 <script setup lang="ts">
-import { ExternalIcon, TriangleAlertIcon } from '@modrinth/assets'
+import { ExternalIcon, MessagesSquareIcon, TriangleAlertIcon } from '@modrinth/assets'
 import {
 	ButtonLink,
 	defineMessages,

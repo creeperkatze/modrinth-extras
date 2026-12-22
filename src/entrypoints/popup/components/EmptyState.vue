@@ -1,6 +1,11 @@
 <template>
-	<!-- Modrinth's empty state with a smaller illustration, the full size one barely fits the popup -->
-	<EmptyState :type="type" :heading="heading" :description="description" class="[&>svg]:h-[140px]">
+	<!-- Modrinth's empty state with less space above the icon, the pattern moves up with it -->
+	<EmptyState
+		:icon="icon"
+		:heading="heading"
+		:description="description"
+		class="!pt-24 [&>.dot-pattern]:!top-[-95px]"
+	>
 		<template v-if="$slots.actions" #actions>
 			<slot name="actions" />
 		</template>
@@ -9,22 +14,10 @@
 
 <script setup lang="ts">
 import { EmptyState } from '@modrinth/ui'
+import type { Component } from 'vue'
 
 defineProps<{
-	// Leaves out 'empty', a cropped copy of 'empty-inbox' that renders twice as large
-	type:
-		| 'done'
-		| 'empty-inbox'
-		| 'error'
-		| 'no-connection'
-		| 'no-credit-card'
-		| 'no-documents'
-		| 'no-gps'
-		| 'no-images'
-		| 'no-items-cart'
-		| 'no-messages'
-		| 'no-search-result'
-		| 'no-tasks'
+	icon: Component
 	heading: string
 	description?: string
 }>()

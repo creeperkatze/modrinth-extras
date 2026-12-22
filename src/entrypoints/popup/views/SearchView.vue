@@ -31,7 +31,7 @@
 			</div>
 			<EmptyState
 				v-else-if="resultsFailed"
-				type="error"
+				:icon="CloudAlertIcon"
 				:heading="formatMessage(messages['popup.search.failedHeading'])"
 			>
 				<template #actions>
@@ -43,7 +43,7 @@
 			</EmptyState>
 			<EmptyState
 				v-else-if="results.length === 0"
-				type="no-search-result"
+				:icon="SearchXIcon"
 				:heading="formatMessage(messages['popup.search.noResults'])"
 			/>
 			<CompactProjectCard
@@ -79,7 +79,13 @@
 
 <script setup lang="ts">
 import type { Labrinth } from '@modrinth/api-client'
-import { RefreshCwIcon, SearchIcon, SpinnerIcon } from '@modrinth/assets'
+import {
+	CloudAlertIcon,
+	RefreshCwIcon,
+	SearchIcon,
+	SearchXIcon,
+	SpinnerIcon,
+} from '@modrinth/assets'
 import { Button, commonMessages, defineMessages, Input, Pagination, useVIntl } from '@modrinth/ui'
 import { computed, nextTick, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
 

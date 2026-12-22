@@ -119,7 +119,7 @@
 			<template v-else-if="data">
 				<EmptyState
 					v-if="!data.reviews.length"
-					type="no-messages"
+					:icon="MessagesSquareIcon"
 					:heading="formatMessage(messages.empty)"
 				/>
 
@@ -273,7 +273,14 @@
 </template>
 
 <script setup lang="ts">
-import { ClockIcon, CrownIcon, ExternalIcon, HeartIcon, TriangleAlertIcon } from '@modrinth/assets'
+import {
+	ClockIcon,
+	CrownIcon,
+	ExternalIcon,
+	HeartIcon,
+	MessagesSquareIcon,
+	TriangleAlertIcon,
+} from '@modrinth/assets'
 import {
 	ButtonLink,
 	Combobox,

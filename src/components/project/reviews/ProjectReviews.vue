@@ -18,7 +18,7 @@
 
 			<EmptyState
 				v-else-if="!currentSource"
-				type="no-messages"
+				:icon="MessagesSquareIcon"
 				:heading="formatMessage(messages.notFoundTitle)"
 				:description="formatMessage(messages.notFoundDescription, { sources: enabledSourceNames })"
 			/>
@@ -48,6 +48,7 @@
 </template>
 
 <script setup lang="ts">
+import { MessagesSquareIcon } from '@modrinth/assets'
 import { defineMessages, EmptyState, Tabs, type TabsTab, useVIntl } from '@modrinth/ui'
 import { type Component, computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { browser } from 'wxt/browser'

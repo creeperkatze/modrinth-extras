@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Empty pages in the popup and the reviews tab show an image again.
+
 ## [2.7.0] - 2026-12-22
 
 ### Added
