@@ -365,6 +365,42 @@
   "popup.creator.views": {
     "defaultMessage": "Views"
   },
+  "popup.data.description": {
+    "defaultMessage": "Export, import or reset your settings, custom themes and profiles."
+  },
+  "popup.data.export": {
+    "defaultMessage": "Export"
+  },
+  "popup.data.exportLabel": {
+    "defaultMessage": "Export settings"
+  },
+  "popup.data.failed": {
+    "defaultMessage": "The settings could not be saved. Please try again."
+  },
+  "popup.data.import": {
+    "defaultMessage": "Import"
+  },
+  "popup.data.importLabel": {
+    "defaultMessage": "Import settings"
+  },
+  "popup.data.importMessage": {
+    "defaultMessage": "This replaces your current settings, custom themes and profiles. This cannot be undone."
+  },
+  "popup.data.importTitle": {
+    "defaultMessage": "Import settings?"
+  },
+  "popup.data.invalid": {
+    "defaultMessage": "This file does not contain Modrinth Extras settings."
+  },
+  "popup.data.newer": {
+    "defaultMessage": "This file is from a newer version. Update the extension first."
+  },
+  "popup.data.resetLabel": {
+    "defaultMessage": "Reset settings"
+  },
+  "popup.data.title": {
+    "defaultMessage": "Data"
+  },
   "popup.discordPrompt.dismiss": {
     "defaultMessage": "Dismiss"
   },
@@ -619,12 +655,6 @@
   },
   "popup.resetSettings.confirmTitle": {
     "defaultMessage": "Reset all settings?"
-  },
-  "popup.resetSettings.description": {
-    "defaultMessage": "Turn every setting back to its default and delete your custom themes."
-  },
-  "popup.resetSettings.title": {
-    "defaultMessage": "Reset all settings"
   },
   "popup.search.clear": {
     "defaultMessage": "Clear search"

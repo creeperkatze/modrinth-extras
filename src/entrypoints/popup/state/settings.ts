@@ -10,6 +10,7 @@ import {
 } from '../../../core/settings'
 import { loadSettingsStore, useSettings } from '../../../core/settings-store'
 import { setTelemetryEnabled } from '../../../core/telemetry'
+import type { Backup } from '../../../features/backup/backup'
 import { CURSEFORGE_ORIGINS } from '../../../features/curseforge/constants'
 import {
 	type QuickActionProfile,
@@ -167,4 +168,38 @@ export async function resetSettings() {
 	Object.assign(settings, structuredClone(DEFAULTS))
 	i18n.global.locale.value = detectBrowserLocale()
 	setTelemetryEnabled(settings.telemetry.enabled && !firefoxControlsTelemetry.value)
+}
+
+export async function applyBackup({ settings: next, themes, profiles: nextProfiles }: Backup) {
+	// Asked first, since Firefox only shows the prompt if nothing was awaited since the click
+	const permissions: 'notifications'[] = next.desktopNotifications.enabled ? ['notifications'] : []
+	const origins = next.curseforgeIntegration.enabled ? CURSEFORGE_ORIGINS : []
+	const request =
+		permissions.length || origins.length
+			? browser.permissions.request({ permissions, origins })
+			: Promise.resolve(true)
+
+	clearTimeout(pendingSave)
+	pendingSave = undefined
+	await Promise.all([themeLibrary.load(), quickActionProfiles.load()])
+	Object.assign(themeLibrary.state, themes)
+	Object.assign(profiles, nextProfiles)
+	Object.assign(settings, next)
+	// Saved before the answer, since the prompt can close the popup
+	await Promise.all([
+		saveSettings(settings as ExtensionSettings),
+		themeLibrary.save(),
+		quickActionProfiles.save(),
+	])
+	i18n.global.locale.value = next.locale.value || detectBrowserLocale()
+	setTelemetryEnabled(next.telemetry.enabled && !firefoxControlsTelemetry.value)
+
+	if (await request) return
+	if (permissions.length && !(await browser.permissions.contains({ permissions }))) {
+		settings.desktopNotifications.enabled = false
+	}
+	if (origins.length && !(await browser.permissions.contains({ origins }))) {
+		settings.curseforgeIntegration.enabled = false
+	}
+	await saveSettings(settings as ExtensionSettings)
 }

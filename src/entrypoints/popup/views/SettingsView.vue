@@ -153,44 +153,49 @@
 			</template>
 
 			<FeatureGroup v-else>
-				<FeatureRow
-					v-for="f in extensionFeatures"
-					:key="f.key"
-					:icon="f.icon"
-					:title="f.title"
-					:description="f.description"
-					:action-icon="f.actionIcon"
-					:action-label="f.actionLabel"
-					:model-value="
-						(typeof f.disabled === 'function' ? f.disabled() : f.disabled)
-							? false
-							: settings[f.key].enabled
-					"
-					:disabled="typeof f.disabled === 'function' ? f.disabled() : f.disabled"
-					:disabled-tooltip="f.disabledTooltip"
-					@update:model-value="updateEnabled(f.key, $event)"
-					@action="f.onAction?.()"
-				>
-					<template v-if="f.options">
-						<template v-for="opt in f.options.filter((o) => o.visible?.() ?? true)" :key="opt.key">
-							<OptionFieldToggle
-								v-if="opt.type === 'toggle'"
-								:label="opt.label"
-								:model-value="!!(settings[f.key] as unknown as Record<string, boolean>)[opt.key]"
-								@update:model-value="updateOption(f.key, opt.key, $event)"
-							/>
-							<OptionFieldSelect
-								v-else
-								:label="opt.label"
-								:model-value="(settings[f.key] as unknown as Record<string, string>)[opt.key] ?? ''"
-								:items="opt.items"
-								:include-any="opt.includeAny ?? true"
-								@update:model-value="updateOption(f.key, opt.key, $event)"
-							/>
+				<template v-for="f in extensionFeatures" :key="f.key">
+					<DataCard v-if="f.key === 'telemetry'" />
+					<FeatureRow
+						:icon="f.icon"
+						:title="f.title"
+						:description="f.description"
+						:action-icon="f.actionIcon"
+						:action-label="f.actionLabel"
+						:model-value="
+							(typeof f.disabled === 'function' ? f.disabled() : f.disabled)
+								? false
+								: settings[f.key].enabled
+						"
+						:disabled="typeof f.disabled === 'function' ? f.disabled() : f.disabled"
+						:disabled-tooltip="f.disabledTooltip"
+						@update:model-value="updateEnabled(f.key, $event)"
+						@action="f.onAction?.()"
+					>
+						<template v-if="f.options">
+							<template
+								v-for="opt in f.options.filter((o) => o.visible?.() ?? true)"
+								:key="opt.key"
+							>
+								<OptionFieldToggle
+									v-if="opt.type === 'toggle'"
+									:label="opt.label"
+									:model-value="!!(settings[f.key] as unknown as Record<string, boolean>)[opt.key]"
+									@update:model-value="updateOption(f.key, opt.key, $event)"
+								/>
+								<OptionFieldSelect
+									v-else
+									:label="opt.label"
+									:model-value="
+										(settings[f.key] as unknown as Record<string, string>)[opt.key] ?? ''
+									"
+									:items="opt.items"
+									:include-any="opt.includeAny ?? true"
+									@update:model-value="updateOption(f.key, opt.key, $event)"
+								/>
+							</template>
 						</template>
-					</template>
-				</FeatureRow>
-				<ResetSettingsCard @reset="resetSettings" />
+					</FeatureRow>
+				</template>
 			</FeatureGroup>
 		</ScrollablePanel>
 	</div>
@@ -250,6 +255,7 @@ import { themeLibrary } from '../../../features/themes/library'
 import { activeTheme } from '../../../features/themes/themes'
 import { readModrinthTheme } from '../../../features/themes/website-theme'
 import { isTranslationSupported } from '../../../features/translation/translator'
+import DataCard from '../components/DataCard.vue'
 import FeatureGroup from '../components/FeatureGroup.vue'
 import FeatureRow from '../components/FeatureRow.vue'
 import OptionFieldColor from '../components/OptionFieldColor.vue'
@@ -257,12 +263,10 @@ import OptionFieldSelect, { type SelectItem } from '../components/OptionFieldSel
 import OptionFieldText from '../components/OptionFieldText.vue'
 import OptionFieldToggle from '../components/OptionFieldToggle.vue'
 import QuickActionProfiles from '../components/QuickActionProfiles.vue'
-import ResetSettingsCard from '../components/ResetSettingsCard.vue'
 import SettingCard from '../components/SettingCard.vue'
 import {
 	type FeatureKey,
 	firefoxControlsTelemetry,
-	resetSettings,
 	settings,
 	updateEnabled,
 	updateLocale,
