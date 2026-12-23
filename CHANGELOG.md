@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The buttons for posting your Wrapped to social networks now work in Firefox.
+- Snow no longer freezes when something it has settled on gets hidden.
+- The top project slide in Wrapped now works in Russian.
+
 ## [2.7.1] - 2026-12-22
 
 ### Fixed

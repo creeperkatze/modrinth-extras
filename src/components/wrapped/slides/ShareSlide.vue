@@ -42,17 +42,20 @@
 					{{ formatMessage(messages.postOn) }}
 				</span>
 				<div class="flex flex-wrap gap-2">
-					<IconButton
+					<ButtonLink
 						v-for="network in NETWORKS"
 						:key="network.id"
 						v-tooltip="network.name"
 						size="lg"
-						:label="network.name"
+						class="w-10 !rounded-full !px-0"
+						:href="postUrl(network)"
+						target="_blank"
+						:aria-label="network.name"
 						:disabled="!blob"
 						@click="post(network)"
 					>
 						<component :is="network.icon" aria-hidden="true" />
-					</IconButton>
+					</ButtonLink>
 					<IconButton
 						v-if="canShareFiles"
 						v-tooltip="formatMessage(messages.more)"
@@ -87,6 +90,7 @@ import {
 } from '@modrinth/assets'
 import {
 	Button,
+	ButtonLink,
 	defineMessages,
 	IconButton,
 	useCompactNumber,
@@ -339,17 +343,14 @@ function postText(): string {
 	return formatMessage(messages.postText, { year: props.stats.year })
 }
 
+function postUrl(network: Network): string {
+	return network.url(`${postText()} ${WEBSITE_URL}`, WEBSITE_URL)
+}
+
+// The link opens the site itself, so only the image is left to copy
 async function post(network: Network) {
-	// Opened first, since popup blockers only allow it straight after the click
-	const tab = window.open('about:blank', '_blank')
-	if (await copyImage()) hint.value = formatMessage(messages.pasteHint)
-	const url = network.url(`${postText()} ${WEBSITE_URL}`, WEBSITE_URL)
-	if (tab) {
-		// So the site it opens can't redirect the Modrinth tab
-		tab.opener = null
-		tab.location.href = url
-	} else window.open(url, '_blank', 'noopener')
 	trackWrapped('wrapped_shared', { method: network.id })
+	if (await copyImage()) hint.value = formatMessage(messages.pasteHint)
 }
 
 const canShareFiles = (() => {

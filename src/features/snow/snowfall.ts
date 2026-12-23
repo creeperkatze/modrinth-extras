@@ -50,6 +50,7 @@ const MASK_REFRESH = 3000
 const MASK_RETRY = 250
 // Round buttons have no flat top for snow to settle on
 const MIN_FLAT_TOP = 12
+const MIN_SURFACE_WIDTH = 24
 // Seconds an empty pile takes to fill up on its own
 const FILL_SECONDS = 90
 const STARTING_FILL = 0.35
@@ -612,7 +613,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		for (const el of document.querySelectorAll<HTMLElement>(SURFACE_SELECTOR)) {
 			const rect = el.getBoundingClientRect()
 			if (rect.top < -height * LOOKAHEAD || rect.top > height * (LOOKAHEAD + 1)) continue
-			if (rect.width < 24 || rect.height < 16) continue
+			if (rect.width < MIN_SURFACE_WIDTH || rect.height < 16) continue
 			if (isFloatingUi(el)) continue
 			if (el.tagName === 'FOOTER') nextCovers.push({ el, radius: 0 })
 			// Page-sized containers aren't ledges
@@ -711,12 +712,15 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	// Returns the element's box when it's still on the page
 	function track(surface: Surface): DOMRect | null {
 		const { el } = surface
-		if (!el.isConnected) {
+		const rect = el.getBoundingClientRect()
+		// Removed and hidden elements have no size left to hold snow
+		if (rect.width < MIN_SURFACE_WIDTH) {
 			if (surface.exposed) surface.dirty = true
 			surface.exposed = false
+			surface.height = 0
+			surface.maskedAt = 0
 			return null
 		}
-		const rect = el.getBoundingClientRect()
 		surface.left = rect.left
 		surface.top = rect.top
 		surface.height = rect.height
