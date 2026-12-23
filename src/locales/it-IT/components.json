@@ -102,7 +102,7 @@
     "defaultMessage": "Software del server"
   },
   "collectionDownload.projectCount": {
-    "defaultMessage": "{count, plural, one {# progetto compatibile} other {# progetti compatibili{}}"
+    "defaultMessage": "{count, plural, one {# progetto compatibile} other {# progetti compatibili}}"
   },
   "collectionDownload.resolvingProgress": {
     "defaultMessage": "Cercando le versioni corrette... {done, number} di {total, number}"

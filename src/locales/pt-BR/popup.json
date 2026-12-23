@@ -102,7 +102,7 @@
     "defaultMessage": "Mostra o status de monetização de um projeto na barra lateral."
   },
   "feature.monetizationBadge.title": {
-    "defaultMessage": "Indicador de notificação"
+    "defaultMessage": "Indicador de monetização"
   },
   "feature.notificationBadge.description": {
     "defaultMessage": "Contagem atualizada de notificações não lidas, exibida como um indicador no ícone da extensão."
@@ -426,7 +426,7 @@
     "defaultMessage": "Doar"
   },
   "popup.donatePrompt.message": {
-    "defaultMessage": "O Pi-buraco em Um sempre será gratuito, de código aberto e sem anúncios. Se você acreditar que ele é útil, pense em apoiar o desenvolvimento dele com uma pequena doação."
+    "defaultMessage": "O Modrinth Extras sempre será gratuito, de código aberto e sem anúncios. Se você acreditar que ele é útil, pense em apoiar o desenvolvimento dele com uma pequena doação."
   },
   "popup.donatePrompt.title": {
     "defaultMessage": "Apoie a extensão"
@@ -741,7 +741,7 @@
     "defaultMessage": "Excluir perfil"
   },
   "quickActionProfiles.limit": {
-    "defaultMessage": "Você pode ter até {max, plural, one {# tema personalizado} other {# temas personalizados}}."
+    "defaultMessage": "Você pode salvar até {max, plural, one {# perfil} other {# perfis}}."
   },
   "quickActionProfiles.name": {
     "defaultMessage": "Nome do perfil"
