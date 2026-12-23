@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Updated translations.
+
 ### Fixed
 
 - The buttons for posting your Wrapped to social networks now work in Firefox.
