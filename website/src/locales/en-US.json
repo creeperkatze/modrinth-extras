@@ -6,10 +6,6 @@
 				"title": "A page that matches the project",
 				"description": "Display a project's featured gallery image as a full banner background, so shaders and resource packs look the part."
 			},
-			"themes": {
-				"title": "Make Modrinth your own",
-				"description": "Pick from dozens of new color themes, from Cherry Grove and The End to Catppuccin, Nord and Dracula. Or build your own with every color adjustable, and share it with friends."
-			},
 			"reviews": {
 				"title": "Know what others think",
 				"description": "A new Reviews tab on project pages brings together ratings and reviews from ModDex and SpigotMC with comments from CurseForge, so you can read real opinions before you download."
