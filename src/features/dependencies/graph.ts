@@ -131,6 +131,7 @@ async function fetchVersions(ids: string[]): Promise<Labrinth.Versions.v3.Versio
 }
 
 export interface DependencyTree {
+	rootProjectId: string
 	roots: EnrichedDep[]
 	childrenByProjectId: Map<string, EnrichedDep[]>
 }
@@ -143,7 +144,7 @@ export async function fetchDependencyTree(
 	projectSlug: string,
 	versionNumber?: string,
 ): Promise<DependencyTree> {
-	const { dependencies } = await fetchDependencyGraphRoot(projectSlug, versionNumber)
+	const { project, dependencies } = await fetchDependencyGraphRoot(projectSlug, versionNumber)
 	const rootDeps = dependencies.filter(isGraphDependency)
 
 	const projectsById = new Map<string, Labrinth.Projects.v3.Project>()
@@ -168,6 +169,7 @@ export async function fetchDependencyTree(
 	for (const project of await fetchProjects(unknownIds)) projectsById.set(project.id, project)
 
 	return {
+		rootProjectId: project.id,
 		roots: buildEnrichedDeps(rootDeps, projectsById),
 		childrenByProjectId: new Map(
 			[...rawChildrenByProjectId].map(([id, children]) => [

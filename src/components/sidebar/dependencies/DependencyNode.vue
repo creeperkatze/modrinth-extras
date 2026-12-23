@@ -54,6 +54,7 @@
 				:depth="depth + 1"
 				:children-by-project-id="childrenByProjectId"
 				:siblings-have-children="childrenHaveGrandchildren"
+				:ancestor-project-ids="descendantProjectIds"
 			/>
 		</ul>
 	</li>
@@ -102,15 +103,28 @@ const props = defineProps<{
 	depth: number
 	childrenByProjectId: Map<string, EnrichedDep[]>
 	siblingsHaveChildren?: boolean
+	ancestorProjectIds?: ReadonlySet<string>
 }>()
 
 const expanded = ref(false)
 
-const children = computed(() => props.childrenByProjectId.get(props.dep.project_id) ?? [])
+const children = computed(() =>
+	props.ancestorProjectIds?.has(props.dep.project_id)
+		? []
+		: (props.childrenByProjectId.get(props.dep.project_id) ?? [])
+)
+
+const descendantProjectIds = computed(() => {
+	const ids = new Set(props.ancestorProjectIds)
+	ids.add(props.dep.project_id)
+	return ids
+})
 
 const childrenHaveGrandchildren = computed(() =>
 	children.value.some(
-		(child) => (props.childrenByProjectId.get(child.project_id) ?? []).length > 0,
+		(child) =>
+			!descendantProjectIds.value.has(child.project_id) &&
+			(props.childrenByProjectId.get(child.project_id)?.length ?? 0) > 0,
 	),
 )
 
