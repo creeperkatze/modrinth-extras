@@ -546,7 +546,7 @@
     "defaultMessage": "Rouba dados de login, tokens ou a sessão do jogo"
   },
   "modgradeSidebar.reason.swapsCryptoAddresses": {
-    "defaultMessage": "Lê endereços de criptomoedas da área de transferência"
+    "defaultMessage": "Substitui endereços de criptomoedas copiados para a área de transferência"
   },
   "modgradeSidebar.someFiles": {
     "defaultMessage": "Só alguns arquivos são afetados"
