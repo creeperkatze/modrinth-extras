@@ -143,6 +143,9 @@
   "feature.quickActions.title": {
     "defaultMessage": "Быстрые действия"
   },
+  "feature.quickActions.useSearchFilters": {
+    "defaultMessage": "Совпадение с фильтрами поиска"
+  },
   "feature.quickSearch.description": {
     "defaultMessage": "Ctrl+K или / для поиска в стиле командной палитры с фильтрами по загрузчикам, версиям, категориям и типам."
   },
@@ -169,6 +172,12 @@
   },
   "feature.reviews.title": {
     "defaultMessage": "Отзывы"
+  },
+  "feature.snow.description": {
+    "defaultMessage": "Пусть снег идёт на Modrinth. Он скапливается на карточках и кнопках и смахивается курсором."
+  },
+  "feature.snow.title": {
+    "defaultMessage": "Снег"
   },
   "feature.telemetry.description": {
     "defaultMessage": "Помогите улучшить расширение, анонимно делясь статистикой, такой как версия расширения и включённые функции. Данные Modrinth, активность и личные данные не собираются."
@@ -361,6 +370,42 @@
   },
   "popup.creator.views": {
     "defaultMessage": "Просмотры"
+  },
+  "popup.data.description": {
+    "defaultMessage": "Экспорт, импорт или сброс настроек, своих тем и профилей."
+  },
+  "popup.data.export": {
+    "defaultMessage": "Экспортировать"
+  },
+  "popup.data.exportLabel": {
+    "defaultMessage": "Экспорт настроек"
+  },
+  "popup.data.failed": {
+    "defaultMessage": "Не удалось сохранить настройки. Повторите попытку."
+  },
+  "popup.data.import": {
+    "defaultMessage": "Импортировать"
+  },
+  "popup.data.importLabel": {
+    "defaultMessage": "Импорт настроек"
+  },
+  "popup.data.importMessage": {
+    "defaultMessage": "Это заменит текущие настройки, свои темы и профили. Это действие необратимо."
+  },
+  "popup.data.importTitle": {
+    "defaultMessage": "Импортировать настройки?"
+  },
+  "popup.data.invalid": {
+    "defaultMessage": "В этом файле нет настроек Modrinth Extras."
+  },
+  "popup.data.newer": {
+    "defaultMessage": "Этот файл из новой версии. Сначала обновите расширение."
+  },
+  "popup.data.resetLabel": {
+    "defaultMessage": "Сброс настроек"
+  },
+  "popup.data.title": {
+    "defaultMessage": "Данные"
   },
   "popup.discordPrompt.dismiss": {
     "defaultMessage": "Закрыть"
@@ -612,16 +657,10 @@
     "defaultMessage": "Отмена"
   },
   "popup.resetSettings.confirmMessage": {
-    "defaultMessage": "Все настройки будут сброшены, включая язык и боковую панель, а ваши темы будут удалены. Это действие необратимо."
+    "defaultMessage": "Все настройки будут сброшены, включая язык и боковую панель, а ваши темы и профили быстрых действий будут удалены. Это действие необратимо."
   },
   "popup.resetSettings.confirmTitle": {
     "defaultMessage": "Сбросить все настройки?"
-  },
-  "popup.resetSettings.description": {
-    "defaultMessage": "Вернуть все настройки к стандартным значениям и удалить свои темы."
-  },
-  "popup.resetSettings.title": {
-    "defaultMessage": "Сброс настроек"
   },
   "popup.search.clear": {
     "defaultMessage": "Очистить поиск"

@@ -6,10 +6,6 @@
 				"title": "Một trang phù hợp với dự án",
 				"description": "Hiển thị hình ảnh nổi bật trong thư viện ảnh của dự án dưới dạng nền banner đầy đủ, phù hợp cho shader và resource packs."
 			},
-			"themes": {
-				"title": "Biến Modrinth thành của riêng bạn",
-				"description": "Lựa chọn trong hàng chục chủ đề màu sắc mới, từ Cherry Grove và The End đến Catppuccin, Nord và Dracula. Hoặc tự thiết kế chủ đề của riêng bạn với mọi màu sắc và chia sẻ với bạn bè."
-			},
 			"dependencyExplorer": {
 				"title": "Khám phá sơ đồ phụ thuộc đầy đủ",
 				"description": "Một biểu đồ tương tác cho phép bạn tìm hiểu chi tiết các phụ thuộc bắt buộc, tùy chọn và nhúng của một dự án, đến mức độ sâu nào tùy ý."

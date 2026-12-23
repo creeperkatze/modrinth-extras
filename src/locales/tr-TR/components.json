@@ -11,9 +11,6 @@
   "collectionDownload.dependencies": {
     "defaultMessage": "Bağımlılıkları dahil et"
   },
-  "collectionDownload.dependenciesDescription": {
-    "defaultMessage": "Dahil edilen modların çalışması için gereken modları ekle."
-  },
   "collectionDownload.dependency": {
     "defaultMessage": "Bağımlılık"
   },
@@ -59,9 +56,6 @@
   "collectionDownload.mrpack": {
     "defaultMessage": "Mod Paketi"
   },
-  "collectionDownload.mrpackDescription": {
-    "defaultMessage": "Modrinth App'e, Prism Launcher'e ve diğerlerine içe aktarılacak bir .mrpack dosyası."
-  },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "{gameVersion} için henüz bir {loader} sürümü yok."
   },
@@ -92,14 +86,8 @@
   "collectionDownload.unsupported": {
     "defaultMessage": "Dahil edilemez"
   },
-  "collectionDownload.unsupportedDescription": {
-    "defaultMessage": "Eklentiler ve mod paketleri bir örneğe eklenmez."
-  },
   "collectionDownload.zip": {
     "defaultMessage": "Zip dosyası"
-  },
-  "collectionDownload.zipDescription": {
-    "defaultMessage": "Her dosya klasörüne yerleştirilmiş, bir örneğe yerleştirilmeye hazır."
   },
   "compareVersions.compareWith": {
     "defaultMessage": "Karşılaştır"

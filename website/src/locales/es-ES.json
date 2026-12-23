@@ -10,9 +10,21 @@
 				"title": "Explora el árbol completo de dependencias",
 				"description": "Un gráfico interactivo te permite mirar las dependencias obligatorias, opcionales e integradas de un proyecto, tan a fondo como quieras."
 			},
+			"popupTabs": {
+				"title": "Modrinth desde cualquier pestaña",
+				"description": "Busca proyectos y servidores, lee tus notificaciones, acepta invitaciones y revisa tus estadísticas e ingresos de creador. Todo desde la ventana emergente de la extensión."
+			},
 			"quickSearch": {
 				"title": "Encuentra cualquier cosa en segundos",
 				"description": "Pulsa Ctrl+K o / para abrir un buscador tipo paleta de comandos, con filtros por cargadores, versiones, categorías y tipos integrados en tu búsqueda."
+			},
+			"quickActions": {
+				"title": "Directamente desde los resultados de búsqueda",
+				"description": "Descarga, sigue y guarda proyectos desde sus tarjetas. Guarda tu versión del juego y los cargadores como perfiles. Y cambia entre ellos desde la ventana emergente."
+			},
+			"collectionDownload": {
+				"title": "Una colección entera con una sola descarga",
+				"description": "Convierte cualquier colección en un Modpack o archivo Zip con cada proyecto que soporte la versión de tu juego y cargador. Dependencias obligatorias incluidas."
 			}
 		}
 	},
@@ -20,7 +32,7 @@
 		"translate": "Traducir"
 	},
 	"stats": {
-		"users": "{browser} Usuarios"
+		"users": "Usuarios de {browser}"
 	},
 	"footer": {
 		"notAffiliated": "No afiliado con Modrinth",

@@ -5,6 +5,12 @@
   "collectionDownload.cancel": {
     "defaultMessage": "Отмена"
   },
+  "collectionDownload.compatible": {
+    "defaultMessage": "Совместимое"
+  },
+  "collectionDownload.compatibleDescription": {
+    "defaultMessage": "Одна версия игры и загрузчик."
+  },
   "collectionDownload.datapack": {
     "defaultMessage": "Набор данных"
   },
@@ -12,7 +18,7 @@
     "defaultMessage": "Включить зависимости"
   },
   "collectionDownload.dependenciesDescription": {
-    "defaultMessage": "Добавляет моды, нужные другим модам для работы."
+    "defaultMessage": "Добавляет всё нужное для работы включённых модов и плагинов."
   },
   "collectionDownload.dependency": {
     "defaultMessage": "Зависимость"
@@ -23,6 +29,12 @@
   "collectionDownload.downloading": {
     "defaultMessage": "Скачивание: {done}/{total}"
   },
+  "collectionDownload.everything": {
+    "defaultMessage": "Всё"
+  },
+  "collectionDownload.everythingDescription": {
+    "defaultMessage": "Последняя версия каждого проекта."
+  },
   "collectionDownload.exportFailed": {
     "defaultMessage": "Не удалось скачать коллекцию"
   },
@@ -31,6 +43,9 @@
   },
   "collectionDownload.failed": {
     "defaultMessage": "Не удалось загрузить проекты из этой коллекции."
+  },
+  "collectionDownload.format": {
+    "defaultMessage": "Формат"
   },
   "collectionDownload.gameVersion": {
     "defaultMessage": "Версия игры"
@@ -56,20 +71,35 @@
   "collectionDownload.mod": {
     "defaultMessage": "Мод"
   },
+  "collectionDownload.mode": {
+    "defaultMessage": "Скачать"
+  },
   "collectionDownload.mrpack": {
     "defaultMessage": "Сборка"
   },
   "collectionDownload.mrpackDescription": {
-    "defaultMessage": "Файл .mrpack для импорта в Modrinth App, Prism Launcher и т.п."
+    "defaultMessage": "Для Modrinth App и других лаунчеров."
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "Нет версии {loader} для {gameVersion}."
   },
+  "collectionDownload.noVersion": {
+    "defaultMessage": "Файл не найден."
+  },
   "collectionDownload.noneIncluded": {
     "defaultMessage": "Нет проектов с версией для этой версии игры и загрузчика."
   },
+  "collectionDownload.notIncluded": {
+    "defaultMessage": "Не включено"
+  },
   "collectionDownload.nothing": {
     "defaultMessage": "Проекты из коллекции нельзя скачать вместе."
+  },
+  "collectionDownload.plugin": {
+    "defaultMessage": "Плагин"
+  },
+  "collectionDownload.pluginLoader": {
+    "defaultMessage": "Серверное ПО"
   },
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# совместимый проект} few {# совместимых проекта} other {# совместимых проектов}}"
@@ -87,19 +117,25 @@
     "defaultMessage": "Шейдер"
   },
   "collectionDownload.title": {
-    "defaultMessage": "Скачать коллекцию"
+    "defaultMessage": "Скачивание коллекции"
   },
   "collectionDownload.unsupported": {
     "defaultMessage": "Нельзя включить"
   },
   "collectionDownload.unsupportedDescription": {
-    "defaultMessage": "В сборки не добавляются их содержимое и плагины."
+    "defaultMessage": "Сборки и серверы не объединяются с другими проектами."
   },
   "collectionDownload.zip": {
     "defaultMessage": "Архив"
   },
   "collectionDownload.zipDescription": {
-    "defaultMessage": "Каждый файл отсортирован в папку, готовый к добавлению в сборку."
+    "defaultMessage": "Файлы отсортированы по папкам."
+  },
+  "collectionDownload.zipOnly": {
+    "defaultMessage": "Только в архиве"
+  },
+  "collectionDownload.zipOnlyDescription": {
+    "defaultMessage": "Сборка не может иметь плагины."
   },
   "compareVersions.compareWith": {
     "defaultMessage": "Сравнить с"
@@ -644,6 +680,9 @@
   "quickSearch.search": {
     "defaultMessage": "Поиск"
   },
+  "quickSearch.searchFor": {
+    "defaultMessage": "Поиск «{query}»"
+  },
   "repositorySidebar.forks": {
     "defaultMessage": "{count, plural, one {# форк} few {# форка} other {# форков}}"
   },
@@ -789,7 +828,7 @@
     "defaultMessage": "Изменить тему"
   },
   "themes.import": {
-    "defaultMessage": "Импорт"
+    "defaultMessage": "Импортировать"
   },
   "themes.importFailed": {
     "defaultMessage": "Не удалось импортировать {file}"
@@ -1155,7 +1194,7 @@
     "defaultMessage": "Ваш самый скачиваемый проект"
   },
   "wrapped.topProjects.only": {
-    "defaultMessage": "{count, plural, few {{downloads} скачивание} few {{downloads} скачивания} other {{downloads} скачиваний}} за год."
+    "defaultMessage": "{count, plural, one {{downloads} скачивание} few {{downloads} скачивания} other {{downloads} скачиваний}} за год."
   },
   "wrapped.twin.caption": {
     "defaultMessage": "{project} сильно схож с вашим {ownProject}."

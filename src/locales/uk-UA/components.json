@@ -5,6 +5,12 @@
   "collectionDownload.cancel": {
     "defaultMessage": "Скасувати"
   },
+  "collectionDownload.compatible": {
+    "defaultMessage": "Сумісно"
+  },
+  "collectionDownload.compatibleDescription": {
+    "defaultMessage": "Одна версія гри та завантажувач."
+  },
   "collectionDownload.datapack": {
     "defaultMessage": "Пакет даних"
   },
@@ -12,7 +18,7 @@
     "defaultMessage": "Включити залежності"
   },
   "collectionDownload.dependenciesDescription": {
-    "defaultMessage": "Додає моди, необхідні для роботи включених модів."
+    "defaultMessage": "Додає залежності, необхідні для роботи доданих модів та плаґінів."
   },
   "collectionDownload.dependency": {
     "defaultMessage": "Залежність"
@@ -23,6 +29,12 @@
   "collectionDownload.downloading": {
     "defaultMessage": "Завантаження {done} з {total}"
   },
+  "collectionDownload.everything": {
+    "defaultMessage": "Усе"
+  },
+  "collectionDownload.everythingDescription": {
+    "defaultMessage": "Найновіша версія кожного проєкту."
+  },
   "collectionDownload.exportFailed": {
     "defaultMessage": "Не вдалося завантажити колекцію"
   },
@@ -31,6 +43,9 @@
   },
   "collectionDownload.failed": {
     "defaultMessage": "Не вдалося завантажити проекти з цієї колекції."
+  },
+  "collectionDownload.format": {
+    "defaultMessage": "Формат"
   },
   "collectionDownload.gameVersion": {
     "defaultMessage": "Версія гри"
@@ -56,20 +71,35 @@
   "collectionDownload.mod": {
     "defaultMessage": "Мод"
   },
+  "collectionDownload.mode": {
+    "defaultMessage": "Завантаження"
+  },
   "collectionDownload.mrpack": {
     "defaultMessage": "Збірка"
   },
   "collectionDownload.mrpackDescription": {
-    "defaultMessage": "Файл .mrpack для імпорту в Modrinth App, Prism Launcher та інші."
+    "defaultMessage": "Для Modrinth App та інших запускачів."
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "Наразі ще немає версії {loader} для {gameVersion}."
   },
+  "collectionDownload.noVersion": {
+    "defaultMessage": "Файл не знайдено."
+  },
   "collectionDownload.noneIncluded": {
     "defaultMessage": "Жоден проєкт не має версії, сумісної з цією версією гри та завантажувачем."
   },
+  "collectionDownload.notIncluded": {
+    "defaultMessage": "Не включено"
+  },
   "collectionDownload.nothing": {
     "defaultMessage": "Жоден із проектів у цій колекції не можна завантажити всіма разом."
+  },
+  "collectionDownload.plugin": {
+    "defaultMessage": "Плаґін"
+  },
+  "collectionDownload.pluginLoader": {
+    "defaultMessage": "Серверне програмне забезпечення"
   },
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# сумісний проєкт} few {# сумісних проєктів} many {# сумісних проєктів} other {# сумісних проєктів}}"
@@ -93,13 +123,13 @@
     "defaultMessage": "Не може бути включено"
   },
   "collectionDownload.unsupportedDescription": {
-    "defaultMessage": "Плаґіни та збірки не додаються до екземпляра."
+    "defaultMessage": "Збірки та сервери не можна поєднувати з іншими проєктами."
   },
   "collectionDownload.zip": {
     "defaultMessage": "Zip-файл"
   },
   "collectionDownload.zipDescription": {
-    "defaultMessage": "Кожен файл розміщений у відповідній теці, готовий до додавання у примірник."
+    "defaultMessage": "Файли, розсортовані за теками."
   },
   "compareVersions.compareWith": {
     "defaultMessage": "Порівняти з"

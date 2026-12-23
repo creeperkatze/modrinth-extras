@@ -1,0 +1,15 @@
+{
+  "meta.summary": {
+    "defaultMessage": "Recursos adicionais para jogadores e criadores no Modrinth, no site e além."
+  },
+  "meta.description.more": {
+    "defaultMessage": "E muitos mais recursos, muitos para listar aqui."
+  },
+  "meta.description.footer": {
+    "defaultMessage": "Todos os recursos são opcionais e podem ser ativados individualmente a partir do pop-up da extensão.\n\nModrinth Extras é <link>código aberto</link>."
+  },
+  "meta.description.disclaimer": {
+    "defaultMessage": "A extensão não é associada e nem endossada pelo Modrinth."
+  }
+}
+

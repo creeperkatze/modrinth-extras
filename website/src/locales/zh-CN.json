@@ -6,10 +6,6 @@
 				"title": "页面与项目匹配",
 				"description": "将项目的精选图库图片作为全屏横幅背景显示，让光影包和资源包的项目页面看起来更符合主题。"
 			},
-			"themes": {
-				"title": "自定义 Modrinth 外观",
-				"description": "从数十种全新配色方案中任选其一，从“Cherry Grove”和“The End”到“Catppuccin”、“Nord”和“Dracula”。或者通过调整每种颜色自定义专属配色，并分享给朋友。"
-			},
 			"dependencyExplorer": {
 				"title": "浏览完整的依赖关系树",
 				"description": "通过交互式图表，您可以深入查看项目的必需、可选和嵌入的依赖关系，深度完全由您决定。"

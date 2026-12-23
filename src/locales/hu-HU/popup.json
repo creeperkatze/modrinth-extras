@@ -1,0 +1,741 @@
+{
+  "feature.activitySparkline.days": {
+    "defaultMessage": "{count, plural, one {# nap} other {# nap}}"
+  },
+  "feature.activitySparkline.description": {
+    "defaultMessage": "Tevékenységi diagram kiadása a projektoldalakon."
+  },
+  "feature.activitySparkline.timeRange": {
+    "defaultMessage": "Időintervallum"
+  },
+  "feature.activitySparkline.title": {
+    "defaultMessage": "Aktivitás szikravonal"
+  },
+  "feature.browserNotifications.description": {
+    "defaultMessage": "Böngésző értesítései a Modrinth értesítésekről."
+  },
+  "feature.browserNotifications.exampleMessage": {
+    "defaultMessage": "Ez egy példa értesítés a Modrinth Extras-tól!"
+  },
+  "feature.browserNotifications.exampleTitle": {
+    "defaultMessage": "Példa Értesítés"
+  },
+  "feature.browserNotifications.sendTest": {
+    "defaultMessage": "Test küldése"
+  },
+  "feature.browserNotifications.title": {
+    "defaultMessage": "Böngészőértesítések"
+  },
+  "feature.collectionDownload.description": {
+    "defaultMessage": "Tölts le egy gyűjteményt modpack vagy zip fájl formájában, minden olyan projekttel, amely támogatja a játékverziódat és a loaderedet."
+  },
+  "feature.collectionDownload.title": {
+    "defaultMessage": "Gyűjtemény letöltése"
+  },
+  "feature.compareVersions.description": {
+    "defaultMessage": "Hasonlítsa össze a verziók dekompilált kódját a modsrc-ben, a verzióoldalakról, a verziólistáról és a változásnaplóról."
+  },
+  "feature.compareVersions.title": {
+    "defaultMessage": "Verziók összehasonlítása"
+  },
+  "feature.curseforgeIntegration.description": {
+    "defaultMessage": "Hozzáad egy Megnyitás a Modrinth-en gombot a CurseForge projektoldalakhoz."
+  },
+  "feature.curseforgeIntegration.openIn": {
+    "defaultMessage": "Megnyitás itt"
+  },
+  "feature.curseforgeIntegration.openIn.current": {
+    "defaultMessage": "Jelenlegi lap"
+  },
+  "feature.curseforgeIntegration.openIn.new": {
+    "defaultMessage": "Új lap"
+  },
+  "feature.curseforgeIntegration.title": {
+    "defaultMessage": "CurseForge integráció"
+  },
+  "feature.dependencyExplorer.description": {
+    "defaultMessage": "Interaktív grafikon a teljes függőségi fa felfedezéséhez."
+  },
+  "feature.dependencyExplorer.disabledTooltip": {
+    "defaultMessage": "Engedélyezni kell a függőségeket"
+  },
+  "feature.dependencyExplorer.title": {
+    "defaultMessage": "Függőségkutató"
+  },
+  "feature.dependencySidebar.description": {
+    "defaultMessage": "Összecsukható függőségi fa a projektoldalakon."
+  },
+  "feature.dependencySidebar.title": {
+    "defaultMessage": "Függőségek"
+  },
+  "feature.discordSidebar.description": {
+    "defaultMessage": "Szervernév, leírás, tagok száma és online száma a kapcsolt Discord szervereknél."
+  },
+  "feature.discordSidebar.title": {
+    "defaultMessage": "Discord"
+  },
+  "feature.galleryBackground.description": {
+    "defaultMessage": "A kiemelt galéria képét háttérként jelenítse meg a projektoldalakon."
+  },
+  "feature.galleryBackground.title": {
+    "defaultMessage": "Galéria háttér"
+  },
+  "feature.githubSidebar.description": {
+    "defaultMessage": "Csillagok, problémák, pull requestek és forkok a kapcsolt GitHub, GitLab, Codeberg és Bitbucket tárolókhoz."
+  },
+  "feature.githubSidebar.title": {
+    "defaultMessage": "Repository"
+  },
+  "feature.modgradeSidebar.description": {
+    "defaultMessage": "A projekt Modgrade biztonsági ellenőrzés eredményeinek megjelenítése."
+  },
+  "feature.modgradeSidebar.title": {
+    "defaultMessage": "Mod értékelés"
+  },
+  "feature.modpacksSidebar.description": {
+    "defaultMessage": "Mutasd az összes modpackot, amelyben a mod szerepel."
+  },
+  "feature.modpacksSidebar.title": {
+    "defaultMessage": "Modpackek"
+  },
+  "feature.monetizationBadge.description": {
+    "defaultMessage": "A projekt monetizációs állapotának megjelenítése az oldalsávban."
+  },
+  "feature.monetizationBadge.title": {
+    "defaultMessage": "Monetizációs jelvény"
+  },
+  "feature.notificationBadge.description": {
+    "defaultMessage": "A naprakész, olvasatlan értesítések jelvényként számítanak a bővítmény ikonján."
+  },
+  "feature.notificationBadge.title": {
+    "defaultMessage": "Értesítési jelvények"
+  },
+  "feature.notifications.description": {
+    "defaultMessage": "Az olvasatlan értesítéseket közvetlenül a fejlécben tekintheted meg, kezelheted és törölheted anélkül, hogy elhagynád az aktuális oldalt."
+  },
+  "feature.notifications.title": {
+    "defaultMessage": "Értesítések"
+  },
+  "feature.platformsSidebar.description": {
+    "defaultMessage": "Ugyanazt a projektet vagy szerzőt találd meg a CurseForge-on, Hangarban, SpigotMC-ben és Smithed-en."
+  },
+  "feature.platformsSidebar.title": {
+    "defaultMessage": "Más platformok"
+  },
+  "feature.quickActions.description": {
+    "defaultMessage": "Töltsd le, kövesd és mentsd el a projekteket közvetlenül a projektkártyáikról."
+  },
+  "feature.quickActions.downloadDependencies": {
+    "defaultMessage": "Függőségek letöltése"
+  },
+  "feature.quickActions.gameVersion": {
+    "defaultMessage": "Játékverzió"
+  },
+  "feature.quickActions.modLoader": {
+    "defaultMessage": "Mod betöltő"
+  },
+  "feature.quickActions.pluginLoader": {
+    "defaultMessage": "Plugin betöltő"
+  },
+  "feature.quickActions.shaderLoader": {
+    "defaultMessage": "Shader betöltő"
+  },
+  "feature.quickActions.title": {
+    "defaultMessage": "Gyors műveletek"
+  },
+  "feature.quickActions.useSearchFilters": {
+    "defaultMessage": "Keresési oldal szűrők egyeztetése"
+  },
+  "feature.quickSearch.description": {
+    "defaultMessage": "Ctrl+K vagy / parancspaletta stílusú kereséshez, amelyben faceted címkék vannak betöltők, verziók, kategóriák és típusok esetén."
+  },
+  "feature.quickSearch.title": {
+    "defaultMessage": "Gyors keresés"
+  },
+  "feature.reviewEstimate.description": {
+    "defaultMessage": "Becsülje meg, mennyi ideig vár a projektje a felülvizsgálatra, az alapján, hogy mennyi ideig tartott a nemrég jóváhagyott projektek."
+  },
+  "feature.reviewEstimate.title": {
+    "defaultMessage": "Időbecslés áttekintése"
+  },
+  "feature.reviews.curseforge": {
+    "defaultMessage": "CurseForge hozzászólások"
+  },
+  "feature.reviews.description": {
+    "defaultMessage": "Hozzáad egy Vélemények fület azoknak a projekteknek, amelyekben közösségi értékelések vannak a ModDex, CurseForge és SpigotMC oldalakból."
+  },
+  "feature.reviews.moddex": {
+    "defaultMessage": "ModDex értékelések"
+  },
+  "feature.reviews.spigot": {
+    "defaultMessage": "SpigotMC értékelések"
+  },
+  "feature.reviews.title": {
+    "defaultMessage": "Vélemények"
+  },
+  "feature.telemetry.description": {
+    "defaultMessage": "Segítse a bővítmény fejlesztését azzal, hogy anonim módon megosztja a statisztikákat, például a bővítmény verzióját és az engedélyezett funkciókat. Soha nem gyűjtenek Modrinth adatokat, tevékenységet vagy személyes adatokat."
+  },
+  "feature.telemetry.disabledTooltip": {
+    "defaultMessage": "A Firefox adatgyűjtési beállításai vezérelnek"
+  },
+  "feature.telemetry.title": {
+    "defaultMessage": "Telemetria"
+  },
+  "feature.themes.accentColor": {
+    "defaultMessage": "Kiemelőszín"
+  },
+  "feature.themes.accentLowContrast": {
+    "defaultMessage": "Ez a szín nehezen látható a témádon."
+  },
+  "feature.themes.accentUnreadableButtons": {
+    "defaultMessage": "Az ilyen színű gombokon lévő szöveg nehezen olvasható a témádon."
+  },
+  "feature.themes.customAccent": {
+    "defaultMessage": "Egyéni kiemelőszín"
+  },
+  "feature.themes.description": {
+    "defaultMessage": "Több színtémát Modrinthnak, plusz a sajátod."
+  },
+  "feature.themes.presets": {
+    "defaultMessage": "Előre beállított témák bevonása"
+  },
+  "feature.themes.title": {
+    "defaultMessage": "Témák"
+  },
+  "feature.toolsSidebar.decompiler": {
+    "defaultMessage": "Dekompiláló"
+  },
+  "feature.toolsSidebar.description": {
+    "defaultMessage": "Beágyazások generálása, modkezelő telepítési parancsok másolása és modok dekompilálása."
+  },
+  "feature.toolsSidebar.modManager": {
+    "defaultMessage": "Modkezelő"
+  },
+  "feature.toolsSidebar.title": {
+    "defaultMessage": "Eszközök"
+  },
+  "feature.translateDescription.description": {
+    "defaultMessage": "A projekt leírásának eszközön történő fordítása az Ön nyelvére, ha az eltér."
+  },
+  "feature.translateDescription.disabledTooltip": {
+    "defaultMessage": "Olyan API-kat igényel, amelyeket ebben a böngészőben nem támogatnak"
+  },
+  "feature.translateDescription.title": {
+    "defaultMessage": "Leírás fordítása"
+  },
+  "feature.updateNotice.description": {
+    "defaultMessage": "A bővítmény frissítése után egy bannert mutat a Modrinth-on, egy linkkel arra, mi változott."
+  },
+  "feature.updateNotice.title": {
+    "defaultMessage": "Frissítési értesítés"
+  },
+  "feature.wrapped.description": {
+    "defaultMessage": "Az alkotói éved néhány diában, egy kártyával, amit megoszthatsz. Nyisd meg a projektjeidből a műszerfalon bármikor decemberben és januárban."
+  },
+  "feature.wrapped.title": {
+    "defaultMessage": "Wrapped"
+  },
+  "popup.about.bug": {
+    "defaultMessage": "Bug jelentése"
+  },
+  "popup.about.bug.description": {
+    "defaultMessage": "Valami nem működik úgy, ahogy kellene"
+  },
+  "popup.about.changelog": {
+    "defaultMessage": "Változásnapló"
+  },
+  "popup.about.changelog.description": {
+    "defaultMessage": "Nézze meg, mi újdonság minden verzióban"
+  },
+  "popup.about.checking": {
+    "defaultMessage": "Frissítések keresése"
+  },
+  "popup.about.discord": {
+    "defaultMessage": "Discord szerver"
+  },
+  "popup.about.discord.description": {
+    "defaultMessage": "Kérjen segítséget, ossza meg a visszajelzéseit, és kövesse a frissítéseket"
+  },
+  "popup.about.donate": {
+    "defaultMessage": "Adományozás"
+  },
+  "popup.about.feature": {
+    "defaultMessage": "Funkció kérése"
+  },
+  "popup.about.feature.description": {
+    "defaultMessage": "Javasolj ötletet a bővítményhez"
+  },
+  "popup.about.license": {
+    "defaultMessage": "Licenc"
+  },
+  "popup.about.love": {
+    "defaultMessage": "szerelem"
+  },
+  "popup.about.madeBy": {
+    "defaultMessage": "Készült {heart}vel <author>Creeperkatze</author> által"
+  },
+  "popup.about.notAffiliated": {
+    "defaultMessage": "Nem áll kapcsolatban a Modrinth-tal"
+  },
+  "popup.about.privacy": {
+    "defaultMessage": "Adatvédelem"
+  },
+  "popup.about.review": {
+    "defaultMessage": "Írj véleményt"
+  },
+  "popup.about.review.description": {
+    "defaultMessage": "A bővímény értékelése a következő helyen {store}"
+  },
+  "popup.about.star": {
+    "defaultMessage": "Csillagozás a GitHubon"
+  },
+  "popup.about.translate": {
+    "defaultMessage": "Segíts a fordításban"
+  },
+  "popup.about.translate.description": {
+    "defaultMessage": "Hozd el a bővítményt a saját nyelvedre a Crowdinon"
+  },
+  "popup.about.upToDate": {
+    "defaultMessage": "Legfrissebb"
+  },
+  "popup.about.updateAvailable": {
+    "defaultMessage": "v{version} elérhető"
+  },
+  "popup.about.website": {
+    "defaultMessage": "Weboldal"
+  },
+  "popup.about.website.description": {
+    "defaultMessage": "További információk a Modrinth Extrasról"
+  },
+  "popup.creator.analytics": {
+    "defaultMessage": "Analitika"
+  },
+  "popup.creator.availableNow": {
+    "defaultMessage": "Elérhető most"
+  },
+  "popup.creator.balance": {
+    "defaultMessage": "Egyenleg"
+  },
+  "popup.creator.createProject": {
+    "defaultMessage": "Projekt létrehozása"
+  },
+  "popup.creator.downloads": {
+    "defaultMessage": "Letöltések"
+  },
+  "popup.creator.estimated": {
+    "defaultMessage": "Becsült {date}"
+  },
+  "popup.creator.failed": {
+    "defaultMessage": "Az Analytics nem tölthetőbe"
+  },
+  "popup.creator.fullAnalytics": {
+    "defaultMessage": "Teljes körű elemzések megnyitása"
+  },
+  "popup.creator.fullRevenue": {
+    "defaultMessage": "Teljes bevétel nyitása"
+  },
+  "popup.creator.loading": {
+    "defaultMessage": "Projektek betöltése..."
+  },
+  "popup.creator.noProjectsDescription": {
+    "defaultMessage": "Miután közzétesz egy projektet, a megtekintések, letöltések és bevételek itt jelennek meg."
+  },
+  "popup.creator.noProjectsTitle": {
+    "defaultMessage": "Nincs még projekt"
+  },
+  "popup.creator.previousPeriod": {
+    "defaultMessage": "Korábbi időszak"
+  },
+  "popup.creator.processing": {
+    "defaultMessage": "Feldolgozás"
+  },
+  "popup.creator.rangeDays": {
+    "defaultMessage": "{days}n"
+  },
+  "popup.creator.revenue": {
+    "defaultMessage": "Bevétel"
+  },
+  "popup.creator.signIn": {
+    "defaultMessage": "Jelentkezz be, hogy lásd az elemzéseidet és bevételeidet itt."
+  },
+  "popup.creator.total": {
+    "defaultMessage": "Összesen"
+  },
+  "popup.creator.views": {
+    "defaultMessage": "Nézetek"
+  },
+  "popup.discordPrompt.dismiss": {
+    "defaultMessage": "Elvetés"
+  },
+  "popup.discordPrompt.join": {
+    "defaultMessage": "Csatlakozás a szerverhez"
+  },
+  "popup.discordPrompt.message": {
+    "defaultMessage": "Kérjen segítséget, osszon visszajelzéseket, és kövesse a Discord szerver frissítéseit."
+  },
+  "popup.discordPrompt.title": {
+    "defaultMessage": "Csatlakozz a Discordhoz"
+  },
+  "popup.donatePrompt.dismiss": {
+    "defaultMessage": "Elvetés"
+  },
+  "popup.donatePrompt.donate": {
+    "defaultMessage": "Adományozás"
+  },
+  "popup.donatePrompt.message": {
+    "defaultMessage": "A Modrinth Extras mindig ingyenes, nyílt forráskódú és reklámmentes marad. Ha hasznosnak találod, fontold meg, hogy egy kis adománnyal támogassod a fejlesztését."
+  },
+  "popup.donatePrompt.title": {
+    "defaultMessage": "Támogassa a bővítményt"
+  },
+  "popup.group.extension": {
+    "defaultMessage": "Bővítmény"
+  },
+  "popup.group.general": {
+    "defaultMessage": "Általános"
+  },
+  "popup.group.sidebar": {
+    "defaultMessage": "Oldalsáv"
+  },
+  "popup.hosting.actionFailed": {
+    "defaultMessage": "A szerver nem lehetett {action, select, Start {elindítani} Stop {megállítani} other {újraindítani}}."
+  },
+  "popup.hosting.allServers": {
+    "defaultMessage": "Az összes szerver megnyitása"
+  },
+  "popup.hosting.broken": {
+    "defaultMessage": "Valami elromlott ezzel a szerverrel. Nyisd meg a vezérlőpultot, hogy megnézd, miért."
+  },
+  "popup.hosting.connectionFailed": {
+    "defaultMessage": "Az élő állapot nem betölthető."
+  },
+  "popup.hosting.copyAddress": {
+    "defaultMessage": "Cím másolása"
+  },
+  "popup.hosting.cpu": {
+    "defaultMessage": "CPU"
+  },
+  "popup.hosting.crashed": {
+    "defaultMessage": "A szerver összeomlott. Nyissa meg a vezérlőpultot, hogy megtudja, miért."
+  },
+  "popup.hosting.emptyDescription": {
+    "defaultMessage": "Ha már van Modrinth Hosting szervered, annak állapota és vezérlői itt jelennek meg."
+  },
+  "popup.hosting.emptyTitle": {
+    "defaultMessage": "Még nincsenek szerverek"
+  },
+  "popup.hosting.failed": {
+    "defaultMessage": "A szervereid nem töltődtek be"
+  },
+  "popup.hosting.getServer": {
+    "defaultMessage": "Szerezz szervert"
+  },
+  "popup.hosting.installing": {
+    "defaultMessage": "Telepítés folyamatban..."
+  },
+  "popup.hosting.loading": {
+    "defaultMessage": "Szerverek betöltése..."
+  },
+  "popup.hosting.manageBilling": {
+    "defaultMessage": "Számlázás kezelése"
+  },
+  "popup.hosting.memory": {
+    "defaultMessage": "Memória"
+  },
+  "popup.hosting.noPermission": {
+    "defaultMessage": "Ehhez nincs jogosultságod"
+  },
+  "popup.hosting.notice.cancelled": {
+    "defaultMessage": "A szerver előfizetése lemondásra került."
+  },
+  "popup.hosting.notice.medalEnded": {
+    "defaultMessage": "A Medal szerver próbaidőszaka véget ért, és a szervered felfüggesztésre került. Kérjük, frissíts, hogy továbbra is használhassa a szerverét."
+  },
+  "popup.hosting.notice.moderated": {
+    "defaultMessage": "Ezt a szervert a moderátorok felfüggesztették. További információért lépj kapcsolatba az ügyfélszolgálattal."
+  },
+  "popup.hosting.notice.other": {
+    "defaultMessage": "Ez a szerver felfüggesztve van."
+  },
+  "popup.hosting.notice.paymentfailed": {
+    "defaultMessage": "Ennek a szervernek az előfizetését törölték, mert egy fizetés sikertelen volt."
+  },
+  "popup.hosting.notice.upgrading": {
+    "defaultMessage": "Ennek a szervernek a hardverét frissítik, és hamarosan visszatérünk."
+  },
+  "popup.hosting.resourceUsage": {
+    "defaultMessage": "{resource}: {used} / {total}"
+  },
+  "popup.hosting.resourceValue": {
+    "defaultMessage": "{resource}: {value}"
+  },
+  "popup.hosting.restart": {
+    "defaultMessage": "Újraindítás"
+  },
+  "popup.hosting.servers": {
+    "defaultMessage": "Szerverek"
+  },
+  "popup.hosting.signIn": {
+    "defaultMessage": "Jelentkezz be, hogy lásd a Modrinth Hosting szervereidet itt."
+  },
+  "popup.hosting.start": {
+    "defaultMessage": "Indítás"
+  },
+  "popup.hosting.startingServer": {
+    "defaultMessage": "Szerver indítása..."
+  },
+  "popup.hosting.stop": {
+    "defaultMessage": "Leállítás"
+  },
+  "popup.hosting.stopping": {
+    "defaultMessage": "Leállítás folyamatban"
+  },
+  "popup.hosting.storage": {
+    "defaultMessage": "Tárhely"
+  },
+  "popup.hosting.upgrade": {
+    "defaultMessage": "Fejlesztés"
+  },
+  "popup.hosting.uptime": {
+    "defaultMessage": "Elérhető {duration} óta"
+  },
+  "popup.introductionTour.creator.description": {
+    "defaultMessage": "Figyeld a projektjeid megtekintéseit, letöltéseit és bevételeit."
+  },
+  "popup.introductionTour.creator.title": {
+    "defaultMessage": "Készítő"
+  },
+  "popup.introductionTour.hosting.description": {
+    "defaultMessage": "Ellenőrizd a Modrinth Hosting szervereidet, indítsd el, állítsd le vagy indítsd újra őket."
+  },
+  "popup.introductionTour.hosting.title": {
+    "defaultMessage": "Hosting"
+  },
+  "popup.introductionTour.notifications.description": {
+    "defaultMessage": "Olvassa el az értesítéseit, és fogadja el a meghívókat közvetlenül itt."
+  },
+  "popup.introductionTour.notifications.title": {
+    "defaultMessage": "Értesítések"
+  },
+  "popup.introductionTour.progress": {
+    "defaultMessage": "{current}/{total}"
+  },
+  "popup.introductionTour.search.description": {
+    "defaultMessage": "Találj modokat, modpackokat, szervereket és még sok mást anélkül, hogy megnyitnád a Modrinth-et."
+  },
+  "popup.introductionTour.search.title": {
+    "defaultMessage": "Keresés"
+  },
+  "popup.introductionTour.settings.description": {
+    "defaultMessage": "Testreszabhatsz mindent, amit a Modrinth Extra kínál."
+  },
+  "popup.introductionTour.settings.title": {
+    "defaultMessage": "Beállítások"
+  },
+  "popup.introductionTour.settings.updatedDescription": {
+    "defaultMessage": "Ide költöztek a beállítások. Itt testre szabhatod mindazt, amit a Modrinth Extras kínál."
+  },
+  "popup.introductionTour.skip": {
+    "defaultMessage": "Kihagyás"
+  },
+  "popup.nav.about": {
+    "defaultMessage": "Névjegy"
+  },
+  "popup.nav.back": {
+    "defaultMessage": "Vissza"
+  },
+  "popup.nav.creator": {
+    "defaultMessage": "Készítő"
+  },
+  "popup.nav.hosting": {
+    "defaultMessage": "Hosting"
+  },
+  "popup.nav.notifications": {
+    "defaultMessage": "Értesítések"
+  },
+  "popup.nav.search": {
+    "defaultMessage": "Keresés"
+  },
+  "popup.nav.settings": {
+    "defaultMessage": "Beállítások"
+  },
+  "popup.notifications.emptyDescription": {
+    "defaultMessage": "Projektfrissítések, meghívók és moderátorok üzenetei itt találhatók."
+  },
+  "popup.notifications.emptyTitle": {
+    "defaultMessage": "Nincs olvasatlan értesítés"
+  },
+  "popup.notifications.failed": {
+    "defaultMessage": "Az értesítések nem töltődtek be"
+  },
+  "popup.notifications.loading": {
+    "defaultMessage": "Értesítések betöltése..."
+  },
+  "popup.notifications.markAllAsRead": {
+    "defaultMessage": "Mindegyik megjelölése olvasottként"
+  },
+  "popup.notifications.signIn": {
+    "defaultMessage": "Jelentkezzen be, hogy itt láthassa az értesítéseit."
+  },
+  "popup.notifications.unread": {
+    "defaultMessage": "Olvasatlan"
+  },
+  "popup.notifications.viewAll": {
+    "defaultMessage": "Összes megtekintése"
+  },
+  "popup.notifications.viewHistory": {
+    "defaultMessage": "Előzmények megtekintése"
+  },
+  "popup.project.by": {
+    "defaultMessage": "{author} által"
+  },
+  "popup.project.environment.client": {
+    "defaultMessage": "Kliens"
+  },
+  "popup.project.environment.clientAndServer": {
+    "defaultMessage": "Kliens és szerver"
+  },
+  "popup.project.environment.clientOrServer": {
+    "defaultMessage": "Kliens vagy szerver"
+  },
+  "popup.project.environment.dedicatedServer": {
+    "defaultMessage": "Dedikált szerver"
+  },
+  "popup.project.environment.server": {
+    "defaultMessage": "Szerver"
+  },
+  "popup.project.environment.singleplayer": {
+    "defaultMessage": "Egyjátékos"
+  },
+  "popup.resetSettings.button": {
+    "defaultMessage": "Visszaállítás"
+  },
+  "popup.resetSettings.cancel": {
+    "defaultMessage": "Mégse"
+  },
+  "popup.resetSettings.confirmTitle": {
+    "defaultMessage": "Minden beállítást visszaállítasz?"
+  },
+  "popup.search.clear": {
+    "defaultMessage": "Keresés törlése"
+  },
+  "popup.search.failedHeading": {
+    "defaultMessage": "A keresés nem sikerült"
+  },
+  "popup.search.noResults": {
+    "defaultMessage": "Nincsenek még projektek"
+  },
+  "popup.search.placeholder": {
+    "defaultMessage": "Keresés a Modrinthon"
+  },
+  "popup.search.placeholder.datapack": {
+    "defaultMessage": "Adatcsomagok keresése"
+  },
+  "popup.search.placeholder.mod": {
+    "defaultMessage": "Modok keresése"
+  },
+  "popup.search.placeholder.modpack": {
+    "defaultMessage": "Modpackek keresése"
+  },
+  "popup.search.placeholder.plugin": {
+    "defaultMessage": "Pluginok keresése"
+  },
+  "popup.search.placeholder.resourcepack": {
+    "defaultMessage": "Forráscsomagok keresése"
+  },
+  "popup.search.placeholder.server": {
+    "defaultMessage": "Szerverek keresése"
+  },
+  "popup.search.placeholder.shader": {
+    "defaultMessage": "Shaderek keresése"
+  },
+  "popup.search.searching": {
+    "defaultMessage": "Keresés..."
+  },
+  "popup.search.type.all": {
+    "defaultMessage": "Összes"
+  },
+  "popup.search.type.datapack": {
+    "defaultMessage": "Adatcsomagok"
+  },
+  "popup.search.type.mod": {
+    "defaultMessage": "Modok"
+  },
+  "popup.search.type.modpack": {
+    "defaultMessage": "Modpackek"
+  },
+  "popup.search.type.plugin": {
+    "defaultMessage": "Plugin-ok"
+  },
+  "popup.search.type.resourcepack": {
+    "defaultMessage": "Forráscsomagok"
+  },
+  "popup.search.type.server": {
+    "defaultMessage": "Szerverek"
+  },
+  "popup.search.type.shader": {
+    "defaultMessage": "Shaderek"
+  },
+  "popup.signIn.button": {
+    "defaultMessage": "Bejelentkezés"
+  },
+  "popup.signIn.title": {
+    "defaultMessage": "Jelentkezz be a Modrinthba"
+  },
+  "popup.tab.projects": {
+    "defaultMessage": "Projektek"
+  },
+  "quickActionProfiles.choose": {
+    "defaultMessage": "Válasz profilt"
+  },
+  "quickActionProfiles.defaultName": {
+    "defaultMessage": "Profil"
+  },
+  "quickActionProfiles.delete": {
+    "defaultMessage": "Profil törlése"
+  },
+  "quickActionProfiles.limit": {
+    "defaultMessage": "Legfeljebb {max, plural, one {# profilt} other {# profilokat}} menthetsz el."
+  },
+  "quickActionProfiles.name": {
+    "defaultMessage": "Profil neve"
+  },
+  "quickActionProfiles.new": {
+    "defaultMessage": "Új profil"
+  },
+  "quickActionProfiles.profile": {
+    "defaultMessage": "Profil"
+  },
+  "quickActionProfiles.rename": {
+    "defaultMessage": "Profil átnevezése"
+  },
+  "quickActionProfiles.save": {
+    "defaultMessage": "Mentés profilként"
+  },
+  "search.any": {
+    "defaultMessage": "Mind"
+  },
+  "search.hideSnapshots": {
+    "defaultMessage": "Snapshotok elrejtése"
+  },
+  "search.loading": {
+    "defaultMessage": "Betöltés..."
+  },
+  "search.noResults": {
+    "defaultMessage": "Nincs találat"
+  },
+  "search.placeholder": {
+    "defaultMessage": "Keresés..."
+  },
+  "search.showAllVersions": {
+    "defaultMessage": "Összes verzió megjelenítése"
+  },
+  "settings.language": {
+    "defaultMessage": "Nyelv"
+  },
+  "settings.language.description": {
+    "defaultMessage": "Segíts a fordításban <link>a Crowdin</link>on! Egyes nyelvek fordítása esetleg még nem teljes."
+  }
+}
+

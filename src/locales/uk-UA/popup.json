@@ -611,17 +611,8 @@
   "popup.resetSettings.cancel": {
     "defaultMessage": "Скасувати"
   },
-  "popup.resetSettings.confirmMessage": {
-    "defaultMessage": "Усі налаштування повернуться до типових значень, включаючи мову та макет бічної панелі, а ваші власні теми будуть видалені. Цю дію неможливо скасувати."
-  },
   "popup.resetSettings.confirmTitle": {
     "defaultMessage": "Скинути всі налаштування?"
-  },
-  "popup.resetSettings.description": {
-    "defaultMessage": "Повернути усі налаштування до типових значень і видалити власні теми."
-  },
-  "popup.resetSettings.title": {
-    "defaultMessage": "Скинути всі налаштування"
   },
   "popup.search.clear": {
     "defaultMessage": "Очистити пошук"
