@@ -50,6 +50,7 @@
 						:depth="0"
 						:children-by-project-id="childrenByProjectId"
 						:siblings-have-children="rootsHaveChildren"
+						:ancestor-project-ids="rootAncestorProjectIds"
 					/>
 				</ul>
 			</ScrollablePanel>
@@ -68,7 +69,7 @@
 import { Network } from '@lucide/vue'
 import { LoaderCircleIcon, TriangleAlertIcon, XIcon } from '@modrinth/assets'
 import { defineMessages, IconButton, ScrollablePanel, useVIntl } from '@modrinth/ui'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, shallowRef } from 'vue'
 
 import { useSettings } from '../../../core/settings-store'
 import { type EnrichedDep, fetchDependencyTree } from '../../../features/dependencies/graph'
@@ -104,6 +105,8 @@ const childrenByProjectId = ref<Map<string, EnrichedDep[]>>(new Map())
 const loading = ref(true)
 const error = ref(false)
 
+const rootAncestorProjectIds = shallowRef<ReadonlySet<string>>()
+
 const rootsHaveChildren = computed(() =>
 	roots.value.some((dep) => (childrenByProjectId.value.get(dep.project_id) ?? []).length > 0),
 )
@@ -111,6 +114,7 @@ const rootsHaveChildren = computed(() =>
 onMounted(async () => {
 	try {
 		const tree = await fetchDependencyTree(props.projectSlug, props.versionNumber)
+		rootAncestorProjectIds.value = new Set([tree.rootProjectId])
 		roots.value = tree.roots
 		childrenByProjectId.value = tree.childrenByProjectId
 	} catch (err) {
