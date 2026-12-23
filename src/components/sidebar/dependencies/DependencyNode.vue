@@ -111,7 +111,7 @@ const expanded = ref(false)
 const children = computed(() =>
 	props.ancestorProjectIds?.has(props.dep.project_id)
 		? []
-		: (props.childrenByProjectId.get(props.dep.project_id) ?? [])
+		: (props.childrenByProjectId.get(props.dep.project_id) ?? []),
 )
 
 const descendantProjectIds = computed(() => {
