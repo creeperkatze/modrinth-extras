@@ -15,6 +15,7 @@
 - The buttons for posting your Wrapped to social networks now work in Firefox.
 - Snow no longer freezes when something it has settled on gets hidden.
 - The top project slide in Wrapped now works in Russian.
+- The dependency sidebar no longer repeats the same projects over and over when they depend on each other ([#122](https://github.com/creeperkatze/modrinth-extras/issues/122), [#123](https://github.com/creeperkatze/modrinth-extras/pull/123) by @ninjaguardian).
 
 ## [2.7.1] - 2026-12-22
 
