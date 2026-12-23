@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.7.2] - 2026-12-23
+
 ### Added
 
 - Portuguese (Brazil) is now available as a language, thanks to [GMalvestiti](https://crowdin.com/profile/GMalvestiti) and [Júnior](https://crowdin.com/profile/Juniu5535).
@@ -877,7 +879,8 @@ Thanks for using Modrinth Extras, and a big thank you to everyone helping transl
 
 Initial release
 
-[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.1...HEAD
+[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.2...HEAD
+[2.7.2]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.1...v2.7.2
 [2.7.1]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.0...v2.7.1
 [2.7.0]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.4...v2.7.0
 [2.6.4]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.3...v2.6.4
