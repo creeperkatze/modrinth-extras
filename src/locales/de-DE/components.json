@@ -8,11 +8,17 @@
   "collectionDownload.compatible": {
     "defaultMessage": "Kompatibel"
   },
+  "collectionDownload.compatibleDescription": {
+    "defaultMessage": "Für eine Spielversion und einen Loader."
+  },
   "collectionDownload.datapack": {
     "defaultMessage": "Datenpaket"
   },
   "collectionDownload.dependencies": {
     "defaultMessage": "Abhängigkeiten einbeziehen"
+  },
+  "collectionDownload.dependenciesDescription": {
+    "defaultMessage": "Fügt alles hinzu, was die enthaltenen Mods und Plugins benötigen."
   },
   "collectionDownload.dependency": {
     "defaultMessage": "Abhängigkeit"
@@ -25,6 +31,9 @@
   },
   "collectionDownload.everything": {
     "defaultMessage": "Alles"
+  },
+  "collectionDownload.everythingDescription": {
+    "defaultMessage": "Die neueste Version jedes Projekts."
   },
   "collectionDownload.exportFailed": {
     "defaultMessage": "Die Kollektion konnte nicht heruntergeladen werden"
@@ -68,17 +77,29 @@
   "collectionDownload.mrpack": {
     "defaultMessage": "Modpack"
   },
+  "collectionDownload.mrpackDescription": {
+    "defaultMessage": "Für die Modrinth App und andere Launcher."
+  },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "Für {gameVersion} gibt es noch keine Version von {loader}."
   },
+  "collectionDownload.noVersion": {
+    "defaultMessage": "Keine Datei gefunden."
+  },
   "collectionDownload.noneIncluded": {
     "defaultMessage": "Kein Projekt hat eine Version für diese Spielversion und diesen Loader."
+  },
+  "collectionDownload.notIncluded": {
+    "defaultMessage": "Nicht enthalten"
   },
   "collectionDownload.nothing": {
     "defaultMessage": "Keines der Projekte in dieser Kollektion kann zusammen heruntergeladen werden."
   },
   "collectionDownload.plugin": {
     "defaultMessage": "Plugin"
+  },
+  "collectionDownload.pluginLoader": {
+    "defaultMessage": "Serversoftware"
   },
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# kompatibles Projekt} other {# kompatible Projekte}}"
@@ -101,8 +122,20 @@
   "collectionDownload.unsupported": {
     "defaultMessage": "Kann nicht aufgenommen werden"
   },
+  "collectionDownload.unsupportedDescription": {
+    "defaultMessage": "Modpacks und Server lassen sich nicht mit anderen Projekten kombinieren."
+  },
   "collectionDownload.zip": {
     "defaultMessage": "ZIP-Datei"
+  },
+  "collectionDownload.zipDescription": {
+    "defaultMessage": "Dateien, nach Ordnern sortiert."
+  },
+  "collectionDownload.zipOnly": {
+    "defaultMessage": "Nur in der ZIP-Datei"
+  },
+  "collectionDownload.zipOnlyDescription": {
+    "defaultMessage": "Ein Modpack kann keine Plugins enthalten."
   },
   "compareVersions.compareWith": {
     "defaultMessage": "Vergleichen mit"
@@ -647,6 +680,9 @@
   "quickSearch.search": {
     "defaultMessage": "Suchen"
   },
+  "quickSearch.searchFor": {
+    "defaultMessage": "Nach „{query}“ suchen"
+  },
   "repositorySidebar.forks": {
     "defaultMessage": "{count, plural, one {# Fork} other {# Forks}}"
   },
@@ -803,6 +839,9 @@
   "themes.importNewer": {
     "defaultMessage": "Dieses Farbschema wurde mit einer neueren Version von Modrinth Extras erstellt. Aktualisiere die Erweiterung, um es zu importieren."
   },
+  "themes.limit": {
+    "defaultMessage": "Du kannst bis zu {max, plural, one {# eigenes Farbschema} other {# eigene Farbschemas}} erstellen."
+  },
   "themes.newTheme": {
     "defaultMessage": "Mein Farbschema"
   },
@@ -853,6 +892,306 @@
   },
   "updateNotice.whatsNew": {
     "defaultMessage": "Neuigkeiten"
+  },
+  "wrapped.archetype.builder.description": {
+    "defaultMessage": "{downloads, plural, one {# Download} other {# Downloads}} in diesem Jahr. Das kann sich sehen lassen."
+  },
+  "wrapped.archetype.builder.fact": {
+    "defaultMessage": "{downloads, plural, one {# Download} other {# Downloads}} in diesem Jahr"
+  },
+  "wrapped.archetype.builder.title": {
+    "defaultMessage": "Der Baumeister"
+  },
+  "wrapped.archetype.explorer.description": {
+    "defaultMessage": "Selbst aus deinem Top-Land kamen nur {percent}% deiner Downloads. Der Rest verteilt sich auf die ganze Welt."
+  },
+  "wrapped.archetype.explorer.fact": {
+    "defaultMessage": "Downloads aus aller Welt"
+  },
+  "wrapped.archetype.explorer.title": {
+    "defaultMessage": "Der Entdecker"
+  },
+  "wrapped.archetype.eyebrow": {
+    "defaultMessage": "Dieses Jahr warst du"
+  },
+  "wrapped.archetype.loyalist.description": {
+    "defaultMessage": "{percent}% deiner Downloads waren für {loader}. Da hat wohl jemand einen Favoriten."
+  },
+  "wrapped.archetype.loyalist.fact": {
+    "defaultMessage": "{percent}% der Downloads für {loader}"
+  },
+  "wrapped.archetype.loyalist.title": {
+    "defaultMessage": "Die treue Seele"
+  },
+  "wrapped.archetype.modpack.description": {
+    "defaultMessage": "{percent}% deiner Downloads kamen über Modpacks. Viele Spieler nutzen deine Projekte, ohne es zu wissen."
+  },
+  "wrapped.archetype.modpack.fact": {
+    "defaultMessage": "{percent}% der Downloads über Modpacks"
+  },
+  "wrapped.archetype.modpack.title": {
+    "defaultMessage": "Der Modpack-Liebling"
+  },
+  "wrapped.archetype.rising.description": {
+    "defaultMessage": "Ab Juli hattest du pro Monat {times, number}-mal so viele Downloads wie in der ersten Jahreshälfte. Was auch immer du im Sommer gemacht hast, es hat sich gelohnt."
+  },
+  "wrapped.archetype.rising.fact": {
+    "defaultMessage": "Seit Juli {times, number}-mal so viele Downloads pro Monat"
+  },
+  "wrapped.archetype.rising.title": {
+    "defaultMessage": "Der Aufsteiger"
+  },
+  "wrapped.archetype.specialist.description": {
+    "defaultMessage": "{project} sorgte für {percent}% deiner Downloads. Dafür kennen dich die meisten."
+  },
+  "wrapped.archetype.specialist.fact": {
+    "defaultMessage": "{project} sorgte für {percent}% der Downloads"
+  },
+  "wrapped.archetype.specialist.title": {
+    "defaultMessage": "Der Spezialist"
+  },
+  "wrapped.archetype.viral.description": {
+    "defaultMessage": "Am {date} hattest du {times, number}-mal so viele Downloads wie an einem normalen Tag. Irgendwer hat wohl irgendwo einen Link geteilt."
+  },
+  "wrapped.archetype.viral.fact": {
+    "defaultMessage": "Am {date} {times, number}-mal so viele Downloads wie sonst"
+  },
+  "wrapped.archetype.viral.title": {
+    "defaultMessage": "Der Überraschungshit"
+  },
+  "wrapped.archetype.workshop.description": {
+    "defaultMessage": "Deine Downloads verteilen sich auf {count, plural, one {# Projekt} other {# Projekte}}, ganz ohne einzelnen Überflieger."
+  },
+  "wrapped.archetype.workshop.fact": {
+    "defaultMessage": "Downloads verteilt auf {count, plural, one {# Projekt} other {# Projekte}}"
+  },
+  "wrapped.archetype.workshop.title": {
+    "defaultMessage": "Die Werkstatt"
+  },
+  "wrapped.banner.description": {
+    "defaultMessage": "Modrinth Extras blickt auf dein Jahr als Ersteller zurück: deine Downloads, deine Top-Projekte, woher deine Spieler kommen und mehr."
+  },
+  "wrapped.banner.open": {
+    "defaultMessage": "Mein Wrapped öffnen"
+  },
+  "wrapped.banner.title": {
+    "defaultMessage": "Dein Wrapped {year} ist da"
+  },
+  "wrapped.bestDay.caption": {
+    "defaultMessage": "Downloads an einem einzigen Tag. Das ist {times, number}-mal so viel wie an einem durchschnittlichen Tag."
+  },
+  "wrapped.bestDay.eyebrow": {
+    "defaultMessage": "Dein stärkster Tag war der {date}"
+  },
+  "wrapped.card.archetype": {
+    "defaultMessage": "Dieses Jahr war ich"
+  },
+  "wrapped.card.bestDay": {
+    "defaultMessage": "Stärkster Tag"
+  },
+  "wrapped.card.country": {
+    "defaultMessage": "Top-Land"
+  },
+  "wrapped.card.hours": {
+    "defaultMessage": "{count, plural, one {{hours} Stunde} other {{hours} Stunden}}"
+  },
+  "wrapped.card.playtime": {
+    "defaultMessage": "Von anderen gespielt"
+  },
+  "wrapped.card.topProject": {
+    "defaultMessage": "Top-Projekt"
+  },
+  "wrapped.card.twin": {
+    "defaultMessage": "Mein Ersteller-Zwilling"
+  },
+  "wrapped.card.views": {
+    "defaultMessage": "Seitenaufrufe"
+  },
+  "wrapped.countries.caption": {
+    "defaultMessage": "{percent}% deiner Downloads. Deine Projekte sind einmal um die Welt gereist:"
+  },
+  "wrapped.countries.eyebrow": {
+    "defaultMessage": "Die meisten Downloads kamen von hier"
+  },
+  "wrapped.done": {
+    "defaultMessage": "Fertig"
+  },
+  "wrapped.downloads.caption": {
+    "defaultMessage": "Downloads, verteilt auf {count, plural, one {# Projekt} other {# Projekte}}. Dazu {views, plural, one {kam # Seitenaufruf} other {kamen # Seitenaufrufe}}."
+  },
+  "wrapped.downloads.eyebrow": {
+    "defaultMessage": "{year} hatten deine Projekte"
+  },
+  "wrapped.downloads.monthTooltip": {
+    "defaultMessage": "{month}: {downloads, plural, one {# Download} other {# Downloads}}"
+  },
+  "wrapped.empty.description": {
+    "defaultMessage": "Wrapped ist für Ersteller gedacht. Veröffentliche ein Projekt und schau nächsten Dezember wieder vorbei!"
+  },
+  "wrapped.empty.title": {
+    "defaultMessage": "Dieses Jahr noch keine Downloads"
+  },
+  "wrapped.failed.description": {
+    "defaultMessage": "Modrinth ist möglicherweise gerade überlastet. Versuche es gleich noch einmal."
+  },
+  "wrapped.failed.title": {
+    "defaultMessage": "Dein Jahresrückblick konnte nicht geladen werden"
+  },
+  "wrapped.gameVersions.caption": {
+    "defaultMessage": "{percent}% deiner Downloads waren für diese Minecraft-Version."
+  },
+  "wrapped.gameVersions.eyebrow": {
+    "defaultMessage": "Die Version, die alle gespielt haben"
+  },
+  "wrapped.goTo": {
+    "defaultMessage": "Zu Folie {number} wechseln"
+  },
+  "wrapped.intro.description": {
+    "defaultMessage": "Zeit für einen Rückblick auf alles, was deine Projekte {year} erreicht haben."
+  },
+  "wrapped.intro.greeting": {
+    "defaultMessage": "Willkommen"
+  },
+  "wrapped.loaders.caption": {
+    "defaultMessage": "{percent}% deiner Downloads waren für diesen Loader."
+  },
+  "wrapped.loaders.eyebrow": {
+    "defaultMessage": "Der Favorit deiner Spieler"
+  },
+  "wrapped.loading": {
+    "defaultMessage": "Dein Jahresrückblick wird vorbereitet..."
+  },
+  "wrapped.modpacks.caption": {
+    "defaultMessage": "Downloads von Spielern, die ein Modpack mit deinen Projekten installiert haben."
+  },
+  "wrapped.modpacks.captionWithList": {
+    "defaultMessage": "Downloads. Deine Projekte stecken in {count, plural, one {# öffentlichen Modpack:} other {# öffentlichen Modpacks, zum Beispiel:}}"
+  },
+  "wrapped.modpacks.eyebrow": {
+    "defaultMessage": "Durch Modpacks kamst du auf"
+  },
+  "wrapped.modpacks.includedCaption": {
+    "defaultMessage": "{count, plural, one {öffentlichen Modpack. Hier ist es:} other {öffentlichen Modpacks. Das sind die größten:}}"
+  },
+  "wrapped.modpacks.includedEyebrow": {
+    "defaultMessage": "Deine Projekte stecken in"
+  },
+  "wrapped.mute": {
+    "defaultMessage": "Musik stummschalten"
+  },
+  "wrapped.next": {
+    "defaultMessage": "Weiter"
+  },
+  "wrapped.playtime.caption": {
+    "defaultMessage": "Stunden in der Modrinth App. Das sind über {days, plural, one {# Tag} other {# Tage}}."
+  },
+  "wrapped.playtime.eyebrow": {
+    "defaultMessage": "So lange wurde mit deinen Projekten gespielt"
+  },
+  "wrapped.previous": {
+    "defaultMessage": "Zurück"
+  },
+  "wrapped.promo.description": {
+    "defaultMessage": "Blicke auf dein Jahr als Ersteller zurück: deine Downloads, deine Top-Projekte, woher deine Spieler kommen und mehr."
+  },
+  "wrapped.promo.open": {
+    "defaultMessage": "Mein Wrapped öffnen"
+  },
+  "wrapped.promo.pageDescription": {
+    "defaultMessage": "Modrinth Extras blickt auf dein Jahr als Ersteller zurück: deine Downloads, deine Top-Projekte, woher deine Spieler kommen und mehr."
+  },
+  "wrapped.promo.title": {
+    "defaultMessage": "Dein Wrapped {year} ist da"
+  },
+  "wrapped.retry": {
+    "defaultMessage": "Erneut versuchen"
+  },
+  "wrapped.revenue.caption": {
+    "defaultMessage": "durch Werbung auf deinen Projektseiten."
+  },
+  "wrapped.revenue.coffee": {
+    "defaultMessage": "{count, plural, one {Tasse Kaffee} other {Tassen Kaffee}}"
+  },
+  "wrapped.revenue.coffeeShare": {
+    "defaultMessage": "einer Tasse Kaffee. Immerhin ein Anfang."
+  },
+  "wrapped.revenue.eyebrow": {
+    "defaultMessage": "Das haben deine Projekte eingebracht"
+  },
+  "wrapped.revenue.gpu": {
+    "defaultMessage": "{count, plural, one {High-End-Grafikkarte} other {High-End-Grafikkarten}}"
+  },
+  "wrapped.revenue.keyboard": {
+    "defaultMessage": "{count, plural, one {mechanische Tastatur} other {mechanische Tastaturen}}"
+  },
+  "wrapped.revenue.minecraft": {
+    "defaultMessage": "{count, plural, one {Mal Minecraft} other {Mal Minecraft}}"
+  },
+  "wrapped.revenue.pc": {
+    "defaultMessage": "{count, plural, one {Gaming-PC} other {Gaming-PCs}}"
+  },
+  "wrapped.revenue.realms": {
+    "defaultMessage": "{count, plural, one {Monat Minecraft Realms} other {Monate Minecraft Realms}}"
+  },
+  "wrapped.revenue.reveal": {
+    "defaultMessage": "Meine Einnahmen anzeigen"
+  },
+  "wrapped.share.copied": {
+    "defaultMessage": "Kopiert"
+  },
+  "wrapped.share.copy": {
+    "defaultMessage": "Bild kopieren"
+  },
+  "wrapped.share.copyFailed": {
+    "defaultMessage": "Kopieren fehlgeschlagen. Das Bild wurde stattdessen heruntergeladen."
+  },
+  "wrapped.share.download": {
+    "defaultMessage": "Herunterladen"
+  },
+  "wrapped.share.more": {
+    "defaultMessage": "Mehr"
+  },
+  "wrapped.share.pasteHint": {
+    "defaultMessage": "Das Bild ist kopiert. Füge es einfach in deinen Beitrag ein."
+  },
+  "wrapped.share.postOn": {
+    "defaultMessage": "Teilen auf"
+  },
+  "wrapped.share.postText": {
+    "defaultMessage": "Mein Jahr {year} auf Modrinth. Hol dir dein eigenes Wrapped mit Modrinth Extras:"
+  },
+  "wrapped.share.previewAlt": {
+    "defaultMessage": "Deine Wrapped-Karte"
+  },
+  "wrapped.share.title": {
+    "defaultMessage": "Teile dein Jahr"
+  },
+  "wrapped.signedOut.description": {
+    "defaultMessage": "Wrapped zeigt dir, wie deine Projekte gelaufen sind. Melde dich dafür zuerst bei Modrinth an."
+  },
+  "wrapped.signedOut.title": {
+    "defaultMessage": "Melde dich an, um deinen Jahresrückblick zu sehen"
+  },
+  "wrapped.start": {
+    "defaultMessage": "Los geht’s"
+  },
+  "wrapped.topProjects.caption": {
+    "defaultMessage": "{percent}% all deiner Downloads in diesem Jahr kamen von diesem Projekt."
+  },
+  "wrapped.topProjects.eyebrow": {
+    "defaultMessage": "Dein Projekt mit den meisten Downloads"
+  },
+  "wrapped.topProjects.only": {
+    "defaultMessage": "Dieses Jahr {count, plural, one {{downloads}-mal} other {{downloads}-mal}} heruntergeladen."
+  },
+  "wrapped.twin.caption": {
+    "defaultMessage": "{project} ist deinem Projekt {ownProject} am ähnlichsten."
+  },
+  "wrapped.twin.eyebrow": {
+    "defaultMessage": "Dein Ersteller-Zwilling"
+  },
+  "wrapped.unmute": {
+    "defaultMessage": "Musik abspielen"
   }
 }
 

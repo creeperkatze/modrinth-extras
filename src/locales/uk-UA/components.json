@@ -131,6 +131,12 @@
   "collectionDownload.zipDescription": {
     "defaultMessage": "Файли, розсортовані за теками."
   },
+  "collectionDownload.zipOnly": {
+    "defaultMessage": "Тільки у файлі zip"
+  },
+  "collectionDownload.zipOnlyDescription": {
+    "defaultMessage": "Збірка не може містити плаґіни."
+  },
   "compareVersions.compareWith": {
     "defaultMessage": "Порівняти з"
   },
@@ -673,6 +679,9 @@
   },
   "quickSearch.search": {
     "defaultMessage": "Пошук"
+  },
+  "quickSearch.searchFor": {
+    "defaultMessage": "Знайти «{query}»"
   },
   "repositorySidebar.forks": {
     "defaultMessage": "{count, plural, one {# форк} few {# форки} many {# форків} other {# форків}}"

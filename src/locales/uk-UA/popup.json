@@ -143,6 +143,9 @@
   "feature.quickActions.title": {
     "defaultMessage": "Швидкі дії"
   },
+  "feature.quickActions.useSearchFilters": {
+    "defaultMessage": "Відповідати фільтрам на сторінці пошуку"
+  },
   "feature.quickSearch.description": {
     "defaultMessage": "Ctrl+K або / для пошуку у стилі палітри команд із фільтрами для завантажувачів, версій, категорій та типів."
   },
@@ -169,6 +172,12 @@
   },
   "feature.reviews.title": {
     "defaultMessage": "Відгуки"
+  },
+  "feature.snow.description": {
+    "defaultMessage": "Нехай на Modrinth падає сніг. Сніг накопичується на картках і кнопках, доки ви не змахнете його курсором."
+  },
+  "feature.snow.title": {
+    "defaultMessage": "Сніг"
   },
   "feature.telemetry.description": {
     "defaultMessage": "Допоможіть поліпшити роботу розширення, надаючи анонімні статистичні дані, такі як версія розширення та перелік увімкнених функцій. Дані Modrinth, інформація про активність або особисті дані не збиратимуться."
@@ -361,6 +370,42 @@
   },
   "popup.creator.views": {
     "defaultMessage": "Переглядів"
+  },
+  "popup.data.description": {
+    "defaultMessage": "Експортуйте, імпортуйте або скиньте свої налаштування, власні теми та профілі."
+  },
+  "popup.data.export": {
+    "defaultMessage": "Експорт"
+  },
+  "popup.data.exportLabel": {
+    "defaultMessage": "Експорт налаштувань"
+  },
+  "popup.data.failed": {
+    "defaultMessage": "Не вдалося зберегти налаштування. Спробуйте ще раз."
+  },
+  "popup.data.import": {
+    "defaultMessage": "Імпорт"
+  },
+  "popup.data.importLabel": {
+    "defaultMessage": "Імпорт налаштувань"
+  },
+  "popup.data.importMessage": {
+    "defaultMessage": "Це замінить ваші поточні налаштування, власні теми та профілі. Цю дію неможливо скасувати."
+  },
+  "popup.data.importTitle": {
+    "defaultMessage": "Імпортувати налаштування?"
+  },
+  "popup.data.invalid": {
+    "defaultMessage": "Цей файл не містить налаштувань Modrinth Extras."
+  },
+  "popup.data.newer": {
+    "defaultMessage": "Цей файл належить новішій версії. Спочатку оновіть розширення."
+  },
+  "popup.data.resetLabel": {
+    "defaultMessage": "Скидання налаштувань"
+  },
+  "popup.data.title": {
+    "defaultMessage": "Дані"
   },
   "popup.discordPrompt.dismiss": {
     "defaultMessage": "Відхилити"
@@ -610,6 +655,9 @@
   },
   "popup.resetSettings.cancel": {
     "defaultMessage": "Скасувати"
+  },
+  "popup.resetSettings.confirmMessage": {
+    "defaultMessage": "Усі налаштування повернуться до типових значень, включаючи мову та макет бічної панелі, а ваші власні теми та профілі швидких дій будуть видалені. Цю дію неможливо скасувати."
   },
   "popup.resetSettings.confirmTitle": {
     "defaultMessage": "Скинути всі налаштування?"

@@ -6,6 +6,14 @@
 				"title": "Eine Seite, die zum Projekt passt",
 				"description": "Zeige das vorgestellte Galeriebild eines Projekts als Vollbild Banner Hintergrund, damit Shader und Ressourcenpakete passend aussehen."
 			},
+			"reviews": {
+				"title": "Erfahre, was andere denken",
+				"description": "Ein neuer Bewertungs-Tab auf Projektseiten zeigt Bewertungen von ModDex und SpigotMC zusammen mit Kommentaren von CurseForge, damit du vor dem Herunterladen echte Meinungen lesen kannst."
+			},
+			"wrapped": {
+				"title": "Dein Jahr als Ersteller",
+				"description": "Jeden Dezember und Januar blickt Wrapped auf deine Downloads und deine Top-Projekte zurück und zeigt dir, woher deine Spieler kommen. Finde heraus, was für ein Ersteller du warst, und teile das Ergebnis als Karte."
+			},
 			"dependencyExplorer": {
 				"title": "Entdecke den gesamten Abhängigkeitsbaum",
 				"description": "Ein interaktiver Graph, mit dem du die erforderlichen, optionalen und eingebetteten Abhängigkeiten eines Projekts so tief erkunden kannst, wie du willst."
