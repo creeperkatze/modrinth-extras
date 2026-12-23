@@ -143,6 +143,9 @@
   "feature.quickActions.title": {
     "defaultMessage": "Schnellaktionen"
   },
+  "feature.quickActions.useSearchFilters": {
+    "defaultMessage": "Filter der Suchseite übernehmen"
+  },
   "feature.quickSearch.description": {
     "defaultMessage": "Strg+K oder / für eine Suche im Stil einer Befehlspalette mit gefilterten Tags für Loader, Versionen, Kategorien und Typen."
   },
@@ -169,6 +172,12 @@
   },
   "feature.reviews.title": {
     "defaultMessage": "Bewertungen"
+  },
+  "feature.snow.description": {
+    "defaultMessage": "Lass es auf Modrinth schneien. Der Schnee bleibt auf Karten und Schaltflächen liegen, bis du ihn mit dem Cursor wegwischst."
+  },
+  "feature.snow.title": {
+    "defaultMessage": "Schnee"
   },
   "feature.telemetry.description": {
     "defaultMessage": "Hilf dabei, die Erweiterung zu verbessern, indem du anonym Statistiken wie die Version der Erweiterung und die aktivierten Funktionen teilst. Es werden keine Modrinth-Daten, Aktivitäten oder persönliche Informationen erfasst."
@@ -226,6 +235,9 @@
   },
   "feature.updateNotice.title": {
     "defaultMessage": "Update-Hinweis"
+  },
+  "feature.wrapped.description": {
+    "defaultMessage": "Dein Jahr als Ersteller auf ein paar Folien, dazu eine Karte zum Teilen. Im Dezember und Januar kannst du es jederzeit im Dashboard bei deinen Projekten öffnen."
   },
   "popup.about.bug": {
     "defaultMessage": "Fehler melden"
@@ -355,6 +367,42 @@
   },
   "popup.creator.views": {
     "defaultMessage": "Ansichten"
+  },
+  "popup.data.description": {
+    "defaultMessage": "Einstellungen, eigene Farbschemas und Profile exportieren, importieren oder zurücksetzen."
+  },
+  "popup.data.export": {
+    "defaultMessage": "Exportieren"
+  },
+  "popup.data.exportLabel": {
+    "defaultMessage": "Einstellungen exportieren"
+  },
+  "popup.data.failed": {
+    "defaultMessage": "Die Einstellungen konnten nicht gespeichert werden. Bitte versuche es erneut."
+  },
+  "popup.data.import": {
+    "defaultMessage": "Importieren"
+  },
+  "popup.data.importLabel": {
+    "defaultMessage": "Einstellungen importieren"
+  },
+  "popup.data.importMessage": {
+    "defaultMessage": "Deine aktuellen Einstellungen, eigenen Farbschemas und Profile werden dabei ersetzt. Diese Aktion kann nicht rückgängig gemacht werden."
+  },
+  "popup.data.importTitle": {
+    "defaultMessage": "Einstellungen importieren?"
+  },
+  "popup.data.invalid": {
+    "defaultMessage": "Diese Datei enthält keine Einstellungen von Modrinth Extras."
+  },
+  "popup.data.newer": {
+    "defaultMessage": "Diese Datei wurde mit einer neueren Version erstellt. Aktualisiere zuerst die Erweiterung."
+  },
+  "popup.data.resetLabel": {
+    "defaultMessage": "Einstellungen zurücksetzen"
+  },
+  "popup.data.title": {
+    "defaultMessage": "Daten"
   },
   "popup.discordPrompt.dismiss": {
     "defaultMessage": "Schließen"
@@ -605,6 +653,9 @@
   "popup.resetSettings.cancel": {
     "defaultMessage": "Abbrechen"
   },
+  "popup.resetSettings.confirmMessage": {
+    "defaultMessage": "Alle Einstellungen werden auf den Standard zurückgesetzt, auch die Sprache und die Anordnung der Seitenleiste. Deine eigenen Farbschemas und die Profile für Schnellaktionen werden gelöscht. Diese Aktion kann nicht rückgängig gemacht werden."
+  },
   "popup.resetSettings.confirmTitle": {
     "defaultMessage": "Alle Einstellungen zurücksetzen?"
   },
@@ -685,6 +736,9 @@
   },
   "quickActionProfiles.delete": {
     "defaultMessage": "Profil löschen"
+  },
+  "quickActionProfiles.limit": {
+    "defaultMessage": "Du kannst bis zu {max, plural, one {# Profil} other {# Profile}} speichern."
   },
   "quickActionProfiles.name": {
     "defaultMessage": "Profilname"
