@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Portuguese (Brazil) is now available as a language, thanks to [GMalvestiti](https://crowdin.com/profile/GMalvestiti) and [Júnior](https://crowdin.com/profile/Juniu5535).
+
 ### Changed
 
 - Updated translations.

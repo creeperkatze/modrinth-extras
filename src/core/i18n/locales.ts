@@ -26,7 +26,7 @@ export const LOCALES: LocaleDefinition[] = [
 	// { code: 'nl-NL', name: 'Nederlands' },
 	// { code: 'no-NO', name: 'Norsk' },
 	// { code: 'pl-PL', name: 'Polski' },
-	// { code: 'pt-BR', name: 'Português (Brasil)' },
+	{ code: 'pt-BR', name: 'Português (Brasil)' },
 	// { code: 'pt-PT', name: 'Português' },
 	// { code: 'ro-RO', name: 'Română' },
 	{ code: 'ru-RU', name: 'Русский' },
