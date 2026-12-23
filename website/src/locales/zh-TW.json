@@ -1,0 +1,45 @@
+{
+	"meta": {
+		"summary": "一款能強化網站上 Modrinth 功能，並延伸至網站以外的瀏覽器擴充功能。",
+		"feature": {
+			"galleryBackground": {
+				"title": "與該專案相符的頁面",
+				"description": "將專案的精選圖片設為完整橫幅背景，讓光影效果與資源包展現出應有的視覺效果。"
+			},
+			"dependencyExplorer": {
+				"title": "探索完整的依賴關係樹",
+				"description": "透過互動式圖表，深入探索專案的完整依賴關係，包括必要、選用及內嵌依賴項，想探索多深都可以。"
+			},
+			"popupTabs": {
+				"title": "Modrinth，從任何分頁皆可進入",
+				"description": "直接透過擴充功能彈出視窗搜尋專案與伺服器、查看通知、接受邀請，以及查看創作者收益與統計資料。"
+			},
+			"quickSearch": {
+				"title": "幾秒鐘內就能找到任何東西",
+				"description": "按下 Ctrl+K 或 / 即可開啟類似命令面板的搜尋功能，其中已將載入器、版本、類別和類型等分面標籤直接整合至您的查詢中。"
+			},
+			"quickActions": {
+				"title": "直接從搜尋結果中操作",
+				"description": "直接從專案卡片下載、追蹤及收藏專案。將你的遊戲版本和模組載入器儲存為設定檔，並透過彈出視窗快速切換。"
+			},
+			"collectionDownload": {
+				"title": "整個收藏集，一次下載",
+				"description": "將任何收藏集轉換成整合包或 ZIP 檔案，包含所有支援你目前遊戲版本與模組載入器的專案，以及其必要依賴項。"
+			},
+			"notifications": {
+				"title": "通知，就在頁首",
+				"description": "無需離開目前頁面，即可查看、管理及清除未讀通知，並可選擇啟用瀏覽器通知，以及在擴充功能圖示上顯示未讀通知數量。"
+			}
+		}
+	},
+	"nav": {
+		"translate": "翻譯"
+	},
+	"stats": {
+		"users": "{browser} 使用者"
+	},
+	"footer": {
+		"notAffiliated": "與 Modrinth 無任何關聯",
+		"privacy": "隱私權"
+	}
+}

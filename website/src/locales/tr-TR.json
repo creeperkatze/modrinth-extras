@@ -6,10 +6,6 @@
 				"title": "Projeyle uyumlu bir sayfa",
 				"description": "Shader ve kaynak paketlerinin tam da görünmesi gerektiği gibi durması için projenin öne çıkan galeri görselini tam ekran afiş arka planı olarak sergileyin."
 			},
-			"themes": {
-				"title": "Modrinth’i kendinize göre uyarlayın",
-				"description": "Cherry Grove ve The End'den Catppuccin'e, Nord ve Dracula’ya kadar düzinelerce yeni renk teması arasından seçim yapın. Ya da tüm renkleri istediğiniz gibi ayarlayarak kendi temanızı oluşturun ve arkadaşlarınızla paylaşın."
-			},
 			"dependencyExplorer": {
 				"title": "Tüm bağımlılık ağacını keşfedin",
 				"description": "Etkileşimli bir grafik sayesinde bir projenin zorunlu, isteğe bağlı ve gömülü bağımlılıklarını dilediğiniz derinliğe inerek incelemenizi sağlar."

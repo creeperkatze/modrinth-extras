@@ -3,10 +3,8 @@
 		"summary": "Una extensión de navegador que mejora la experiencia con Modrinth en el sitio web y más.",
 		"feature": {
 			"galleryBackground": {
-				"title": "Una página que encaja con el proyecto"
-			},
-			"themes": {
-				"description": "Elige entre docenas de nuevos temas de color, desde Cherry Grove y The End hasta Catppuccin, Nord y Dracula. O crea el tuyo propio ajustando cada color a tu gusto, y compártelo con tus amigos."
+				"title": "Una página que encaja con el proyecto",
+				"description": "Muestra la imagen destacada de la galería de un proyecto como fondo de banner completo, para que los shaders y los paquetes de recursos se vean como deben."
 			},
 			"dependencyExplorer": {
 				"description": "Un gráfico interactivo te permite mirar las dependencias obligatorias, opcionales e integradas de un proyecto, tan a fondo como quieras."

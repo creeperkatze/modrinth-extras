@@ -599,17 +599,8 @@
   "popup.resetSettings.cancel": {
     "defaultMessage": "İptal"
   },
-  "popup.resetSettings.confirmMessage": {
-    "defaultMessage": "Bütün ayarlar varsayılanlara geri dönecek, dil ve yan çubuk düzeni ve özel temalar dahil. Bu geri alınamaz bir işlemdir."
-  },
   "popup.resetSettings.confirmTitle": {
     "defaultMessage": "Tüm ayarlar sıfırlansın mı?"
-  },
-  "popup.resetSettings.description": {
-    "defaultMessage": "Tüm ayarları varsayılan değerlerine geri getir ve özel temaları sil."
-  },
-  "popup.resetSettings.title": {
-    "defaultMessage": "Tüm ayarları sıfırla"
   },
   "popup.search.clear": {
     "defaultMessage": "Aramayı temizle"

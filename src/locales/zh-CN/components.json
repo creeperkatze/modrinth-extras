@@ -11,9 +11,6 @@
   "collectionDownload.dependencies": {
     "defaultMessage": "包含依赖项"
   },
-  "collectionDownload.dependenciesDescription": {
-    "defaultMessage": "添加所选模组运行所需的前置模组。"
-  },
   "collectionDownload.dependency": {
     "defaultMessage": "依赖项"
   },
@@ -59,9 +56,6 @@
   "collectionDownload.mrpack": {
     "defaultMessage": "整合包"
   },
-  "collectionDownload.mrpackDescription": {
-    "defaultMessage": "可导入至 Modrinth App、Prism Launcher 等启动器的 .mrpack 文件。"
-  },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "目前尚无适用于 {gameVersion} 的 {loader} 版本。"
   },
@@ -92,14 +86,8 @@
   "collectionDownload.unsupported": {
     "defaultMessage": "不可包含"
   },
-  "collectionDownload.unsupportedDescription": {
-    "defaultMessage": "游戏实例不支持安装插件和整合包。"
-  },
   "collectionDownload.zip": {
     "defaultMessage": "Zip 文件"
-  },
-  "collectionDownload.zipDescription": {
-    "defaultMessage": "每个文件都已分类放入相应的文件夹中，随时可以拖放到实例中。"
   },
   "compareVersions.compareWith": {
     "defaultMessage": "与...比较"

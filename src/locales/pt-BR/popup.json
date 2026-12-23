@@ -1,0 +1,786 @@
+{
+  "feature.activitySparkline.days": {
+    "defaultMessage": "{count, plural, one {# dia} other {# dias}}"
+  },
+  "feature.activitySparkline.description": {
+    "defaultMessage": "Gráfico de atividades de lançamentos nas páginas dos projetos."
+  },
+  "feature.activitySparkline.timeRange": {
+    "defaultMessage": "Intervalo de tempo"
+  },
+  "feature.activitySparkline.title": {
+    "defaultMessage": "Atividade sparkline"
+  },
+  "feature.browserNotifications.description": {
+    "defaultMessage": "Notificações no navegador para suas notificações do Modrinth."
+  },
+  "feature.browserNotifications.exampleMessage": {
+    "defaultMessage": "Esse é um exemplo de notificação do Modrinth Extras!"
+  },
+  "feature.browserNotifications.exampleTitle": {
+    "defaultMessage": "Notificação de Exemplo"
+  },
+  "feature.browserNotifications.sendTest": {
+    "defaultMessage": "Enviar teste"
+  },
+  "feature.browserNotifications.title": {
+    "defaultMessage": "Notificações do navegador"
+  },
+  "feature.collectionDownload.description": {
+    "defaultMessage": "Baixe uma coleção como modpack ou arquivo zip, com todos os projetos compatíveis com a versão do seu jogo e com o seu carregador."
+  },
+  "feature.collectionDownload.title": {
+    "defaultMessage": "Baixar coleção"
+  },
+  "feature.compareVersions.description": {
+    "defaultMessage": "Compare o código descompilado das versões no modsrc, nas páginas das versões, na lista de versões e no registro de alterações."
+  },
+  "feature.compareVersions.title": {
+    "defaultMessage": "Comparar versões"
+  },
+  "feature.curseforgeIntegration.description": {
+    "defaultMessage": "Adiciona um botão “Abrir no Modrinth” às páginas dos projetos do CurseForge."
+  },
+  "feature.curseforgeIntegration.openIn": {
+    "defaultMessage": "Abrir em"
+  },
+  "feature.curseforgeIntegration.openIn.current": {
+    "defaultMessage": "Aba atual"
+  },
+  "feature.curseforgeIntegration.openIn.new": {
+    "defaultMessage": "Nova aba"
+  },
+  "feature.curseforgeIntegration.title": {
+    "defaultMessage": "Integração com CurseForge"
+  },
+  "feature.dependencyExplorer.description": {
+    "defaultMessage": "Gráfico interativo para explorar toda a árvore de dependências."
+  },
+  "feature.dependencyExplorer.disabledTooltip": {
+    "defaultMessage": "Requer que as dependências estejam habilitadas"
+  },
+  "feature.dependencyExplorer.title": {
+    "defaultMessage": "Explorador de dependências"
+  },
+  "feature.dependencySidebar.description": {
+    "defaultMessage": "Árvore de dependência retrátil nas páginas do projeto."
+  },
+  "feature.dependencySidebar.title": {
+    "defaultMessage": "Dependências"
+  },
+  "feature.discordSidebar.description": {
+    "defaultMessage": "Nome do servidor, descrição, número de membros e número de usuários online dos servidores do Discord vinculados."
+  },
+  "feature.discordSidebar.title": {
+    "defaultMessage": "Discord"
+  },
+  "feature.galleryBackground.description": {
+    "defaultMessage": "Exiba a imagem em destaque da galeria como um banner de fundo nas páginas dos projetos."
+  },
+  "feature.galleryBackground.title": {
+    "defaultMessage": "Fundo da galeria"
+  },
+  "feature.githubSidebar.description": {
+    "defaultMessage": "Estrelas, issues, pull requests e forks dos repositórios vinculados do GitHub, GitLab, Codeberg e Bitbucket."
+  },
+  "feature.githubSidebar.title": {
+    "defaultMessage": "Repositório"
+  },
+  "feature.modgradeSidebar.description": {
+    "defaultMessage": "Mostra os resultados da verificação de segurança do Modgrade de um projeto."
+  },
+  "feature.modgradeSidebar.title": {
+    "defaultMessage": "Modgrade"
+  },
+  "feature.modpacksSidebar.description": {
+    "defaultMessage": "Mostra todos os modpacks em que esse mod aparece."
+  },
+  "feature.modpacksSidebar.title": {
+    "defaultMessage": "Modpacks"
+  },
+  "feature.monetizationBadge.description": {
+    "defaultMessage": "Mostra o status de monetização de um projeto na barra lateral."
+  },
+  "feature.monetizationBadge.title": {
+    "defaultMessage": "Indicador de notificação"
+  },
+  "feature.notificationBadge.description": {
+    "defaultMessage": "Contagem atualizada de notificações não lidas, exibida como um indicador no ícone da extensão."
+  },
+  "feature.notificationBadge.title": {
+    "defaultMessage": "Indicador de notificação"
+  },
+  "feature.notifications.description": {
+    "defaultMessage": "Visualize, gerencie e limpe notificações não lidas diretamente no cabeçalho sem sair da página atual."
+  },
+  "feature.notifications.title": {
+    "defaultMessage": "Notificações"
+  },
+  "feature.platformsSidebar.description": {
+    "defaultMessage": "Encontre o mesmo projeto ou autor no CurseForge, Hangar, SpigotMC e Smithed."
+  },
+  "feature.platformsSidebar.title": {
+    "defaultMessage": "Outras plataformas"
+  },
+  "feature.quickActions.description": {
+    "defaultMessage": "Baixe, acompanhe e salve projetos diretamente a partir de seus cartões de projetos."
+  },
+  "feature.quickActions.downloadDependencies": {
+    "defaultMessage": "Baixar dependências"
+  },
+  "feature.quickActions.gameVersion": {
+    "defaultMessage": "Versão do jogo"
+  },
+  "feature.quickActions.modLoader": {
+    "defaultMessage": "Carregador de mods"
+  },
+  "feature.quickActions.pluginLoader": {
+    "defaultMessage": "Carregador de plugins"
+  },
+  "feature.quickActions.shaderLoader": {
+    "defaultMessage": "Carregador de shaders"
+  },
+  "feature.quickActions.title": {
+    "defaultMessage": "Ações rápidas"
+  },
+  "feature.quickActions.useSearchFilters": {
+    "defaultMessage": "Corresponder filtros de páginas de busca"
+  },
+  "feature.quickSearch.description": {
+    "defaultMessage": "Pressione Ctrl+K ou / para abrir uma pesquisa no estilo da paleta de comandos, com filtros por carregadores, versões, categorias e tipos já integrados à sua consulta."
+  },
+  "feature.quickSearch.title": {
+    "defaultMessage": "Pesquisa rápida"
+  },
+  "feature.reviewEstimate.description": {
+    "defaultMessage": "Calcula quanto tempo seu projeto vai ficar na fila de análise, com base no tempo que os projetos aprovados recentemente levaram."
+  },
+  "feature.reviewEstimate.title": {
+    "defaultMessage": "Estimativa do tempo de análise"
+  },
+  "feature.reviews.curseforge": {
+    "defaultMessage": "Comentários do CurseForge"
+  },
+  "feature.reviews.description": {
+    "defaultMessage": "Adiciona uma aba “Avaliações” aos projetos com avaliações da comunidade do ModDex, CurseForge e SpigotMC."
+  },
+  "feature.reviews.moddex": {
+    "defaultMessage": "Análises do ModDex"
+  },
+  "feature.reviews.spigot": {
+    "defaultMessage": "Avaliações do SpigotMC"
+  },
+  "feature.reviews.title": {
+    "defaultMessage": "Avaliações"
+  },
+  "feature.snow.description": {
+    "defaultMessage": "Deixa nevar no Modrinth. A neve se acumula nos catões e botões até você sacudir com o cursor."
+  },
+  "feature.snow.title": {
+    "defaultMessage": "Neve"
+  },
+  "feature.telemetry.description": {
+    "defaultMessage": "Ajuda a melhorar a extensão compartilhando, de forma anônima, informações como a versão da extensão e quais recursos estão ativados. Nenhum dado, atividade ou informação pessoal do Modrinth é coletado."
+  },
+  "feature.telemetry.disabledTooltip": {
+    "defaultMessage": "Controlado pelas configurações de coleta de dados do Firefox"
+  },
+  "feature.telemetry.title": {
+    "defaultMessage": "Telemetria"
+  },
+  "feature.themes.accentColor": {
+    "defaultMessage": "Cor de destaque"
+  },
+  "feature.themes.accentLowContrast": {
+    "defaultMessage": "Essa cor fica difícil de ver no seu tema."
+  },
+  "feature.themes.accentUnreadableButtons": {
+    "defaultMessage": "O texto nos botões nessa cor fica difícil de ler no seu tema."
+  },
+  "feature.themes.customAccent": {
+    "defaultMessage": "Cor de destaque personalizada"
+  },
+  "feature.themes.description": {
+    "defaultMessage": "Mais temas de cores para o Modrinth, além dos seus próprios."
+  },
+  "feature.themes.presets": {
+    "defaultMessage": "Incluir temas predefinidos"
+  },
+  "feature.themes.title": {
+    "defaultMessage": "Temas"
+  },
+  "feature.toolsSidebar.decompiler": {
+    "defaultMessage": "Descompilador"
+  },
+  "feature.toolsSidebar.description": {
+    "defaultMessage": "Gere códigos para incorporar, copie os comandos de instalação do gerenciador de mods e descompile mods."
+  },
+  "feature.toolsSidebar.modManager": {
+    "defaultMessage": "Gerenciador de mods"
+  },
+  "feature.toolsSidebar.title": {
+    "defaultMessage": "Ferramentas"
+  },
+  "feature.translateDescription.description": {
+    "defaultMessage": "Tradução no próprio dispositivo da descrição de um projeto para o seu idioma, quando for diferente."
+  },
+  "feature.translateDescription.disabledTooltip": {
+    "defaultMessage": "Requer APIs que não são suportadas neste navegador"
+  },
+  "feature.translateDescription.title": {
+    "defaultMessage": "Traduzir descrição"
+  },
+  "feature.updateNotice.description": {
+    "defaultMessage": "Mostra um banner no Modrinth depois que a extensão é atualizada, com um link para o que mudou."
+  },
+  "feature.updateNotice.title": {
+    "defaultMessage": "Aviso de Atualização"
+  },
+  "feature.wrapped.description": {
+    "defaultMessage": "Seu ano como criador resumido em alguns slides, com um cartão para compartilhar. Abre a partir dos seus projetos no painel a qualquer momento entre dezembro e janeiro."
+  },
+  "feature.wrapped.title": {
+    "defaultMessage": "Presente"
+  },
+  "popup.about.bug": {
+    "defaultMessage": "Relatar um bug"
+  },
+  "popup.about.bug.description": {
+    "defaultMessage": "Algo não está funcionando como deveria"
+  },
+  "popup.about.changelog": {
+    "defaultMessage": "Registro de alterações"
+  },
+  "popup.about.changelog.description": {
+    "defaultMessage": "Veja as novidades de cada versão"
+  },
+  "popup.about.checking": {
+    "defaultMessage": "Verificando se há atualizações"
+  },
+  "popup.about.discord": {
+    "defaultMessage": "Servidor Discord"
+  },
+  "popup.about.discord.description": {
+    "defaultMessage": "Peça ajuda, compartilhe comentários e acompanhe as novidades"
+  },
+  "popup.about.donate": {
+    "defaultMessage": "Doar"
+  },
+  "popup.about.feature": {
+    "defaultMessage": "Solicitar recurso"
+  },
+  "popup.about.feature.description": {
+    "defaultMessage": "Sugira uma ideia para a extensão"
+  },
+  "popup.about.license": {
+    "defaultMessage": "Licensa"
+  },
+  "popup.about.love": {
+    "defaultMessage": "amor"
+  },
+  "popup.about.madeBy": {
+    "defaultMessage": "Feito com {heart} por <author>Creeperkatze</author>"
+  },
+  "popup.about.notAffiliated": {
+    "defaultMessage": "Não afiliado ao Modrinth"
+  },
+  "popup.about.privacy": {
+    "defaultMessage": "Privacidade"
+  },
+  "popup.about.review": {
+    "defaultMessage": "Deixar uma avaliação"
+  },
+  "popup.about.review.description": {
+    "defaultMessage": "Avalie a extensão em {store}"
+  },
+  "popup.about.star": {
+    "defaultMessage": "Estrela no GitHub"
+  },
+  "popup.about.translate": {
+    "defaultMessage": "Ajude a traduzir"
+  },
+  "popup.about.translate.description": {
+    "defaultMessage": "Adicione a extensão para o seu idioma no Crowdin"
+  },
+  "popup.about.upToDate": {
+    "defaultMessage": "Atualizado"
+  },
+  "popup.about.updateAvailable": {
+    "defaultMessage": "v{version} disponível"
+  },
+  "popup.about.website": {
+    "defaultMessage": "Website"
+  },
+  "popup.about.website.description": {
+    "defaultMessage": "Saiba mais sobre o Modrinth Extras"
+  },
+  "popup.creator.analytics": {
+    "defaultMessage": "Estatísticas"
+  },
+  "popup.creator.availableNow": {
+    "defaultMessage": "Disponível agora"
+  },
+  "popup.creator.balance": {
+    "defaultMessage": "Saldo"
+  },
+  "popup.creator.createProject": {
+    "defaultMessage": "Criar um projeto"
+  },
+  "popup.creator.downloads": {
+    "defaultMessage": "Transferências"
+  },
+  "popup.creator.estimated": {
+    "defaultMessage": "Estimado {date}"
+  },
+  "popup.creator.failed": {
+    "defaultMessage": "Não foi possível carregar as estatísticas"
+  },
+  "popup.creator.fullAnalytics": {
+    "defaultMessage": "Abrir análise completa"
+  },
+  "popup.creator.fullRevenue": {
+    "defaultMessage": "Mostrar receita completa"
+  },
+  "popup.creator.loading": {
+    "defaultMessage": "Carregando projetos…..."
+  },
+  "popup.creator.noProjectsDescription": {
+    "defaultMessage": "Depois que você publicar um projeto, as visualizações, os downloads e a receita dele aparecem aqui."
+  },
+  "popup.creator.noProjectsTitle": {
+    "defaultMessage": "Nenhum projeto ainda"
+  },
+  "popup.creator.previousPeriod": {
+    "defaultMessage": "Período anterior"
+  },
+  "popup.creator.processing": {
+    "defaultMessage": "Processando"
+  },
+  "popup.creator.rangeDays": {
+    "defaultMessage": "{days}d"
+  },
+  "popup.creator.revenue": {
+    "defaultMessage": "Receitas"
+  },
+  "popup.creator.signIn": {
+    "defaultMessage": "Faça login aqui para ver suas métricas e receita."
+  },
+  "popup.creator.total": {
+    "defaultMessage": "Total"
+  },
+  "popup.creator.views": {
+    "defaultMessage": "Visualizações"
+  },
+  "popup.data.description": {
+    "defaultMessage": "Exporte, importe ou redefina suas configurações, temas personalizados e perfis."
+  },
+  "popup.data.export": {
+    "defaultMessage": "Exportar"
+  },
+  "popup.data.exportLabel": {
+    "defaultMessage": "Exportar configurações"
+  },
+  "popup.data.failed": {
+    "defaultMessage": "Não foi possível salvar as configurações. Tente novamente."
+  },
+  "popup.data.import": {
+    "defaultMessage": "Importar"
+  },
+  "popup.data.importLabel": {
+    "defaultMessage": "Importar configurações"
+  },
+  "popup.data.importMessage": {
+    "defaultMessage": "Isso substituirá suas configurações, temas personalizados e perfis. Essa ação não pode ser revertida."
+  },
+  "popup.data.importTitle": {
+    "defaultMessage": "Importar configurações?"
+  },
+  "popup.data.invalid": {
+    "defaultMessage": "Esse arquivo não contém configurações do Modrinth Extras."
+  },
+  "popup.data.newer": {
+    "defaultMessage": "Esse arquivo é de uma versão mais recente. Atualiza a extensão primeiro."
+  },
+  "popup.data.resetLabel": {
+    "defaultMessage": "Redefinir configurações"
+  },
+  "popup.data.title": {
+    "defaultMessage": "Dados"
+  },
+  "popup.discordPrompt.dismiss": {
+    "defaultMessage": "Dispensar"
+  },
+  "popup.discordPrompt.join": {
+    "defaultMessage": "Entrar no servidor"
+  },
+  "popup.discordPrompt.message": {
+    "defaultMessage": "Obtenha ajuda, compartilhe feedback e acompanhe atualizações no servidor do Discord."
+  },
+  "popup.discordPrompt.title": {
+    "defaultMessage": "Junte-se ao Discord"
+  },
+  "popup.donatePrompt.dismiss": {
+    "defaultMessage": "Dispensar"
+  },
+  "popup.donatePrompt.donate": {
+    "defaultMessage": "Doar"
+  },
+  "popup.donatePrompt.message": {
+    "defaultMessage": "O Pi-buraco em Um sempre será gratuito, de código aberto e sem anúncios. Se você acreditar que ele é útil, pense em apoiar o desenvolvimento dele com uma pequena doação."
+  },
+  "popup.donatePrompt.title": {
+    "defaultMessage": "Apoie a extensão"
+  },
+  "popup.group.extension": {
+    "defaultMessage": "Extensão"
+  },
+  "popup.group.general": {
+    "defaultMessage": "Geral"
+  },
+  "popup.group.sidebar": {
+    "defaultMessage": "Barra Lateral"
+  },
+  "popup.hosting.actionFailed": {
+    "defaultMessage": "Não foi possível {action, select, Start {iniciar} Stop {parar} other {reiniciar}} o servidor."
+  },
+  "popup.hosting.allServers": {
+    "defaultMessage": "Abrir todos os servidores"
+  },
+  "popup.hosting.broken": {
+    "defaultMessage": "Algo deu errado com este servidor. Abra o painel para ver o porquê."
+  },
+  "popup.hosting.connectionFailed": {
+    "defaultMessage": "O status live não pôde ser carregado."
+  },
+  "popup.hosting.copyAddress": {
+    "defaultMessage": "Copiar endereço"
+  },
+  "popup.hosting.cpu": {
+    "defaultMessage": "Processador"
+  },
+  "popup.hosting.crashed": {
+    "defaultMessage": "O servidor caiu. Abre o painel para ver o que aconteceu."
+  },
+  "popup.hosting.emptyDescription": {
+    "defaultMessage": "Assim que você tiver um servidor da Modrinth Hosting, o status e os controles dele vão aparecer aqui."
+  },
+  "popup.hosting.emptyTitle": {
+    "defaultMessage": "Nenhum servidor ainda"
+  },
+  "popup.hosting.failed": {
+    "defaultMessage": "Não foi possível carregar seus servidores"
+  },
+  "popup.hosting.getServer": {
+    "defaultMessage": "Obtenha um servidor"
+  },
+  "popup.hosting.installing": {
+    "defaultMessage": "Instalando..."
+  },
+  "popup.hosting.loading": {
+    "defaultMessage": "Carregando seus servidores..."
+  },
+  "popup.hosting.manageBilling": {
+    "defaultMessage": "Gerenciar cobrança"
+  },
+  "popup.hosting.memory": {
+    "defaultMessage": "Memória"
+  },
+  "popup.hosting.noPermission": {
+    "defaultMessage": "Você não tem permissão para fazer isso"
+  },
+  "popup.hosting.notice.cancelled": {
+    "defaultMessage": "A assinatura desse servidor foi cancelada."
+  },
+  "popup.hosting.notice.medalEnded": {
+    "defaultMessage": "O período de teste do seu servidor Medal chegou ao fim e ele foi suspenso. Faça o aprimoramento para continuar usando o servidor."
+  },
+  "popup.hosting.notice.moderated": {
+    "defaultMessage": "Esse servidor foi suspenso pelos moderadores. Fala com o suporte para saber mais."
+  },
+  "popup.hosting.notice.other": {
+    "defaultMessage": "Esse servidor está suspenso."
+  },
+  "popup.hosting.notice.paymentfailed": {
+    "defaultMessage": "A assinatura deste servidor foi cancelada porque um pagamento falhou."
+  },
+  "popup.hosting.notice.upgrading": {
+    "defaultMessage": "O hardware desse servidor está passando por uma atualização e vai voltar em breve."
+  },
+  "popup.hosting.resourceUsage": {
+    "defaultMessage": "{resource}: {used} de {total}"
+  },
+  "popup.hosting.resourceValue": {
+    "defaultMessage": "{resource}: {value}"
+  },
+  "popup.hosting.restart": {
+    "defaultMessage": "Reiniciar"
+  },
+  "popup.hosting.servers": {
+    "defaultMessage": "Servidores"
+  },
+  "popup.hosting.signIn": {
+    "defaultMessage": "Faça login para ver seus servidores da Modrinth Hosting aqui."
+  },
+  "popup.hosting.start": {
+    "defaultMessage": "Iniciar"
+  },
+  "popup.hosting.startingServer": {
+    "defaultMessage": "Iniciando servidor..."
+  },
+  "popup.hosting.stop": {
+    "defaultMessage": "Parar"
+  },
+  "popup.hosting.stopping": {
+    "defaultMessage": "Parando"
+  },
+  "popup.hosting.storage": {
+    "defaultMessage": "Armazenamento"
+  },
+  "popup.hosting.upgrade": {
+    "defaultMessage": "Melhorar"
+  },
+  "popup.hosting.uptime": {
+    "defaultMessage": "Online por {duration}"
+  },
+  "popup.introductionTour.creator.description": {
+    "defaultMessage": "Fica de olho nas visualizações, nos downloads e na receita dos seus projetos."
+  },
+  "popup.introductionTour.creator.title": {
+    "defaultMessage": "Criador"
+  },
+  "popup.introductionTour.hosting.description": {
+    "defaultMessage": "Verifique seus servidores da Modrinth Hosting e inicie, pare ou reinicie-os."
+  },
+  "popup.introductionTour.hosting.title": {
+    "defaultMessage": "Hospedagem"
+  },
+  "popup.introductionTour.notifications.description": {
+    "defaultMessage": "Leia suas notificações e aceite convites direto daqui."
+  },
+  "popup.introductionTour.notifications.title": {
+    "defaultMessage": "Notificações"
+  },
+  "popup.introductionTour.progress": {
+    "defaultMessage": "{current} de {total}"
+  },
+  "popup.introductionTour.search.description": {
+    "defaultMessage": "Encontre mods, pacotes de mods, servidores e muito mais sem precisar abrir o Modrinth."
+  },
+  "popup.introductionTour.search.title": {
+    "defaultMessage": "Pesquisar"
+  },
+  "popup.introductionTour.settings.description": {
+    "defaultMessage": "Personalize tudo o que o Modrinth Extras tem a oferecer."
+  },
+  "popup.introductionTour.settings.title": {
+    "defaultMessage": "Configurações"
+  },
+  "popup.introductionTour.settings.updatedDescription": {
+    "defaultMessage": "As configurações foram transferidas para cá. É aqui que você personaliza tudo o que o Modrinth Extras tem a oferecer."
+  },
+  "popup.introductionTour.skip": {
+    "defaultMessage": "Avançar"
+  },
+  "popup.nav.about": {
+    "defaultMessage": "Sobre"
+  },
+  "popup.nav.back": {
+    "defaultMessage": "Voltar"
+  },
+  "popup.nav.creator": {
+    "defaultMessage": "Criador"
+  },
+  "popup.nav.hosting": {
+    "defaultMessage": "Hospedagem"
+  },
+  "popup.nav.notifications": {
+    "defaultMessage": "Notificações"
+  },
+  "popup.nav.search": {
+    "defaultMessage": "Pesquisar"
+  },
+  "popup.nav.settings": {
+    "defaultMessage": "Configurações"
+  },
+  "popup.notifications.emptyDescription": {
+    "defaultMessage": "As atualizações do projeto, os convites e as mensagens dos moderadores aparecem aqui."
+  },
+  "popup.notifications.emptyTitle": {
+    "defaultMessage": "Nenhuma notificação pendente"
+  },
+  "popup.notifications.failed": {
+    "defaultMessage": "As notificações não puderam ser carregadas"
+  },
+  "popup.notifications.loading": {
+    "defaultMessage": "Carregando suas notificações..."
+  },
+  "popup.notifications.markAllAsRead": {
+    "defaultMessage": "Marcar tudo como lido"
+  },
+  "popup.notifications.signIn": {
+    "defaultMessage": "Faça login para ver suas notificações aqui."
+  },
+  "popup.notifications.unread": {
+    "defaultMessage": "Não lido"
+  },
+  "popup.notifications.viewAll": {
+    "defaultMessage": "Ver tudo"
+  },
+  "popup.notifications.viewHistory": {
+    "defaultMessage": "Ver histórico"
+  },
+  "popup.project.by": {
+    "defaultMessage": "por {author}"
+  },
+  "popup.project.environment.client": {
+    "defaultMessage": "Cliente"
+  },
+  "popup.project.environment.clientAndServer": {
+    "defaultMessage": "Cliente e servidor"
+  },
+  "popup.project.environment.clientOrServer": {
+    "defaultMessage": "Cliente ou servidor"
+  },
+  "popup.project.environment.dedicatedServer": {
+    "defaultMessage": "Servidor dedicado"
+  },
+  "popup.project.environment.server": {
+    "defaultMessage": "Servidor"
+  },
+  "popup.project.environment.singleplayer": {
+    "defaultMessage": "Um Jogador"
+  },
+  "popup.resetSettings.button": {
+    "defaultMessage": "Restaurar"
+  },
+  "popup.resetSettings.cancel": {
+    "defaultMessage": "Cancelar"
+  },
+  "popup.resetSettings.confirmMessage": {
+    "defaultMessage": "Todas as configurações voltam aos padrões, incluindo o idioma e o layout da barra lateral, e seus temas personalizados e perfis de ação rápida serão excluídos. Essa ação não pode ser revertida."
+  },
+  "popup.resetSettings.confirmTitle": {
+    "defaultMessage": "Restaurar todas as configurações?"
+  },
+  "popup.search.clear": {
+    "defaultMessage": "Limpar pesquisa"
+  },
+  "popup.search.failedHeading": {
+    "defaultMessage": "Falha na pesquisa"
+  },
+  "popup.search.noResults": {
+    "defaultMessage": "Nenhum projeto encontrado"
+  },
+  "popup.search.placeholder": {
+    "defaultMessage": "Pesquisar no Modrinth"
+  },
+  "popup.search.placeholder.datapack": {
+    "defaultMessage": "Pesquisar data packs"
+  },
+  "popup.search.placeholder.mod": {
+    "defaultMessage": "Pesquisar mods"
+  },
+  "popup.search.placeholder.modpack": {
+    "defaultMessage": "Pesquisar modpacks"
+  },
+  "popup.search.placeholder.plugin": {
+    "defaultMessage": "Pesquisar plugins"
+  },
+  "popup.search.placeholder.resourcepack": {
+    "defaultMessage": "Pesquisar pacotes de recursos"
+  },
+  "popup.search.placeholder.server": {
+    "defaultMessage": "Pesquisar servidores"
+  },
+  "popup.search.placeholder.shader": {
+    "defaultMessage": "Pesquisar shaders"
+  },
+  "popup.search.searching": {
+    "defaultMessage": "Pesquisando..."
+  },
+  "popup.search.type.all": {
+    "defaultMessage": "Todos"
+  },
+  "popup.search.type.datapack": {
+    "defaultMessage": "Data Packs"
+  },
+  "popup.search.type.mod": {
+    "defaultMessage": "Mods"
+  },
+  "popup.search.type.modpack": {
+    "defaultMessage": "Modpacks"
+  },
+  "popup.search.type.plugin": {
+    "defaultMessage": "Plugins"
+  },
+  "popup.search.type.resourcepack": {
+    "defaultMessage": "Pacotes de Recurso"
+  },
+  "popup.search.type.server": {
+    "defaultMessage": "Servidores"
+  },
+  "popup.search.type.shader": {
+    "defaultMessage": "Shaders"
+  },
+  "popup.signIn.button": {
+    "defaultMessage": "Iniciar sessão"
+  },
+  "popup.signIn.title": {
+    "defaultMessage": "Iniciar sessão no Modrinth"
+  },
+  "popup.tab.projects": {
+    "defaultMessage": "Projetos"
+  },
+  "quickActionProfiles.choose": {
+    "defaultMessage": "Selecione um perfil"
+  },
+  "quickActionProfiles.defaultName": {
+    "defaultMessage": "Perfil"
+  },
+  "quickActionProfiles.delete": {
+    "defaultMessage": "Excluir perfil"
+  },
+  "quickActionProfiles.limit": {
+    "defaultMessage": "Você pode ter até {max, plural, one {# tema personalizado} other {# temas personalizados}}."
+  },
+  "quickActionProfiles.name": {
+    "defaultMessage": "Nome do perfil"
+  },
+  "quickActionProfiles.new": {
+    "defaultMessage": "Novo perfil"
+  },
+  "quickActionProfiles.profile": {
+    "defaultMessage": "Perfil"
+  },
+  "quickActionProfiles.rename": {
+    "defaultMessage": "Renomear perfil"
+  },
+  "quickActionProfiles.save": {
+    "defaultMessage": "Salvar como perfil"
+  },
+  "search.any": {
+    "defaultMessage": "Qualquer"
+  },
+  "search.hideSnapshots": {
+    "defaultMessage": "Ocultar snapshots"
+  },
+  "search.loading": {
+    "defaultMessage": "Carregando..."
+  },
+  "search.noResults": {
+    "defaultMessage": "Nenhum resultado encontrado"
+  },
+  "search.placeholder": {
+    "defaultMessage": "Pesquisar..."
+  },
+  "search.showAllVersions": {
+    "defaultMessage": "Mostrar todas as versões"
+  },
+  "settings.language": {
+    "defaultMessage": "Idioma"
+  },
+  "settings.language.description": {
+    "defaultMessage": "Ajuda a traduzir no <link>Crowdin</link>. Alguns idiomas podem estar incompletos."
+  }
+}
+

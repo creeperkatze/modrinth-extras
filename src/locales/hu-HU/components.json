@@ -1,0 +1,42 @@
+{
+  "collectionDownload.button": {
+    "defaultMessage": "Letöltés"
+  },
+  "collectionDownload.cancel": {
+    "defaultMessage": "Mégse"
+  },
+  "collectionDownload.datapack": {
+    "defaultMessage": "Adatcsomag"
+  },
+  "collectionDownload.dependencies": {
+    "defaultMessage": "Függőségek hozzáadása"
+  },
+  "collectionDownload.dependency": {
+    "defaultMessage": "Függőség"
+  },
+  "collectionDownload.download": {
+    "defaultMessage": "Letöltés {count, plural, one {# projekt} other {# projektek}}"
+  },
+  "collectionDownload.downloading": {
+    "defaultMessage": "{done} / {total} letöltése"
+  },
+  "collectionDownload.exportFailed": {
+    "defaultMessage": "Nem sikerült letölteni a gyűjteményt"
+  },
+  "collectionDownload.exportFailedText": {
+    "defaultMessage": "Néhány fájl nem lett letöltve. Próbálja meg újra egy pillanat múlva."
+  },
+  "collectionDownload.failed": {
+    "defaultMessage": "Nem tudtam betölteni ennek a gyűjteménynek a projektjeit."
+  },
+  "collectionDownload.gameVersion": {
+    "defaultMessage": "Játékverzió"
+  },
+  "collectionDownload.included": {
+    "defaultMessage": "Tartalmazza"
+  },
+  "collectionDownload.incompatible": {
+    "defaultMessage": "Nem kompatibilis"
+  }
+}
+

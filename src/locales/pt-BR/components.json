@@ -5,6 +5,12 @@
   "collectionDownload.cancel": {
     "defaultMessage": "Cancelar"
   },
+  "collectionDownload.compatible": {
+    "defaultMessage": "Compatível"
+  },
+  "collectionDownload.compatibleDescription": {
+    "defaultMessage": "Uma versão de jogo e um carregador."
+  },
   "collectionDownload.datapack": {
     "defaultMessage": "Pacote de dados"
   },
@@ -12,7 +18,7 @@
     "defaultMessage": "Incluir dependências"
   },
   "collectionDownload.dependenciesDescription": {
-    "defaultMessage": "Adiciona os modos que os modos inclusos precisam para funcionar."
+    "defaultMessage": "Adiciona o que os mods e plugins incluídos precisam para funcionar."
   },
   "collectionDownload.dependency": {
     "defaultMessage": "Dependência"
@@ -23,6 +29,12 @@
   "collectionDownload.downloading": {
     "defaultMessage": "Baixando {done} de {total}"
   },
+  "collectionDownload.everything": {
+    "defaultMessage": "Tudo"
+  },
+  "collectionDownload.everythingDescription": {
+    "defaultMessage": "A versão mais recente de cada projeto."
+  },
   "collectionDownload.exportFailed": {
     "defaultMessage": "Não foi possível baixar a coleção"
   },
@@ -31,6 +43,9 @@
   },
   "collectionDownload.failed": {
     "defaultMessage": "Não foi possível baixar os projetos dessa coleção."
+  },
+  "collectionDownload.format": {
+    "defaultMessage": "Formato"
   },
   "collectionDownload.gameVersion": {
     "defaultMessage": "Versão do jogo"
@@ -56,20 +71,35 @@
   "collectionDownload.mod": {
     "defaultMessage": "Mod"
   },
+  "collectionDownload.mode": {
+    "defaultMessage": "Baixar"
+  },
   "collectionDownload.mrpack": {
     "defaultMessage": "Pacote de mods"
   },
   "collectionDownload.mrpackDescription": {
-    "defaultMessage": "Um arquivo .mrpack para importar no Modrinth App, Prism Launcher, entre outros."
+    "defaultMessage": "Para o aplicativo do Modrinth e outros launchers."
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "Não existe uma versão de {loader} para {gameVersion} ainda."
   },
+  "collectionDownload.noVersion": {
+    "defaultMessage": "Nenhum arquivo foi encontrado."
+  },
   "collectionDownload.noneIncluded": {
     "defaultMessage": "Nenhum projeto tem uma versão para essa versão e plataforma."
   },
+  "collectionDownload.notIncluded": {
+    "defaultMessage": "Não incluído"
+  },
   "collectionDownload.nothing": {
     "defaultMessage": "Nenhum dos projetos nessa coleção podem ser baixados juntos."
+  },
+  "collectionDownload.plugin": {
+    "defaultMessage": "Plugin"
+  },
+  "collectionDownload.pluginLoader": {
+    "defaultMessage": "Software de servidor"
   },
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# projeto compatível} other {# projetos compatíveis}}"
@@ -93,13 +123,19 @@
     "defaultMessage": "Não pode(m) ser incluído(s)"
   },
   "collectionDownload.unsupportedDescription": {
-    "defaultMessage": "Plugins e pacotes de mods não podem ser unidos em uma instância."
+    "defaultMessage": "Modpacks e servidores não podem ser combinados com outros projetos."
   },
   "collectionDownload.zip": {
     "defaultMessage": "Arquivo zip"
   },
   "collectionDownload.zipDescription": {
-    "defaultMessage": "Todos os arquivos organizados em suas pastas, pronto para ser colocado em uma instância."
+    "defaultMessage": "Arquivos organizados em pastas."
+  },
+  "collectionDownload.zipOnly": {
+    "defaultMessage": "Somente no arquivo zip"
+  },
+  "collectionDownload.zipOnlyDescription": {
+    "defaultMessage": "Um modpack não pode conter plugins."
   },
   "compareVersions.compareWith": {
     "defaultMessage": "Comparar com"
@@ -170,6 +206,156 @@
   "customTheme.blue": {
     "defaultMessage": "Azul"
   },
+  "customTheme.body": {
+    "defaultMessage": "Texto do corpo"
+  },
+  "customTheme.cancel": {
+    "defaultMessage": "Cancelar"
+  },
+  "customTheme.colors": {
+    "defaultMessage": "Cores"
+  },
+  "customTheme.createTitle": {
+    "defaultMessage": "Criar tema"
+  },
+  "customTheme.dark": {
+    "defaultMessage": "Escuro"
+  },
+  "customTheme.delete": {
+    "defaultMessage": "Apagar"
+  },
+  "customTheme.divider": {
+    "defaultMessage": "Divisores"
+  },
+  "customTheme.editTitle": {
+    "defaultMessage": "Editar tema"
+  },
+  "customTheme.export": {
+    "defaultMessage": "Exportar"
+  },
+  "customTheme.headings": {
+    "defaultMessage": "Cabeçalhos"
+  },
+  "customTheme.light": {
+    "defaultMessage": "Claro"
+  },
+  "customTheme.name": {
+    "defaultMessage": "Nome"
+  },
+  "customTheme.namePlaceholder": {
+    "defaultMessage": "Meu tema"
+  },
+  "customTheme.orange": {
+    "defaultMessage": "Laranja"
+  },
+  "customTheme.previewButton": {
+    "defaultMessage": "Baixar"
+  },
+  "customTheme.previewDescription": {
+    "defaultMessage": "É assim que o seu tema fica no Modrinth."
+  },
+  "customTheme.previewTitle": {
+    "defaultMessage": "Projeto de exemplo"
+  },
+  "customTheme.purple": {
+    "defaultMessage": "Roxo"
+  },
+  "customTheme.red": {
+    "defaultMessage": "Vermelho"
+  },
+  "customTheme.save": {
+    "defaultMessage": "Salvar"
+  },
+  "customTheme.secondary": {
+    "defaultMessage": "Texto secundário"
+  },
+  "customTheme.startFrom": {
+    "defaultMessage": "Começar de"
+  },
+  "customTheme.startFromPlaceholder": {
+    "defaultMessage": "Escolha um tema"
+  },
+  "customTheme.surfaces": {
+    "defaultMessage": "Superfícies"
+  },
+  "customTheme.surfacesDescription": {
+    "defaultMessage": "Do plano de fundo da página à esquerda até as bordas à direita."
+  },
+  "customTheme.text": {
+    "defaultMessage": "Texto"
+  },
+  "dependencyExplorer.centerView": {
+    "defaultMessage": "Centralizar visualização"
+  },
+  "dependencyExplorer.depth": {
+    "defaultMessage": "Profundidade"
+  },
+  "dependencyExplorer.loading": {
+    "defaultMessage": "Carregando"
+  },
+  "dependencyExplorer.noDependencies": {
+    "defaultMessage": "Este projeto não tem dependências"
+  },
+  "dependencyExplorer.reset": {
+    "defaultMessage": "Redefinir"
+  },
+  "dependencyExplorer.search": {
+    "defaultMessage": "Pesquisar dependências"
+  },
+  "dependencyExplorer.title": {
+    "defaultMessage": "Explorador de Dependências"
+  },
+  "dependencyNode.collapse": {
+    "defaultMessage": "Ocultar dependências"
+  },
+  "dependencyNode.embedded": {
+    "defaultMessage": "Embutido"
+  },
+  "dependencyNode.expand": {
+    "defaultMessage": "Expandir dependências"
+  },
+  "dependencyNode.incompatible": {
+    "defaultMessage": "Incompatível"
+  },
+  "dependencyNode.optional": {
+    "defaultMessage": "Opcional"
+  },
+  "dependencyNode.required": {
+    "defaultMessage": "Obrigatório"
+  },
+  "dependencySidebar.loadError": {
+    "defaultMessage": "Falha ao carregar dependências"
+  },
+  "dependencySidebar.loading": {
+    "defaultMessage": "Carregando"
+  },
+  "dependencySidebar.none": {
+    "defaultMessage": "Sem dependências"
+  },
+  "dependencySidebar.openExplorer": {
+    "defaultMessage": "Abrir o explorador de dependências"
+  },
+  "dependencySidebar.title": {
+    "defaultMessage": "Dependências"
+  },
+  "discordSidebar.loadError": {
+    "defaultMessage": "Falha ao carregar dados do Discord"
+  },
+  "discordSidebar.loading": {
+    "defaultMessage": "Carregando"
+  },
+  "discordSidebar.members": {
+    "defaultMessage": "{count, plural, one {# membro} other {# membros}}"
+  },
+  "discordSidebar.online": {
+    "defaultMessage": "{count} ativo(s)"
+  },
+  "discordSidebar.partnered": {
+    "defaultMessage": "Em parceria"
+  },
+  "errorNotice.message": {
+    "defaultMessage": "Esse erro pode estar relacionado ao Modrinth Extras. Tenta desativar a extensão e atualizar a página antes de relatar o problema ao Modrinth. Se o erro desaparecer, por favor, relate <link>aqui</link>."
+  },
   "moddexReviews.aesthetics": {
     "defaultMessage": "Estética"
   },
@@ -202,6 +388,822 @@
   },
   "moddexReviews.moderatorNote": {
     "defaultMessage": "Nota do moderador:"
+  },
+  "moddexReviews.notFound": {
+    "defaultMessage": "Esse projeto não pôde ser encontrado na ModDex."
+  },
+  "moddexReviews.openModdex": {
+    "defaultMessage": "Abrir ModDex"
+  },
+  "moddexReviews.performance": {
+    "defaultMessage": "Desempenho"
+  },
+  "moddexReviews.playtime": {
+    "defaultMessage": "Jogou por {hours, number} h"
+  },
+  "moddexReviews.posted": {
+    "defaultMessage": "Publicado {time}"
+  },
+  "moddexReviews.rateLimited": {
+    "defaultMessage": "O limite de tentativas da ModDex foi atingido. Tente novamente daqui a um minuto"
+  },
+  "moddexReviews.ratingsCount": {
+    "defaultMessage": "{count, plural, one {# avaliação} other {# avaliações}}"
+  },
+  "moddexReviews.sortBy": {
+    "defaultMessage": "Organizar por:"
+  },
+  "moddexReviews.sortHelpful": {
+    "defaultMessage": "Mais úteis"
+  },
+  "moddexReviews.sortLabel": {
+    "defaultMessage": "Organizar avaliações"
+  },
+  "moddexReviews.sortNewest": {
+    "defaultMessage": "Mais novas"
+  },
+  "moddexReviews.sortOldest": {
+    "defaultMessage": "Mais velhas"
+  },
+  "moddexReviews.sortRating": {
+    "defaultMessage": "Maior avaliação"
+  },
+  "moddexReviews.title": {
+    "defaultMessage": "Avaliações da comunidade"
+  },
+  "moddexReviews.writeReview": {
+    "defaultMessage": "Escreva uma avaliação"
+  },
+  "modgradeSidebar.cannotCheck": {
+    "defaultMessage": "{count, plural, one {# arquivo} other {# arquivos}} não pode ser baixado para verificação"
+  },
+  "modgradeSidebar.checked": {
+    "defaultMessage": "{checked} de {total, plural, one {# arquivo mais recente} other {# arquivos mais recentes}} verificado(s)"
+  },
+  "modgradeSidebar.lastChecked": {
+    "defaultMessage": "Última verificação em {time}"
+  },
+  "modgradeSidebar.loadError": {
+    "defaultMessage": "Falha ao carregar os dados do Modgrade"
+  },
+  "modgradeSidebar.malware": {
+    "defaultMessage": "Malware detectado"
+  },
+  "modgradeSidebar.malwareElsewhere": {
+    "defaultMessage": "Malware encontrado somente em outra plataforma"
+  },
+  "modgradeSidebar.notChecked": {
+    "defaultMessage": "Ainda não verificado"
+  },
+  "modgradeSidebar.partlyChecked": {
+    "defaultMessage": "Parcialmente verificado"
+  },
+  "modgradeSidebar.passed": {
+    "defaultMessage": "Nenhum problema detectado"
+  },
+  "modgradeSidebar.possibleMalware": {
+    "defaultMessage": "Possível malware em um projeto incluído"
+  },
+  "modgradeSidebar.readInPart": {
+    "defaultMessage": "{count, plural, one {# arquivo} other {# arquivos}} apenas parcialmente legível"
+  },
+  "modgradeSidebar.reason.discordWebhook": {
+    "defaultMessage": "Envia dados para um webhook do Discord"
+  },
+  "modgradeSidebar.reason.disguisedFile": {
+    "defaultMessage": "Contém um arquivo que não corresponde ao que seu nome indica"
+  },
+  "modgradeSidebar.reason.downloadsAndRunsCode": {
+    "defaultMessage": "Baixa e executa o código sem verificação"
+  },
+  "modgradeSidebar.reason.downloadsCodeHttp": {
+    "defaultMessage": "Baixa código sem criptografia"
+  },
+  "modgradeSidebar.reason.hiddenAddress": {
+    "defaultMessage": "Oculta um endereço da web no código"
+  },
+  "modgradeSidebar.reason.installsProgram": {
+    "defaultMessage": "Baixa ou carrega um programa e o inicia"
+  },
+  "modgradeSidebar.reason.knownMalware": {
+    "defaultMessage": "Corresponde a malware conhecido"
+  },
+  "modgradeSidebar.reason.licenceUnlockedCode": {
+    "defaultMessage": "Baixa e executa código desbloqueado por uma chave de licença"
+  },
+  "modgradeSidebar.reason.loadsCodeAtStart": {
+    "defaultMessage": "Carrega o código de um endereço fixo na inicialização"
+  },
+  "modgradeSidebar.reason.matchesSecurityReport": {
+    "defaultMessage": "Corresponde a um relatório de segurança público"
+  },
+  "modgradeSidebar.reason.miner": {
+    "defaultMessage": "Executa um minerador de criptomoedas oculto"
+  },
+  "modgradeSidebar.reason.namesStartupPlaces": {
+    "defaultMessage": "Refere-se a lugares que iniciam programas ao iniciar sessão"
+  },
+  "modgradeSidebar.reason.readsBrowserHistory": {
+    "defaultMessage": "Lê o histórico do navegador"
+  },
+  "modgradeSidebar.reason.readsClipboardCrypto": {
+    "defaultMessage": "Lê endereços de criptomoedas da área de transferência"
+  },
+  "modgradeSidebar.reason.readsLoginData": {
+    "defaultMessage": "Lê os dados de login de outros programas"
+  },
+  "modgradeSidebar.reason.recordsAndClipboard": {
+    "defaultMessage": "Grava o som do microfone ou a tela e substitui a área de transferência"
+  },
+  "modgradeSidebar.reason.remoteControl": {
+    "defaultMessage": "Permite que outras pessoas executem comandos no computador ou no servidor"
+  },
+  "modgradeSidebar.reason.replacedProgram": {
+    "defaultMessage": "O arquivo mais recente é um programa diferente que esconde seus endereços"
+  },
+  "modgradeSidebar.reason.runsDownloadedCode": {
+    "defaultMessage": "Baixa um código oculto e o executa"
+  },
+  "modgradeSidebar.reason.sendsClipboard": {
+    "defaultMessage": "Envia o conteúdo da área de transferência"
+  },
+  "modgradeSidebar.reason.sendsComputerId": {
+    "defaultMessage": "Envia um identificador do computador"
+  },
+  "modgradeSidebar.reason.sendsIpAddress": {
+    "defaultMessage": "Envia o endereço IP e a localização para o Discord"
+  },
+  "modgradeSidebar.reason.sendsScreenshots": {
+    "defaultMessage": "Envia capturas de tela"
+  },
+  "modgradeSidebar.reason.sendsSessionToken": {
+    "defaultMessage": "Envia o token de login do Minecraft para outro lugar que não seja a Mojang"
+  },
+  "modgradeSidebar.reason.startsAtLogin": {
+    "defaultMessage": "Se instala para iniciar no momento do login"
+  },
+  "modgradeSidebar.reason.stealsLogins": {
+    "defaultMessage": "Rouba dados de login, tokens ou a sessão do jogo"
+  },
+  "modgradeSidebar.reason.swapsCryptoAddresses": {
+    "defaultMessage": "Lê endereços de criptomoedas da área de transferência"
+  },
+  "modgradeSidebar.someFiles": {
+    "defaultMessage": "Só alguns arquivos são afetados"
+  },
+  "modgradeSidebar.unknownMalwareReason": {
+    "defaultMessage": "Outros comportamentos maliciosos"
+  },
+  "modgradeSidebar.unknownWarningReason": {
+    "defaultMessage": "Outros comportamentos maliciosos"
+  },
+  "modgradeSidebar.viewReport": {
+    "defaultMessage": "Ver no Modgrade"
+  },
+  "modgradeSidebar.warning": {
+    "defaultMessage": "Código suspeito encontrado"
+  },
+  "modpacksSidebar.title": {
+    "defaultMessage": "Modpacks"
+  },
+  "monetizationBadge.demonetized": {
+    "defaultMessage": "Não monetizado"
+  },
+  "monetizationBadge.forceDemonetized": {
+    "defaultMessage": "Monetização desativada"
+  },
+  "monetizationBadge.forceDemonetizedTitle": {
+    "defaultMessage": "A monetização deste projeto foi desativada pela equipe do Modrinth"
+  },
+  "monetizationBadge.monetized": {
+    "defaultMessage": "Monetizado"
+  },
+  "notificationsIndicator.acceptInvite": {
+    "defaultMessage": "Aceitar convite"
+  },
+  "notificationsIndicator.declineInvite": {
+    "defaultMessage": "Recusar convite"
+  },
+  "notificationsIndicator.label": {
+    "defaultMessage": "Notificações"
+  },
+  "notificationsIndicator.markAllAsRead": {
+    "defaultMessage": "Marcar tudo como lido"
+  },
+  "notificationsIndicator.markAsRead": {
+    "defaultMessage": "Marcar como lido"
+  },
+  "notificationsIndicator.noUnread": {
+    "defaultMessage": "Nenhuma notificação pendente"
+  },
+  "notificationsIndicator.projectUpdated": {
+    "defaultMessage": "{title} foi atualizado"
+  },
+  "notificationsIndicator.viewAll": {
+    "defaultMessage": "Ver tudo"
+  },
+  "notificationsIndicator.viewHistory": {
+    "defaultMessage": "Ver histórico"
+  },
+  "platformsSidebar.downloads": {
+    "defaultMessage": "{count, plural, one {# baixado} other {# baixados}}"
+  },
+  "platformsSidebar.loadError": {
+    "defaultMessage": "Falha ao carregar outras plataformas"
+  },
+  "platformsSidebar.loading": {
+    "defaultMessage": "Carregando"
+  },
+  "platformsSidebar.title": {
+    "defaultMessage": "Outras plataformas"
+  },
+  "projectReviews.loading": {
+    "defaultMessage": "Carregando avaliações…"
+  },
+  "projectReviews.notFoundDescription": {
+    "defaultMessage": "Este projeto não pôde ser encontrado em {sources}."
+  },
+  "projectReviews.notFoundTitle": {
+    "defaultMessage": "Não encontrado em sites de avaliações"
+  },
+  "projectReviews.source": {
+    "defaultMessage": "Revisar fonte"
+  },
+  "projectReviews.tab": {
+    "defaultMessage": "Avaliações"
+  },
+  "quickActions.checkingDownload": {
+    "defaultMessage": "Verificando a versão disponível..."
+  },
+  "quickActions.copied": {
+    "defaultMessage": "Copiado!"
+  },
+  "quickActions.copyLink": {
+    "defaultMessage": "Copiar o link"
+  },
+  "quickActions.download": {
+    "defaultMessage": "Baixar"
+  },
+  "quickActions.downloadUnavailable": {
+    "defaultMessage": "{loader, select, none {Não há versão disponível para {version}} other {Não há versão disponível para {loader} {version}}}"
+  },
+  "quickActions.follow": {
+    "defaultMessage": "Seguir"
+  },
+  "quickActions.newCollection": {
+    "defaultMessage": "Criar nova coleção"
+  },
+  "quickActions.noCollections": {
+    "defaultMessage": "Nenhuma coleção encontrada."
+  },
+  "quickActions.save": {
+    "defaultMessage": "Salvar"
+  },
+  "quickActions.saved": {
+    "defaultMessage": "Salvo"
+  },
+  "quickActions.searchPlaceholder": {
+    "defaultMessage": "Pesquisar..."
+  },
+  "quickActions.unfollow": {
+    "defaultMessage": "Deixar de seguir"
+  },
+  "quickSearch.clearRecent": {
+    "defaultMessage": "Limpar recentes"
+  },
+  "quickSearch.examples": {
+    "defaultMessage": "Exemplos"
+  },
+  "quickSearch.recent": {
+    "defaultMessage": "Recente"
+  },
+  "quickSearch.search": {
+    "defaultMessage": "Pesquisar"
+  },
+  "quickSearch.searchFor": {
+    "defaultMessage": "Pesquisar por \"{query}\""
+  },
+  "repositorySidebar.forks": {
+    "defaultMessage": "{count, plural, one {# fork} other {# forks}}"
+  },
+  "repositorySidebar.loadError": {
+    "defaultMessage": "Falha ao carregar dados do repositório"
+  },
+  "repositorySidebar.loading": {
+    "defaultMessage": "Carregando"
+  },
+  "repositorySidebar.openIssues": {
+    "defaultMessage": "{count, plural, one {# problema em aberto} other {# problemas em aberto}}"
+  },
+  "repositorySidebar.openPRs": {
+    "defaultMessage": "{count, plural, one {# pull request aberto} other {# pull requests abertos}}"
+  },
+  "repositorySidebar.stars": {
+    "defaultMessage": "{count, plural, one {# estrela} other {# estrelas}}"
+  },
+  "repositorySidebar.title": {
+    "defaultMessage": "Repositório"
+  },
+  "reviewEstimate.days": {
+    "defaultMessage": "{count, plural, one {# dia} other {# dias}}"
+  },
+  "reviewEstimate.disclaimer": {
+    "defaultMessage": "Lembre-se de que isso é apenas uma estimativa. Os tempos reais de análise variam de projeto para projeto e dependem de quão ocupados estão os moderadores."
+  },
+  "reviewEstimate.estimate": {
+    "defaultMessage": "Projetos aprovados recentemente, como o seu, ficaram esperando cerca de <emphasis>{typical}</emphasis> pela análise, a maioria entre {low} e {high}."
+  },
+  "reviewEstimate.estimateNoRange": {
+    "defaultMessage": "Projetos aprovados recentemente, como o seu, ficaram esperando cerca de <emphasis>{typical}</emphasis> pela análise."
+  },
+  "reviewEstimate.expected": {
+    "defaultMessage": "A esse ritmo, o seu deve ser analisado <emphasis>{expected}</emphasis>."
+  },
+  "reviewEstimate.hours": {
+    "defaultMessage": "{count, plural, one {# hora} other {# horas}}"
+  },
+  "reviewEstimate.soon": {
+    "defaultMessage": "Nesse ritmo, o seu deve ser analisado <emphasis>em breve</emphasis>."
+  },
+  "reviewEstimate.title": {
+    "defaultMessage": "Tempo estimado para análise"
+  },
+  "reviewStars.rating": {
+    "defaultMessage": "Avaliado em {rating} de 5"
+  },
+  "sidebarLayout.customize": {
+    "defaultMessage": "Personalizar barra lateral"
+  },
+  "sidebarLayout.done": {
+    "defaultMessage": "Concluído"
+  },
+  "sidebarLayout.drag": {
+    "defaultMessage": "Arraste para reordenar"
+  },
+  "sidebarLayout.hide": {
+    "defaultMessage": "Ocultar"
+  },
+  "sidebarLayout.resetOrder": {
+    "defaultMessage": "Redefinir ordem"
+  },
+  "sidebarLayout.revert": {
+    "defaultMessage": "Reverter"
+  },
+  "sidebarLayout.show": {
+    "defaultMessage": "Exibir"
+  },
+  "snow.hat.label": {
+    "defaultMessage": "Deixe nevar"
+  },
+  "snow.started.text": {
+    "defaultMessage": "Tira a neve com o cursor ou clica em alguma coisa pra sacudir a neve. Digita “snow” de novo pra fazer a neve parar."
+  },
+  "snow.started.title": {
+    "defaultMessage": "Deixe nevar!"
+  },
+  "snow.stopped.title": {
+    "defaultMessage": "A neve parou"
+  },
+  "spigotReviews.authorResponse": {
+    "defaultMessage": "Resposta do autor:"
+  },
+  "spigotReviews.credit": {
+    "defaultMessage": "Avaliações do <link>SpigotMC</link>, escritas pela própria comunidade."
+  },
+  "spigotReviews.empty": {
+    "defaultMessage": "Ainda não há avaliações"
+  },
+  "spigotReviews.loadError": {
+    "defaultMessage": "Não foi possível carregar as avaliações do SpigotMC"
+  },
+  "spigotReviews.loading": {
+    "defaultMessage": "Carregando avaliações…"
+  },
+  "spigotReviews.notFound": {
+    "defaultMessage": "Não foi possível encontrar esse plugin no SpigotMC."
+  },
+  "spigotReviews.posted": {
+    "defaultMessage": "Publicado {time}"
+  },
+  "spigotReviews.ratingsCount": {
+    "defaultMessage": "{count, plural, one {# avaliação} other {# avaliações}}"
+  },
+  "spigotReviews.sortBy": {
+    "defaultMessage": "Ordenar por:"
+  },
+  "spigotReviews.sortLabel": {
+    "defaultMessage": "Ordenar avaliações"
+  },
+  "spigotReviews.sortLowestRating": {
+    "defaultMessage": "Menor avaliação"
+  },
+  "spigotReviews.sortNewest": {
+    "defaultMessage": "Mais recente"
+  },
+  "spigotReviews.sortOldest": {
+    "defaultMessage": "Mais antigos"
+  },
+  "spigotReviews.sortRating": {
+    "defaultMessage": "Maior avaliação"
+  },
+  "spigotReviews.title": {
+    "defaultMessage": "Avaliações da comunidade"
+  },
+  "spigotReviews.unknownAuthor": {
+    "defaultMessage": "Membro do SpigotMC"
+  },
+  "spigotReviews.version": {
+    "defaultMessage": "Versão {version}"
+  },
+  "spigotReviews.writeReview": {
+    "defaultMessage": "Escreva uma avaliação"
+  },
+  "themes.create": {
+    "defaultMessage": "Criar tema"
+  },
+  "themes.delete": {
+    "defaultMessage": "Apagar tema"
+  },
+  "themes.edit": {
+    "defaultMessage": "Editar tema"
+  },
+  "themes.import": {
+    "defaultMessage": "Importar"
+  },
+  "themes.importFailed": {
+    "defaultMessage": "Não foi possível importar {file}"
+  },
+  "themes.importInvalid": {
+    "defaultMessage": "Esse arquivo não é um tema válido."
+  },
+  "themes.importNewer": {
+    "defaultMessage": "Esse tema foi criado com uma versão mais recente do Modrinth Extras. Atualiza a extensão para importá-lo."
+  },
+  "themes.limit": {
+    "defaultMessage": "Você pode ter até {max, plural, one {# tema personalizado} other {# temas personalizados}}."
+  },
+  "themes.newTheme": {
+    "defaultMessage": "Meu tema"
+  },
+  "themes.section.classics": {
+    "defaultMessage": "Clássicos"
+  },
+  "themes.section.cursed": {
+    "defaultMessage": "Amaldiçoado"
+  },
+  "themes.section.custom": {
+    "defaultMessage": "Personalizado"
+  },
+  "themes.section.minecraft": {
+    "defaultMessage": "Minecraft"
+  },
+  "toolsSidebar.copied": {
+    "defaultMessage": "Copiado!"
+  },
+  "toolsSidebar.copyInstallCommand": {
+    "defaultMessage": "Copie o comando {manager}"
+  },
+  "toolsSidebar.decompileWith": {
+    "defaultMessage": "Descompile com {tool}"
+  },
+  "toolsSidebar.generateEmbed": {
+    "defaultMessage": "Gerar código de incorporação"
+  },
+  "toolsSidebar.title": {
+    "defaultMessage": "Ferramentas"
+  },
+  "translateDescription.showOriginal": {
+    "defaultMessage": "Mostrar original"
+  },
+  "translateDescription.translate": {
+    "defaultMessage": "Traduzir a descrição"
+  },
+  "translateDescription.translating": {
+    "defaultMessage": "Traduzindo…"
+  },
+  "updateNotice.description": {
+    "defaultMessage": "Veja o que mudou nesta versão."
+  },
+  "updateNotice.title": {
+    "defaultMessage": "O Modrinth Extras foi atualizado para a versão{version}"
+  },
+  "updateNotice.turnOff": {
+    "defaultMessage": "Não mostrar avisos de atualização"
+  },
+  "updateNotice.whatsNew": {
+    "defaultMessage": "Novidades"
+  },
+  "wrapped.archetype.builder.description": {
+    "defaultMessage": "{downloads, plural, one {# baixe} other {# downloads}} este ano. Nada mal."
+  },
+  "wrapped.archetype.builder.fact": {
+    "defaultMessage": "{downloads, plural, one {# baixar} other {# downloads}} este ano"
+  },
+  "wrapped.archetype.builder.title": {
+    "defaultMessage": "O Construtor"
+  },
+  "wrapped.archetype.explorer.description": {
+    "defaultMessage": "Até seu país principal era apenas {percent}% dos seus downloads. O restante veio de praticamente todos os lugares."
+  },
+  "wrapped.archetype.explorer.fact": {
+    "defaultMessage": "Downloads de todo o mundo"
+  },
+  "wrapped.archetype.explorer.title": {
+    "defaultMessage": "O Explorador"
+  },
+  "wrapped.archetype.eyebrow": {
+    "defaultMessage": "Este ano você foi"
+  },
+  "wrapped.archetype.loyalist.description": {
+    "defaultMessage": "{percent}% dos seus downloads foram do {loader}. Você claramente tem um favorito."
+  },
+  "wrapped.archetype.loyalist.fact": {
+    "defaultMessage": "{percent}% de downloads para {loader}"
+  },
+  "wrapped.archetype.loyalist.title": {
+    "defaultMessage": "O Lealista"
+  },
+  "wrapped.archetype.modpack.description": {
+    "defaultMessage": "{percent}% dos seus downloads vieram de modpacks. Muitos jogadores têm o seu trabalho instalado sem nem saber."
+  },
+  "wrapped.archetype.modpack.fact": {
+    "defaultMessage": "{percent}% dos downloads vieram de modpacks"
+  },
+  "wrapped.archetype.modpack.title": {
+    "defaultMessage": "O Modpack Essencial"
+  },
+  "wrapped.archetype.rising.description": {
+    "defaultMessage": "A partir de Julho, vocês teve {times, number}x o número de baixas mensais do primeiro semestre. Seja lá o que você fez no verão, deu certo."
+  },
+  "wrapped.archetype.rising.fact": {
+    "defaultMessage": "{times, number}x o número de downloads mensais desde Julho"
+  },
+  "wrapped.archetype.rising.title": {
+    "defaultMessage": "A Estrela em Ascensão"
+  },
+  "wrapped.archetype.specialist.description": {
+    "defaultMessage": "{project} trouxe {percent}% dos seus downloads. É por isso que a maioria das pessoas sabe de você."
+  },
+  "wrapped.archetype.specialist.fact": {
+    "defaultMessage": "{project} gerou {percent}% dos downloads"
+  },
+  "wrapped.archetype.specialist.title": {
+    "defaultMessage": "O Especialista"
+  },
+  "wrapped.archetype.viral.description": {
+    "defaultMessage": "Em {date} você teve {times, number}x seus downloads diários normais. Alguém, em algum lugar, compartilhou um link."
+  },
+  "wrapped.archetype.viral.fact": {
+    "defaultMessage": "{times, number}x os downloads habituais em {date}"
+  },
+  "wrapped.archetype.viral.title": {
+    "defaultMessage": "A Febre do Momento"
+  },
+  "wrapped.archetype.workshop.description": {
+    "defaultMessage": "Seus downloads estavam espalhados por {count, plural, one {# projeto} other {# projetos}}, sem que nenhum deles fosse responsável pela maior parte dos demais."
+  },
+  "wrapped.archetype.workshop.fact": {
+    "defaultMessage": "Downloads distribuídos por {count, plural, one {# projeto} other {# projetos}}"
+  },
+  "wrapped.archetype.workshop.title": {
+    "defaultMessage": "A Oficina"
+  },
+  "wrapped.banner.description": {
+    "defaultMessage": "O Modrinth Extras fez uma retrospectiva do seu ano como criador: downloads, seus principais projetos, de onde vêm seus jogadores e muito mais."
+  },
+  "wrapped.banner.open": {
+    "defaultMessage": "Abrir meu Presente"
+  },
+  "wrapped.banner.title": {
+    "defaultMessage": "O seu Presente {year} está aqui"
+  },
+  "wrapped.bestDay.caption": {
+    "defaultMessage": "downloads em um único dia. Isso é {times, number}× sua média diária."
+  },
+  "wrapped.bestDay.eyebrow": {
+    "defaultMessage": "Seu melhor dia foi {date}"
+  },
+  "wrapped.card.archetype": {
+    "defaultMessage": "Este ano eu estava"
+  },
+  "wrapped.card.bestDay": {
+    "defaultMessage": "Maior dia"
+  },
+  "wrapped.card.country": {
+    "defaultMessage": "País mais popular"
+  },
+  "wrapped.card.downloads": {
+    "defaultMessage": "Transferências"
+  },
+  "wrapped.card.hours": {
+    "defaultMessage": "{count, plural, one {{hours} hora} other {{hours} horas}}"
+  },
+  "wrapped.card.name": {
+    "defaultMessage": "Presente"
+  },
+  "wrapped.card.playtime": {
+    "defaultMessage": "Jogado por outros"
+  },
+  "wrapped.card.topProject": {
+    "defaultMessage": "Projeto em destaque"
+  },
+  "wrapped.card.twin": {
+    "defaultMessage": "Meu gêmeo"
+  },
+  "wrapped.card.views": {
+    "defaultMessage": "Visualizações da página"
+  },
+  "wrapped.countries.caption": {
+    "defaultMessage": "{percent}% dos seus downloads. Seus projetos deram a volta ao mundo:"
+  },
+  "wrapped.countries.eyebrow": {
+    "defaultMessage": "A maioria dos seus downloads veio de"
+  },
+  "wrapped.done": {
+    "defaultMessage": "Concluído"
+  },
+  "wrapped.downloads.caption": {
+    "defaultMessage": "vezes em {count, plural, one {# projeto} other {# projetos}}, e visualizado {views, plural, one {# vez} other {# vezes}}."
+  },
+  "wrapped.downloads.eyebrow": {
+    "defaultMessage": "Em {year}, seus projetos foram baixados"
+  },
+  "wrapped.downloads.monthTooltip": {
+    "defaultMessage": "{month}: {downloads, plural, one {# baixado} other {# baixados}}"
+  },
+  "wrapped.empty.description": {
+    "defaultMessage": "Presenta é para criadores. Publique um projeto e volte em dezembro que vem!"
+  },
+  "wrapped.empty.title": {
+    "defaultMessage": "Ainda não há downloads neste ano"
+  },
+  "wrapped.failed.description": {
+    "defaultMessage": "O Modrinth pode estar ocupado agora. Tenta de novo daqui a pouco."
+  },
+  "wrapped.failed.title": {
+    "defaultMessage": "Seu ano não pôde ser carregado"
+  },
+  "wrapped.gameVersions.caption": {
+    "defaultMessage": "{percent}% dos seus downloads foram dessa versão do Minecraft."
+  },
+  "wrapped.gameVersions.eyebrow": {
+    "defaultMessage": "A versão que todos jogaram"
+  },
+  "wrapped.goTo": {
+    "defaultMessage": "Ir para o slide {number}"
+  },
+  "wrapped.intro.description": {
+    "defaultMessage": "Vamos dar uma olhada em tudo o que seus projetos fizeram em {year}."
+  },
+  "wrapped.intro.greeting": {
+    "defaultMessage": "Bem-vindo"
+  },
+  "wrapped.intro.heading": {
+    "defaultMessage": "Presente"
+  },
+  "wrapped.loaders.caption": {
+    "defaultMessage": "{percent}% dos seus downloads foram desse carregador."
+  },
+  "wrapped.loaders.eyebrow": {
+    "defaultMessage": "Seus jogadores adoraram"
+  },
+  "wrapped.loading": {
+    "defaultMessage": "Encerrando seu ano..."
+  },
+  "wrapped.modpacks.caption": {
+    "defaultMessage": "downloads feitos por jogadores que instalam um modpack com o seu trabalho nele."
+  },
+  "wrapped.modpacks.captionWithList": {
+    "defaultMessage": "downloads de modpacks. Seu trabalho está em {count, plural, one {# modpack público} other {# modpacks públicos}}, como estes:"
+  },
+  "wrapped.modpacks.eyebrow": {
+    "defaultMessage": "Os modpacks lhe trouxeram"
+  },
+  "wrapped.modpacks.includedCaption": {
+    "defaultMessage": "{count, plural, one {modpack público. Aqui está:} other {modpacks públicos. Esses são os maiores:}}"
+  },
+  "wrapped.modpacks.includedEyebrow": {
+    "defaultMessage": "Seu trabalho está em"
+  },
+  "wrapped.mute": {
+    "defaultMessage": "Silenciar Música"
+  },
+  "wrapped.next": {
+    "defaultMessage": "Próximo"
+  },
+  "wrapped.playtime.caption": {
+    "defaultMessage": "horas no aplicativo Modrinth com seus projetos. Isso dá mais de {days, plural, one {# dia} other {# dias}}."
+  },
+  "wrapped.playtime.eyebrow": {
+    "defaultMessage": "Jogadores gastaram"
+  },
+  "wrapped.previous": {
+    "defaultMessage": "Voltar"
+  },
+  "wrapped.promo.description": {
+    "defaultMessage": "Faça uma retrospectiva do teu ano como criador: downloads, seus principais projetos, de onde vêm seus jogadores e muito mais."
+  },
+  "wrapped.promo.open": {
+    "defaultMessage": "Abrir meu Presente"
+  },
+  "wrapped.promo.pageDescription": {
+    "defaultMessage": "O Modrinth Extras fez uma retrospectiva do seu ano como criador: downloads, seus principais projetos, de onde vêm seus jogadores e muito mais."
+  },
+  "wrapped.promo.title": {
+    "defaultMessage": "O seu Presente {year} está aqui"
+  },
+  "wrapped.retry": {
+    "defaultMessage": "Tente novamente"
+  },
+  "wrapped.revenue.caption": {
+    "defaultMessage": "com os anúncios nas páginas dos seus projetos."
+  },
+  "wrapped.revenue.coffee": {
+    "defaultMessage": "{count, plural, one {xícara de café} other {xícaras de café}}"
+  },
+  "wrapped.revenue.coffeeShare": {
+    "defaultMessage": "de uma xícara de café. Já é alguma coisa."
+  },
+  "wrapped.revenue.eyebrow": {
+    "defaultMessage": "Seus projetos renderam"
+  },
+  "wrapped.revenue.gpu": {
+    "defaultMessage": "{count, plural, one {placa de vídeo de ponta} other {placas de vídeo de ponta}}"
+  },
+  "wrapped.revenue.keyboard": {
+    "defaultMessage": "{count, plural, one {teclado mecânico} other {teclados mecânicos}}"
+  },
+  "wrapped.revenue.minecraft": {
+    "defaultMessage": "{count, plural, one {cópia do Minecraft} other {cópias do Minecraft}}"
+  },
+  "wrapped.revenue.pc": {
+    "defaultMessage": "{count, plural, one {PC para jogos} other {PCs para jogos}}"
+  },
+  "wrapped.revenue.realms": {
+    "defaultMessage": "{count, plural, one {um mês de Minecraft Realms} other {vários meses de Minecraft Realms}}"
+  },
+  "wrapped.revenue.reveal": {
+    "defaultMessage": "Mostrar minha receita"
+  },
+  "wrapped.share.copied": {
+    "defaultMessage": "Copiado"
+  },
+  "wrapped.share.copy": {
+    "defaultMessage": "Copiar imagem"
+  },
+  "wrapped.share.copyFailed": {
+    "defaultMessage": "Falha ao copiar, então a imagem foi baixada."
+  },
+  "wrapped.share.download": {
+    "defaultMessage": "Baixar"
+  },
+  "wrapped.share.more": {
+    "defaultMessage": "Mais"
+  },
+  "wrapped.share.pasteHint": {
+    "defaultMessage": "A imagem foi copiada, cole na sua publicação."
+  },
+  "wrapped.share.postOn": {
+    "defaultMessage": "Publicar em"
+  },
+  "wrapped.share.postText": {
+    "defaultMessage": "Meu {year} no Modrinth. Ganhe o seu próprio Presente do Modrinth Extras:"
+  },
+  "wrapped.share.previewAlt": {
+    "defaultMessage": "Seu cartão de presente"
+  },
+  "wrapped.share.title": {
+    "defaultMessage": "Compartilhe seu ano"
+  },
+  "wrapped.signedOut.description": {
+    "defaultMessage": "O Presente mostra como foram os resultados dos seus projetos, então faça login no Modrinth primeiro."
+  },
+  "wrapped.signedOut.title": {
+    "defaultMessage": "Faça login para ver o seu ano"
+  },
+  "wrapped.start": {
+    "defaultMessage": "Vamos lá"
+  },
+  "wrapped.title": {
+    "defaultMessage": "Presente"
+  },
+  "wrapped.topProjects.caption": {
+    "defaultMessage": "Isso representou {percent}% de todos os seus downloads deste ano."
+  },
+  "wrapped.topProjects.eyebrow": {
+    "defaultMessage": "Seu projeto mais baixado"
+  },
+  "wrapped.topProjects.only": {
+    "defaultMessage": "Baixado {count, plural, one {{downloads} vezes} other {{downloads} vezes}} este ano."
+  },
+  "wrapped.twin.caption": {
+    "defaultMessage": "O {project} deles é o que mais se parece com o seu {ownProject}."
+  },
+  "wrapped.twin.eyebrow": {
+    "defaultMessage": "Seu gêmeo"
+  },
+  "wrapped.unmute": {
+    "defaultMessage": "Tocar música"
   }
 }
 

@@ -6,10 +6,6 @@
 				"title": "Eine Seite, die zum Projekt passt",
 				"description": "Zeige das vorgestellte Galeriebild eines Projekts als Vollbild Banner Hintergrund, damit Shader und Ressourcenpakete passend aussehen."
 			},
-			"themes": {
-				"title": "Mach Modrinth zu deinem",
-				"description": "Wähle aus Dutzenden neuen Farbschemas, von Cherry Grove und The End bis Catppuccin, Nord und Dracula. Oder erstelle dein eigenes, in dem du jede Farbe anpassen kannst, und teile es mit Freunden."
-			},
 			"dependencyExplorer": {
 				"title": "Entdecke den gesamten Abhängigkeitsbaum",
 				"description": "Ein interaktiver Graph, mit dem du die erforderlichen, optionalen und eingebetteten Abhängigkeiten eines Projekts so tief erkunden kannst, wie du willst."

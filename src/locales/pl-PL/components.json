@@ -11,9 +11,6 @@
   "collectionDownload.dependencies": {
     "defaultMessage": "Dodaj zależności"
   },
-  "collectionDownload.dependenciesDescription": {
-    "defaultMessage": "Dodaj mody, których zawarte mody potrzebują do funkcjonowania."
-  },
   "collectionDownload.dependency": {
     "defaultMessage": "Zależność"
   },
@@ -55,9 +52,6 @@
   },
   "collectionDownload.mrpack": {
     "defaultMessage": "Paczka modów"
-  },
-  "collectionDownload.mrpackDescription": {
-    "defaultMessage": "Plik .mrpack do zaimportowania w Modrinth App, Prism Launcher i innych."
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "Nie ma jeszcze wersji {loader} na {gameVersion}."

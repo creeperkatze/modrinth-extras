@@ -11,9 +11,6 @@
   "collectionDownload.dependencies": {
     "defaultMessage": "Abhängigkeiten einbeziehen"
   },
-  "collectionDownload.dependenciesDescription": {
-    "defaultMessage": "Fügt die Mods hinzu, die die enthaltenen Mods zum Laufen brauchen."
-  },
   "collectionDownload.dependency": {
     "defaultMessage": "Abhängigkeit"
   },
@@ -59,9 +56,6 @@
   "collectionDownload.mrpack": {
     "defaultMessage": "Modpack"
   },
-  "collectionDownload.mrpackDescription": {
-    "defaultMessage": "Eine .mrpack-Datei zum Importieren in die Modrinth App, Prism Launcher und andere."
-  },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "Für {gameVersion} gibt es noch keine Version von {loader}."
   },
@@ -92,14 +86,8 @@
   "collectionDownload.unsupported": {
     "defaultMessage": "Kann nicht aufgenommen werden"
   },
-  "collectionDownload.unsupportedDescription": {
-    "defaultMessage": "Plugins und Modpacks gehören nicht in eine Instanz."
-  },
   "collectionDownload.zip": {
     "defaultMessage": "ZIP-Datei"
-  },
-  "collectionDownload.zipDescription": {
-    "defaultMessage": "Jede Datei ist in ihren Ordner einsortiert und kann direkt in eine Instanz gezogen werden."
   },
   "compareVersions.compareWith": {
     "defaultMessage": "Vergleichen mit"

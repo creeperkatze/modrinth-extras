@@ -1,0 +1,45 @@
+{
+	"meta": {
+		"summary": "Egy böngészőbővítmény, amely kiegészíti a Modrinth szolgáltatásait a weboldalon és azon túl is. A függőségek beépítése.",
+		"feature": {
+			"galleryBackground": {
+				"title": "A projekthez tartozó oldal",
+				"description": "Jelenítse meg a projekt kiemelt galériaképét teljes méretű banner-háttérként, hogy a shader-ek és az erőforráscsomagok is jól mutassanak."
+			},
+			"dependencyExplorer": {
+				"title": "Fedezze fel a teljes függőségi fát",
+				"description": "Egy interaktív diagram segítségével tetszőleges mélységig áttekintheted a projekt kötelező, opcionális és beágyazott függőségeit."
+			},
+			"popupTabs": {
+				"title": "Modrinth, bármelyik fülről",
+				"description": "Kereshetsz projekteket és szervereket, elolvashatod az értesítéseidet, elfogadhatod a meghívásokat, valamint ellenőrizheted az alkotói bevételeidet és statisztikáidat – mindezt a bővítmény felugró ablakából."
+			},
+			"quickSearch": {
+				"title": "Bármit találj másodpercek alatt",
+				"description": "Nyomja meg a Ctrl+K vagy a / billentyűkombinációt, hogy megnyissa a parancspaletta-stílusú keresőt, amelyben a keresési lekérdezésbe közvetlenül beépítve vannak a betöltők, verziók, kategóriák és típusok szerinti szűrőcímkék."
+			},
+			"quickActions": {
+				"title": "Közvetlenül a keresési eredményekből",
+				"description": "Töltsd le, kövesd és mentsd el a projekteket közvetlenül a kártyáikról. Mentsd el a játékverziódat és a betöltőidet profilként, és válts közöttük a felugró ablakból."
+			},
+			"collectionDownload": {
+				"title": "Egy teljes gyűjtemény egyetlen letöltésben",
+				"description": "Alakíts bármilyen gyűjteményt modpack-gé vagy zip fájlba, minden olyan projekttel, ami támogatja a játékverziódat és loaderedet, beleértve a szükséges függőségeket is."
+			},
+			"notifications": {
+				"title": "Értesítések, közvetlenül a fejlécben",
+				"description": "Nézd meg, kezeld és töröld az olvasatlan értesítéseket anélkül, hogy elhagynád az oldalt, amin vagy, opcionális böngészőértesítésekkel és egy olvasatlan jelvénylel a bővítmény ikonján."
+			}
+		}
+	},
+	"nav": {
+		"translate": "Fordítás"
+	},
+	"stats": {
+		"users": "{browser} Felhasználó"
+	},
+	"footer": {
+		"notAffiliated": "Nem áll kapcsolatban a Modrinth-tal",
+		"privacy": "Adatvédelem"
+	}
+}

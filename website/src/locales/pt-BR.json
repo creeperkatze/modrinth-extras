@@ -1,0 +1,45 @@
+{
+	"meta": {
+		"summary": "Uma extensão de navegador que aprimora o Modrinth no site e muito mais.",
+		"feature": {
+			"galleryBackground": {
+				"title": "Uma página que corresponde ao projeto",
+				"description": "Exiba a imagem em destaque da galeria de um projeto como plano de fundo completo, para que os shaders e os pacotes de recursos pareçam adequados."
+			},
+			"dependencyExplorer": {
+				"title": "Explora a árvore completa de dependências",
+				"description": "Um gráfico interativo permite que você vasculhe as dependências obrigatórias, opcionais e embutidas de um projeto, com o nível de detalhe que você quiser."
+			},
+			"popupTabs": {
+				"title": "Modrinth, de qualquer aba",
+				"description": "Procure projetos e servidores, leia suas notificações, aceite convites e confira sua receita e suas estatísticas de criador, tudo a partir da janela pop-up da extensão."
+			},
+			"quickSearch": {
+				"title": "Encontre o que quiser em segundos",
+				"description": "Pressione Ctrl+K ou / para abrir uma pesquisa no estilo da paleta de comandos, com filtros por carregadores, versões, categorias e tipos já integrados à sua consulta."
+			},
+			"quickActions": {
+				"title": "Direta dos resultados de pesquisa",
+				"description": "Baixe, siga e salve projetos diretamente dos cartões deles. Salve a versão do seu jogo e carregadores como perfis e alterne entre eles pelo menu pop-up."
+			},
+			"collectionDownload": {
+				"title": "Uma coleção inteira em um único download",
+				"description": "Transforme qualquer coleção em um modpack ou arquivo zip com todos os projetos compatíveis com a versão do seu jogo e o loader, incluindo as dependências necessárias."
+			},
+			"notifications": {
+				"title": "Notificações, diretamente no cabeçalho",
+				"description": "Visualize, gerencie e limpe notificações não lidas sem sair da página em que está, com notificações opcionais no navegador e um indicador de não lido no ícone da extensão."
+			}
+		}
+	},
+	"nav": {
+		"translate": "Traduzir"
+	},
+	"stats": {
+		"users": "{browser} Usuários"
+	},
+	"footer": {
+		"notAffiliated": "Não afiliado ao Modrinth",
+		"privacy": "Privacidade"
+	}
+}

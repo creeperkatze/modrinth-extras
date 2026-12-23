@@ -605,17 +605,8 @@
   "popup.resetSettings.cancel": {
     "defaultMessage": "Abbrechen"
   },
-  "popup.resetSettings.confirmMessage": {
-    "defaultMessage": "Alle Einstellungen werden auf ihre Standardwerte zurückgesetzt, einschließlich Sprache und Anordnung der Seitenleiste, und deine eigenen Farbschemas werden gelöscht. Diese Aktion kann nicht rückgängig gemacht werden."
-  },
   "popup.resetSettings.confirmTitle": {
     "defaultMessage": "Alle Einstellungen zurücksetzen?"
-  },
-  "popup.resetSettings.description": {
-    "defaultMessage": "Setzt alle Einstellungen auf ihre Standardwerte zurück und löscht deine eigenen Farbschemas."
-  },
-  "popup.resetSettings.title": {
-    "defaultMessage": "Alle Einstellungen zurücksetzen"
   },
   "popup.search.clear": {
     "defaultMessage": "Suche löschen"

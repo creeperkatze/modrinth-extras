@@ -1,4 +1,193 @@
 {
+  "collectionDownload.button": {
+    "defaultMessage": "Descargar"
+  },
+  "collectionDownload.cancel": {
+    "defaultMessage": "Cancelar"
+  },
+  "collectionDownload.compatible": {
+    "defaultMessage": "Compatible"
+  },
+  "collectionDownload.dependencies": {
+    "defaultMessage": "Incluir dependencias"
+  },
+  "collectionDownload.dependenciesDescription": {
+    "defaultMessage": "Añade lo que los mods y plugins incluidos necesitan para funcionar."
+  },
+  "collectionDownload.dependency": {
+    "defaultMessage": "Dependencia"
+  },
+  "collectionDownload.everything": {
+    "defaultMessage": "Todo"
+  },
+  "collectionDownload.everythingDescription": {
+    "defaultMessage": "La versión más nueva de cada proyecto."
+  },
+  "collectionDownload.exportFailed": {
+    "defaultMessage": "No se pudo descargar la colección"
+  },
+  "collectionDownload.exportFailedText": {
+    "defaultMessage": "Algunos archivos no se pudieron descargar. Inténtalo de nuevo en un momento."
+  },
+  "collectionDownload.failed": {
+    "defaultMessage": "No pudieron cargarse los proyectos de esta colección."
+  },
+  "collectionDownload.format": {
+    "defaultMessage": "Formato"
+  },
+  "collectionDownload.gameVersion": {
+    "defaultMessage": "Versión del juego"
+  },
+  "collectionDownload.included": {
+    "defaultMessage": "Incluido"
+  },
+  "collectionDownload.incompatible": {
+    "defaultMessage": "No compatible"
+  },
+  "collectionDownload.loading": {
+    "defaultMessage": "Cargando proyectos..."
+  },
+  "collectionDownload.mod": {
+    "defaultMessage": "Mod"
+  },
+  "collectionDownload.mrpack": {
+    "defaultMessage": "Modpack"
+  },
+  "collectionDownload.noLoaderVersion": {
+    "defaultMessage": "No hay ninguna versión de {loader} para la versión {gameVersion}."
+  },
+  "collectionDownload.noVersion": {
+    "defaultMessage": "No se pudo encontrar ningún archivo."
+  },
+  "collectionDownload.notIncluded": {
+    "defaultMessage": "No incluido"
+  },
+  "collectionDownload.nothing": {
+    "defaultMessage": "Ninguno de los proyectos en esta colección se pudieron descargar juntos."
+  },
+  "collectionDownload.plugin": {
+    "defaultMessage": "Plugin"
+  },
+  "collectionDownload.pluginLoader": {
+    "defaultMessage": "Software del servidor"
+  },
+  "collectionDownload.retry": {
+    "defaultMessage": "Reintentar"
+  },
+  "collectionDownload.shader": {
+    "defaultMessage": "Shader"
+  },
+  "collectionDownload.title": {
+    "defaultMessage": "Colección de descargas"
+  },
+  "collectionDownload.unsupported": {
+    "defaultMessage": "No se puede incluir"
+  },
+  "collectionDownload.unsupportedDescription": {
+    "defaultMessage": "Modpacks y servidores no pueden combinarse con otros proyectos."
+  },
+  "collectionDownload.zip": {
+    "defaultMessage": "Archivo Zip"
+  },
+  "collectionDownload.zipOnlyDescription": {
+    "defaultMessage": "Un modpack no puede contener plugins."
+  },
+  "compareVersions.compareWith": {
+    "defaultMessage": "Comparar con"
+  },
+  "compareVersions.label": {
+    "defaultMessage": "Comparar con el anterior"
+  },
+  "curseforgeComments.author": {
+    "defaultMessage": "Autor"
+  },
+  "curseforgeComments.edited": {
+    "defaultMessage": "Editado"
+  },
+  "curseforgeComments.empty": {
+    "defaultMessage": "Aún no hay comentarios"
+  },
+  "curseforgeComments.loadError": {
+    "defaultMessage": "No se pudieron cargar los comentarios de CurseForge"
+  },
+  "curseforgeComments.notFound": {
+    "defaultMessage": "Este proyecto no se pudo encontrar en CurseForge."
+  },
+  "curseforgeComments.pinned": {
+    "defaultMessage": "Fijado"
+  },
+  "curseforgeComments.title": {
+    "defaultMessage": "Comentarios de la comunidad"
+  },
+  "curseforgeComments.writeComment": {
+    "defaultMessage": "Escribe un comentario"
+  },
+  "curseforgeIntegrationButton.open": {
+    "defaultMessage": "Abrir en Modrinth"
+  },
+  "customTheme.blue": {
+    "defaultMessage": "Azul"
+  },
+  "customTheme.cancel": {
+    "defaultMessage": "Cancelar"
+  },
+  "customTheme.colors": {
+    "defaultMessage": "Colores"
+  },
+  "customTheme.createTitle": {
+    "defaultMessage": "Crear tema"
+  },
+  "customTheme.dark": {
+    "defaultMessage": "Oscuro"
+  },
+  "customTheme.delete": {
+    "defaultMessage": "Eliminar"
+  },
+  "customTheme.editTitle": {
+    "defaultMessage": "Editar tema"
+  },
+  "customTheme.export": {
+    "defaultMessage": "Exportar"
+  },
+  "customTheme.light": {
+    "defaultMessage": "Claro"
+  },
+  "customTheme.name": {
+    "defaultMessage": "Nombre"
+  },
+  "customTheme.namePlaceholder": {
+    "defaultMessage": "Mi tema"
+  },
+  "customTheme.orange": {
+    "defaultMessage": "Naranja"
+  },
+  "customTheme.previewButton": {
+    "defaultMessage": "Descargar"
+  },
+  "customTheme.previewDescription": {
+    "defaultMessage": "Así es como se ve tu tema en Modrinth."
+  },
+  "customTheme.previewTitle": {
+    "defaultMessage": "Proyecto de ejemplo"
+  },
+  "customTheme.purple": {
+    "defaultMessage": "Morado"
+  },
+  "customTheme.red": {
+    "defaultMessage": "Rojo"
+  },
+  "customTheme.save": {
+    "defaultMessage": "Guardar"
+  },
+  "customTheme.startFrom": {
+    "defaultMessage": "Empezar desde"
+  },
+  "customTheme.startFromPlaceholder": {
+    "defaultMessage": "Elije un tema"
+  },
+  "customTheme.text": {
+    "defaultMessage": "Texto"
+  },
   "dependencyExplorer.centerView": {
     "defaultMessage": "Centrar vista"
   },
@@ -79,6 +268,9 @@
   },
   "moddexReviews.edited": {
     "defaultMessage": "Editado"
+  },
+  "moddexReviews.empty": {
+    "defaultMessage": "No se han escrito reseñas todavía"
   },
   "moddexReviews.gameplay": {
     "defaultMessage": "Jugabilidad"

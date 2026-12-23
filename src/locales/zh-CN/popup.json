@@ -143,6 +143,9 @@
   "feature.quickActions.title": {
     "defaultMessage": "快捷操作"
   },
+  "feature.quickActions.useSearchFilters": {
+    "defaultMessage": "匹配搜索筛选"
+  },
   "feature.quickSearch.description": {
     "defaultMessage": "按 Ctrl+K 或 / 键，即可使用类似命令面板的搜索功能，支持按加载器、版本、类别和类型进行多维标签搜索。"
   },
@@ -611,17 +614,8 @@
   "popup.resetSettings.cancel": {
     "defaultMessage": "取消"
   },
-  "popup.resetSettings.confirmMessage": {
-    "defaultMessage": "所有设置都将恢复为默认值，包括语言和侧边栏布局，且您的自定义主题将被删除。此操作无法撤销。"
-  },
   "popup.resetSettings.confirmTitle": {
     "defaultMessage": "重置所有设置？"
-  },
-  "popup.resetSettings.description": {
-    "defaultMessage": "将所有设置恢复为默认值，并删除您的自定义主题。"
-  },
-  "popup.resetSettings.title": {
-    "defaultMessage": "重置所有设置"
   },
   "popup.search.clear": {
     "defaultMessage": "清空搜索"

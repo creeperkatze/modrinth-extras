@@ -1,9 +1,351 @@
 {
+  "collectionDownload.button": {
+    "defaultMessage": "Scarica"
+  },
+  "collectionDownload.cancel": {
+    "defaultMessage": "Annulla"
+  },
+  "collectionDownload.compatible": {
+    "defaultMessage": "Compatibile"
+  },
+  "collectionDownload.compatibleDescription": {
+    "defaultMessage": "Una versione di gioco e un loader."
+  },
+  "collectionDownload.datapack": {
+    "defaultMessage": "Pacchetti di dati"
+  },
+  "collectionDownload.dependencies": {
+    "defaultMessage": "Includi dipendenze"
+  },
+  "collectionDownload.dependenciesDescription": {
+    "defaultMessage": "Aggiunge ciò che le mod e i plugin inclusi hanno bisogno per funzionare."
+  },
+  "collectionDownload.dependency": {
+    "defaultMessage": "Dipendenze"
+  },
+  "collectionDownload.download": {
+    "defaultMessage": "Download {count, plural, one {# project} other {# projects}}"
+  },
+  "collectionDownload.downloading": {
+    "defaultMessage": "Scaricando {done} di {total}"
+  },
+  "collectionDownload.everything": {
+    "defaultMessage": "Tutto"
+  },
+  "collectionDownload.everythingDescription": {
+    "defaultMessage": "La versione più recente di ogni progetto."
+  },
+  "collectionDownload.exportFailed": {
+    "defaultMessage": "Non è stato possibile scaricare la raccolta"
+  },
+  "collectionDownload.exportFailedText": {
+    "defaultMessage": "Alcuni file non sono stati scaricati. Prova di nuovo tra un attimo."
+  },
+  "collectionDownload.failed": {
+    "defaultMessage": "Non è stato possibile caricare i progetti di questa raccolta"
+  },
+  "collectionDownload.format": {
+    "defaultMessage": "Formato"
+  },
+  "collectionDownload.gameVersion": {
+    "defaultMessage": "Versione di gioco"
+  },
+  "collectionDownload.included": {
+    "defaultMessage": "Incluso"
+  },
+  "collectionDownload.incompatible": {
+    "defaultMessage": "Non compatibile"
+  },
+  "collectionDownload.incompatibleDescription": {
+    "defaultMessage": "Nessuna versione per {loader} {gameVersion}."
+  },
+  "collectionDownload.incompatibleVersionDescription": {
+    "defaultMessage": "Nessuna versione per {gameVersion}"
+  },
+  "collectionDownload.loader": {
+    "defaultMessage": "Loader"
+  },
+  "collectionDownload.loading": {
+    "defaultMessage": "Caricamento progetti…"
+  },
+  "collectionDownload.mod": {
+    "defaultMessage": "Mod"
+  },
+  "collectionDownload.mode": {
+    "defaultMessage": "Scarica"
+  },
+  "collectionDownload.mrpack": {
+    "defaultMessage": "Pacchetto di mod"
+  },
+  "collectionDownload.mrpackDescription": {
+    "defaultMessage": "Per l'App di Modrinth e gli altri launcher."
+  },
+  "collectionDownload.noLoaderVersion": {
+    "defaultMessage": "Non c'è ancora una versione di {loader} per {gameVersion}."
+  },
+  "collectionDownload.noVersion": {
+    "defaultMessage": "Non è stato trovato alcun file."
+  },
+  "collectionDownload.noneIncluded": {
+    "defaultMessage": "Nessun progetto ha una versione per questa versione di gioco e loader."
+  },
+  "collectionDownload.notIncluded": {
+    "defaultMessage": "Non incluso"
+  },
+  "collectionDownload.nothing": {
+    "defaultMessage": "Nessuno dei progetti di questa raccolta può essere scaricato insieme."
+  },
+  "collectionDownload.plugin": {
+    "defaultMessage": "Plugin"
+  },
+  "collectionDownload.pluginLoader": {
+    "defaultMessage": "Software del server"
+  },
+  "collectionDownload.projectCount": {
+    "defaultMessage": "{count, plural, one {# progetto compatibile} other {# progetti compatibili{}}"
+  },
+  "collectionDownload.resolvingProgress": {
+    "defaultMessage": "Cercando le versioni corrette... {done, number} di {total, number}"
+  },
+  "collectionDownload.resourcepack": {
+    "defaultMessage": "Pacchetto di risorse"
+  },
+  "collectionDownload.retry": {
+    "defaultMessage": "Riprova"
+  },
+  "collectionDownload.shader": {
+    "defaultMessage": "Shader"
+  },
+  "collectionDownload.title": {
+    "defaultMessage": "Scarica raccolta"
+  },
+  "collectionDownload.unsupported": {
+    "defaultMessage": "Non può essere incluso"
+  },
+  "collectionDownload.unsupportedDescription": {
+    "defaultMessage": "Pacchetti di mod e server non possono essere combinati con altri progetti."
+  },
+  "collectionDownload.zip": {
+    "defaultMessage": "File zip"
+  },
+  "collectionDownload.zipDescription": {
+    "defaultMessage": "File ordinati in cartelle."
+  },
+  "collectionDownload.zipOnly": {
+    "defaultMessage": "Solo nel file zip"
+  },
+  "collectionDownload.zipOnlyDescription": {
+    "defaultMessage": "Un pacchetto di mod non può contenere plugin."
+  },
+  "compareVersions.compareWith": {
+    "defaultMessage": "Confronta con"
+  },
+  "compareVersions.label": {
+    "defaultMessage": "Confronta con il precendente"
+  },
+  "compareVersions.tooltip": {
+    "defaultMessage": "Confronta con {version} in modsrc"
+  },
+  "curseforgeComments.author": {
+    "defaultMessage": "Autore"
+  },
+  "curseforgeComments.commentCount": {
+    "defaultMessage": "{count, plural, one {# commento} other {# comments}}"
+  },
+  "curseforgeComments.credit": {
+    "defaultMessage": "Commenti da <link>CurseForge</link>, scritti dalla sua community."
+  },
+  "curseforgeComments.edited": {
+    "defaultMessage": "Modificato"
+  },
+  "curseforgeComments.empty": {
+    "defaultMessage": "Ancora nessun commento"
+  },
+  "curseforgeComments.hideReplies": {
+    "defaultMessage": "{count, plural, one {Nascondi # risposta} other {Nascondi # risposte}}"
+  },
+  "curseforgeComments.loadError": {
+    "defaultMessage": "Impossibile caricare i commenti da CurseForge"
+  },
+  "curseforgeComments.loading": {
+    "defaultMessage": "Caricamento commenti..."
+  },
+  "curseforgeComments.notFound": {
+    "defaultMessage": "Questo progetto non è stato trovato su CurseForge."
+  },
+  "curseforgeComments.pinned": {
+    "defaultMessage": "Fissato"
+  },
+  "curseforgeComments.posted": {
+    "defaultMessage": "Pubblicato {time}"
+  },
+  "curseforgeComments.showReplies": {
+    "defaultMessage": "{count, plural, one {Mostra # risposta} other {Mostra # risposte}}"
+  },
+  "curseforgeComments.title": {
+    "defaultMessage": "Commenti della community"
+  },
+  "curseforgeComments.writeComment": {
+    "defaultMessage": "Scrivi un commento"
+  },
+  "curseforgeIntegrationButton.open": {
+    "defaultMessage": "Apri su Modrinth"
+  },
+  "customTheme.accent": {
+    "defaultMessage": "Sfumatura"
+  },
+  "customTheme.accentColor": {
+    "defaultMessage": "Colore sfumatura"
+  },
+  "customTheme.accentText": {
+    "defaultMessage": "Sfumatura testo"
+  },
+  "customTheme.base": {
+    "defaultMessage": "Base"
+  },
+  "customTheme.blue": {
+    "defaultMessage": "Blu"
+  },
+  "customTheme.body": {
+    "defaultMessage": "Corpo del testo"
+  },
+  "customTheme.cancel": {
+    "defaultMessage": "Annulla"
+  },
+  "customTheme.colors": {
+    "defaultMessage": "Colori"
+  },
+  "customTheme.createTitle": {
+    "defaultMessage": "Crea tema"
+  },
+  "customTheme.dark": {
+    "defaultMessage": "Scuro"
+  },
+  "customTheme.delete": {
+    "defaultMessage": "Elimina"
+  },
+  "customTheme.divider": {
+    "defaultMessage": "Divisori"
+  },
+  "customTheme.editTitle": {
+    "defaultMessage": "Modifica tema"
+  },
+  "customTheme.export": {
+    "defaultMessage": "Esporta"
+  },
+  "customTheme.headings": {
+    "defaultMessage": "Intestazioni"
+  },
+  "customTheme.light": {
+    "defaultMessage": "Chiaro"
+  },
+  "customTheme.name": {
+    "defaultMessage": "Nome"
+  },
+  "customTheme.namePlaceholder": {
+    "defaultMessage": "Il mio tema"
+  },
+  "customTheme.orange": {
+    "defaultMessage": "Arancione"
+  },
+  "customTheme.previewButton": {
+    "defaultMessage": "Scarica"
+  },
+  "customTheme.previewDescription": {
+    "defaultMessage": "Questo è come il tuo tema appare su Modrinth."
+  },
+  "customTheme.previewTitle": {
+    "defaultMessage": "Progetto di esempio"
+  },
+  "customTheme.purple": {
+    "defaultMessage": "Viola"
+  },
+  "customTheme.red": {
+    "defaultMessage": "Rosso"
+  },
+  "customTheme.save": {
+    "defaultMessage": "Salva"
+  },
+  "customTheme.secondary": {
+    "defaultMessage": "Testo secondario"
+  },
+  "customTheme.startFrom": {
+    "defaultMessage": "Inizia da"
+  },
+  "customTheme.startFromPlaceholder": {
+    "defaultMessage": "Scegli un tema"
+  },
+  "customTheme.surfaces": {
+    "defaultMessage": "Superfici"
+  },
+  "customTheme.surfacesDescription": {
+    "defaultMessage": "Dallo sfondo della pagina a sinistra a i bordi a destra."
+  },
+  "customTheme.text": {
+    "defaultMessage": "Testo"
+  },
+  "dependencyExplorer.centerView": {
+    "defaultMessage": "Vista centrale"
+  },
+  "dependencyExplorer.depth": {
+    "defaultMessage": "Profondità"
+  },
   "dependencyExplorer.loading": {
     "defaultMessage": "Caricamento in corso"
   },
   "dependencyExplorer.noDependencies": {
     "defaultMessage": "Questo progetto non ha dipendenze"
+  },
+  "dependencyExplorer.reset": {
+    "defaultMessage": "Ripristina"
+  },
+  "dependencyExplorer.search": {
+    "defaultMessage": "Cerca dipendenze"
+  },
+  "dependencyExplorer.title": {
+    "defaultMessage": "Esploratore delle dipendenze"
+  },
+  "dependencyNode.collapse": {
+    "defaultMessage": "Comprimi dipendenze"
+  },
+  "dependencyNode.embedded": {
+    "defaultMessage": "Incorporato"
+  },
+  "dependencyNode.expand": {
+    "defaultMessage": "Espandi dipendenze"
+  },
+  "dependencyNode.incompatible": {
+    "defaultMessage": "Incompatibile"
+  },
+  "dependencyNode.optional": {
+    "defaultMessage": "Facoltativo"
+  },
+  "dependencyNode.required": {
+    "defaultMessage": "Richiesto"
+  },
+  "dependencySidebar.loadError": {
+    "defaultMessage": "Impossibile caricare le dipendenze"
+  },
+  "dependencySidebar.loading": {
+    "defaultMessage": "Caricamento"
+  },
+  "dependencySidebar.none": {
+    "defaultMessage": "Nessuna dipendenza"
+  },
+  "dependencySidebar.openExplorer": {
+    "defaultMessage": "Apri l'esploratore di dipendenze"
+  },
+  "dependencySidebar.title": {
+    "defaultMessage": "Dipendenze"
+  },
+  "discordSidebar.loadError": {
+    "defaultMessage": "Impossibile caricare i dati di Discord"
+  },
+  "discordSidebar.loading": {
+    "defaultMessage": "Caricamento"
+  },
+  "discordSidebar.members": {
+    "defaultMessage": "{count, plural, one {# membro} other {# membri}}"
   },
   "discordSidebar.online": {
     "defaultMessage": "{count} online "
@@ -13,6 +355,105 @@
   },
   "errorNotice.message": {
     "defaultMessage": "Questo errore potrebbe essere correlato a Modrinth Extras. Prova a disattivare l'estensione e ad aggiornare la pagina prima di segnalarlo a Modrinth. Se l'errore scompare, segnalalo <link>qui</link>."
+  },
+  "moddexReviews.aesthetics": {
+    "defaultMessage": "Estetica"
+  },
+  "moddexReviews.credit": {
+    "defaultMessage": "Recensione da <link>ModDex</link>, scritte dalla sua community."
+  },
+  "moddexReviews.developer": {
+    "defaultMessage": "Sviluppatore"
+  },
+  "moddexReviews.developerResponse": {
+    "defaultMessage": "Risposta dello sviluppatore:"
+  },
+  "moddexReviews.edited": {
+    "defaultMessage": "Modificato"
+  },
+  "moddexReviews.empty": {
+    "defaultMessage": "Ancora nessuna recensione scritta"
+  },
+  "moddexReviews.gameplay": {
+    "defaultMessage": "Gameplay"
+  },
+  "moddexReviews.helpful": {
+    "defaultMessage": "{count, plural, one {# persona ha trovato questo utile} other {# persone hanno trovato questo utile}}"
+  },
+  "moddexReviews.loadError": {
+    "defaultMessage": "Impossibile caricare le recensioni da ModDex"
+  },
+  "moddexReviews.loading": {
+    "defaultMessage": "Caricamento delle recensioni..."
+  },
+  "moddexReviews.moderatorNote": {
+    "defaultMessage": "Nota del moderatore:"
+  },
+  "moddexReviews.notFound": {
+    "defaultMessage": "Questo progetto non è stato trovato su ModDex."
+  },
+  "moddexReviews.openModdex": {
+    "defaultMessage": "Apri ModDex"
+  },
+  "moddexReviews.performance": {
+    "defaultMessage": "Prestazioni"
+  },
+  "moddexReviews.playtime": {
+    "defaultMessage": "{hours, number} h giocata/e"
+  },
+  "moddexReviews.posted": {
+    "defaultMessage": "Pubblicato {time}"
+  },
+  "moddexReviews.rateLimited": {
+    "defaultMessage": "Limite di ModDex raggiunto, riprova tra un minuto "
+  },
+  "moddexReviews.ratingsCount": {
+    "defaultMessage": "{count, plural, one {# recensione} other {# recensioni}}"
+  },
+  "moddexReviews.sortBy": {
+    "defaultMessage": "Ordina per:"
+  },
+  "moddexReviews.sortHelpful": {
+    "defaultMessage": "Più utile"
+  },
+  "moddexReviews.sortLabel": {
+    "defaultMessage": "Ordina recensioni"
+  },
+  "moddexReviews.sortNewest": {
+    "defaultMessage": "Più recente"
+  },
+  "moddexReviews.sortOldest": {
+    "defaultMessage": "Più vecchio"
+  },
+  "moddexReviews.sortRating": {
+    "defaultMessage": "Più votato"
+  },
+  "moddexReviews.title": {
+    "defaultMessage": "Recensioni della community"
+  },
+  "moddexReviews.writeReview": {
+    "defaultMessage": "Scrivi una recensione"
+  },
+  "modgradeSidebar.cannotCheck": {
+    "defaultMessage": "{count, plural, one {# file non può essere scaricato per i controlli} other {# file non possono essere scaricati per i controlli}}"
+  },
+  "modgradeSidebar.checked": {
+    "defaultMessage": "{checked} di {total, plural, one {# file più recente controllato} other {# file più recenti controllati}}"
+  },
+  "modgradeSidebar.lastChecked": {
+    "defaultMessage": "Ultimo controllo {time}"
+  },
+  "modgradeSidebar.loadError": {
+    "defaultMessage": "Impossibile caricare i dati dii Modgrade"
+  },
+  "modgradeSidebar.malware": {
+    "defaultMessage": "Malware trovato"
+  },
+  "modgradeSidebar.malwareElsewhere": {
+    "defaultMessage": "Malware trovato solo su un altra piattaforma"
+  },
+  "modgradeSidebar.notChecked": {
+    "defaultMessage": "Not checked yet"
   },
   "notificationsIndicator.markAllAsRead": {
     "defaultMessage": "Segna tutti come già letti"
