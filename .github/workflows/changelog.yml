@@ -1,0 +1,70 @@
+name: Changelog
+
+on:
+  # Needed for PRs from forks. Only check out main here, never the PR branch.
+  pull_request_target:
+    types: [opened, closed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 'PR number to comment on'
+        required: true
+
+jobs:
+  comment:
+    name: Add changelog comment
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.action == 'opened' && github.event.pull_request.user.type != 'Bot')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Comment on PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr || github.event.pull_request.number }}
+        run: gh pr comment "$PR" --body-file .github/templates/changelog-comment.md
+
+  update:
+    name: Update changelog
+    if: github.event.action == 'closed' && github.event.pull_request.merged
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Add entries to changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/changelog.ts add "$PR"
+            if git diff --quiet; then exit 0; fi
+            git commit -am "chore: changelog (#$PR)"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1

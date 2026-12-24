@@ -21,7 +21,7 @@
         "fmt": "oxfmt",
         "fmt:check": "oxfmt --check",
         "preversion": "node scripts/changelog.ts notes Unreleased",
-        "release": "pnpm version -m \"chore(release): v%s\"",
+        "release": "git pull --ff-only && pnpm version -m \"chore(release): v%s\"",
         "version": "node scripts/changelog.ts release && node scripts/readme-features.ts && git add CHANGELOG.md README.md",
         "postversion": "git push --follow-tags"
     },
