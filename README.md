@@ -25,7 +25,7 @@ Prefer to build from source? See [🔒 Building from source](#-building-from-sou
 
 ## 🎬 Video
 
-<a href="https://youtu.be/4S6x7NiooM4"><img src="https://img.youtube.com/vi/4S6x7NiooM4/maxresdefault.jpg" alt="Make Modrinth BETTER With Extras" width="600"></a>
+<a href="https://youtu.be/4S6x7NiooM4"><img src=".github/assets/video-thumbnail.jpg" alt="Make Modrinth BETTER With Extras" width="600"></a>
 
 ## ✨ Features
 
