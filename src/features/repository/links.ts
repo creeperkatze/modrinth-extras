@@ -54,7 +54,6 @@ export function getRepositoryLinks(platform: RepositoryPlatform, repoUrl: string
 	switch (platform) {
 		case 'github':
 			return {
-				stars: `${repoUrl}/stargazers`,
 				issues: `${repoUrl}/issues`,
 				prs: `${repoUrl}/pulls`,
 				forks: `${repoUrl}/network/members`,
