@@ -23,7 +23,7 @@ Install from your browser's extension store:
 
 Prefer to build from source? See [🔒 Building from source](#-building-from-source) below.
 
-## 🎬 Video
+## 🎬 Showcase Video
 
 Watch [KasaiSora](https://www.youtube.com/@KasaiSora)'s video about Modrinth Extras:
 
