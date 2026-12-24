@@ -13,12 +13,6 @@ Extra features for Modrinth players and creators, on the website and beyond.
 > [!NOTE]
 > The extension is not associated with or endorsed by Modrinth.
 
-## 🎬 Video
-
-<a href="https://youtu.be/4S6x7NiooM4"><img src="https://img.youtube.com/vi/4S6x7NiooM4/maxresdefault.jpg" alt="Watch &quot;Make Modrinth BETTER With Extras&quot; on YouTube" width="600"></a>
-
-[Make Modrinth BETTER With Extras](https://youtu.be/4S6x7NiooM4) by [KasaiSora](https://www.youtube.com/@KasaiSora)
-
 ## 🚀 Installation
 
 Install from your browser's extension store:
@@ -28,6 +22,10 @@ Install from your browser's extension store:
 - **[Edge Add-Ons](https://microsoftedge.microsoft.com/addons/detail/modrinth-extras/jkfgnimibfpoohbmaibjdjdmfnjmbjcj)** ![Edge Addon Version](https://img.shields.io/badge/dynamic/json?label=&prefix=v&query=%24.version&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fjkfgnimibfpoohbmaibjdjdmfnjmbjcj)![Edge Addon Users](https://img.shields.io/badge/dynamic/json?label=users&query=%24.activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fjkfgnimibfpoohbmaibjdjdmfnjmbjcj?style=flat&color=yellow)
 
 Prefer to build from source? See [🔒 Building from source](#-building-from-source) below.
+
+## 🎬 Video
+
+<a href="https://youtu.be/4S6x7NiooM4"><img src="https://img.youtube.com/vi/4S6x7NiooM4/maxresdefault.jpg" alt="Make Modrinth BETTER With Extras" width="600"></a>
 
 ## ✨ Features
 
