@@ -43,7 +43,7 @@ export default defineConfig({
 	outDir: '.output',
 	modules: ['@wxt-dev/module-vue'],
 	alias: { '#ui': fileURLToPath(new URL('./modrinth/packages/ui/src', import.meta.url)) },
-	manifest: ({ manifestVersion }) => ({
+	manifest: ({ browser, manifestVersion }) => ({
 		name: '__MSG_extName__',
 		description: '__MSG_extDescription__',
 		default_locale: 'en_US',
@@ -56,7 +56,11 @@ export default defineConfig({
 		},
 		permissions: ['cookies', 'storage', 'alarms', 'activeTab', 'scripting'],
 		// MV2 takes optional origins in optional_permissions
-		optional_permissions: ['notifications', ...(manifestVersion === 2 ? CURSEFORGE_ORIGINS : [])],
+		optional_permissions: [
+			// Safari has no notifications API
+			...(browser === 'safari' ? [] : ['notifications']),
+			...(manifestVersion === 2 ? CURSEFORGE_ORIGINS : []),
+		],
 		optional_host_permissions: CURSEFORGE_ORIGINS,
 		host_permissions: ['https://modrinth.com/*', 'https://api.modrinth.com/*'],
 		// The Wrapped music, fetched by the content script only when Wrapped opens
@@ -66,6 +70,8 @@ export default defineConfig({
 				: [{ resources: ['audio/*', 'data/*'], matches: ['https://modrinth.com/*'] }],
 
 		browser_specific_settings: {
+			// MAIN world content scripts need Safari 18
+			safari: { strict_min_version: '18.0' },
 			gecko: {
 				id: 'contact@creeperkatze.de',
 				data_collection_permissions: {

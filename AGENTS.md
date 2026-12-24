@@ -6,8 +6,8 @@ This project uses pnpm workspaces. The Modrinth upstream packages (`@modrinth/ui
 
 ## Commands
 
-- `pnpm build` builds for Chrome/Edge, `pnpm build:firefox` for Firefox.
-- `pnpm zip` packages a zip for Chrome/Edge, `pnpm zip:firefox` for Firefox.
+- `pnpm build` builds for Chrome/Edge, `pnpm build:firefox` for Firefox, `pnpm build:safari` for Safari.
+- `pnpm zip` packages a zip for Chrome/Edge, `pnpm zip:firefox` for Firefox, `pnpm zip:safari` for Safari.
 - `pnpm lint` lints with oxlint, `pnpm lint:fix` lints and auto-fixes.
 - `pnpm fmt` formats with oxfmt, `pnpm fmt:check` checks formatting.
 - `pnpm typecheck` checks the types.

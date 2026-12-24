@@ -289,13 +289,20 @@ const links = computed<AboutLink[]>(() => [
 		title: formatMessage(messages['popup.about.discord']),
 		description: formatMessage(messages['popup.about.discord.description']),
 	},
-	{
-		href: store.url,
-		icon: StarIcon,
-		color: 'var(--color-orange)',
-		title: formatMessage(messages['popup.about.review']),
-		description: formatMessage(messages['popup.about.review.description'], { store: store.name }),
-	},
+	// There is no App Store listing to review yet
+	...(import.meta.env.SAFARI
+		? []
+		: [
+				{
+					href: store.url,
+					icon: StarIcon,
+					color: 'var(--color-orange)',
+					title: formatMessage(messages['popup.about.review']),
+					description: formatMessage(messages['popup.about.review.description'], {
+						store: store.name,
+					}),
+				},
+			]),
 	{
 		href: LINKS.releases,
 		icon: NewspaperIcon,

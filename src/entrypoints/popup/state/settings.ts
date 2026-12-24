@@ -171,6 +171,8 @@ export async function resetSettings() {
 }
 
 export async function applyBackup({ settings: next, themes, profiles: nextProfiles }: Backup) {
+	// Safari has no notifications API
+	if (import.meta.env.SAFARI) next.desktopNotifications.enabled = false
 	// Asked first, since Firefox only shows the prompt if nothing was awaited since the click
 	const permissions: 'notifications'[] = next.desktopNotifications.enabled ? ['notifications'] : []
 	const origins = next.curseforgeIntegration.enabled ? CURSEFORGE_ORIGINS : []

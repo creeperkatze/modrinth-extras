@@ -989,22 +989,27 @@ const extensionFeatures = computed<FeatureDef[]>(() => [
 		title: formatMessage(messages['feature.notificationBadge.title']),
 		description: formatMessage(messages['feature.notificationBadge.description']),
 	},
-	{
-		key: 'desktopNotifications',
-		icon: MonitorIcon,
-		title: formatMessage(messages['feature.browserNotifications.title']),
-		description: formatMessage(messages['feature.browserNotifications.description']),
-		actionIcon: PlayIcon,
-		actionLabel: formatMessage(messages['feature.browserNotifications.sendTest']),
-		onAction: () => {
-			browser.notifications?.create({
-				type: 'basic',
-				iconUrl: browser.runtime.getURL('/icon-128.png'),
-				title: formatMessage(messages['feature.browserNotifications.exampleTitle']),
-				message: formatMessage(messages['feature.browserNotifications.exampleMessage']),
-			})
-		},
-	},
+	// Safari has no notifications API
+	...(import.meta.env.SAFARI
+		? []
+		: ([
+				{
+					key: 'desktopNotifications',
+					icon: MonitorIcon,
+					title: formatMessage(messages['feature.browserNotifications.title']),
+					description: formatMessage(messages['feature.browserNotifications.description']),
+					actionIcon: PlayIcon,
+					actionLabel: formatMessage(messages['feature.browserNotifications.sendTest']),
+					onAction: () => {
+						browser.notifications?.create({
+							type: 'basic',
+							iconUrl: browser.runtime.getURL('/icon-128.png'),
+							title: formatMessage(messages['feature.browserNotifications.exampleTitle']),
+							message: formatMessage(messages['feature.browserNotifications.exampleMessage']),
+						})
+					},
+				},
+			] satisfies FeatureDef[])),
 	{
 		key: 'updateNotice',
 		icon: MegaphoneIcon,
