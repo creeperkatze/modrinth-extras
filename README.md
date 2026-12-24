@@ -25,6 +25,8 @@ Prefer to build from source? See [🔒 Building from source](#-building-from-sou
 
 ## 🎬 Video
 
+Watch [KasaiSora](https://www.youtube.com/@KasaiSora)'s video about Modrinth Extras:
+
 <a href="https://youtu.be/4S6x7NiooM4"><img src=".github/assets/video-thumbnail.jpg" alt="Make Modrinth BETTER With Extras" width="600"></a>
 
 ## ✨ Features
