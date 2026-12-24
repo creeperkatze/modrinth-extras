@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added an experimental Safari build, meant for testing. Safari removes it after 24 hours or when you quit.
+
 ### Fixed
 
 - The star count in the repository sidebar no longer links to a missing page on GitHub ([#125](https://github.com/creeperkatze/modrinth-extras/pull/125) by @Fryrvo).

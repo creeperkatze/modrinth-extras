@@ -41,7 +41,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build zips
-        run: pnpm zip && pnpm zip:firefox
+        run: pnpm zip && pnpm zip:firefox && pnpm zip:safari
 
       - name: Upload zips
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
