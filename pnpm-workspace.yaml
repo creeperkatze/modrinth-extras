@@ -25,6 +25,7 @@ overrides:
   '@modrinth/utils': 'workspace:*'
   '@modrinth/assets': 'workspace:*'
   '@modrinth/tooling-config': 'workspace:*'
+  'vite@5': '^6.4.6'
 
 patchedDependencies:
   wxt@0.21.5: patches/wxt@0.21.5.patch

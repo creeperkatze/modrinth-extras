@@ -65,8 +65,7 @@
 								>{{ s.label.slice(0, s.matchStart)
 								}}<span class="font-semibold text-brand">{{
 									s.label.slice(s.matchStart, s.matchEnd)
-								}}</span
-								>{{ s.label.slice(s.matchEnd) }}</template
+								}}</span>{{ s.label.slice(s.matchEnd) }}</template
 							><template v-else>{{ s.label }}</template>
 						</span>
 						<kbd
