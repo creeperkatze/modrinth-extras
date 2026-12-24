@@ -1,11 +1,11 @@
 import type { RepositoryStats } from './index'
 
-export async function fetchGitLabStats(repo: string): Promise<RepositoryStats> {
+export async function fetchGitLabStats(host: string, repo: string): Promise<RepositoryStats> {
 	const id = encodeURIComponent(repo)
 	const [projectRes, mrRes, issueRes] = await Promise.all([
-		fetch(`https://gitlab.com/api/v4/projects/${id}`),
-		fetch(`https://gitlab.com/api/v4/projects/${id}/merge_requests?state=opened&per_page=1`),
-		fetch(`https://gitlab.com/api/v4/projects/${id}/issues?state=opened&per_page=1`),
+		fetch(`https://${host}/api/v4/projects/${id}`),
+		fetch(`https://${host}/api/v4/projects/${id}/merge_requests?state=opened&per_page=1`),
+		fetch(`https://${host}/api/v4/projects/${id}/issues?state=opened&per_page=1`),
 	])
 
 	if (!projectRes.ok) {
