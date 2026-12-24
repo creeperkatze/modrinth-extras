@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The star count in the repository sidebar no longer links to a missing page on GitHub ([#125](https://github.com/creeperkatze/modrinth-extras/pull/125) by @Fryrvo).
+
 ## [2.7.2] - 2026-12-23
 
 ### Added
