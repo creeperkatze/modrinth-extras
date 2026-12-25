@@ -1,18 +1,20 @@
 import { parseUrl } from '../../utils/url'
 
-export type RepositoryPlatform = 'github' | 'gitlab' | 'codeberg' | 'bitbucket'
+export type RepositoryPlatform = 'github' | 'gitlab' | 'forgejo' | 'tangled' | 'bitbucket'
 
 export interface RepositoryInfo {
 	platform: RepositoryPlatform
+	host: string
 	repo: string
 	repoUrl: string
 }
 
-const HOSTS: Record<RepositoryPlatform, string> = {
-	github: 'github.com',
-	gitlab: 'gitlab.com',
-	codeberg: 'codeberg.org',
-	bitbucket: 'bitbucket.org',
+const HOSTS: Record<RepositoryPlatform, string[]> = {
+	github: ['github.com'],
+	gitlab: ['gitlab.com'],
+	forgejo: ['codeberg.org'],
+	tangled: ['tangled.org', 'tangled.sh', 'forge.blacksky.community'],
+	bitbucket: ['bitbucket.org'],
 }
 
 const SEGMENT = /^[A-Za-z0-9_.-]+$/
@@ -23,10 +25,10 @@ export function detectRepository(sourceUrl: string): RepositoryInfo | null {
 	if (!url) return null
 
 	const host = url.hostname.replace(/^www\./, '')
-	const platform = (Object.keys(HOSTS) as RepositoryPlatform[]).find((p) => HOSTS[p] === host)
+	const platform = (Object.keys(HOSTS) as RepositoryPlatform[]).find((p) => HOSTS[p].includes(host))
 	if (!platform) return null
 
-	const segments = url.pathname.split('/').filter(Boolean)
+	const segments = url.pathname.replace(/^\/@/, '/').split('/').filter(Boolean)
 
 	// GitLab nests subgroups (owner/subgroup/.../repo) up to the literal "/-/" that starts a specific view.
 	let pathSegments = segments
@@ -40,7 +42,7 @@ export function detectRepository(sourceUrl: string): RepositoryInfo | null {
 	if (pathSegments.length < 2 || !pathSegments.every((s) => SEGMENT.test(s))) return null
 	const repo = pathSegments.join('/').replace(/\.git$/, '')
 
-	return { platform, repo, repoUrl: `https://${host}/${repo}` }
+	return { platform, host, repo, repoUrl: `https://${host}/${repo}` }
 }
 
 export interface RepositoryLinks {
@@ -65,7 +67,14 @@ export function getRepositoryLinks(platform: RepositoryPlatform, repoUrl: string
 				prs: `${repoUrl}/-/merge_requests`,
 				forks: `${repoUrl}/-/forks`,
 			}
-		case 'codeberg':
+		case 'forgejo':
+			return {
+				stars: `${repoUrl}/stars`,
+				issues: `${repoUrl}/issues`,
+				prs: `${repoUrl}/pulls`,
+				forks: `${repoUrl}/forks`,
+			}
+		case 'tangled':
 			return {
 				stars: `${repoUrl}/stars`,
 				issues: `${repoUrl}/issues`,
