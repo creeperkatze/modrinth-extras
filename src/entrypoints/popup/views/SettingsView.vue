@@ -433,7 +433,7 @@ const messages = defineMessages({
 	'feature.githubSidebar.description': {
 		id: 'feature.githubSidebar.description',
 		defaultMessage:
-			'Stars, issues, pull requests, and forks for linked GitHub, GitLab, Codeberg, and Bitbucket repositories.',
+			'Stars, issues, pull requests, and forks for linked GitHub, GitLab, Forgejo, Tangled, and Bitbucket repositories.',
 	},
 	'feature.discordSidebar.title': {
 		id: 'feature.discordSidebar.title',
