@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.7.3] - 2026-12-25
+
 ### Added
 
 - Added an experimental Safari build, meant for testing. Safari removes it after 24 hours or when you quit.
@@ -888,7 +890,8 @@ Thanks for using Modrinth Extras, and a big thank you to everyone helping transl
 
 Initial release
 
-[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.2...HEAD
+[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.3...HEAD
+[2.7.3]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.2...v2.7.3
 [2.7.2]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.1...v2.7.2
 [2.7.1]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.0...v2.7.1
 [2.7.0]: https://github.com/creeperkatze/modrinth-extras/compare/v2.6.4...v2.7.0
