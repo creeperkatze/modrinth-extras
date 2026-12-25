@@ -108,7 +108,7 @@ const repoInfo = ref<RepositoryInfo | null>(null)
 
 // Kept between visits, since unauthenticated GitHub lookups are tightly rate limited.
 const statsQuery = useQuery({
-	queryKey: computed(() => ['repository-stats', repoInfo.value?.platform, repoInfo.value?.repo]),
+	queryKey: computed(() => ['repository-stats', repoInfo.value?.host, repoInfo.value?.repo]),
 	queryFn: () => fetchStats(repoInfo.value as RepositoryInfo),
 	enabled: computed(() => repoInfo.value !== null),
 })
@@ -119,6 +119,7 @@ async function fetchStats(info: RepositoryInfo): Promise<RepositoryStats> {
 	const { stats } = await queryBackground<{ stats?: RepositoryStats }>({
 		type: 'repository-stats',
 		platform: info.platform,
+		host: info.host,
 		repo: info.repo,
 	})
 	if (!stats) throw new Error('No repository stats')

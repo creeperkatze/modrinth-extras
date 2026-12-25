@@ -120,8 +120,9 @@ export default defineBackground(() => {
 		}
 		if (message.type === 'repository-stats') {
 			const platform = message.platform as RepositoryPlatform
+			const host = message.host as string
 			const repo = message.repo as string
-			fetchRepositoryStats(platform, repo)
+			fetchRepositoryStats(platform, host, repo)
 				.then((stats) => sendResponse({ ok: true, stats }))
 				.catch((err) => {
 					console.error('[Modrinth Extras] Failed to fetch repository stats:', err)

@@ -81,7 +81,7 @@
     "defaultMessage": "Gallery background"
   },
   "feature.githubSidebar.description": {
-    "defaultMessage": "Stars, issues, pull requests, and forks for linked GitHub, GitLab, Codeberg, and Bitbucket repositories."
+    "defaultMessage": "Stars, issues, pull requests, and forks for linked GitHub, GitLab, Forgejo, Tangled, and Bitbucket repositories."
   },
   "feature.githubSidebar.title": {
     "defaultMessage": "Repository"

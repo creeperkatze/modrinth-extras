@@ -1,7 +1,7 @@
 import type { RepositoryStats } from './index'
 
-export async function fetchCodebergStats(repo: string): Promise<RepositoryStats> {
-	const res = await fetch(`https://codeberg.org/api/v1/repos/${repo}`)
+export async function fetchForgejoStats(host: string, repo: string): Promise<RepositoryStats> {
+	const res = await fetch(`https://${host}/api/v1/repos/${repo}`)
 	if (!res.ok) {
 		const body = (await res.json().catch(() => null)) as { message?: string } | null
 		throw new Error(body?.message ?? res.statusText)
