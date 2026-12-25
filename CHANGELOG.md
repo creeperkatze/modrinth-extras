@@ -5,6 +5,7 @@
 ### Added
 
 - Added an experimental Safari build, meant for testing. Safari removes it after 24 hours or when you quit.
+- Added support for Tangled repositories to the repository sidebar, and made the GitLab and Forgejo integrations ready for more instances ([#129](https://github.com/creeperkatze/modrinth-extras/pull/129) by @Fryrvo) ([#129](https://github.com/creeperkatze/modrinth-extras/pull/129) by @Fryrvo).
 
 ### Fixed
 
