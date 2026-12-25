@@ -59,6 +59,7 @@ export interface ExtensionSettings {
 	notificationBadge: { enabled: boolean }
 	desktopNotifications: { enabled: boolean }
 	updateNotice: { enabled: boolean }
+	strictExclusions: { enabled: boolean }
 	wrapped: { enabled: boolean }
 	curseforgeIntegration: { enabled: boolean; openIn: 'current' | 'new' }
 	themes: { enabled: boolean; presets: boolean; customAccent: boolean; accentColor: string }
@@ -99,6 +100,7 @@ export const DEFAULTS: ExtensionSettings = {
 	notificationBadge: { enabled: true },
 	desktopNotifications: { enabled: false },
 	updateNotice: { enabled: true },
+	strictExclusions: { enabled: false },
 	wrapped: { enabled: true },
 	curseforgeIntegration: { enabled: false, openIn: 'current' },
 	themes: { enabled: true, presets: true, customAccent: false, accentColor: '#1bd96a' },
