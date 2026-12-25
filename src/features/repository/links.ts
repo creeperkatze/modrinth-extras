@@ -13,7 +13,7 @@ const HOSTS: Record<RepositoryPlatform, string[]> = {
 	github: ['github.com'],
 	gitlab: ['gitlab.com'],
 	forgejo: ['codeberg.org'],
-	tangled: ['tangled.org', 'tangled.sh', 'forge.blacksky.community'],
+	tangled: ['tangled.org', 'tangled.sh'],
 	bitbucket: ['bitbucket.org'],
 }
 
