@@ -444,13 +444,13 @@ const messages = defineMessages({
 		defaultMessage:
 			'Server name, description, member count, and online count for linked Discord servers.',
 	},
-	'feature.modpacksSidebar.title': {
-		id: 'feature.modpacksSidebar.title',
-		defaultMessage: 'Modpacks',
+	'feature.dependentsSidebar.title': {
+		id: 'feature.dependentsSidebar.title',
+		defaultMessage: 'Dependents',
 	},
-	'feature.modpacksSidebar.description': {
-		id: 'feature.modpacksSidebar.description',
-		defaultMessage: 'Show all the modpacks the mod is featured in.',
+	'feature.dependentsSidebar.description': {
+		id: 'feature.dependentsSidebar.description',
+		defaultMessage: 'Show all the projects that depend on the mod.',
 	},
 	'feature.platformsSidebar.title': {
 		id: 'feature.platformsSidebar.title',
@@ -929,10 +929,10 @@ const sidebarFeatures = computed<FeatureDef[]>(() => [
 		description: formatMessage(messages['feature.discordSidebar.description']),
 	},
 	{
-		key: 'modpacksSidebar',
+		key: 'dependentsSidebar',
 		icon: PackageIcon,
-		title: formatMessage(messages['feature.modpacksSidebar.title']),
-		description: formatMessage(messages['feature.modpacksSidebar.description']),
+		title: formatMessage(messages['feature.dependentsSidebar.title']),
+		description: formatMessage(messages['feature.dependentsSidebar.description']),
 	},
 	{
 		key: 'platformsSidebar',
