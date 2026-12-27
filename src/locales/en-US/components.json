@@ -563,8 +563,8 @@
   "modgradeSidebar.warning": {
     "defaultMessage": "Suspicious code found"
   },
-  "modpacksSidebar.title": {
-    "defaultMessage": "Modpacks"
+  "dependantsSidebar.title": {
+    "defaultMessage": "Dependants"
   },
   "monetizationBadge.demonetized": {
     "defaultMessage": "Not monetized"

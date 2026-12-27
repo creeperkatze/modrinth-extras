@@ -92,12 +92,6 @@
   "feature.modgradeSidebar.title": {
     "defaultMessage": "Modgrade"
   },
-  "feature.modpacksSidebar.description": {
-    "defaultMessage": "Bu modun yer aldığı tüm mod paketlerini göster."
-  },
-  "feature.modpacksSidebar.title": {
-    "defaultMessage": "Mod Paketleri"
-  },
   "feature.monetizationBadge.description": {
     "defaultMessage": "Bir projenin gelir elde etme durumunu kenar çubuğunda göster."
   },

@@ -326,9 +326,6 @@
   "modgradeSidebar.warning": {
     "defaultMessage": "Znaleziono podejrzany kod"
   },
-  "modpacksSidebar.title": {
-    "defaultMessage": "Modpaki"
-  },
   "monetizationBadge.forceDemonetized": {
     "defaultMessage": "Monetyzacja wyłączona"
   },

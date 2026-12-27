@@ -4,7 +4,7 @@ import type { ExtensionSettings } from '../../core/settings'
 export const SIDEBAR_CARD_IDS = {
 	toolsSidebar: 'modrinth-extras-tools-sidebar',
 	dependencySidebar: 'modrinth-extras-dependency-sidebar',
-	modpacksSidebar: 'modrinth-extras-modpacks-sidebar',
+	dependantsSidebar: 'modrinth-extras-dependants-sidebar',
 	platformsSidebar: 'modrinth-extras-platforms-sidebar',
 	githubSidebar: 'modrinth-extras-repository-sidebar',
 	discordSidebar: 'modrinth-extras-discord-sidebar',

@@ -48,7 +48,7 @@ export interface ExtensionSettings {
 	dependencyExplorer: { enabled: boolean }
 	githubSidebar: { enabled: boolean }
 	discordSidebar: { enabled: boolean }
-	modpacksSidebar: { enabled: boolean }
+	dependantsSidebar: { enabled: boolean }
 	platformsSidebar: { enabled: boolean }
 	modgradeSidebar: { enabled: boolean }
 	galleryBackground: { enabled: boolean }
@@ -88,7 +88,7 @@ export const DEFAULTS: ExtensionSettings = {
 	dependencyExplorer: { enabled: true },
 	githubSidebar: { enabled: true },
 	discordSidebar: { enabled: true },
-	modpacksSidebar: { enabled: true },
+	dependantsSidebar: { enabled: true },
 	platformsSidebar: { enabled: false },
 	modgradeSidebar: { enabled: false },
 	galleryBackground: { enabled: true },

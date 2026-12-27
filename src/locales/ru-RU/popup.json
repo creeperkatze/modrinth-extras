@@ -92,12 +92,6 @@
   "feature.modgradeSidebar.title": {
     "defaultMessage": "Modgrade"
   },
-  "feature.modpacksSidebar.description": {
-    "defaultMessage": "Показывать все сборки с модом."
-  },
-  "feature.modpacksSidebar.title": {
-    "defaultMessage": "Сборки"
-  },
   "feature.monetizationBadge.description": {
     "defaultMessage": "Показывать статус монетизации проекта в боковой панели."
   },

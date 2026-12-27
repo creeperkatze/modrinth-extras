@@ -92,12 +92,6 @@
   "feature.modgradeSidebar.title": {
     "defaultMessage": "Modgrade"
   },
-  "feature.modpacksSidebar.description": {
-    "defaultMessage": "Показати всі збірки, до яких входить цей проєкт."
-  },
-  "feature.modpacksSidebar.title": {
-    "defaultMessage": "Збірки"
-  },
   "feature.monetizationBadge.description": {
     "defaultMessage": "Відобразити стан монетизації проєкту на бічній панелі."
   },

@@ -23,9 +23,6 @@
   "discordSidebar.online": {
     "defaultMessage": "{count}人オンライン"
   },
-  "modpacksSidebar.title": {
-    "defaultMessage": "モッドパック"
-  },
   "notificationsIndicator.acceptInvite": {
     "defaultMessage": "招待を受け付ける"
   },

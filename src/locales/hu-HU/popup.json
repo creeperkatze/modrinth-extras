@@ -92,12 +92,6 @@
   "feature.modgradeSidebar.title": {
     "defaultMessage": "Mod értékelés"
   },
-  "feature.modpacksSidebar.description": {
-    "defaultMessage": "Mutasd az összes modpackot, amelyben a mod szerepel."
-  },
-  "feature.modpacksSidebar.title": {
-    "defaultMessage": "Modpackek"
-  },
   "feature.monetizationBadge.description": {
     "defaultMessage": "A projekt monetizációs állapotának megjelenítése az oldalsávban."
   },

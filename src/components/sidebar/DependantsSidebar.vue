@@ -6,6 +6,21 @@
 		<h2 class="m-0 text-lg font-semibold text-contrast">
 			{{ formatMessage(messages.title) }}
 		</h2>
+		<div class="flex flex-col gap-1">
+			<label class="text-sm font-medium text-secondary">
+				Project types
+			</label>
+
+			<MultiSelect
+				v-model="selectedTypes"
+				:options="moderationProjectTypes"
+				placeholder="Select project types"
+				:max-tag-rows="2"
+				:max-height="280"
+				searchable
+				clearable
+			/>
+		</div>
 		<div class="flex min-w-0 max-w-full flex-col gap-3">
 			<div v-if="loading" class="flex w-full min-w-0 max-w-full items-start gap-2 font-normal">
 				<LoaderCircleIcon class="mt-0.5 shrink-0 animate-spin" />
@@ -16,27 +31,27 @@
 				class="flex w-full min-w-0 max-w-full items-start gap-2 font-normal text-secondary"
 			>
 				<TriangleAlertIcon aria-hidden="true" class="mt-0.5 shrink-0" />
-				<span class="min-w-0 flex-1 break-words leading-tight"> Failed to load modpacks </span>
+				<span class="min-w-0 flex-1 break-words leading-tight"> Failed to load dependants </span>
 			</div>
 			<div
-				v-else-if="modpacks.length === 0"
+				v-else-if="dependants.length === 0"
 				class="flex w-full min-w-0 max-w-full items-start gap-2 font-normal text-secondary"
 			>
 				<XIcon aria-hidden="true" class="mt-0.5 shrink-0" />
-				<span class="min-w-0 flex-1 break-words leading-tight"> No modpacks found </span>
+				<span class="min-w-0 flex-1 break-words leading-tight"> No dependants found </span>
 			</div>
 			<ScrollablePanel v-else class="[&__.scrollable-pane]:max-h-96">
 				<ul class="m-0 flex list-none flex-col gap-3 p-0 pr-2">
-					<li v-for="modpack in modpacks" :key="modpack.project_id">
+					<li v-for="dependant in dependants" :key="dependant.project_id">
 						<a
-							:href="`https://modrinth.com/modpack/${modpack.slug}`"
+							:href="`https://modrinth.com/${dependant.project_type}/${dependant.slug}`"
 							target="_blank"
 							rel="noopener"
 							class="flex w-full min-w-0 max-w-full items-center gap-2 font-normal hover:underline"
 						>
-							<Avatar :src="modpack.icon_url" alt="" size="1.5em" no-shadow class="shrink-0" />
+							<Avatar :src="dependant.icon_url" alt="" size="1.5em" no-shadow class="shrink-0" />
 							<span class="min-w-0 flex-1 truncate text-primary !font-medium">
-								{{ modpack.title }}
+								{{ dependant.title }}
 							</span>
 						</a>
 					</li>
@@ -49,45 +64,62 @@
 <script setup lang="ts">
 import { XIcon } from '@lucide/vue'
 import { LoaderCircleIcon, TriangleAlertIcon } from '@modrinth/assets'
-import { Avatar, defineMessages, ScrollablePanel, useVIntl } from '@modrinth/ui'
-import { onMounted, ref } from 'vue'
+import { Avatar, defineMessages, MultiSelect, ScrollablePanel, useVIntl } from '@modrinth/ui'
+import { onMounted, ref, watch } from 'vue'
 
 import { modrinthClient } from '../../api/client'
+import { moderationProjectTypes } from "@@/modrinth/apps/frontend/src/helpers/moderation-queue.ts";
 
 const { formatMessage } = useVIntl()
 const messages = defineMessages({
-	title: { id: 'modpacksSidebar.title', defaultMessage: 'Modpacks' },
+	title: { id: 'dependantsSidebar.title', defaultMessage: 'Dependants' },
 })
 
 const props = defineProps<{ pageUrl: string }>()
+
+const selectedTypes = ref(['mod', 'resourcepack', 'modpack'])
 
 const slug = new URL(props.pageUrl).pathname.match(
 	/^\/(mod|plugin|datapack|shader|resourcepack|modpack|server)\/([^/]+)/,
 )?.[2]
 
-const modpacks = ref<Array<{ project_id: string; slug: string; title: string; icon_url: string }>>(
+const dependants = ref<Array<{ project_id: string; slug: string; title: string; icon_url: string; project_type: string }>>(
 	[],
 )
 const loading = ref(true)
 const error = ref(false)
 
-onMounted(async () => {
-	try {
-		if (!slug) return
+async function fetchDependants() {
+	if (!slug || selectedTypes.value.length === 0) {
+		dependants.value = []
+		return
+	}
 
+	loading.value = true
+	error.value = false
+
+	try {
 		const project = await modrinthClient.labrinth.projects_v2.get(slug)
+
+		const typesFilter = selectedTypes.value
+			.map((type) => `\`${type}\``)
+			.join(', ')
+
 		const result = await modrinthClient.labrinth.projects_v2.search({
-			new_filters: `compatible_dependency_project_ids = \`${project.id}\` AND project_types = \`modpack\``,
+			new_filters: `compatible_dependency_project_ids = \`${project.id}\` AND project_types IN [${typesFilter}]`,
 			limit: 100,
 			index: 'downloads',
 		})
 
-		modpacks.value = result.hits
+		dependants.value = result.hits
 	} catch (err) {
-		console.error('[Modrinth Extras] Failed to load modpacks:', err)
+		console.error('[Modrinth Extras] Failed to load dependants:', err)
 		error.value = true
 	} finally {
 		loading.value = false
 	}
-})
+}
+
+onMounted(fetchDependants)
+watch(selectedTypes, fetchDependants)
 </script>

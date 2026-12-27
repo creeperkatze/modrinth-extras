@@ -44,9 +44,6 @@
   "feature.githubSidebar.description": {
     "defaultMessage": "Estrellas, problemas, solicitudes de cambios abiertos, y copias para repositorios de GitHub, GitLab, Codeberg y Bitbucket vinculados."
   },
-  "feature.modpacksSidebar.description": {
-    "defaultMessage": "Mostrar todos los modpacks en los que aparece el mod."
-  },
   "feature.monetizationBadge.description": {
     "defaultMessage": "Ver el estado de monetización de un proyecto en la barra lateral."
   },

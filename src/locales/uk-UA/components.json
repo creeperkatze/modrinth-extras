@@ -563,9 +563,6 @@
   "modgradeSidebar.warning": {
     "defaultMessage": "Виявлено підозрілий код"
   },
-  "modpacksSidebar.title": {
-    "defaultMessage": "Збірки"
-  },
   "monetizationBadge.demonetized": {
     "defaultMessage": "Не монетизовано"
   },

@@ -92,12 +92,6 @@
   "feature.modgradeSidebar.title": {
     "defaultMessage": "Modgrade"
   },
-  "feature.modpacksSidebar.description": {
-    "defaultMessage": "Mostra todos os modpacks em que esse mod aparece."
-  },
-  "feature.modpacksSidebar.title": {
-    "defaultMessage": "Modpacks"
-  },
   "feature.monetizationBadge.description": {
     "defaultMessage": "Mostra o status de monetização de um projeto na barra lateral."
   },

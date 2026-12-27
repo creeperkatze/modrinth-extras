@@ -515,9 +515,6 @@
   "modgradeSidebar.warning": {
     "defaultMessage": "发现可疑代码"
   },
-  "modpacksSidebar.title": {
-    "defaultMessage": "整合包"
-  },
   "monetizationBadge.demonetized": {
     "defaultMessage": "未开启盈利"
   },

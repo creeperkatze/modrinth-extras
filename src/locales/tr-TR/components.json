@@ -515,9 +515,6 @@
   "modgradeSidebar.warning": {
     "defaultMessage": "Şüpheli kod bulundu"
   },
-  "modpacksSidebar.title": {
-    "defaultMessage": "Mod paketleri"
-  },
   "monetizationBadge.demonetized": {
     "defaultMessage": "Gelir elde edilmiyor"
   },

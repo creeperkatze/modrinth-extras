@@ -92,12 +92,6 @@
   "feature.modgradeSidebar.title": {
     "defaultMessage": "Modgrade"
   },
-  "feature.modpacksSidebar.description": {
-    "defaultMessage": "显示包含该模组的所有整合包。"
-  },
-  "feature.modpacksSidebar.title": {
-    "defaultMessage": "整合包"
-  },
   "feature.monetizationBadge.description": {
     "defaultMessage": "在侧边栏中显示项目的盈利状态。"
   },
