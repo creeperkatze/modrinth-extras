@@ -111,7 +111,55 @@ async function fetchDependants() {
 			index: 'downloads',
 		})
 
-		dependants.value = result.hits
+		const candidates = result.hits
+
+		const verified = await Promise.all(
+			candidates.map(async (candidate) => {
+				const versions = await modrinthClient.labrinth.versions_v3.getProjectVersions(
+					candidate.project_id,
+					{ include_changelog: false, apiVersion: 3 },
+				)
+
+				const sortedVersions = versions.sort(
+					(a, b) =>
+						new Date(b.date_published).getTime() -
+						new Date(a.date_published).getTime(),
+				)
+
+				const checked = new Set<string>()
+
+				for (const version of sortedVersions) {
+					const gameVersions = Array.isArray(version.game_versions)
+						? version.game_versions
+						: [null]
+
+					const loaders = Array.isArray(version.loaders)
+						? version.loaders
+						: [null]
+
+					const combinations = gameVersions.flatMap(gameVersion =>
+						loaders.map(loader => `${gameVersion ?? '*'}:${loader ?? '*'}`),
+					)
+
+					const isLatestForCombination = combinations.some(key => {
+						if (checked.has(key)) return false
+						checked.add(key)
+						return true
+					})
+
+					if (
+						isLatestForCombination &&
+						version.dependencies?.some(
+							dependency => dependency.project_id === project.id,
+						)
+					) return candidate
+				}
+
+				return null
+			}),
+		)
+
+		dependants.value = verified.filter(project => project !== null)
 	} catch (err) {
 		console.error('[Modrinth Extras] Failed to load dependants:', err)
 		error.value = true
