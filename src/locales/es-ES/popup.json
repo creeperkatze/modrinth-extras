@@ -41,9 +41,6 @@
   "feature.galleryBackground.title": {
     "defaultMessage": "Fondo de Galería"
   },
-  "feature.githubSidebar.description": {
-    "defaultMessage": "Estrellas, problemas, solicitudes de cambios abiertos, y copias para repositorios de GitHub, GitLab, Codeberg y Bitbucket vinculados."
-  },
   "feature.modpacksSidebar.description": {
     "defaultMessage": "Mostrar todos los modpacks en los que aparece el mod."
   },

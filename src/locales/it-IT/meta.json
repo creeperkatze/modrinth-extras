@@ -1,4 +1,10 @@
 {
+  "meta.summary": {
+    "defaultMessage": "Funzioni extra per i giocatori e creatori di Modrinth, sul sito e oltre."
+  },
+  "meta.description.more": {
+    "defaultMessage": "E molte altre funzionalità, troppe per elencarle tutte qui."
+  },
   "meta.description.footer": {
     "defaultMessage": "Tutte le funzionalità sono opzionali e possono essere attivate o disattivate singolarmente dal popup dell'estensione.\n\nModrinth Extras è  <link>open source</link>."
   },

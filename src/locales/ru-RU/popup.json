@@ -27,7 +27,7 @@
     "defaultMessage": "Браузерные уведомления"
   },
   "feature.collectionDownload.description": {
-    "defaultMessage": "Скачать коллекцию как сборку или архив, с каждым проектом, поддерживающим нужную игру и загрузчик."
+    "defaultMessage": "Скачать коллекцию как сборку или архив с каждым проектом, поддерживающим нужную игру и загрузчик."
   },
   "feature.collectionDownload.title": {
     "defaultMessage": "Скачивание коллекции"
@@ -81,7 +81,7 @@
     "defaultMessage": "Фон галереи"
   },
   "feature.githubSidebar.description": {
-    "defaultMessage": "Звёзды, проблемы, запросы на слияние и форки для привязанных репозиториев на GitHub, GitLab, Codeberg и Bitbucket."
+    "defaultMessage": "Звёзды, проблемы, запросы на слияние и форки для привязанных репозиториев на GitHub, GitLab, Forgejo, Tangled и Bitbucket."
   },
   "feature.githubSidebar.title": {
     "defaultMessage": "Репозиторий"
@@ -411,13 +411,13 @@
     "defaultMessage": "Закрыть"
   },
   "popup.discordPrompt.join": {
-    "defaultMessage": "Присоединиться к серверу"
+    "defaultMessage": "Вступить"
   },
   "popup.discordPrompt.message": {
     "defaultMessage": "Обращайтесь за помощью, делитесь мнением и следите за обновлениями в Discord."
   },
   "popup.discordPrompt.title": {
-    "defaultMessage": "Вступите в Discord"
+    "defaultMessage": "Вступите на сервер Discord"
   },
   "popup.donatePrompt.dismiss": {
     "defaultMessage": "Закрыть"
@@ -462,7 +462,7 @@
     "defaultMessage": "Произошёл сбой. Откройте панель управления и узнайте причину."
   },
   "popup.hosting.emptyDescription": {
-    "defaultMessage": "Как только появится сервер Modrinth Hosting, его статус и управление отобразятся здесь."
+    "defaultMessage": "Как только у вас появится сервер Modrinth Hosting, его статус и управление отобразятся здесь."
   },
   "popup.hosting.emptyTitle": {
     "defaultMessage": "Серверов пока нет"
@@ -471,7 +471,7 @@
     "defaultMessage": "Не удалось загрузить серверы"
   },
   "popup.hosting.getServer": {
-    "defaultMessage": "Получить сервер"
+    "defaultMessage": "Создать сервер"
   },
   "popup.hosting.installing": {
     "defaultMessage": "Установка..."

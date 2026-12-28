@@ -1,0 +1,15 @@
+{
+  "meta.summary": {
+    "defaultMessage": "Modrinthのプレイヤーやクリエイター向けの追加機能。ウェブサイト外でも利用できます。"
+  },
+  "meta.description.more": {
+    "defaultMessage": "他にもたくさんの機能があり、ここでは挙げきれません。"
+  },
+  "meta.description.footer": {
+    "defaultMessage": "すべての機能はオプションで、拡張ポップアップから個別に切り替えることができます。\n\nModrinth Extras は <link>オープンソース</link> です。"
+  },
+  "meta.description.disclaimer": {
+    "defaultMessage": "この拡張機能は Modrinth 公式に関連付けられておらず、承認もされていません。"
+  }
+}
+

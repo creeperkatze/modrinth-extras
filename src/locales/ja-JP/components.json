@@ -1,12 +1,246 @@
 {
+  "collectionDownload.button": {
+    "defaultMessage": "ダウンロード"
+  },
+  "collectionDownload.cancel": {
+    "defaultMessage": "キャンセル"
+  },
+  "collectionDownload.compatible": {
+    "defaultMessage": "互換性あり"
+  },
+  "collectionDownload.datapack": {
+    "defaultMessage": "データパック"
+  },
+  "collectionDownload.dependencies": {
+    "defaultMessage": "依存関係を含める"
+  },
+  "collectionDownload.dependenciesDescription": {
+    "defaultMessage": "含まれているModやプラグインを実行するために必要なものを追加します。"
+  },
+  "collectionDownload.dependency": {
+    "defaultMessage": "依存関係"
+  },
+  "collectionDownload.download": {
+    "defaultMessage": "ダウンロード {count, plural, other {# プロジェクト}}"
+  },
+  "collectionDownload.downloading": {
+    "defaultMessage": "{done} / {total} をダウンロード中"
+  },
+  "collectionDownload.everything": {
+    "defaultMessage": "全て"
+  },
+  "collectionDownload.everythingDescription": {
+    "defaultMessage": "すべてのプロジェクトの最新バージョン。"
+  },
+  "collectionDownload.exportFailed": {
+    "defaultMessage": "コレクションをダウンロードできませんでした"
+  },
+  "collectionDownload.exportFailedText": {
+    "defaultMessage": "一部のファイルをダウンロードできませんでした。しばらくしてからもう一度お試しください。"
+  },
+  "collectionDownload.failed": {
+    "defaultMessage": "このコレクションのプロジェクトを読み込むことができませんでした。"
+  },
+  "collectionDownload.format": {
+    "defaultMessage": "フォーマット"
+  },
+  "collectionDownload.gameVersion": {
+    "defaultMessage": "ゲームバージョン"
+  },
+  "collectionDownload.included": {
+    "defaultMessage": "含まれています"
+  },
+  "collectionDownload.incompatible": {
+    "defaultMessage": "互換性がありません"
+  },
+  "collectionDownload.incompatibleDescription": {
+    "defaultMessage": "バージョン {loader} {gameVersion} はありません。"
+  },
+  "collectionDownload.incompatibleVersionDescription": {
+    "defaultMessage": "バージョン {gameVersion} はありません。"
+  },
+  "collectionDownload.loader": {
+    "defaultMessage": "ローダー"
+  },
+  "collectionDownload.loading": {
+    "defaultMessage": "プロジェクトを読み込み中…"
+  },
+  "collectionDownload.mod": {
+    "defaultMessage": "Mod"
+  },
+  "collectionDownload.mode": {
+    "defaultMessage": "ダウンロード"
+  },
+  "collectionDownload.mrpack": {
+    "defaultMessage": "Modパック"
+  },
+  "collectionDownload.mrpackDescription": {
+    "defaultMessage": "Modrinth Appや他のランチャー用。"
+  },
+  "collectionDownload.noLoaderVersion": {
+    "defaultMessage": "{loader} の {gameVersion} リリースはまだありません。"
+  },
+  "collectionDownload.noVersion": {
+    "defaultMessage": "ファイルが見つかりません。"
+  },
+  "collectionDownload.noneIncluded": {
+    "defaultMessage": "このゲームバージョンとローダーのバージョンはありません。"
+  },
+  "collectionDownload.notIncluded": {
+    "defaultMessage": "含まれていません"
+  },
+  "collectionDownload.plugin": {
+    "defaultMessage": "プラグイン"
+  },
+  "collectionDownload.pluginLoader": {
+    "defaultMessage": "サーバーソフトウェア"
+  },
+  "collectionDownload.projectCount": {
+    "defaultMessage": "{count, plural, other {# 互換性のあるプロジェクト}}"
+  },
+  "collectionDownload.resourcepack": {
+    "defaultMessage": "リソースパック"
+  },
+  "collectionDownload.retry": {
+    "defaultMessage": "再試行"
+  },
+  "collectionDownload.shader": {
+    "defaultMessage": "シェーダー"
+  },
+  "collectionDownload.title": {
+    "defaultMessage": "コレクションをダウンロード"
+  },
+  "collectionDownload.unsupportedDescription": {
+    "defaultMessage": "Modパックやサーバーは他のプロジェクトと組み合わせることはできません。"
+  },
+  "collectionDownload.zip": {
+    "defaultMessage": "Zipファイル"
+  },
+  "curseforgeComments.author": {
+    "defaultMessage": "著者"
+  },
+  "curseforgeComments.commentCount": {
+    "defaultMessage": "{count, plural, other {# コメント}}"
+  },
+  "curseforgeComments.edited": {
+    "defaultMessage": "編集済み"
+  },
+  "curseforgeComments.empty": {
+    "defaultMessage": "コメントはまだありません"
+  },
+  "curseforgeComments.loading": {
+    "defaultMessage": "コメントを読み込み中…"
+  },
+  "curseforgeComments.notFound": {
+    "defaultMessage": "このプロジェクトはCurseForgeでは見つけられませんでした。"
+  },
+  "curseforgeComments.pinned": {
+    "defaultMessage": "ピン留め済み"
+  },
+  "curseforgeComments.title": {
+    "defaultMessage": "コミュニティのコメント"
+  },
+  "curseforgeComments.writeComment": {
+    "defaultMessage": "コメントを書く"
+  },
+  "curseforgeIntegrationButton.open": {
+    "defaultMessage": "Modrinthで開く"
+  },
+  "customTheme.accent": {
+    "defaultMessage": "アクセント"
+  },
+  "customTheme.accentColor": {
+    "defaultMessage": "アクセントカラー"
+  },
+  "customTheme.base": {
+    "defaultMessage": "ベース"
+  },
+  "customTheme.blue": {
+    "defaultMessage": "ブルー"
+  },
+  "customTheme.body": {
+    "defaultMessage": "本文テキスト"
+  },
+  "customTheme.cancel": {
+    "defaultMessage": "キャンセル"
+  },
+  "customTheme.colors": {
+    "defaultMessage": "色"
+  },
+  "customTheme.createTitle": {
+    "defaultMessage": "テーマを作成"
+  },
+  "customTheme.dark": {
+    "defaultMessage": "ダーク"
+  },
+  "customTheme.delete": {
+    "defaultMessage": "削除"
+  },
+  "customTheme.editTitle": {
+    "defaultMessage": "テーマを編集"
+  },
+  "customTheme.export": {
+    "defaultMessage": "エクスポート"
+  },
+  "customTheme.headings": {
+    "defaultMessage": "見出し"
+  },
+  "customTheme.light": {
+    "defaultMessage": "ライト"
+  },
+  "customTheme.name": {
+    "defaultMessage": "名前"
+  },
+  "customTheme.namePlaceholder": {
+    "defaultMessage": "マイテーマ"
+  },
+  "customTheme.orange": {
+    "defaultMessage": "オレンジ"
+  },
+  "customTheme.previewButton": {
+    "defaultMessage": "ダウンロード"
+  },
+  "customTheme.purple": {
+    "defaultMessage": "紫"
+  },
+  "customTheme.red": {
+    "defaultMessage": "レッド"
+  },
+  "customTheme.save": {
+    "defaultMessage": "保存"
+  },
+  "customTheme.startFromPlaceholder": {
+    "defaultMessage": "テーマを選択"
+  },
+  "customTheme.text": {
+    "defaultMessage": "テキスト"
+  },
   "dependencyExplorer.depth": {
     "defaultMessage": "深さ"
   },
   "dependencyExplorer.loading": {
     "defaultMessage": "読み込み中"
   },
+  "dependencyExplorer.noDependencies": {
+    "defaultMessage": "このプロジェクトには依存関係がありません"
+  },
   "dependencyExplorer.reset": {
     "defaultMessage": "リセット"
+  },
+  "dependencyExplorer.search": {
+    "defaultMessage": "依存関係を検索"
+  },
+  "dependencyExplorer.title": {
+    "defaultMessage": "依存関係エクスプローラー"
+  },
+  "dependencyNode.collapse": {
+    "defaultMessage": "依存関係を折りたたむ"
+  },
+  "dependencyNode.embedded": {
+    "defaultMessage": "埋め込み"
+  },
+  "dependencyNode.incompatible": {
+    "defaultMessage": "互換性がありません"
   },
   "dependencyNode.optional": {
     "defaultMessage": "任意"
@@ -14,17 +248,203 @@
   "dependencyNode.required": {
     "defaultMessage": "必要"
   },
+  "dependencySidebar.loadError": {
+    "defaultMessage": "依存関係の読み込みに失敗しました"
+  },
   "dependencySidebar.loading": {
     "defaultMessage": "読み込み中"
+  },
+  "dependencySidebar.none": {
+    "defaultMessage": "依存関係がありません"
+  },
+  "dependencySidebar.openExplorer": {
+    "defaultMessage": "依存関係エクスプローラーを開く"
+  },
+  "dependencySidebar.title": {
+    "defaultMessage": "依存関係"
+  },
+  "discordSidebar.loadError": {
+    "defaultMessage": "Discordデータの読み込みに失敗しました"
   },
   "discordSidebar.loading": {
     "defaultMessage": "読み込み中"
   },
+  "discordSidebar.members": {
+    "defaultMessage": "{count, plural, other {# メンバー}}"
+  },
   "discordSidebar.online": {
     "defaultMessage": "{count}人オンライン"
   },
+  "discordSidebar.partnered": {
+    "defaultMessage": "パートナー"
+  },
+  "errorNotice.message": {
+    "defaultMessage": "このエラーはModrinth Extrasに関連している可能性があります。Modrinthに報告する前に、この拡張機能を無効にしてページを更新してみてください。エラーが解消された場合は、<link>こちらに</link>報告してください。"
+  },
+  "moddexReviews.aesthetics": {
+    "defaultMessage": "美しさ"
+  },
+  "moddexReviews.developer": {
+    "defaultMessage": "開発者"
+  },
+  "moddexReviews.edited": {
+    "defaultMessage": "編集済み"
+  },
+  "moddexReviews.empty": {
+    "defaultMessage": "レビューはまだありません"
+  },
+  "moddexReviews.gameplay": {
+    "defaultMessage": "ゲームプレイ"
+  },
+  "moddexReviews.loading": {
+    "defaultMessage": "レビューの読み込み中…"
+  },
+  "moddexReviews.moderatorNote": {
+    "defaultMessage": "モデレーターのメモ:"
+  },
+  "moddexReviews.notFound": {
+    "defaultMessage": "このプロジェクトはModDexで見つかりませんでした。"
+  },
+  "moddexReviews.openModdex": {
+    "defaultMessage": "ModDexを開く"
+  },
+  "moddexReviews.performance": {
+    "defaultMessage": "パフォーマンス"
+  },
+  "moddexReviews.playtime": {
+    "defaultMessage": "{hours, number} 時間プレイ"
+  },
+  "moddexReviews.rateLimited": {
+    "defaultMessage": "ModDexのレート制限に達しました。1分後にもう一度お試しください"
+  },
+  "moddexReviews.sortBy": {
+    "defaultMessage": "並べ替え:"
+  },
+  "moddexReviews.sortHelpful": {
+    "defaultMessage": "役に立った順"
+  },
+  "moddexReviews.sortLabel": {
+    "defaultMessage": "レビューを並び替え"
+  },
+  "moddexReviews.sortNewest": {
+    "defaultMessage": "最新"
+  },
+  "moddexReviews.sortOldest": {
+    "defaultMessage": "古い順"
+  },
+  "moddexReviews.sortRating": {
+    "defaultMessage": "評価が高い順"
+  },
+  "moddexReviews.title": {
+    "defaultMessage": "コミュニティレビュー"
+  },
+  "moddexReviews.writeReview": {
+    "defaultMessage": "レビューを書く"
+  },
+  "modgradeSidebar.lastChecked": {
+    "defaultMessage": "最終確認：{time}"
+  },
+  "modgradeSidebar.loadError": {
+    "defaultMessage": "Modgradeデータの読み込みに失敗しました"
+  },
+  "modgradeSidebar.malware": {
+    "defaultMessage": "マルウェアが見つかりました"
+  },
+  "modgradeSidebar.malwareElsewhere": {
+    "defaultMessage": "別のプラットフォームでのみマルウェアが検出されました"
+  },
+  "modgradeSidebar.notChecked": {
+    "defaultMessage": "まだチェックされていません"
+  },
+  "modgradeSidebar.partlyChecked": {
+    "defaultMessage": "部分的に確認済み"
+  },
+  "modgradeSidebar.passed": {
+    "defaultMessage": "問題は見つかりませんでした"
+  },
+  "modgradeSidebar.possibleMalware": {
+    "defaultMessage": "含まれているプロジェクトでマルウェアの可能性があります"
+  },
+  "modgradeSidebar.reason.discordWebhook": {
+    "defaultMessage": "DiscordのWebhookにデータを送信します"
+  },
+  "modgradeSidebar.reason.downloadsAndRunsCode": {
+    "defaultMessage": "コードを確認せずにダウンロードして実行します"
+  },
+  "modgradeSidebar.reason.downloadsCodeHttp": {
+    "defaultMessage": "暗号化なしのダウンロードコード"
+  },
+  "modgradeSidebar.reason.hiddenAddress": {
+    "defaultMessage": "コード内でウェブアドレスを隠します"
+  },
+  "modgradeSidebar.reason.knownMalware": {
+    "defaultMessage": "既知のマルウェアと一致"
+  },
+  "modgradeSidebar.reason.licenceUnlockedCode": {
+    "defaultMessage": "ライセンスキーによってロック解除されたコードをダウンロードして実行します"
+  },
+  "modgradeSidebar.reason.loadsCodeAtStart": {
+    "defaultMessage": "起動時に固定アドレスからコードを読み込みます"
+  },
+  "modgradeSidebar.reason.miner": {
+    "defaultMessage": "隠し暗号通貨マイナーを実行します"
+  },
+  "modgradeSidebar.reason.namesStartupPlaces": {
+    "defaultMessage": "ログイン時にプログラムを開始する場所を参照します"
+  },
+  "modgradeSidebar.reason.readsBrowserHistory": {
+    "defaultMessage": "ブラウザの履歴を読み取ります"
+  },
+  "modgradeSidebar.reason.replacedProgram": {
+    "defaultMessage": "最新のファイルは、アドレスを隠す別のプログラムです"
+  },
+  "modgradeSidebar.reason.runsDownloadedCode": {
+    "defaultMessage": "隠しコードをダウンロードして実行します"
+  },
+  "modgradeSidebar.reason.sendsClipboard": {
+    "defaultMessage": "クリップボードの内容を送信します"
+  },
+  "modgradeSidebar.reason.sendsComputerId": {
+    "defaultMessage": "コンピュータ識別子を送信します"
+  },
+  "modgradeSidebar.reason.sendsIpAddress": {
+    "defaultMessage": "IPアドレスと位置情報をDiscordに送信します"
+  },
+  "modgradeSidebar.reason.sendsSessionToken": {
+    "defaultMessage": "MinecraftのログイントークンをMojang以外の場所に送信します"
+  },
+  "modgradeSidebar.reason.stealsLogins": {
+    "defaultMessage": "ログイン情報、トークン、またはゲームセッションを盗みます"
+  },
+  "modgradeSidebar.someFiles": {
+    "defaultMessage": "一部のファイルのみが影響を受けます"
+  },
+  "modgradeSidebar.unknownMalwareReason": {
+    "defaultMessage": "その他の悪意のある動作"
+  },
+  "modgradeSidebar.unknownWarningReason": {
+    "defaultMessage": "その他の疑わしい動作"
+  },
+  "modgradeSidebar.viewReport": {
+    "defaultMessage": "Modgradeで閲覧"
+  },
+  "modgradeSidebar.warning": {
+    "defaultMessage": "不審なコードが見つかりました"
+  },
   "modpacksSidebar.title": {
     "defaultMessage": "モッドパック"
+  },
+  "monetizationBadge.demonetized": {
+    "defaultMessage": "収益化されていません"
+  },
+  "monetizationBadge.forceDemonetized": {
+    "defaultMessage": "収益化は無効です"
+  },
+  "monetizationBadge.forceDemonetizedTitle": {
+    "defaultMessage": "このプロジェクトの収益化は、Modrinthのスタッフによって無効化されています"
+  },
+  "monetizationBadge.monetized": {
+    "defaultMessage": "収益化"
   },
   "notificationsIndicator.acceptInvite": {
     "defaultMessage": "招待を受け付ける"
@@ -34,6 +454,12 @@
   },
   "notificationsIndicator.label": {
     "defaultMessage": "通知"
+  },
+  "notificationsIndicator.markAllAsRead": {
+    "defaultMessage": "すべて既読にする"
+  },
+  "notificationsIndicator.markAsRead": {
+    "defaultMessage": "既読にする"
   },
   "notificationsIndicator.noUnread": {
     "defaultMessage": "読んでいない通知がありません"
@@ -47,8 +473,68 @@
   "notificationsIndicator.viewHistory": {
     "defaultMessage": "履歴を表示"
   },
+  "platformsSidebar.downloads": {
+    "defaultMessage": "{count, plural, other {# ダウンロード}}"
+  },
+  "platformsSidebar.loadError": {
+    "defaultMessage": "他のプラットフォームの読み込みに失敗しました"
+  },
   "platformsSidebar.loading": {
     "defaultMessage": "読み込み中"
+  },
+  "platformsSidebar.title": {
+    "defaultMessage": "他のプラットフォーム"
+  },
+  "projectReviews.loading": {
+    "defaultMessage": "レビューの読み込み中…"
+  },
+  "projectReviews.notFoundDescription": {
+    "defaultMessage": "このプロジェクトは {sources} で見つかりませんでした。"
+  },
+  "projectReviews.notFoundTitle": {
+    "defaultMessage": "レビューサイトに見つかりません"
+  },
+  "projectReviews.source": {
+    "defaultMessage": "レビューソース"
+  },
+  "projectReviews.tab": {
+    "defaultMessage": "レビュー"
+  },
+  "quickActions.checkingDownload": {
+    "defaultMessage": "利用可能なバージョンを確認中……"
+  },
+  "quickActions.copied": {
+    "defaultMessage": "コピーしました！"
+  },
+  "quickActions.copyLink": {
+    "defaultMessage": "リンクをコピー"
+  },
+  "quickActions.download": {
+    "defaultMessage": "ダウンロード"
+  },
+  "quickActions.follow": {
+    "defaultMessage": "フォロー"
+  },
+  "quickActions.newCollection": {
+    "defaultMessage": "新しいコレクションを作成"
+  },
+  "quickActions.noCollections": {
+    "defaultMessage": "コレクションが見つかりません。"
+  },
+  "quickActions.save": {
+    "defaultMessage": "保存"
+  },
+  "quickActions.saved": {
+    "defaultMessage": "保存済み"
+  },
+  "quickActions.searchPlaceholder": {
+    "defaultMessage": "検索…"
+  },
+  "quickActions.unfollow": {
+    "defaultMessage": "フォロー解除"
+  },
+  "quickSearch.clearRecent": {
+    "defaultMessage": "履歴をクリア"
   },
   "quickSearch.examples": {
     "defaultMessage": "実例"
@@ -59,14 +545,155 @@
   "quickSearch.search": {
     "defaultMessage": "検索"
   },
+  "quickSearch.searchFor": {
+    "defaultMessage": "「{query}」を検索"
+  },
+  "repositorySidebar.forks": {
+    "defaultMessage": "{count, plural, other {# フォーク}}"
+  },
   "repositorySidebar.loadError": {
     "defaultMessage": "リポジトリー情報の読み込みに失敗しました"
   },
   "repositorySidebar.loading": {
     "defaultMessage": "読み込み中"
   },
+  "repositorySidebar.openIssues": {
+    "defaultMessage": "{count, plural, other {# issueを開く}}"
+  },
+  "repositorySidebar.openPRs": {
+    "defaultMessage": "{count, plural, other {# プルリクエストを開く}}"
+  },
+  "repositorySidebar.stars": {
+    "defaultMessage": "{count, plural, other {# スター}}"
+  },
   "repositorySidebar.title": {
     "defaultMessage": "リポジトリー"
+  },
+  "reviewEstimate.days": {
+    "defaultMessage": "{count, plural, other {# 日}}"
+  },
+  "reviewEstimate.hours": {
+    "defaultMessage": "{count, plural, other {# 時間}}"
+  },
+  "reviewEstimate.title": {
+    "defaultMessage": "推定審査時間"
+  },
+  "reviewStars.rating": {
+    "defaultMessage": "5段階評価で {rating} と評価されています"
+  },
+  "sidebarLayout.customize": {
+    "defaultMessage": "サイドバーをカスタマイズ"
+  },
+  "sidebarLayout.done": {
+    "defaultMessage": "完了"
+  },
+  "sidebarLayout.drag": {
+    "defaultMessage": "ドラッグして並べ替え"
+  },
+  "sidebarLayout.hide": {
+    "defaultMessage": "非表示"
+  },
+  "sidebarLayout.resetOrder": {
+    "defaultMessage": "並び順をリセット"
+  },
+  "sidebarLayout.revert": {
+    "defaultMessage": "元に戻す"
+  },
+  "sidebarLayout.show": {
+    "defaultMessage": "表示"
+  },
+  "snow.hat.label": {
+    "defaultMessage": "雪を降らせよう"
+  },
+  "snow.started.text": {
+    "defaultMessage": "カーソルで雪を払い落とすか、何かをクリックして雪を払い落とします。もう一度「snow」と入力すると止まります。"
+  },
+  "snow.started.title": {
+    "defaultMessage": "雪よ降れ！"
+  },
+  "snow.stopped.title": {
+    "defaultMessage": "雪が止みました"
+  },
+  "spigotReviews.authorResponse": {
+    "defaultMessage": "作者の回答："
+  },
+  "spigotReviews.loading": {
+    "defaultMessage": "レビューの読み込み中…"
+  },
+  "spigotReviews.notFound": {
+    "defaultMessage": "このプラグインはSpigotMCでは見つかりませんでした。"
+  },
+  "spigotReviews.ratingsCount": {
+    "defaultMessage": "{count, plural, other {# 評価}}"
+  },
+  "spigotReviews.sortBy": {
+    "defaultMessage": "並べ替え:"
+  },
+  "spigotReviews.sortLabel": {
+    "defaultMessage": "レビューを並び替え"
+  },
+  "spigotReviews.sortLowestRating": {
+    "defaultMessage": "評価が低い順"
+  },
+  "spigotReviews.sortNewest": {
+    "defaultMessage": "新しい順"
+  },
+  "spigotReviews.sortOldest": {
+    "defaultMessage": "古い順"
+  },
+  "spigotReviews.sortRating": {
+    "defaultMessage": "評価が高い順"
+  },
+  "spigotReviews.title": {
+    "defaultMessage": "コミュニティレビュー"
+  },
+  "spigotReviews.unknownAuthor": {
+    "defaultMessage": "SpigotMCメンバー"
+  },
+  "spigotReviews.version": {
+    "defaultMessage": "バージョン {version}"
+  },
+  "spigotReviews.writeReview": {
+    "defaultMessage": "レビューを書く"
+  },
+  "themes.create": {
+    "defaultMessage": "テーマを作成"
+  },
+  "themes.delete": {
+    "defaultMessage": "テーマを削除"
+  },
+  "themes.edit": {
+    "defaultMessage": "テーマを編集"
+  },
+  "themes.import": {
+    "defaultMessage": "インポート"
+  },
+  "themes.importFailed": {
+    "defaultMessage": "{file} をインポートできませんでした"
+  },
+  "themes.importInvalid": {
+    "defaultMessage": "このファイルは有効なテーマではありません。"
+  },
+  "themes.importNewer": {
+    "defaultMessage": "このテーマは、新しいバージョンのModrinth Extrasで作成されました。インポートする拡張機能を更新してください。"
+  },
+  "themes.limit": {
+    "defaultMessage": "最大で {max, plural, other {# テーマ}}まで利用できます。"
+  },
+  "themes.newTheme": {
+    "defaultMessage": "マイテーマ"
+  },
+  "themes.section.classics": {
+    "defaultMessage": "クラシック"
+  },
+  "themes.section.cursed": {
+    "defaultMessage": "呪われた"
+  },
+  "themes.section.custom": {
+    "defaultMessage": "カスタム"
+  },
+  "themes.section.minecraft": {
+    "defaultMessage": "Minecraft"
   },
   "toolsSidebar.copied": {
     "defaultMessage": "コピー済み！"
@@ -74,14 +701,41 @@
   "toolsSidebar.copyInstallCommand": {
     "defaultMessage": "{manager}コマンドをコピー"
   },
+  "toolsSidebar.decompileWith": {
+    "defaultMessage": "{tool}で逆コンパイル"
+  },
+  "toolsSidebar.generateEmbed": {
+    "defaultMessage": "埋め込みを生成"
+  },
   "toolsSidebar.title": {
     "defaultMessage": "ツール"
+  },
+  "translateDescription.showOriginal": {
+    "defaultMessage": "オリジナルを表示"
   },
   "translateDescription.translate": {
     "defaultMessage": "概要を翻訳"
   },
   "translateDescription.translating": {
     "defaultMessage": "翻訳中…"
+  },
+  "updateNotice.description": {
+    "defaultMessage": "このバージョンでの変更点を確認する。"
+  },
+  "updateNotice.title": {
+    "defaultMessage": "Modrinth Extras が v{version} に更新されました"
+  },
+  "updateNotice.turnOff": {
+    "defaultMessage": "更新通知を表示しない"
+  },
+  "updateNotice.whatsNew": {
+    "defaultMessage": "新着情報"
+  },
+  "wrapped.share.download": {
+    "defaultMessage": "ダウンロード"
+  },
+  "wrapped.unmute": {
+    "defaultMessage": "音楽を再生"
   }
 }
 

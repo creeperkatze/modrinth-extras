@@ -6,6 +6,14 @@
 				"title": "Uma página que corresponde ao projeto",
 				"description": "Exiba a imagem em destaque da galeria de um projeto como plano de fundo completo, para que os shaders e os pacotes de recursos pareçam adequados."
 			},
+			"reviews": {
+				"title": "Saiba o que os outros pensam",
+				"description": "Uma nova aba “Avaliações” nas páginas dos projetos reúne notas e avaliações do ModDex e do SpigotMC, além de comentários do CurseForge, para que você possa ler opiniões reais antes de fazer o download."
+			},
+			"wrapped": {
+				"title": "Seu ano como criador",
+				"description": "Todo dezembro e janeiro, o Presente revisita seus downloads, seus projetos principais e de onde vêm seus jogadores. Descubra que tipo de criador você foi e compartilhe tudo em um cartão."
+			},
 			"dependencyExplorer": {
 				"title": "Explora a árvore completa de dependências",
 				"description": "Um gráfico interativo permite que você vasculhe as dependências obrigatórias, opcionais e embutidas de um projeto, com o nível de detalhe que você quiser."
