@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The scrollbar in the popup no longer fades out along with the content.
+
 ## [2.7.3] - 2026-12-25
 
 ### Added

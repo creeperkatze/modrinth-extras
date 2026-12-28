@@ -68,12 +68,7 @@
 						@update:value="selectTab"
 					/>
 				</div>
-				<div
-					ref="scroller"
-					class="min-h-0 flex-1 overflow-y-auto"
-					:style="fadeMask"
-					@scroll="updateFade"
-				>
+				<div ref="scroller" class="scroll-fade min-h-0 flex-1 overflow-y-auto" @scroll="updateFade">
 					<div ref="content">
 						<SearchView v-if="view === 'search'" key="search" />
 						<NotificationsView v-else-if="view === 'notifications'" key="notifications" />
@@ -196,7 +191,6 @@ const scroller = useTemplateRef<HTMLElement>('scroller')
 const content = useTemplateRef<HTMLElement>('content')
 
 // Same fade as Modrinth's scrollable panels, starting below a view's stuck header
-const FADE_HEIGHT = 48
 const fade = reactive({ start: 0, top: false, bottom: false })
 
 function updateFade() {
@@ -211,16 +205,6 @@ function updateFade() {
 		.map((rect) => rect.bottom - scrollerTop)
 	fade.start = Math.max(0, ...stuckBottoms)
 }
-
-const fadeMask = computed(() => {
-	const top = fade.top
-		? `black ${fade.start}px, transparent ${fade.start}px, black ${fade.start + FADE_HEIGHT}px`
-		: 'black 0px'
-	const bottom = fade.bottom
-		? `black calc(100% - ${FADE_HEIGHT}px), transparent 100%`
-		: 'black 100%'
-	return { maskImage: `linear-gradient(to bottom, ${top}, ${bottom})` }
-})
 
 let layoutObserver: ResizeObserver | undefined
 
@@ -274,3 +258,28 @@ onMounted(() => {
 	void checkForUpdate()
 })
 </script>
+
+<style scoped>
+.scroll-fade {
+	--fade-start: v-bind('`${fade.start}px`');
+	--fade-top: v-bind("fade.top ? '48px' : '0px'");
+	--fade-bottom: v-bind("fade.bottom ? '48px' : '0px'");
+
+	/* The second layer keeps the side padding unmasked so the scrollbar doesn't fade */
+	mask-image:
+		linear-gradient(
+			to bottom,
+			black var(--fade-start),
+			transparent var(--fade-start),
+			black calc(var(--fade-start) + var(--fade-top)),
+			black calc(100% - var(--fade-bottom)),
+			transparent
+		),
+		linear-gradient(
+			to right,
+			black 12px,
+			transparent 12px calc(100% - 12px),
+			black calc(100% - 12px)
+		);
+}
+</style>
