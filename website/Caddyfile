@@ -1,5 +1,10 @@
 :8080 {
     root * /srv
-    try_files {path}.html {path}/index.html {path} /index.html
+    try_files {path}.html
     file_server
+
+    handle_errors 404 {
+        rewrite * /404.html
+        file_server
+    }
 }
