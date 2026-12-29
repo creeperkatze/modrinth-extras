@@ -17,6 +17,9 @@
   "collectionDownload.compatibleDescription": {
     "defaultMessage": "One game version and loader."
   },
+  "collectionDownload.createModpack": {
+    "defaultMessage": "Create modpack"
+  },
   "collectionDownload.dependencies": {
     "defaultMessage": "Include dependencies"
   },
@@ -90,7 +93,7 @@
     "defaultMessage": "Modpack"
   },
   "collectionDownload.mrpackDescription": {
-    "defaultMessage": "For the Modrinth App and other launchers."
+    "defaultMessage": "A small file for the Modrinth App and other launchers, which download the projects when you import it."
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "There is no {loader} release for {gameVersion} yet."

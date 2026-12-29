@@ -341,7 +341,8 @@ const messages = defineMessages({
 	'collectionDownload.mrpack': { id: 'collectionDownload.mrpack', defaultMessage: 'Modpack' },
 	'collectionDownload.mrpackDescription': {
 		id: 'collectionDownload.mrpackDescription',
-		defaultMessage: 'For the Modrinth App and other launchers.',
+		defaultMessage:
+			'A small file for the Modrinth App and other launchers, which download the projects when you import it.',
 	},
 	'collectionDownload.zip': { id: 'collectionDownload.zip', defaultMessage: 'Zip file' },
 	'collectionDownload.zipDescription': {
@@ -427,6 +428,10 @@ const messages = defineMessages({
 	},
 	'collectionDownload.cancel': { id: 'collectionDownload.cancel', defaultMessage: 'Cancel' },
 	'collectionDownload.button': { id: 'collectionDownload.button', defaultMessage: 'Download' },
+	'collectionDownload.createModpack': {
+		id: 'collectionDownload.createModpack',
+		defaultMessage: 'Create modpack',
+	},
 	'collectionDownload.download': {
 		id: 'collectionDownload.download',
 		defaultMessage: 'Download {count, plural, one {# project} other {# projects}}',
@@ -617,6 +622,9 @@ const notIncludedDescription = computed(() => {
 })
 
 const downloadLabel = computed(() => {
+	if (exportFormat.value === 'mrpack') {
+		return formatMessage(messages['collectionDownload.createModpack'])
+	}
 	const count = new Set(included.value.map((entry) => entry.project.id)).size
 	// The count isn't known yet, or still the one of the previous pick
 	return resolving.value || count === 0
