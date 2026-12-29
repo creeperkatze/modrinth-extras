@@ -1,12 +1,14 @@
 import type { Labrinth } from '@modrinth/api-client'
 
 import { modrinthClient } from '../../api/client'
-import { isRateLimited, RATE_LIMIT_PAUSE_MS } from '../../api/features/throttle'
-import { getPrimaryFile, listProjectVersions } from '../quick-actions/version'
+import { chunk } from '../../utils/array'
+import { getPrimaryFile } from '../quick-actions/version'
 import {
 	type CollectionProject,
+	CONTENT_KINDS,
 	type ContentKind,
-	everyTarget,
+	everyKind,
+	everyLoader,
 	fetchProjects,
 	mightSupport,
 	PLUGIN_COMPATIBILITY,
@@ -18,56 +20,128 @@ type Version = Labrinth.Versions.v3.Version
 export interface ResolvedEntry {
 	project: CollectionProject
 	kind: ContentKind
-	versionNumber: string
-	loaders: string[]
-	gameVersion: string | undefined
+	version: Version
 	file: Labrinth.Versions.v3.VersionFile
+	// The loaders it was looked up for, not everything the file supports
+	loaders: string[]
 	dependency: boolean
 }
 
-export interface Resolution {
-	included: ResolvedEntry[]
+interface Filter {
+	// Empty when any loader will do
+	loaders: string[]
+	gameVersion?: string
+	channel?: Labrinth.Versions.v3.VersionChannel
 }
 
-export type ResolveProgress = (done: number, total: number) => void
+const BATCH_SIZE = 500
+const REQUEST_TIMEOUT_MS = 30_000
 
-// Every project needs its own lookup, so large collections are spread out to stay under the
-// rate limit that Modrinth's own site shares with the extension
-const REQUESTS_PER_SECOND = 4
-const MAX_RETRIES = 3
-
-const versions = new Map<string, Version | null>()
-let nextSlot = 0
-
-function sleep(ms: number, signal: AbortSignal): Promise<void> {
-	return new Promise((resolve, reject) => {
-		const timer = setTimeout(resolve, ms)
-		signal.addEventListener(
-			'abort',
-			() => {
-				clearTimeout(timer)
-				reject(signal.reason)
-			},
-			{ once: true },
-		)
-	})
+function withTimeout(signal: AbortSignal): AbortSignal {
+	return AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)])
 }
 
-// Waits for the next free slot, then retries once the throttle's pause after a 429 is over
-async function paced<T>(request: () => Promise<T>, signal: AbortSignal): Promise<T> {
-	for (let attempt = 0; ; attempt++) {
-		const now = Date.now()
-		const slot = Math.max(now, nextSlot)
-		nextSlot = slot + 1000 / REQUESTS_PER_SECOND
-		if (slot > now) await sleep(slot - now, signal)
-		signal.throwIfAborted()
-		try {
-			return await request()
-		} catch (err) {
-			if (signal.aborted || attempt >= MAX_RETRIES || !isRateLimited(err)) throw err
-			await sleep(RATE_LIMIT_PAUSE_MS, signal)
+async function versionsById(ids: string[], signal: AbortSignal): Promise<Version[]> {
+	const versions = await Promise.all(
+		chunk([...new Set(ids)], BATCH_SIZE).map((batch) =>
+			modrinthClient.request<Version[]>('/versions', {
+				api: 'labrinth',
+				version: 3,
+				params: { ids: JSON.stringify(batch), include_changelog: 'false' },
+				signal: withTimeout(signal),
+			}),
+		),
+	)
+	return versions.flat()
+}
+
+const sampleHashes = new Map<string, string>()
+
+// The hash of any file of each project, which is what Modrinth looks up updates by
+async function getSampleHashes(
+	projects: CollectionProject[],
+	signal: AbortSignal,
+): Promise<string[]> {
+	const missing = projects.flatMap((project) =>
+		project.sampleVersionId && !sampleHashes.has(project.id) ? [project.sampleVersionId] : [],
+	)
+	for (const version of await versionsById(missing, signal)) {
+		const hash = getPrimaryFile(version)?.hashes.sha1
+		if (hash) sampleHashes.set(version.project_id, hash)
+	}
+	return projects.flatMap((project) => sampleHashes.get(project.id) ?? [])
+}
+
+// The Modrinth App's update check, which finds the newest version of many projects in one request
+async function newestVersions(
+	projects: CollectionProject[],
+	{ loaders, gameVersion, channel }: Filter,
+	signal: AbortSignal,
+): Promise<Map<string, Version>> {
+	const hashes = await getSampleHashes(projects, signal)
+	const results = await Promise.all(
+		chunk(hashes, BATCH_SIZE).map((batch) =>
+			modrinthClient.request<Record<string, Version[]>>('/version_files/update_many', {
+				api: 'labrinth',
+				version: 3,
+				method: 'POST',
+				body: {
+					algorithm: 'sha1',
+					hashes: batch,
+					loaders,
+					game_versions: gameVersion ? [gameVersion] : [],
+					version_types: channel ? [channel] : [],
+				},
+				signal: withTimeout(signal),
+			}),
+		),
+	)
+	// Other projects can contain the same file, so they are returned as well
+	const ids = new Set(projects.map((project) => project.id))
+	const versions = results.flatMap((result) => Object.values(result).flat())
+	return new Map(
+		versions
+			.filter((version) => ids.has(version.project_id))
+			.map((version) => [version.project_id, version]),
+	)
+}
+
+// The newest release, or failing that a beta or alpha
+async function newestStableVersions(
+	projects: CollectionProject[],
+	loaders: string[],
+	signal: AbortSignal,
+): Promise<Map<string, Version>> {
+	const found = new Map<string, Version>()
+	for (const channel of ['release', 'beta', 'alpha'] as const) {
+		const remaining = projects.filter((project) => !found.has(project.id))
+		if (remaining.length === 0) break
+		for (const [id, version] of await newestVersions(remaining, { loaders, channel }, signal)) {
+			found.set(id, version)
 		}
 	}
+	return found
+}
+
+function toEntry(
+	project: CollectionProject,
+	kind: ContentKind,
+	version: Version | undefined,
+	loaders: string[],
+	dependency = false,
+): ResolvedEntry[] {
+	const file = version && getPrimaryFile(version)
+	if (!file) return []
+	return [
+		{
+			project,
+			kind,
+			version,
+			file,
+			loaders: version.loaders.filter((loader) => loaders.includes(loader)),
+			dependency,
+		},
+	]
 }
 
 function loadersFor(kind: ContentKind, selection: Selection): string[] {
@@ -79,111 +153,47 @@ function loadersFor(kind: ContentKind, selection: Selection): string[] {
 	return []
 }
 
-async function findVersion(
-	project: CollectionProject,
-	kind: ContentKind,
-	selection: Selection,
-	signal: AbortSignal,
-): Promise<Version | null> {
-	const loaders = loadersFor(kind, selection)
-	const key = `${project.id}|${loaders.join()}|${selection.gameVersion}`
-	if (versions.has(key)) return versions.get(key)!
-	const [version] = await paced(
-		() =>
-			listProjectVersions(project.id, {
-				loaders,
-				gameVersions: [selection.gameVersion],
-				limit: 1,
-				skipAuth: project.public,
-				signal,
-			}),
-		signal,
-	)
-	versions.set(key, version ?? null)
-	return version ?? null
-}
-
-async function versionById(id: string, signal: AbortSignal): Promise<Version | null> {
-	const key = `id|${id}`
-	if (versions.has(key)) return versions.get(key)!
-	const version = await paced(() => modrinthClient.labrinth.versions_v3.getVersion(id), signal)
-	versions.set(key, version)
-	return version
-}
-
-function entry(
-	project: CollectionProject,
-	version: Version,
-	dependency: boolean,
-	kind = project.kind,
-) {
-	const file = getPrimaryFile(version)
-	if (!file || !kind) return null
-	return {
-		project,
-		kind,
-		versionNumber: version.version_number,
-		loaders: version.loaders,
-		gameVersion: version.game_versions?.at(-1),
-		file,
-		dependency,
-	}
-}
-
 // Follows required dependencies until none are left, skipping what is already included
 async function resolveDependencies(
-	roots: Version[],
-	included: Set<string>,
-	loaders: string[],
-	gameVersion: string,
+	entries: ResolvedEntry[],
+	kind: 'mod' | 'plugin',
+	selection: Selection,
+	includedIds: Set<string>,
 	signal: AbortSignal,
-): Promise<Version[]> {
-	const found: Version[] = []
+): Promise<ResolvedEntry[]> {
+	const filter = { loaders: loadersFor(kind, selection), gameVersion: selection.gameVersion }
+	const found: ResolvedEntry[] = []
 	const seen = new Set<string>()
-	let frontier = roots
+	let frontier = entries.filter((entry) => entry.kind === kind)
 	while (frontier.length > 0) {
-		const dependencies = frontier
-			.flatMap((version) => version.dependencies ?? [])
-			.filter((dependency) => {
-				const key = dependency.project_id ?? dependency.version_id
-				if (dependency.dependency_type !== 'required' || !key) return false
-				if (seen.has(key) || (dependency.project_id && included.has(dependency.project_id))) {
-					return false
-				}
-				seen.add(key)
-				return true
-			})
-		const resolved = await Promise.all(
-			dependencies.map(async (dependency) => {
-				try {
-					if (dependency.version_id) return await versionById(dependency.version_id, signal)
-					const [version] = await paced(
-						() =>
-							listProjectVersions(dependency.project_id!, {
-								loaders,
-								gameVersions: [gameVersion],
-								limit: 1,
-								// Versions can only depend on public projects
-								skipAuth: true,
-								signal,
-							}),
-						signal,
-					)
-					return version ?? null
-				} catch (err) {
-					if (signal.aborted) throw err
-					console.error('[Modrinth Extras] Failed to resolve dependency:', err)
-					return null
-				}
-			}),
-		)
-		frontier = []
-		for (const version of resolved) {
-			if (!version || included.has(version.project_id)) continue
-			included.add(version.project_id)
-			found.push(version)
-			frontier.push(version)
+		const pinnedIds: string[] = []
+		const projectIds: string[] = []
+		for (const dependency of frontier.flatMap((entry) => entry.version.dependencies ?? [])) {
+			const { project_id: projectId, version_id: versionId } = dependency
+			const key = projectId ?? versionId
+			if (dependency.dependency_type !== 'required' || !key || seen.has(key)) continue
+			seen.add(key)
+			if (projectId && includedIds.has(projectId)) continue
+			if (versionId) pinnedIds.push(versionId)
+			else projectIds.push(key)
 		}
+
+		const pinned = await versionsById(pinnedIds, signal)
+		const versions = new Map(pinned.map((version) => [version.project_id, version]))
+		const projects = await fetchProjects([...new Set([...projectIds, ...versions.keys()])])
+		const unpinned = projects.filter((project) => !versions.has(project.id))
+		for (const [id, version] of await newestVersions(unpinned, filter, signal)) {
+			versions.set(id, version)
+		}
+
+		frontier = projects.flatMap((project) => {
+			// A plugin's dependency may also be a mod, but it goes with the plugins
+			const dependencyKind = kind === 'plugin' ? kind : project.kind
+			if (!dependencyKind || includedIds.has(project.id)) return []
+			includedIds.add(project.id)
+			return toEntry(project, dependencyKind, versions.get(project.id), filter.loaders, true)
+		})
+		found.push(...frontier)
 	}
 	return found
 }
@@ -193,122 +203,43 @@ export async function resolveCollection(
 	selection: Selection,
 	withDependencies: boolean,
 	signal: AbortSignal,
-	onProgress?: ResolveProgress,
-): Promise<Resolution> {
-	// The run before was cancelled, so the slots it reserved are free again
-	nextSlot = 0
+): Promise<ResolvedEntry[]> {
 	const candidates = projects.filter((project) => mightSupport(project, selection))
-	let done = 0
-	onProgress?.(done, candidates.length)
-	// A failed lookup only leaves out its own project
-	const found = await Promise.all(
-		candidates.map(async (project) => {
-			let version: Version | null = null
-			try {
-				version = await findVersion(project, project.kind!, selection, signal)
-			} catch (err) {
-				if (signal.aborted) throw err
-				console.error(`[Modrinth Extras] Failed to find a version of ${project.slug}:`, err)
+	const versions = new Map<string, Version>()
+	await Promise.all(
+		CONTENT_KINDS.map(async (kind) => {
+			const matching = candidates.filter((project) => project.kind === kind)
+			const filter = { loaders: loadersFor(kind, selection), gameVersion: selection.gameVersion }
+			const newest = await newestVersions(matching, filter, signal)
+			for (const project of matching) {
+				const version = newest.get(project.id)
+				if (version) versions.set(project.id, version)
 			}
-			onProgress?.(++done, candidates.length)
-			return { project, version }
 		}),
 	)
+	const entries = candidates.flatMap((project) =>
+		toEntry(project, project.kind!, versions.get(project.id), loadersFor(project.kind!, selection)),
+	)
+	if (!withDependencies) return entries
 
-	const included: ResolvedEntry[] = []
-	const roots: Record<'mod' | 'plugin', Version[]> = { mod: [], plugin: [] }
-	for (const { project, version } of found) {
-		const resolved = version && entry(project, version, false)
-		if (!version || !resolved) continue
-		included.push(resolved)
-		if (resolved.kind === 'mod' || resolved.kind === 'plugin') roots[resolved.kind].push(version)
-	}
-
-	if (withDependencies) {
-		const ids = new Set(included.map((item) => item.project.id))
-		for (const kind of ['mod', 'plugin'] as const) {
-			if (roots[kind].length === 0) continue
-			const loaders = loadersFor(kind, selection)
-			const dependencies = await resolveDependencies(
-				roots[kind],
-				ids,
-				loaders,
-				selection.gameVersion,
-				signal,
-			)
-			const dependencyProjects = await fetchProjects(dependencies.map((v) => v.project_id))
-			for (const version of dependencies) {
-				const project = dependencyProjects.find((candidate) => candidate.id === version.project_id)
-				// A plugin's dependency may also be a mod, but it goes with the plugins
-				const resolved =
-					project && entry(project, version, true, kind === 'plugin' ? kind : project.kind)
-				if (resolved) included.push(resolved)
-			}
-		}
-	}
-
-	return { included }
-}
-
-// The newest release, or failing that a beta or alpha
-async function newestVersion(
-	project: CollectionProject,
-	loaders: string[],
-	signal: AbortSignal,
-): Promise<Version | null> {
-	const key = `newest|${project.id}|${loaders.join()}`
-	if (versions.has(key)) return versions.get(key)!
-	let newest: Version | null = null
-	for (const versionType of ['release', 'beta', 'alpha'] as const) {
-		const [version] = await paced(
-			() =>
-				listProjectVersions(project.id, {
-					loaders,
-					gameVersions: [],
-					versionType,
-					limit: 1,
-					skipAuth: project.public,
-					signal,
-				}),
-			signal,
-		)
-		if (!version) continue
-		newest = version
-		break
-	}
-	versions.set(key, newest)
-	return newest
+	const includedIds = new Set(entries.map((entry) => entry.project.id))
+	const mods = await resolveDependencies(entries, 'mod', selection, includedIds, signal)
+	const plugins = await resolveDependencies(entries, 'plugin', selection, includedIds, signal)
+	return [...entries, ...mods, ...plugins]
 }
 
 // Every project regardless of whether the files work together, so no dependencies are added
 export async function resolveEverything(
 	projects: CollectionProject[],
 	signal: AbortSignal,
-	onProgress?: ResolveProgress,
-): Promise<Resolution> {
-	nextSlot = 0
-	const targets = projects.flatMap((project) =>
-		everyTarget(project).map((target) => ({ project, ...target })),
-	)
-	let done = 0
-	onProgress?.(done, targets.length)
-	const found = await Promise.all(
-		targets.map(async ({ project, kind, loaders }) => {
-			let version: Version | null = null
-			try {
-				version = await newestVersion(project, loaders, signal)
-			} catch (err) {
-				if (signal.aborted) throw err
-				console.error(`[Modrinth Extras] Failed to find a version of ${project.slug}:`, err)
-			}
-			onProgress?.(++done, targets.length)
-			const resolved = version && entry(project, version, false, kind)
-			// Only the loaders this file is downloaded for are worth showing
-			if (resolved && loaders.length > 0) {
-				resolved.loaders = resolved.loaders.filter((loader) => loaders.includes(loader))
-			}
-			return resolved
+): Promise<ResolvedEntry[]> {
+	const entries = await Promise.all(
+		CONTENT_KINDS.map(async (kind) => {
+			const matching = projects.filter((project) => everyKind(project).includes(kind))
+			const loaders = everyLoader(kind, matching)
+			const newest = await newestStableVersions(matching, loaders, signal)
+			return matching.flatMap((project) => toEntry(project, kind, newest.get(project.id), loaders))
 		}),
 	)
-	return { included: found.filter((item) => item !== null) }
+	return entries.flat().sort((a, b) => a.project.name.localeCompare(b.project.name))
 }

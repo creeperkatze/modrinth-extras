@@ -154,7 +154,6 @@ export function listProjectVersions(
 		loaders: string[]
 		gameVersions: string[]
 		limit?: number
-		versionType?: Labrinth.Versions.v3.VersionChannel
 		skipAuth?: boolean
 		signal?: AbortSignal
 	},
@@ -166,7 +165,6 @@ export function listProjectVersions(
 		params.loader_fields = JSON.stringify({ game_versions: options.gameVersions })
 	}
 	if (options.limit !== undefined) params.limit = String(options.limit)
-	if (options.versionType) params.version_type = options.versionType
 
 	return modrinthClient.request<Labrinth.Versions.v3.Version[]>(`/project/${projectId}/version`, {
 		api: 'labrinth',

@@ -15,6 +15,8 @@ export const KIND_FOLDERS: Record<ContentKind, string> = {
 	plugin: 'plugins',
 }
 
+export const CONTENT_KINDS = Object.keys(KIND_FOLDERS) as ContentKind[]
+
 // The loaders a .mrpack can name
 export const MOD_LOADERS = ['fabric', 'neoforge', 'forge', 'quilt'] as const
 export type ModLoader = (typeof MOD_LOADERS)[number]
@@ -43,8 +45,8 @@ export interface CollectionProject {
 	isMod: boolean
 	loaders: string[]
 	gameVersions: string[]
-	// Anyone can see these, so they can be looked up without the auth header and its CORS preflight
-	public: boolean
+	// Any version will do, its file is what newer ones are looked up by
+	sampleVersionId: string | null
 }
 
 export interface Selection {
@@ -63,8 +65,6 @@ function contentKind(types: string[]): ContentKind | null {
 	return null
 }
 
-const PUBLIC_STATUSES = new Set<string>(['approved', 'archived', 'unlisted'])
-
 export function toCollectionProject(project: Labrinth.Projects.v3.Project): CollectionProject {
 	const gameVersions = project.game_versions
 	return {
@@ -76,7 +76,7 @@ export function toCollectionProject(project: Labrinth.Projects.v3.Project): Coll
 		isMod: project.project_types.includes('mod'),
 		loaders: project.loaders,
 		gameVersions: Array.isArray(gameVersions) ? (gameVersions as string[]) : [],
-		public: PUBLIC_STATUSES.has(project.status),
+		sampleVersionId: project.versions.at(-1) ?? null,
 	}
 }
 
@@ -88,21 +88,27 @@ export async function fetchProjects(ids: string[]): Promise<CollectionProject[]>
 }
 
 // The followed projects page has no collection behind it
-async function collectionProjectIds(collectionId: string): Promise<string[]> {
+async function fetchCollection(
+	collectionId: string,
+): Promise<{ iconUrl: string | null; projectIds: string[] }> {
 	if (collectionId !== 'following') {
-		return (await modrinthClient.labrinth.collections.get(collectionId)).projects
+		const collection = await modrinthClient.labrinth.collections.get(collectionId)
+		return { iconUrl: collection.icon_url, projectIds: collection.projects }
 	}
 	const user = await modrinthClient.labrinth.users_v3.getAuthenticated()
 	const follows = await modrinthClient.request<Labrinth.Projects.v2.Project[]>(
 		`/user/${user.id}/follows`,
 		{ api: 'labrinth', version: 2 },
 	)
-	return follows.map((project) => project.id)
+	return { iconUrl: null, projectIds: follows.map((project) => project.id) }
 }
 
-export async function loadCollection(collectionId: string): Promise<CollectionProject[]> {
-	const projects = await fetchProjects(await collectionProjectIds(collectionId))
-	return preferPlugins(projects).sort((a, b) => a.name.localeCompare(b.name))
+export async function loadCollection(
+	collectionId: string,
+): Promise<{ iconUrl: string | null; projects: CollectionProject[] }> {
+	const { iconUrl, projectIds } = await fetchCollection(collectionId)
+	const projects = preferPlugins(await fetchProjects(projectIds))
+	return { iconUrl, projects: projects.sort((a, b) => a.name.localeCompare(b.name)) }
 }
 
 // In a collection for a server, projects that are both a mod and a plugin are meant as plugins
@@ -120,30 +126,26 @@ function isPluginLoader(loader: string): boolean {
 	return loader in PLUGIN_COMPATIBILITY
 }
 
-export interface Target {
-	kind: ContentKind
-	// Empty when any version will do
-	loaders: string[]
+// What to fetch when downloading everything. Both a mod and a plugin means one file of each
+export function everyKind(project: CollectionProject): ContentKind[] {
+	const kinds: ContentKind[] = []
+	if (project.isMod) kinds.push('mod')
+	if (project.loaders.some(isPluginLoader)) kinds.push('plugin')
+	if (kinds.length === 0 && project.kind) kinds.push(project.kind)
+	return kinds
 }
 
-// What to fetch when downloading everything. Both a mod and a plugin means one file of each
-export function everyTarget(project: CollectionProject): Target[] {
-	if (!project.kind) return []
-	const pluginLoaders = project.loaders.filter(isPluginLoader)
-	const targets: Target[] = []
-	if (project.isMod) {
-		const loaders = project.loaders.filter(
-			(loader) => !isPluginLoader(loader) && loader !== 'datapack' && loader !== 'minecraft',
-		)
-		targets.push({ kind: 'mod', loaders })
-	}
-	if (pluginLoaders.length > 0) targets.push({ kind: 'plugin', loaders: pluginLoaders })
-	if (targets.length > 0) return targets
-	const loaders = { resourcepack: ['minecraft'], datapack: ['datapack'] } as Record<
-		string,
-		string[]
-	>
-	return [{ kind: project.kind, loaders: loaders[project.kind] ?? [] }]
+// The loaders that tell a project's files of one kind apart from its other ones
+export function everyLoader(kind: ContentKind, projects: CollectionProject[]): string[] {
+	if (kind === 'resourcepack') return ['minecraft']
+	if (kind === 'datapack') return ['datapack']
+	if (kind === 'shader') return []
+	// Geyser extensions are plugins too, but Geyser isn't a server software to pick
+	const pluginLoaders = [...PLUGIN_LOADERS, 'geyser']
+	if (kind === 'plugin') return pluginLoaders
+	const others = new Set([...pluginLoaders, 'datapack', 'minecraft'])
+	const loaders = new Set(projects.flatMap((project) => project.loaders))
+	return [...loaders].filter((loader) => !others.has(loader))
 }
 
 // Judged from what the project lists overall, the exact version is looked up afterwards

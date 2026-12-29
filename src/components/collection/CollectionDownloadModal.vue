@@ -30,6 +30,38 @@
 			{{ formatMessage(messages['collectionDownload.nothing']) }}
 		</div>
 
+		<div v-else-if="phase === 'downloading'" class="flex flex-col gap-4">
+			<CollectionDownloadProgress
+				:name="collectionName"
+				:icon-url="iconUrl"
+				:done="doneCount"
+				:count="included.length"
+				:loaded-bytes="loadedBytes"
+				:total-bytes="totalBytes"
+			/>
+			<div class="h-px shrink-0 bg-surface-5" />
+			<CollectionProjectList
+				:title="formatMessage(messages['collectionDownload.files'])"
+				:items="includedItems"
+				flat
+			/>
+		</div>
+
+		<div v-else-if="phase === 'incomplete'" class="flex flex-col gap-6">
+			<Admonition
+				type="warning"
+				:header="
+					formatMessage(messages['collectionDownload.incomplete'], { count: failedItems.length })
+				"
+			>
+				{{ formatMessage(messages['collectionDownload.incompleteDescription']) }}
+			</Admonition>
+			<CollectionProjectList
+				:title="formatMessage(messages['collectionDownload.missing'])"
+				:items="failedItems"
+			/>
+		</div>
+
 		<div v-else-if="state === 'ready'" class="flex flex-col gap-6">
 			<div class="flex flex-col gap-2">
 				<span class="font-semibold text-contrast">
@@ -67,7 +99,7 @@
 
 			<div
 				v-if="mode === 'compatible' && selection"
-				class="grid grid-cols-1 gap-6"
+				class="grid grid-cols-1 gap-4"
 				:class="{ 'sm:grid-cols-2': hasMods || hasPlugins }"
 			>
 				<div class="flex flex-col gap-2">
@@ -81,7 +113,7 @@
 						@update:model-value="(gameVersion) => select({ gameVersion })"
 					/>
 				</div>
-				<div v-if="hasMods" class="flex flex-col gap-2">
+				<div v-if="hasMods" class="flex flex-col gap-2" :class="{ 'sm:col-start-1': hasPlugins }">
 					<span class="font-semibold text-contrast">
 						{{ formatMessage(messages['collectionDownload.loader']) }}
 					</span>
@@ -120,120 +152,89 @@
 				<Toggle v-model="withDependencies" />
 			</label>
 
-			<section :class="sectionClass">
-				<div class="flex items-center gap-2">
-					<span class="font-semibold text-contrast">
-						{{ formatMessage(messages['collectionDownload.included']) }}
-					</span>
-					<SpinnerIcon v-if="resolving" class="size-4 animate-spin text-secondary" />
-					<TagItem v-else class="border-surface-3 bg-surface-3">{{ included.length }}</TagItem>
-				</div>
+			<CollectionProjectList
+				:title="formatMessage(messages['collectionDownload.included'])"
+				:items="resolving ? [] : includedItems"
+				:aside="!resolving && totalBytes > 0 ? formatBytes(totalBytes, locale) : undefined"
+			>
 				<div v-if="resolving" class="flex items-center gap-2 text-sm text-secondary">
-					{{ formatMessage(messages['collectionDownload.resolvingProgress'], progress) }}
+					<SpinnerIcon class="size-4 animate-spin" aria-hidden="true" />
+					{{ formatMessage(messages['collectionDownload.resolving']) }}
+				</div>
+				<div v-else-if="resolveFailed" class="flex items-center justify-between gap-3">
+					<span class="text-sm text-secondary">
+						{{ formatMessage(messages['collectionDownload.resolveFailed']) }}
+					</span>
+					<Button @click="resolve">
+						<RefreshCwIcon aria-hidden="true" />
+						{{ formatMessage(messages['collectionDownload.retry']) }}
+					</Button>
 				</div>
 				<span v-else-if="resolved.length === 0" class="text-sm text-secondary">
 					{{ formatMessage(messages['collectionDownload.noneIncluded']) }}
 				</span>
-				<ul v-else class="m-0 flex list-none flex-col gap-3 p-0">
-					<li
-						v-for="entry in included"
-						:key="`${entry.project.id}-${entry.kind}`"
-						class="flex items-center gap-3"
-					>
-						<Avatar :src="entry.project.iconUrl" :alt="entry.project.name" size="2.25rem" />
-						<div class="flex min-w-0 flex-1 flex-col">
-							<span class="truncate font-medium text-contrast">{{ entry.project.name }}</span>
-							<span class="truncate text-sm text-secondary">
-								{{ entryDetails(entry) }}
-							</span>
-						</div>
-						<TagItem v-if="entry.dependency" class="shrink-0 border-surface-3 bg-surface-3">
-							{{ formatMessage(messages['collectionDownload.dependency']) }}
-						</TagItem>
-					</li>
-				</ul>
-			</section>
+			</CollectionProjectList>
 
-			<section v-if="!resolving && incompatible.length > 0" :class="sectionClass">
-				<div class="flex flex-col gap-0.5">
-					<div class="flex items-center gap-2">
-						<span class="font-semibold text-contrast">
-							{{
-								formatMessage(
-									messages[
-										mode === 'compatible'
-											? 'collectionDownload.incompatible'
-											: 'collectionDownload.notIncluded'
-									],
-								)
-							}}
-						</span>
-						<TagItem class="border-surface-3 bg-surface-3">{{ incompatible.length }}</TagItem>
-					</div>
-					<span class="text-sm text-secondary">{{ incompatibleDescription }}</span>
-				</div>
-				<ul class="m-0 flex list-none flex-col gap-3 p-0 opacity-60">
-					<li v-for="project in incompatible" :key="project.id" class="flex items-center gap-3">
-						<Avatar :src="project.iconUrl" :alt="project.name" size="2.25rem" />
-						<span class="min-w-0 truncate font-medium text-contrast">{{ project.name }}</span>
-					</li>
-				</ul>
-			</section>
+			<CollectionProjectList
+				v-if="!resolving && !resolveFailed && notIncluded.length > 0"
+				:title="
+					formatMessage(
+						messages[
+							mode === 'compatible'
+								? 'collectionDownload.incompatible'
+								: 'collectionDownload.notIncluded'
+						],
+					)
+				"
+				:description="notIncludedDescription"
+				:items="notIncluded.map(projectItem)"
+				muted
+			/>
 
-			<section v-if="zipOnly.length > 0" :class="sectionClass">
-				<div class="flex flex-col gap-0.5">
-					<div class="flex items-center gap-2">
-						<span class="font-semibold text-contrast">
-							{{ formatMessage(messages['collectionDownload.zipOnly']) }}
-						</span>
-						<TagItem class="border-surface-3 bg-surface-3">{{ zipOnly.length }}</TagItem>
-					</div>
-					<span class="text-sm text-secondary">
-						{{ formatMessage(messages['collectionDownload.zipOnlyDescription']) }}
-					</span>
-				</div>
-				<ul class="m-0 flex list-none flex-col gap-3 p-0 opacity-60">
-					<li v-for="entry in zipOnly" :key="entry.project.id" class="flex items-center gap-3">
-						<Avatar :src="entry.project.iconUrl" :alt="entry.project.name" size="2.25rem" />
-						<span class="min-w-0 truncate font-medium text-contrast">{{ entry.project.name }}</span>
-					</li>
-				</ul>
-			</section>
+			<CollectionProjectList
+				v-if="!resolving && zipOnly.length > 0"
+				:title="formatMessage(messages['collectionDownload.zipOnly'])"
+				:description="formatMessage(messages['collectionDownload.zipOnlyDescription'])"
+				:items="zipOnly.map(entryItem)"
+				muted
+			/>
 
-			<section v-if="unsupported.length > 0" :class="sectionClass">
-				<div class="flex flex-col gap-0.5">
-					<div class="flex items-center gap-2">
-						<span class="font-semibold text-contrast">
-							{{ formatMessage(messages['collectionDownload.unsupported']) }}
-						</span>
-						<TagItem class="border-surface-3 bg-surface-3">{{ unsupported.length }}</TagItem>
-					</div>
-					<span class="text-sm text-secondary">
-						{{ formatMessage(messages['collectionDownload.unsupportedDescription']) }}
-					</span>
-				</div>
-				<ul class="m-0 flex list-none flex-col gap-3 p-0 opacity-60">
-					<li v-for="project in unsupported" :key="project.id" class="flex items-center gap-3">
-						<Avatar :src="project.iconUrl" :alt="project.name" size="2.25rem" />
-						<span class="min-w-0 truncate font-medium text-contrast">{{ project.name }}</span>
-					</li>
-				</ul>
-			</section>
+			<CollectionProjectList
+				v-if="unsupported.length > 0"
+				:title="formatMessage(messages['collectionDownload.unsupported'])"
+				:description="formatMessage(messages['collectionDownload.unsupportedDescription'])"
+				:items="unsupported.map(projectItem)"
+				muted
+			/>
 		</div>
 
 		<template #actions>
-			<div class="flex justify-end gap-2">
-				<Button @click="modal?.hide()">
+			<div class="flex flex-wrap items-center justify-end gap-2">
+				<span v-if="phase === 'downloading'" class="mr-auto text-sm text-secondary">
+					{{ formatMessage(messages['collectionDownload.background']) }}
+				</span>
+				<Button @click="cancel">
 					<XIcon aria-hidden="true" />
 					{{ formatMessage(messages['collectionDownload.cancel']) }}
 				</Button>
+				<template v-if="phase === 'incomplete'">
+					<Button v-if="doneCount > 0" @click="saveZip">
+						<DownloadIcon aria-hidden="true" />
+						{{ formatMessage(messages['collectionDownload.saveIncomplete']) }}
+					</Button>
+					<Button type="colored" color="brand" @click="fetchFiles">
+						<RefreshCwIcon aria-hidden="true" />
+						{{ formatMessage(messages['collectionDownload.retry']) }}
+					</Button>
+				</template>
 				<Button
+					v-else-if="phase === 'settings'"
 					type="colored"
 					color="brand"
-					:disabled="resolving || exporting || included.length === 0"
+					:disabled="resolving || savingPack || included.length === 0"
 					@click="download"
 				>
-					<SpinnerIcon v-if="exporting" class="animate-spin" aria-hidden="true" />
+					<SpinnerIcon v-if="savingPack" class="animate-spin" aria-hidden="true" />
 					<DownloadIcon v-else aria-hidden="true" />
 					{{ downloadLabel }}
 				</Button>
@@ -243,9 +244,10 @@
 </template>
 
 <script setup lang="ts">
+import { ModrinthApiError } from '@modrinth/api-client'
 import { DownloadIcon, getLoaderIcon, RefreshCwIcon, SpinnerIcon, XIcon } from '@modrinth/assets'
 import {
-	Avatar,
+	Admonition,
 	Button,
 	Combobox,
 	type ComboboxOption,
@@ -253,13 +255,13 @@ import {
 	formatLoader,
 	NewModal,
 	SegmentedControl,
-	TagItem,
 	Toggle,
 	useVIntl,
 } from '@modrinth/ui'
-import { computed, h, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, h, onUnmounted, reactive, ref, shallowRef, useTemplateRef, watch } from 'vue'
 
 import { showNotification } from '../../content/notifications'
+import { reportError } from '../../core/telemetry'
 import {
 	bestSelection,
 	type CollectionProject,
@@ -275,25 +277,31 @@ import {
 } from '../../features/collection-download/collection'
 import {
 	buildMrpack,
-	buildZip,
 	type ExportFormat,
 	exportFileName,
 	MissingLoaderVersionError,
 } from '../../features/collection-download/export'
 import {
-	type Resolution,
+	createZipDownload,
+	type FileStatus,
+	type ZipDownload,
+} from '../../features/collection-download/files'
+import {
 	type ResolvedEntry,
 	resolveCollection,
 	resolveEverything,
 } from '../../features/collection-download/resolve'
+import { formatBytes } from '../../utils/bytes'
 import { saveBlob } from '../../utils/dom'
+import CollectionDownloadProgress from './CollectionDownloadProgress.vue'
+import CollectionProjectList, { type ProjectListItem } from './CollectionProjectList.vue'
 
 const props = defineProps<{
 	collectionId: string
 	collectionName: string
 }>()
 
-const { formatMessage } = useVIntl()
+const { formatMessage, locale } = useVIntl()
 
 const messages = defineMessages({
 	'collectionDownload.title': {
@@ -306,7 +314,7 @@ const messages = defineMessages({
 	},
 	'collectionDownload.failed': {
 		id: 'collectionDownload.failed',
-		defaultMessage: "Couldn't load the projects of this collection.",
+		defaultMessage: "Couldn't load the projects of this collection. Wait a moment and try again.",
 	},
 	'collectionDownload.retry': { id: 'collectionDownload.retry', defaultMessage: 'Retry' },
 	'collectionDownload.nothing': {
@@ -375,9 +383,13 @@ const messages = defineMessages({
 		id: 'collectionDownload.included',
 		defaultMessage: 'Included',
 	},
-	'collectionDownload.resolvingProgress': {
-		id: 'collectionDownload.resolvingProgress',
-		defaultMessage: 'Finding the right versions… {done, number} of {total, number}',
+	'collectionDownload.resolving': {
+		id: 'collectionDownload.resolving',
+		defaultMessage: 'Finding the right versions…',
+	},
+	'collectionDownload.resolveFailed': {
+		id: 'collectionDownload.resolveFailed',
+		defaultMessage: "Couldn't find the right versions. Wait a moment and try again.",
 	},
 	'collectionDownload.noneIncluded': {
 		id: 'collectionDownload.noneIncluded',
@@ -427,9 +439,23 @@ const messages = defineMessages({
 		id: 'collectionDownload.download',
 		defaultMessage: 'Download {count, plural, one {# project} other {# projects}}',
 	},
-	'collectionDownload.downloading': {
-		id: 'collectionDownload.downloading',
-		defaultMessage: 'Downloading {done} of {total}',
+	'collectionDownload.background': {
+		id: 'collectionDownload.background',
+		defaultMessage: 'You can close this window while it downloads.',
+	},
+	'collectionDownload.incomplete': {
+		id: 'collectionDownload.incomplete',
+		defaultMessage: "{count, plural, one {# file} other {# files}} couldn't be downloaded",
+	},
+	'collectionDownload.incompleteDescription': {
+		id: 'collectionDownload.incompleteDescription',
+		defaultMessage: 'Retry only downloads what is missing.',
+	},
+	'collectionDownload.files': { id: 'collectionDownload.files', defaultMessage: 'Files' },
+	'collectionDownload.missing': { id: 'collectionDownload.missing', defaultMessage: 'Missing' },
+	'collectionDownload.saveIncomplete': {
+		id: 'collectionDownload.saveIncomplete',
+		defaultMessage: 'Save without them',
 	},
 	'collectionDownload.exportFailed': {
 		id: 'collectionDownload.exportFailed',
@@ -437,7 +463,7 @@ const messages = defineMessages({
 	},
 	'collectionDownload.exportFailedText': {
 		id: 'collectionDownload.exportFailedText',
-		defaultMessage: 'Some files could not be downloaded. Try again in a moment.',
+		defaultMessage: 'Something went wrong. Try again in a moment.',
 	},
 	'collectionDownload.noLoaderVersion': {
 		id: 'collectionDownload.noLoaderVersion',
@@ -445,12 +471,10 @@ const messages = defineMessages({
 	},
 })
 
-const sectionClass =
-	'flex flex-col gap-3 rounded-2xl border border-solid border-surface-5 bg-surface-2 p-4'
-
 const modal = useTemplateRef<InstanceType<typeof NewModal>>('modal')
 
 const state = ref<'idle' | 'loading' | 'error' | 'ready'>('idle')
+const iconUrl = ref<string | null>(null)
 const projects = shallowRef<CollectionProject[]>([])
 const releases = shallowRef<string[]>([])
 const selection = ref<Selection | null>(null)
@@ -458,11 +482,13 @@ const format = ref<ExportFormat>('mrpack')
 type Mode = 'compatible' | 'everything'
 const mode = ref<Mode>('everything')
 const withDependencies = ref(true)
-const resolution = shallowRef<Resolution | null>(null)
+const resolved = shallowRef<ResolvedEntry[]>([])
 const resolving = ref(false)
-const progress = ref({ done: 0, total: 0 })
-const exporting = ref(false)
-const exported = ref(0)
+const resolveFailed = ref(false)
+const savingPack = ref(false)
+const phase = ref<'settings' | 'downloading' | 'incomplete'>('settings')
+const statuses = reactive(new Map<string, FileStatus>())
+const loadedBytes = ref(0)
 
 const FORMATS: ExportFormat[] = ['mrpack', 'zip']
 const MODES: Mode[] = ['everything', 'compatible']
@@ -474,16 +500,35 @@ function modeLabel(item: Mode): string {
 // Files for different versions and loaders can't make up a modpack
 const exportFormat = computed(() => (mode.value === 'everything' ? 'zip' : format.value))
 
-function entryDetails(entry: ResolvedEntry): string {
-	const details = [kindLabel(entry.kind)]
-	if (mode.value === 'compatible') details.push(entry.versionNumber)
-	else {
-		if (entry.kind === 'mod' || entry.kind === 'plugin') {
-			details.push(entry.loaders.map((name) => formatLoader(formatMessage, name)).join(', '))
-		}
-		if (entry.gameVersion) details.push(entry.gameVersion)
+function entryDetails({ kind, version, loaders }: ResolvedEntry): string {
+	if (mode.value === 'compatible') return `${kindLabel(kind)} · ${version.version_number}`
+	const details = [kindLabel(kind)]
+	if (kind === 'mod' || kind === 'plugin') {
+		details.push(loaders.map((name) => formatLoader(formatMessage, name)).join(', '))
 	}
+	const gameVersion = version.game_versions?.at(-1)
+	if (gameVersion) details.push(gameVersion)
 	return details.join(' · ')
+}
+
+// A project that is both a mod and a plugin has two files
+function entryKey(entry: ResolvedEntry): string {
+	return `${entry.project.id}-${entry.kind}`
+}
+
+function projectItem(project: CollectionProject): ProjectListItem {
+	return { key: project.id, name: project.name, iconUrl: project.iconUrl }
+}
+
+function entryItem(entry: ResolvedEntry): ProjectListItem {
+	const key = entryKey(entry)
+	return {
+		...projectItem(entry.project),
+		key,
+		details: entryDetails(entry),
+		badge: entry.dependency ? formatMessage(messages['collectionDownload.dependency']) : undefined,
+		status: statuses.get(key),
+	}
 }
 
 function formatLabel(item: ExportFormat): string {
@@ -546,20 +591,27 @@ const pluginLoaderOptions = computed<ComboboxOption<PluginLoader>[]>(() => {
 	}))
 })
 
-const resolved = computed(() => resolution.value?.included ?? [])
-
 // A .mrpack is a client modpack, so plugins are left out of it
 const zipOnly = computed(() =>
 	exportFormat.value === 'mrpack' ? resolved.value.filter((entry) => entry.kind === 'plugin') : [],
 )
 const included = computed(() => resolved.value.filter((entry) => !zipOnly.value.includes(entry)))
 
-const incompatible = computed(() => {
+const includedItems = computed(() => included.value.map(entryItem))
+const failedItems = computed(() => includedItems.value.filter((item) => item.status === 'failed'))
+const doneCount = computed(
+	() => includedItems.value.filter((item) => item.status === 'done').length,
+)
+const totalBytes = computed(() =>
+	included.value.reduce((total, entry) => total + entry.file.size, 0),
+)
+
+const notIncluded = computed(() => {
 	const ids = new Set(resolved.value.map((entry) => entry.project.id))
 	return installable.value.filter((project) => !ids.has(project.id))
 })
 
-const incompatibleDescription = computed(() => {
+const notIncludedDescription = computed(() => {
 	if (mode.value === 'everything') return formatMessage(messages['collectionDownload.noVersion'])
 	if (!selection.value) return ''
 	const { gameVersion, loader, pluginLoader } = selection.value
@@ -575,19 +627,21 @@ const incompatibleDescription = computed(() => {
 })
 
 const downloadLabel = computed(() =>
-	exporting.value && exportFormat.value === 'zip'
-		? formatMessage(messages['collectionDownload.downloading'], {
-				done: exported.value,
-				total: included.value.length,
-			})
-		: formatMessage(messages['collectionDownload.download'], {
-				// A project that is both a mod and a plugin has two files
-				count: new Set(included.value.map((entry) => entry.project.id)).size,
-			}),
+	formatMessage(messages['collectionDownload.download'], {
+		count: new Set(included.value.map((entry) => entry.project.id)).size,
+	}),
 )
 
 function kindLabel(kind: ContentKind): string {
 	return formatMessage(messages[`collectionDownload.${kind}`])
+}
+
+// API errors can contain the collection's projects, so only their status is reported
+function report(action: string, err: unknown) {
+	console.error(`[Modrinth Extras] Failed to ${action}:`, err)
+	const reason =
+		err instanceof ModrinthApiError ? `status ${err.statusCode ?? 'unknown'}` : String(err)
+	reportError(new Error(`Failed to ${action}: ${reason}`))
 }
 
 async function load() {
@@ -597,16 +651,14 @@ async function load() {
 			loadCollection(props.collectionId),
 			fetchReleaseVersions(),
 		])
-		projects.value = loaded
+		iconUrl.value = loaded.iconUrl
+		projects.value = loaded.projects
 		releases.value = versions
 		if (onlyPlugins.value) format.value = 'zip'
-		selection.value = bestSelection(
-			loaded.filter((project) => project.kind),
-			versions,
-		)
+		selection.value = bestSelection(installable.value, versions)
 		state.value = 'ready'
 	} catch (err) {
-		console.error('[Modrinth Extras] Failed to load collection:', err)
+		report('load collection', err)
 		state.value = 'error'
 	}
 }
@@ -616,74 +668,138 @@ function select(change: Partial<Selection>) {
 }
 
 // A newer pick cancels the lookups of the one before
-let controller: AbortController | null = null
+let lookup: AbortController | null = null
 
-watch(
-	[mode, selection, withDependencies, projects],
-	async ([nextMode, next, dependencies], [previousMode]) => {
-		controller?.abort()
-		if (nextMode === 'compatible' && !next) return
-		// The other mode's list would be wrong until this one is ready
-		if (nextMode !== previousMode) resolution.value = null
-		const current = new AbortController()
-		controller = current
-		resolving.value = true
-		try {
-			const onProgress = (done: number, total: number) => {
-				if (controller === current) progress.value = { done, total }
-			}
-			const result =
-				nextMode === 'everything'
-					? await resolveEverything(projects.value, current.signal, onProgress)
-					: await resolveCollection(projects.value, next!, dependencies, current.signal, onProgress)
-			if (current.signal.aborted) return
-			resolution.value = result
-		} catch (err) {
-			if (current.signal.aborted) return
-			console.error('[Modrinth Extras] Failed to resolve collection versions:', err)
-			resolution.value = { included: [] }
-		} finally {
-			if (controller === current) resolving.value = false
-		}
-	},
-)
-
-async function download() {
-	if (included.value.length === 0) return
-	exporting.value = true
-	exported.value = 0
+async function resolve() {
+	lookup?.abort()
+	const { signal } = (lookup = new AbortController())
+	resolving.value = true
+	resolveFailed.value = false
 	try {
-		const blob =
-			exportFormat.value === 'mrpack'
-				? await buildMrpack(props.collectionName, selection.value!, included.value)
-				: await buildZip(included.value, (done) => (exported.value = done))
-		saveBlob(blob, exportFileName(props.collectionName, exportFormat.value))
-		modal.value?.hide()
+		const entries =
+			mode.value === 'everything' || !selection.value
+				? await resolveEverything(projects.value, signal)
+				: await resolveCollection(projects.value, selection.value, withDependencies.value, signal)
+		if (signal.aborted) return
+		resolved.value = entries
 	} catch (err) {
-		console.error('[Modrinth Extras] Failed to download collection:', err)
-		const { loader = 'fabric', gameVersion = '' } = selection.value ?? {}
-		showNotification({
-			type: 'error',
-			title: formatMessage(messages['collectionDownload.exportFailed']),
-			text:
-				err instanceof MissingLoaderVersionError
-					? formatMessage(messages['collectionDownload.noLoaderVersion'], {
-							loader: formatLoader(formatMessage, loader),
-							gameVersion,
-						})
-					: formatMessage(messages['collectionDownload.exportFailedText']),
-		})
-	} finally {
-		exporting.value = false
+		if (signal.aborted) return
+		report('resolve collection versions', err)
+		resolved.value = []
+		resolveFailed.value = true
 	}
+	resolving.value = false
+}
+
+watch([mode, selection, withDependencies, projects], resolve)
+
+function save(blob: Blob) {
+	saveBlob(blob, exportFileName(props.collectionName, exportFormat.value))
+	modal.value?.hide()
+}
+
+function showExportError(text: string) {
+	showNotification({
+		type: 'error',
+		title: formatMessage(messages['collectionDownload.exportFailed']),
+		text,
+	})
+}
+
+async function savePack(target: Selection) {
+	const { loader, gameVersion } = target
+	savingPack.value = true
+	try {
+		save(await buildMrpack(props.collectionName, target, included.value))
+	} catch (err) {
+		if (err instanceof MissingLoaderVersionError) {
+			showExportError(
+				formatMessage(messages['collectionDownload.noLoaderVersion'], {
+					loader: formatLoader(formatMessage, loader),
+					gameVersion,
+				}),
+			)
+		} else {
+			report('export collection as a modpack', err)
+			showExportError(formatMessage(messages['collectionDownload.exportFailedText']))
+		}
+	} finally {
+		savingPack.value = false
+	}
+}
+
+let zip: ZipDownload | null = null
+let transfer: AbortController | null = null
+let unmounted = false
+
+function resetDownload() {
+	transfer?.abort()
+	zip = null
+	statuses.clear()
+	loadedBytes.value = 0
+	phase.value = 'settings'
+}
+
+function saveZip() {
+	if (!zip) return
+	save(zip.finish())
+	resetDownload()
+}
+
+async function fetchFiles() {
+	if (!zip) return
+	const { signal } = (transfer = new AbortController())
+	const count = included.value.length
+	phase.value = 'downloading'
+	try {
+		const failed = await zip.fetchMissing(signal)
+		if (failed.length === 0) return saveZip()
+		report('download collection files', `${failed.length} of ${count} missing`)
+		// Nobody is left to ask after leaving the page
+		if (unmounted) {
+			showExportError(
+				formatMessage(messages['collectionDownload.incomplete'], { count: failed.length }),
+			)
+			if (failed.length < count) saveZip()
+			return
+		}
+		phase.value = 'incomplete'
+		modal.value?.show()
+	} catch (err) {
+		if (signal.aborted) return
+		report('export collection as a zip', err)
+		showExportError(formatMessage(messages['collectionDownload.exportFailedText']))
+		resetDownload()
+	}
+}
+
+function download() {
+	if (exportFormat.value === 'mrpack') return savePack(selection.value!)
+	zip = createZipDownload(included.value, {
+		onStatus: (entry, status) => statuses.set(entryKey(entry), status),
+		onProgress: (bytes) => (loadedBytes.value = bytes),
+	})
+	return fetchFiles()
+}
+
+function cancel() {
+	if (phase.value === 'settings') modal.value?.hide()
+	else resetDownload()
 }
 
 function open() {
 	modal.value?.show()
+	if (phase.value !== 'settings') return
 	// Compatible is only picked for one visit
 	mode.value = 'everything'
 	if (state.value === 'idle' || state.value === 'error') void load()
+	else if (resolveFailed.value) void resolve()
 }
 
-defineExpose({ open })
+onUnmounted(() => {
+	unmounted = true
+	lookup?.abort()
+})
+
+defineExpose({ open, downloading: computed(() => phase.value === 'downloading') })
 </script>

@@ -9,6 +9,7 @@
 
 ### Changed
 
+- Completely reworked collection downloads. Finding the right versions now takes about a second instead of up to a few minutes, and a new progress view shows every file along with the speed and time left. You also see the total size before you start, and can cancel a download or close the window while it continues.
 - Analytics in the popup now include the projects of your organizations. If you also have projects of your own, you can switch between your projects and all projects.
 - Wrapped now includes the projects of organizations you own ([#138](https://github.com/creeperkatze/modrinth-extras/issues/138)).
 - Updated translations.
@@ -16,6 +17,9 @@
 ### Fixed
 
 - The scrollbar in the popup no longer fades out along with the content.
+- Collection downloads no longer fail completely when a single file can't be downloaded. Files are retried, and if some are still missing you can try those again or save the rest.
+- Large collection downloads use less memory.
+- Projects in a collection that use the same file name no longer overwrite each other in the download.
 
 ## [2.7.3] - 2026-12-25
 

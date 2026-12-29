@@ -1,6 +1,12 @@
 {
+  "collectionDownload.background": {
+    "defaultMessage": "You can close this window while it downloads."
+  },
   "collectionDownload.button": {
     "defaultMessage": "Download"
+  },
+  "collectionDownload.buttonDownloading": {
+    "defaultMessage": "Downloading…"
   },
   "collectionDownload.cancel": {
     "defaultMessage": "Cancel"
@@ -26,8 +32,8 @@
   "collectionDownload.download": {
     "defaultMessage": "Download {count, plural, one {# project} other {# projects}}"
   },
-  "collectionDownload.downloading": {
-    "defaultMessage": "Downloading {done} of {total}"
+  "collectionDownload.downloadingFiles": {
+    "defaultMessage": "{done, number} of {count, plural, one {# file} other {# files}} downloaded"
   },
   "collectionDownload.everything": {
     "defaultMessage": "Everything"
@@ -39,10 +45,13 @@
     "defaultMessage": "Couldn't download the collection"
   },
   "collectionDownload.exportFailedText": {
-    "defaultMessage": "Some files could not be downloaded. Try again in a moment."
+    "defaultMessage": "Something went wrong. Try again in a moment."
   },
   "collectionDownload.failed": {
-    "defaultMessage": "Couldn't load the projects of this collection."
+    "defaultMessage": "Couldn't load the projects of this collection. Wait a moment and try again."
+  },
+  "collectionDownload.files": {
+    "defaultMessage": "Files"
   },
   "collectionDownload.format": {
     "defaultMessage": "Format"
@@ -62,11 +71,20 @@
   "collectionDownload.incompatibleVersionDescription": {
     "defaultMessage": "No version for {gameVersion}."
   },
+  "collectionDownload.incomplete": {
+    "defaultMessage": "{count, plural, one {# file} other {# files}} couldn't be downloaded"
+  },
+  "collectionDownload.incompleteDescription": {
+    "defaultMessage": "Retry only downloads what is missing."
+  },
   "collectionDownload.loader": {
     "defaultMessage": "Loader"
   },
   "collectionDownload.loading": {
     "defaultMessage": "Loading projects…"
+  },
+  "collectionDownload.missing": {
+    "defaultMessage": "Missing"
   },
   "collectionDownload.mod": {
     "defaultMessage": "Mod"
@@ -104,8 +122,11 @@
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# compatible project} other {# compatible projects}}"
   },
-  "collectionDownload.resolvingProgress": {
-    "defaultMessage": "Finding the right versions… {done, number} of {total, number}"
+  "collectionDownload.resolveFailed": {
+    "defaultMessage": "Couldn't find the right versions. Wait a moment and try again."
+  },
+  "collectionDownload.resolving": {
+    "defaultMessage": "Finding the right versions…"
   },
   "collectionDownload.resourcepack": {
     "defaultMessage": "Resource pack"
@@ -113,8 +134,20 @@
   "collectionDownload.retry": {
     "defaultMessage": "Retry"
   },
+  "collectionDownload.saveIncomplete": {
+    "defaultMessage": "Save without them"
+  },
   "collectionDownload.shader": {
     "defaultMessage": "Shader"
+  },
+  "collectionDownload.size": {
+    "defaultMessage": "{loaded} of {total}"
+  },
+  "collectionDownload.sizeWithSpeed": {
+    "defaultMessage": "{loaded} of {total} · {speed}/s"
+  },
+  "collectionDownload.timeLeft": {
+    "defaultMessage": "{time} left"
   },
   "collectionDownload.title": {
     "defaultMessage": "Download collection"
