@@ -7,7 +7,7 @@
 				v-model="query"
 				:icon="SearchIcon"
 				:placeholder="
-					formatMessage(projectType?.placeholder ?? messages['popup.search.placeholder'])
+					formatMessage(searchType?.placeholder ?? messages['popup.search.placeholder'])
 				"
 				:clear-label="formatMessage(messages['popup.search.clear'])"
 				clearable
@@ -20,17 +20,17 @@
 
 		<div class="flex flex-col gap-2 px-3 pb-3">
 			<div class="flex">
-				<ProjectTypeSelect v-model="projectType" @update:model-value="searchInput?.focus()" />
+				<ProjectTypeSelect v-model="searchType" @update:model-value="searchInput?.focus()" />
 			</div>
 			<div
-				v-if="resultsLoading && results.length === 0"
+				v-if="loading && resultCount === 0"
 				class="flex items-center justify-center gap-2 p-6 text-sm text-secondary"
 			>
 				<SpinnerIcon class="size-4 animate-spin" aria-hidden="true" />
 				{{ formatMessage(messages['popup.search.searching']) }}
 			</div>
 			<EmptyState
-				v-else-if="resultsFailed"
+				v-else-if="failed"
 				:icon="CloudAlertIcon"
 				:heading="formatMessage(messages['popup.search.failedHeading'])"
 			>
@@ -42,37 +42,59 @@
 				</template>
 			</EmptyState>
 			<EmptyState
-				v-else-if="results.length === 0"
-				:icon="SearchXIcon"
-				:heading="formatMessage(messages['popup.search.noResults'])"
+				v-else-if="searchingUsers && !trimmedQuery"
+				:icon="UserSearchIcon"
+				:heading="formatMessage(messages['popup.search.usersHeading'])"
 			/>
-			<CompactProjectCard
-				v-for="(hit, index) in results"
-				:key="hit.project_id"
-				ref="resultCards"
-				v-bind="hitType(hit, projectType) === SERVER_TYPE ? serverStats(hit) : projectStats(hit)"
-				:name="hit.name"
-				:path="hitPath(hit, projectType)"
-				:icon-url="hit.icon_url"
-				:summary="hit.summary"
-				:tags="[...hit.display_categories, ...hit.loaders]"
-				:environment="hit.project_loader_fields?.environment?.[0]"
-				:selected="index === selectedIndex"
-				class="scroll-mt-16"
-			>
-				<template v-if="showQuickActions(hit)" #actions>
-					<QuickActions
-						:project-slug="hit.slug ?? hit.project_id"
-						:project-type="hitType(hit, projectType).id"
-						:logged-in="!!account"
-						small
-						@navigate="openModrinth"
-					/>
-				</template>
-			</CompactProjectCard>
-			<div v-if="pageCount > 1 && results.length > 0" class="flex justify-end">
-				<Pagination :page="page" :count="pageCount" @switch-page="goToPage" />
-			</div>
+			<EmptyState
+				v-else-if="resultCount === 0"
+				:icon="SearchXIcon"
+				:heading="
+					formatMessage(
+						searchingUsers ? messages['popup.search.noUsers'] : messages['popup.search.noResults'],
+					)
+				"
+			/>
+			<template v-if="searchingUsers">
+				<CompactUserCard
+					v-for="(user, index) in users"
+					:key="user.id"
+					ref="userCards"
+					:user="user"
+					:details="userDetails.get(user.id)"
+					:selected="index === selectedIndex"
+					class="scroll-mt-16"
+				/>
+			</template>
+			<template v-else>
+				<CompactProjectCard
+					v-for="(hit, index) in results"
+					:key="hit.project_id"
+					ref="resultCards"
+					v-bind="hitType(hit, projectType) === SERVER_TYPE ? serverStats(hit) : projectStats(hit)"
+					:name="hit.name"
+					:path="hitPath(hit, projectType)"
+					:icon-url="hit.icon_url"
+					:summary="hit.summary"
+					:tags="[...hit.display_categories, ...hit.loaders]"
+					:environment="hit.project_loader_fields?.environment?.[0]"
+					:selected="index === selectedIndex"
+					class="scroll-mt-16"
+				>
+					<template v-if="showQuickActions(hit)" #actions>
+						<QuickActions
+							:project-slug="hit.slug ?? hit.project_id"
+							:project-type="hitType(hit, projectType).id"
+							:logged-in="!!account"
+							small
+							@navigate="openModrinth"
+						/>
+					</template>
+				</CompactProjectCard>
+				<div v-if="pageCount > 1 && results.length > 0" class="flex justify-end">
+					<Pagination :page="page" :count="pageCount" @switch-page="goToPage" />
+				</div>
+			</template>
 		</div>
 	</div>
 </template>
@@ -85,15 +107,19 @@ import {
 	SearchIcon,
 	SearchXIcon,
 	SpinnerIcon,
+	UserSearchIcon,
 } from '@modrinth/assets'
 import { Button, commonMessages, defineMessages, Input, Pagination, useVIntl } from '@modrinth/ui'
 import { computed, nextTick, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
 
 import QuickActions from '../../../components/search/QuickActions.vue'
 import { initFollowState } from '../../../features/quick-actions/follow'
+import { useUserDetails } from '../../../features/search/user-details'
+import { userPath, useUserSearch } from '../../../features/search/useUserSearch'
 import CompactProjectCard from '../components/CompactProjectCard.vue'
+import CompactUserCard from '../components/CompactUserCard.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { type ProjectType, SERVER_TYPE } from '../search/project-types'
+import { type ProjectType, type SearchType, SERVER_TYPE, USER_TYPE } from '../search/project-types'
 import { hitPath, hitType, searchPageUrl, searchProjects } from '../search/search'
 import { account } from '../state/account'
 import { settings } from '../state/settings'
@@ -126,13 +152,27 @@ const messages = defineMessages({
 		id: 'popup.search.noResults',
 		defaultMessage: 'No projects found',
 	},
+	'popup.search.noUsers': {
+		id: 'popup.search.noUsers',
+		defaultMessage: 'No users found',
+	},
+	'popup.search.usersHeading': {
+		id: 'popup.search.usersHeading',
+		defaultMessage: 'Search by username',
+	},
 })
 
 const searchInput = useTemplateRef<InstanceType<typeof Input>>('searchInput')
 const resultCards = useTemplateRef<InstanceType<typeof CompactProjectCard>[]>('resultCards')
+const userCards = useTemplateRef<InstanceType<typeof CompactUserCard>[]>('userCards')
 const query = ref('')
 const trimmedQuery = computed(() => query.value.trim().split(/\s+/).join(' '))
-const projectType = shallowRef<ProjectType | null>(null)
+const searchType = shallowRef<SearchType | null>(null)
+const searchingUsers = computed(() => searchType.value === USER_TYPE)
+const projectType = computed<ProjectType | null>(() => {
+	const type = searchType.value
+	return type && 'searchType' in type ? type : null
+})
 
 const root = useTemplateRef<HTMLElement>('root')
 const results = shallowRef<Labrinth.Search.v3.ResultSearchProject[]>([])
@@ -143,20 +183,35 @@ const resultsLoading = ref(false)
 const resultsFailed = ref(false)
 const selectedIndex = ref(-1)
 
+const {
+	users,
+	loading: usersLoading,
+	failed: usersFailed,
+	retry: retryUsers,
+} = useUserSearch(() => (searchingUsers.value ? trimmedQuery.value : null))
+const userDetails = useUserDetails(() => users.value)
+
+const loading = computed(() => (searchingUsers.value ? usersLoading.value : resultsLoading.value))
+const failed = computed(() => (searchingUsers.value ? usersFailed.value : resultsFailed.value))
+const resultCount = computed(() =>
+	searchingUsers.value ? users.value.length : results.value.length,
+)
+
 let searchTimer: ReturnType<typeof setTimeout> | undefined
 let searchId = 0
 
 // An empty search lists the most popular projects, so the tab is never blank
 watch(
-	[trimmedQuery, projectType],
-	([value, type], previous) => {
+	[trimmedQuery, searchType],
+	([value], previous) => {
 		clearTimeout(searchTimer)
 		selectedIndex.value = -1
+		if (searchingUsers.value) return
 		resultsLoading.value = true
 		page.value = 1
 		// Only typing waits, opening the tab or picking a type searches right away
 		const delay = !previous || value === previous[0] ? 0 : SEARCH_DELAY_MS
-		searchTimer = setTimeout(() => runSearch(value, type, 1), delay)
+		searchTimer = setTimeout(() => runSearch(value, projectType.value, 1), delay)
 	},
 	{ immediate: true },
 )
@@ -184,6 +239,10 @@ async function runSearch(value: string, type: ProjectType | null, pageNumber: nu
 }
 
 function retrySearch() {
+	if (searchingUsers.value) {
+		retryUsers()
+		return
+	}
 	resultsFailed.value = false
 	resultsLoading.value = true
 	void runSearch(trimmedQuery.value, projectType.value, page.value)
@@ -231,18 +290,25 @@ function openSearchPage() {
 
 watch(selectedIndex, async (index) => {
 	await nextTick()
-	resultCards.value?.[index]?.$el.scrollIntoView({ block: 'nearest' })
+	const cards = searchingUsers.value ? userCards.value : resultCards.value
+	cards?.[index]?.$el.scrollIntoView({ block: 'nearest' })
 })
 
 function onKeydown(event: KeyboardEvent) {
 	if (event.key === 'ArrowDown') {
 		event.preventDefault()
-		selectedIndex.value = Math.min(selectedIndex.value + 1, results.value.length - 1)
+		selectedIndex.value = Math.min(selectedIndex.value + 1, resultCount.value - 1)
 	} else if (event.key === 'ArrowUp') {
 		event.preventDefault()
 		selectedIndex.value = Math.max(selectedIndex.value - 1, -1)
 	} else if (event.key === 'Enter') {
 		event.preventDefault()
+		if (searchingUsers.value) {
+			// There is no search page for users, so the best match opens instead
+			const user = users.value[selectedIndex.value] ?? users.value[0]
+			if (user) void openModrinth(userPath(user))
+			return
+		}
 		const hit = results.value[selectedIndex.value]
 		if (hit) void openModrinth(hitPath(hit, projectType.value))
 		else openSearchPage()

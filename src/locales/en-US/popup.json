@@ -677,6 +677,9 @@
   "popup.search.noResults": {
     "defaultMessage": "No projects found"
   },
+  "popup.search.noUsers": {
+    "defaultMessage": "No users found"
+  },
   "popup.search.placeholder": {
     "defaultMessage": "Search Modrinth"
   },
@@ -700,6 +703,9 @@
   },
   "popup.search.placeholder.shader": {
     "defaultMessage": "Search shaders"
+  },
+  "popup.search.placeholder.user": {
+    "defaultMessage": "Search users"
   },
   "popup.search.searching": {
     "defaultMessage": "Searching..."
@@ -728,6 +734,12 @@
   "popup.search.type.shader": {
     "defaultMessage": "Shaders"
   },
+  "popup.search.type.user": {
+    "defaultMessage": "Users"
+  },
+  "popup.search.usersHeading": {
+    "defaultMessage": "Search by username"
+  },
   "popup.signIn.button": {
     "defaultMessage": "Sign in"
   },
@@ -736,6 +748,12 @@
   },
   "popup.tab.projects": {
     "defaultMessage": "Projects"
+  },
+  "popup.user.joined": {
+    "defaultMessage": "Joined {time}"
+  },
+  "popup.user.projects": {
+    "defaultMessage": "{count, number} {count, plural, one {project} other {projects}}"
   },
   "quickActionProfiles.choose": {
     "defaultMessage": "Choose a profile"

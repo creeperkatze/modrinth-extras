@@ -6,6 +6,7 @@ import {
 	PaintbrushIcon,
 	PlugIcon,
 	ServerIcon,
+	UserIcon,
 } from '@modrinth/assets'
 import { defineMessages, type MessageDescriptor } from '@modrinth/ui'
 import type { Component } from 'vue'
@@ -39,6 +40,10 @@ const messages = defineMessages({
 		id: 'popup.search.type.server',
 		defaultMessage: 'Servers',
 	},
+	user: {
+		id: 'popup.search.type.user',
+		defaultMessage: 'Users',
+	},
 	modPlaceholder: {
 		id: 'popup.search.placeholder.mod',
 		defaultMessage: 'Search mods',
@@ -66,6 +71,10 @@ const messages = defineMessages({
 	serverPlaceholder: {
 		id: 'popup.search.placeholder.server',
 		defaultMessage: 'Search servers',
+	},
+	userPlaceholder: {
+		id: 'popup.search.placeholder.user',
+		defaultMessage: 'Search users',
 	},
 })
 
@@ -145,3 +154,13 @@ export const PROJECT_TYPES: ProjectType[] = [
 
 // The website never mixes servers into a search over every type
 export const ALL_TYPES = PROJECT_TYPES.filter((type) => type !== SERVER_TYPE)
+
+// Users have their own endpoint and no discover page, so they aren't a project type
+export const USER_TYPE = {
+	id: 'user',
+	label: messages.user,
+	placeholder: messages.userPlaceholder,
+	icon: UserIcon,
+}
+
+export type SearchType = ProjectType | typeof USER_TYPE

@@ -17,9 +17,9 @@ import { LayoutGridIcon } from '@modrinth/assets'
 import { Combobox, type ComboboxOption, defineMessages, useVIntl } from '@modrinth/ui'
 import { computed } from 'vue'
 
-import { PROJECT_TYPES, type ProjectType } from '../../search/project-types'
+import { PROJECT_TYPES, type SearchType, USER_TYPE } from '../../search/project-types'
 
-const model = defineModel<ProjectType | null>({ required: true })
+const model = defineModel<SearchType | null>({ required: true })
 
 const { formatMessage } = useVIntl()
 
@@ -34,7 +34,12 @@ const ALL_ID = 'all'
 
 const types = [
 	{ id: ALL_ID, type: null, label: messages.all, icon: LayoutGridIcon },
-	...PROJECT_TYPES.map((type) => ({ id: type.id, type, label: type.label, icon: type.icon })),
+	...[...PROJECT_TYPES, USER_TYPE].map((type) => ({
+		id: type.id,
+		type,
+		label: type.label,
+		icon: type.icon,
+	})),
 ]
 
 const options = computed<ComboboxOption<string>[]>(() =>
