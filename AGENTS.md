@@ -18,6 +18,7 @@ This project uses pnpm workspaces. The Modrinth upstream packages (`@modrinth/ui
 
 - Never edit locale JSON files by hand, they're generated from `defineMessages` calls. After adding or changing one, run `pnpm intl:extract` to regenerate them.
 - Never import from the `modrinth/` submodule's internal path; always import from the package name, e.g. `import { ButtonStyled } from '@modrinth/ui'`.
+- Before building anything that loads data, find the most efficient way first. Check how the Modrinth App and website do it in `modrinth/apps/`, and look through the API routes in `modrinth/apps/labrinth/src/routes/` for one that handles many items at once. Never send one request per item when a batch route exists, like `/projects?ids`, `/versions?ids` or `/version_files/update_many`.
 - Only write a comment when the code can't explain something itself. Keep it short and simple: no em dashes, no semicolons, no nested clauses.
 
 ## Changelog
