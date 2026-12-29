@@ -1,10 +1,9 @@
-import type { Labrinth } from '@modrinth/api-client'
 import { ref } from 'vue'
 import { browser } from 'wxt/browser'
 
-import { modrinthClient } from '../../api/client'
 import { setFlag } from '../../core/flags'
 import { accountItem } from '../account/account'
+import { fetchWrappedProjects } from './projects'
 
 export type WrappedSource = 'dashboard' | 'popup' | 'banner'
 
@@ -37,10 +36,7 @@ export function isWrappedCreator(): Promise<boolean> {
 	creator ??= (async () => {
 		const account = await accountItem.getValue()
 		if (!account) return false
-		const projects = await modrinthClient.request<Labrinth.Projects.v3.Project[]>(
-			`/user/${account.id}/projects`,
-			{ api: 'labrinth', version: 3 },
-		)
+		const projects = await fetchWrappedProjects(account.id)
 		return projects.length > 0
 	})().catch((err) => {
 		console.error('[Modrinth Extras] Failed to check for Wrapped projects:', err)

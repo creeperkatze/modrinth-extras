@@ -4,6 +4,7 @@ import { storage } from '@wxt-dev/storage'
 import { modrinthClient } from '../../api/client'
 import { chunk } from '../../utils/array'
 import { DAY_MS } from '../../utils/time'
+import { fetchWrappedProjects } from './projects'
 import { type CreatorTwin, findCreatorTwin } from './twin'
 
 export interface WrappedProject {
@@ -171,10 +172,7 @@ async function fetchModpacks(
 }
 
 async function computeStats(userId: string, year: number): Promise<WrappedStats> {
-	const owned = await modrinthClient.request<Labrinth.Projects.v3.Project[]>(
-		`/user/${userId}/projects`,
-		{ api: 'labrinth', version: 3 },
-	)
+	const owned = await fetchWrappedProjects(userId)
 	const projects = new Map(owned.map((project) => [project.id, toProject(project)]))
 	const projectIds = [...projects.keys()]
 	const range = yearRange(year)
@@ -316,8 +314,8 @@ async function computeStats(userId: string, year: number): Promise<WrappedStats>
 }
 
 export async function loadWrappedStats(userId: string, year: number): Promise<WrappedStats> {
-	// Bumped when the stats change shape
-	const key = `9:${userId}:${year}`
+	// Bumped when the stats change shape or count different projects
+	const key = `10:${userId}:${year}`
 	const cached = await cacheItem.getValue()
 	const fresh = !!cached && Date.now() - cached.savedAt < CACHE_MAX_AGE
 	// Older versions also saved empty results

@@ -9,6 +9,7 @@
 
 ### Changed
 
+- Wrapped now includes the projects of organizations you own ([#138](https://github.com/creeperkatze/modrinth-extras/issues/138)).
 - Updated translations.
 
 ### Fixed

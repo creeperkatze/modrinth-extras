@@ -16,7 +16,7 @@
 
 			<template v-else-if="projects">
 				<WrappedPromoCard
-					v-if="hasProjects && settings.wrapped.enabled"
+					v-if="hasWrapped && settings.wrapped.enabled"
 					@open="openWrappedOnModrinth"
 				/>
 
@@ -155,6 +155,8 @@ import {
 	type MetricKind,
 } from '../../../features/creator/analytics'
 import { fetchRevenueBalance } from '../../../features/creator/revenue'
+import { fetchWrappedProjects } from '../../../features/wrapped/projects'
+import { wrappedYear } from '../../../features/wrapped/state'
 import { daysBefore } from '../../../utils/time'
 import AnalyticsChart, {
 	type ChartDataset,
@@ -307,6 +309,16 @@ const { data: projects, loading: projectsLoading } = useCachedResource<CreatorPr
 
 const projectIds = computed(() => projects.value?.map((project) => project.id) ?? [])
 const hasProjects = computed(() => projectIds.value.length > 0)
+
+// Wrapped also counts projects of owned organizations, which the list above leaves out
+const { data: hasWrapped } = useCachedResource(
+	() =>
+		account.value && settings.wrapped.enabled && wrappedYear()
+			? `wrapped-creator:${account.value.id}`
+			: null,
+	async () => (await fetchWrappedProjects(account.value!.id)).length > 0,
+	CACHE_MAX_AGE,
+)
 
 const { data: range, failed: rangeFailed } = useCachedResource(
 	() =>
