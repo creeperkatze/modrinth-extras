@@ -6,9 +6,13 @@
 				"title": "A projekthez tartozó oldal",
 				"description": "Jelenítse meg a projekt kiemelt galériaképét teljes méretű banner-háttérként, hogy a shader-ek és az erőforráscsomagok is jól mutassanak."
 			},
+			"reviews": {
+				"title": "Tudd meg, mit gondolnak mások",
+				"description": "Az új „Értékelések” fülön egy helyen találod a ModDex és a SpigotMC értékeléseit és véleményeit, valamint a CurseForge hozzászólásait, így már letöltés előtt elolvashatod mások tapasztalatait."
+			},
 			"dependencyExplorer": {
-				"title": "Fedezze fel a teljes függőségi fát",
-				"description": "Egy interaktív diagram segítségével tetszőleges mélységig áttekintheted a projekt kötelező, opcionális és beágyazott függőségeit."
+				"title": "A teljes függőségi fa áttekintése",
+				"description": "Egy interaktív gráf segítségével feltérképezheted a projekt kötelező, opcionális és beágyazott függőségeit, tetszőleges mélységig."
 			},
 			"popupTabs": {
 				"title": "Modrinth, bármelyik fülről",
