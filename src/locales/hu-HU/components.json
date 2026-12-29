@@ -5,29 +5,47 @@
   "collectionDownload.cancel": {
     "defaultMessage": "Mégse"
   },
+  "collectionDownload.compatible": {
+    "defaultMessage": "A kompatibiliseket"
+  },
+  "collectionDownload.compatibleDescription": {
+    "defaultMessage": "Egy megadott játékverzió és betöltő."
+  },
   "collectionDownload.datapack": {
     "defaultMessage": "Adatcsomag"
   },
   "collectionDownload.dependencies": {
     "defaultMessage": "Függőségek hozzáadása"
   },
+  "collectionDownload.dependenciesDescription": {
+    "defaultMessage": "Hozzáadja, amire a gyűjteményben lévő modoknak és bővítményeknek szükségük van a futtatáshoz."
+  },
   "collectionDownload.dependency": {
     "defaultMessage": "Függőség"
   },
   "collectionDownload.download": {
-    "defaultMessage": "Letöltés {count, plural, one {# projekt} other {# projektek}}"
+    "defaultMessage": "{count, plural, one {# projekt} other {# projekt}} letöltése"
   },
   "collectionDownload.downloading": {
     "defaultMessage": "{done} / {total} letöltése"
+  },
+  "collectionDownload.everything": {
+    "defaultMessage": "Az összeset"
+  },
+  "collectionDownload.everythingDescription": {
+    "defaultMessage": "Minden projekt legújabb verziója."
   },
   "collectionDownload.exportFailed": {
     "defaultMessage": "Nem sikerült letölteni a gyűjteményt"
   },
   "collectionDownload.exportFailedText": {
-    "defaultMessage": "Néhány fájl nem lett letöltve. Próbálja meg újra egy pillanat múlva."
+    "defaultMessage": "Néhány fájl nem lett letöltve. Próbáld meg újra egy pillanat múlva."
   },
   "collectionDownload.failed": {
-    "defaultMessage": "Nem tudtam betölteni ennek a gyűjteménynek a projektjeit."
+    "defaultMessage": "Nem sikerült betölteni a gyűjtemény projektjeit."
+  },
+  "collectionDownload.format": {
+    "defaultMessage": "Formátum"
   },
   "collectionDownload.gameVersion": {
     "defaultMessage": "Játékverzió"
@@ -37,6 +55,1152 @@
   },
   "collectionDownload.incompatible": {
     "defaultMessage": "Nem kompatibilis"
+  },
+  "collectionDownload.incompatibleDescription": {
+    "defaultMessage": "Nincs verzió "
+  },
+  "collectionDownload.incompatibleVersionDescription": {
+    "defaultMessage": "Nincs verzió "
+  },
+  "collectionDownload.loader": {
+    "defaultMessage": "Betöltő"
+  },
+  "collectionDownload.loading": {
+    "defaultMessage": "Projektek betöltése…"
+  },
+  "collectionDownload.mod": {
+    "defaultMessage": "Mod"
+  },
+  "collectionDownload.mode": {
+    "defaultMessage": "Letölt:"
+  },
+  "collectionDownload.mrpack": {
+    "defaultMessage": "Modcsomag"
+  },
+  "collectionDownload.mrpackDescription": {
+    "defaultMessage": "A Modrinth Apphoz és egyéb indítókhoz."
+  },
+  "collectionDownload.noLoaderVersion": {
+    "defaultMessage": "Nincs {loader} verzió a(z) {gameVersion} játékverzióhoz."
+  },
+  "collectionDownload.noVersion": {
+    "defaultMessage": "Nem találhatóak fájlok."
+  },
+  "collectionDownload.noneIncluded": {
+    "defaultMessage": "Egyetlen projektnek sincs verziója ehhez a játékverzióhoz és betöltőhöz."
+  },
+  "collectionDownload.notIncluded": {
+    "defaultMessage": "Nem tartalmazza"
+  },
+  "collectionDownload.nothing": {
+    "defaultMessage": "A gyűjtemény egyik projektje sem tölthető le együtt."
+  },
+  "collectionDownload.plugin": {
+    "defaultMessage": "Bővítmény"
+  },
+  "collectionDownload.projectCount": {
+    "defaultMessage": "{count, plural, one {# kompatibilis projekt} other {# kompatibilis projekt}}"
+  },
+  "collectionDownload.resolvingProgress": {
+    "defaultMessage": "A megfelelő verziók keresése… {done, number} / {total, number}"
+  },
+  "collectionDownload.resourcepack": {
+    "defaultMessage": "Forráscsomag"
+  },
+  "collectionDownload.retry": {
+    "defaultMessage": "Újra"
+  },
+  "collectionDownload.shader": {
+    "defaultMessage": "Shader"
+  },
+  "collectionDownload.title": {
+    "defaultMessage": "Gyűjtemény letöltése"
+  },
+  "collectionDownload.unsupported": {
+    "defaultMessage": "Nem tartalmazhatja"
+  },
+  "collectionDownload.unsupportedDescription": {
+    "defaultMessage": "A modcsomagok és a szerverek nem kombinálhatók más projektekkel."
+  },
+  "collectionDownload.zip": {
+    "defaultMessage": "Zip fájl"
+  },
+  "collectionDownload.zipDescription": {
+    "defaultMessage": "A fájlok mappákba lesznek rendezve."
+  },
+  "collectionDownload.zipOnly": {
+    "defaultMessage": "Csak a zip fájlban"
+  },
+  "collectionDownload.zipOnlyDescription": {
+    "defaultMessage": "Egy modcsomag nem tartalmazhat bővítményeket."
+  },
+  "compareVersions.compareWith": {
+    "defaultMessage": "Összehasonlítás ezzel:"
+  },
+  "compareVersions.label": {
+    "defaultMessage": "Összehasonlítás az előzővel"
+  },
+  "compareVersions.tooltip": {
+    "defaultMessage": "Összehasonlítás a modsrc-ben található {version} fájllal"
+  },
+  "curseforgeComments.author": {
+    "defaultMessage": "Készítő"
+  },
+  "curseforgeComments.commentCount": {
+    "defaultMessage": "{count, plural, one {# hozzászólás} other {# hozzászólás}}"
+  },
+  "curseforgeComments.credit": {
+    "defaultMessage": "<link>A CurseForge</link>-on megjelenő, a közösség tagjai által írt hozzászólások."
+  },
+  "curseforgeComments.edited": {
+    "defaultMessage": "Szerkesztett"
+  },
+  "curseforgeComments.empty": {
+    "defaultMessage": "Még nincsenek hozzászólások"
+  },
+  "curseforgeComments.hideReplies": {
+    "defaultMessage": "{count, plural, one {# válasz elrejtése} other {# válasz elrejtése}}"
+  },
+  "curseforgeComments.loadError": {
+    "defaultMessage": "Nem sikerült betölteni a CurseForge-ról származó hozzászólásokat"
+  },
+  "curseforgeComments.loading": {
+    "defaultMessage": "Hozzászólások betöltése…"
+  },
+  "curseforgeComments.notFound": {
+    "defaultMessage": "Ez a projekt nem található meg a CurseForge-on."
+  },
+  "curseforgeComments.pinned": {
+    "defaultMessage": "Kitűzött"
+  },
+  "curseforgeComments.posted": {
+    "defaultMessage": "Közzétéve {time}"
+  },
+  "curseforgeComments.showReplies": {
+    "defaultMessage": "{count, plural, one {# hozzászólás megjelenítése} other {# hozzászólás megjelenítése}}"
+  },
+  "curseforgeComments.title": {
+    "defaultMessage": "Közösségi hozzászólások"
+  },
+  "curseforgeComments.writeComment": {
+    "defaultMessage": "Hozzászólás írása"
+  },
+  "curseforgeIntegrationButton.open": {
+    "defaultMessage": "Megnyitás a Modrinthon"
+  },
+  "customTheme.accent": {
+    "defaultMessage": "Kiemelés"
+  },
+  "customTheme.accentColor": {
+    "defaultMessage": "Kiemelőszín"
+  },
+  "customTheme.accentText": {
+    "defaultMessage": "Szöveg a kiemelőszínen"
+  },
+  "customTheme.base": {
+    "defaultMessage": "Alap"
+  },
+  "customTheme.blue": {
+    "defaultMessage": "Kék"
+  },
+  "customTheme.body": {
+    "defaultMessage": "Törzsszöveg"
+  },
+  "customTheme.cancel": {
+    "defaultMessage": "Mégse"
+  },
+  "customTheme.colors": {
+    "defaultMessage": "Színek"
+  },
+  "customTheme.createTitle": {
+    "defaultMessage": "Téma létrehozása"
+  },
+  "customTheme.dark": {
+    "defaultMessage": "Sötét"
+  },
+  "customTheme.delete": {
+    "defaultMessage": "Törlés"
+  },
+  "customTheme.divider": {
+    "defaultMessage": "Elválasztók"
+  },
+  "customTheme.editTitle": {
+    "defaultMessage": "Téma szerkesztése"
+  },
+  "customTheme.export": {
+    "defaultMessage": "Exportálás"
+  },
+  "customTheme.headings": {
+    "defaultMessage": "Címsorok"
+  },
+  "customTheme.light": {
+    "defaultMessage": "Világos"
+  },
+  "customTheme.name": {
+    "defaultMessage": "Név"
+  },
+  "customTheme.namePlaceholder": {
+    "defaultMessage": "A témám"
+  },
+  "customTheme.orange": {
+    "defaultMessage": "Narancssárga"
+  },
+  "customTheme.previewButton": {
+    "defaultMessage": "Letöltés"
+  },
+  "customTheme.previewDescription": {
+    "defaultMessage": "Így néz ki a témád a Modrinthon."
+  },
+  "customTheme.previewTitle": {
+    "defaultMessage": "Példaprojekt"
+  },
+  "customTheme.purple": {
+    "defaultMessage": "Lila"
+  },
+  "customTheme.red": {
+    "defaultMessage": "Piros"
+  },
+  "customTheme.save": {
+    "defaultMessage": "Mentés"
+  },
+  "customTheme.secondary": {
+    "defaultMessage": "Másodlagos szöveg"
+  },
+  "customTheme.startFrom": {
+    "defaultMessage": "Kiindulás"
+  },
+  "customTheme.startFromPlaceholder": {
+    "defaultMessage": "Válassz egy témát"
+  },
+  "customTheme.surfaces": {
+    "defaultMessage": "Felületek"
+  },
+  "customTheme.surfacesDescription": {
+    "defaultMessage": "A bal oldali oldalháttértől a jobb oldali szegélyekig."
+  },
+  "customTheme.text": {
+    "defaultMessage": "Szöveg"
+  },
+  "dependencyExplorer.centerView": {
+    "defaultMessage": "Nézet középre igazítása"
+  },
+  "dependencyExplorer.depth": {
+    "defaultMessage": "Mélység"
+  },
+  "dependencyExplorer.loading": {
+    "defaultMessage": "Betöltés..."
+  },
+  "dependencyExplorer.noDependencies": {
+    "defaultMessage": "Ennek a projektnek nincsenek függőségei"
+  },
+  "dependencyExplorer.reset": {
+    "defaultMessage": "Nézet visszaállítása"
+  },
+  "dependencyExplorer.search": {
+    "defaultMessage": "Függőségek keresése"
+  },
+  "dependencyExplorer.title": {
+    "defaultMessage": "Függőségi térkép"
+  },
+  "dependencyNode.collapse": {
+    "defaultMessage": "Függőségek összecsukása"
+  },
+  "dependencyNode.embedded": {
+    "defaultMessage": "Beágyazott"
+  },
+  "dependencyNode.expand": {
+    "defaultMessage": "Függőségek kibontása"
+  },
+  "dependencyNode.incompatible": {
+    "defaultMessage": "Inkompatibilis"
+  },
+  "dependencyNode.optional": {
+    "defaultMessage": "Opcionális"
+  },
+  "dependencyNode.required": {
+    "defaultMessage": "Szükséges"
+  },
+  "dependencySidebar.loadError": {
+    "defaultMessage": "Nem sikerült betölteni a függőségeket"
+  },
+  "dependencySidebar.loading": {
+    "defaultMessage": "Betöltés..."
+  },
+  "dependencySidebar.none": {
+    "defaultMessage": "Nincsenek függőségek"
+  },
+  "dependencySidebar.openExplorer": {
+    "defaultMessage": "Függőségi térkép megnyitása"
+  },
+  "dependencySidebar.title": {
+    "defaultMessage": "Függőségek"
+  },
+  "discordSidebar.loadError": {
+    "defaultMessage": "Nem sikerült betölteni a Discord adatokat"
+  },
+  "discordSidebar.loading": {
+    "defaultMessage": "Betöltés..."
+  },
+  "discordSidebar.members": {
+    "defaultMessage": "{count, plural, one {# tag} other {# tag}}"
+  },
+  "discordSidebar.online": {
+    "defaultMessage": "{count} online"
+  },
+  "discordSidebar.partnered": {
+    "defaultMessage": "Partnerkapcsolatban"
+  },
+  "errorNotice.message": {
+    "defaultMessage": "Ez a hiba összefügghet a Modrinth Extras bővítménnyel. Mielőtt jelentenéd a hibát a Modrinthnak, próbáld meg kikapcsolni a bővítményt, majd frissítsd az oldalt. Ha a hiba megszűnik, kérjük, <link>jelentsd itt</link>."
+  },
+  "moddexReviews.aesthetics": {
+    "defaultMessage": "Esztétika"
+  },
+  "moddexReviews.credit": {
+    "defaultMessage": "<link>A ModDex</link>-ről való értékelések, amelyeket a közössége tagjai írtak."
+  },
+  "moddexReviews.developer": {
+    "defaultMessage": "Fejlesztő"
+  },
+  "moddexReviews.developerResponse": {
+    "defaultMessage": "A fejlesztő válasza:"
+  },
+  "moddexReviews.edited": {
+    "defaultMessage": "Szerkesztett"
+  },
+  "moddexReviews.empty": {
+    "defaultMessage": "Még nincs írásos értékelés"
+  },
+  "moddexReviews.gameplay": {
+    "defaultMessage": "Játékmenet"
+  },
+  "moddexReviews.helpful": {
+    "defaultMessage": "{count, plural, one {# ember találta hasznosnak} other {# ember találta hasznosnak}}"
+  },
+  "moddexReviews.loadError": {
+    "defaultMessage": "Nem sikerült betölteni a ModDex-ből származó értékeléseket"
+  },
+  "moddexReviews.loading": {
+    "defaultMessage": "Értékelések betöltése…"
+  },
+  "moddexReviews.moderatorNote": {
+    "defaultMessage": "A moderátor megjegyzése:"
+  },
+  "moddexReviews.notFound": {
+    "defaultMessage": "Ez a projekt nem található meg a ModDex-en."
+  },
+  "moddexReviews.openModdex": {
+    "defaultMessage": "A ModDex megnyitása"
+  },
+  "moddexReviews.performance": {
+    "defaultMessage": "Teljesítmény"
+  },
+  "moddexReviews.playtime": {
+    "defaultMessage": "{hours, number} óra játékidő"
+  },
+  "moddexReviews.posted": {
+    "defaultMessage": "Közzétéve {time}"
+  },
+  "moddexReviews.rateLimited": {
+    "defaultMessage": "Túl sok lekérdezés érkezett a ModDex-hez. Próbáld újra egy perc múlva."
+  },
+  "moddexReviews.ratingsCount": {
+    "defaultMessage": "{count, plural, one {# értékelés} other {# értékelés}}"
+  },
+  "moddexReviews.sortBy": {
+    "defaultMessage": "Rendezés:"
+  },
+  "moddexReviews.sortHelpful": {
+    "defaultMessage": "A leghasznosabb"
+  },
+  "moddexReviews.sortLabel": {
+    "defaultMessage": "Értékelések rendezése"
+  },
+  "moddexReviews.sortNewest": {
+    "defaultMessage": "Legújabb"
+  },
+  "moddexReviews.sortOldest": {
+    "defaultMessage": "Legrégebbi"
+  },
+  "moddexReviews.sortRating": {
+    "defaultMessage": "Legmagasabb értékelésű"
+  },
+  "moddexReviews.title": {
+    "defaultMessage": "Közösségi értékelések"
+  },
+  "moddexReviews.writeReview": {
+    "defaultMessage": "Értékelés írása"
+  },
+  "modgradeSidebar.cannotCheck": {
+    "defaultMessage": "{count, plural, one {# fájl} other {# fájl}} nem tölthető le az ellenőrzésekhez"
+  },
+  "modgradeSidebar.checked": {
+    "defaultMessage": "{checked} / {total, plural, one {# legújabb fájl} other {# legújabb fájl}} ellenőrizve"
+  },
+  "modgradeSidebar.lastChecked": {
+    "defaultMessage": "Utolsó ellenőrzés {time}"
+  },
+  "modgradeSidebar.loadError": {
+    "defaultMessage": "Nem sikerült betölteni a Modgrade adatait"
+  },
+  "modgradeSidebar.malware": {
+    "defaultMessage": "Kártevőt találtak"
+  },
+  "modgradeSidebar.malwareElsewhere": {
+    "defaultMessage": "Csak egy másik platformon észlelt kártevőt"
+  },
+  "modgradeSidebar.notChecked": {
+    "defaultMessage": "Még nem ellenőrizték"
+  },
+  "modgradeSidebar.partlyChecked": {
+    "defaultMessage": "Részben ellenőrizve"
+  },
+  "modgradeSidebar.passed": {
+    "defaultMessage": "Nem talált problémákat"
+  },
+  "modgradeSidebar.possibleMalware": {
+    "defaultMessage": "Lehetséges kártevő egy beágyazott projektben"
+  },
+  "modgradeSidebar.readInPart": {
+    "defaultMessage": "{count, plural, one {# fájl} other {# fájl}} csak részben olvasható"
+  },
+  "modgradeSidebar.reason.discordWebhook": {
+    "defaultMessage": "Adatokat küld egy Discord-webhooknak"
+  },
+  "modgradeSidebar.reason.disguisedFile": {
+    "defaultMessage": "Olyan fájlt tartalmaz, amely nem az, amit a neve sugall"
+  },
+  "modgradeSidebar.reason.downloadsAndRunsCode": {
+    "defaultMessage": "A kódot anélkül tölti le és futtatja, hogy azt ellenőrizné"
+  },
+  "modgradeSidebar.reason.downloadsCodeHttp": {
+    "defaultMessage": "A kódot titkosítás nélkül tölti le"
+  },
+  "modgradeSidebar.reason.hiddenAddress": {
+    "defaultMessage": "Webcímet rejt el a kódjában"
+  },
+  "modgradeSidebar.reason.installsProgram": {
+    "defaultMessage": "Letölt vagy hordoz egy programot, majd elindítja"
+  },
+  "modgradeSidebar.reason.knownMalware": {
+    "defaultMessage": "Egyezik egy ismert kártevővel"
+  },
+  "modgradeSidebar.reason.licenceUnlockedCode": {
+    "defaultMessage": "Letölti és futtatja a licenckulccsal feloldott kódot"
+  },
+  "modgradeSidebar.reason.loadsCodeAtStart": {
+    "defaultMessage": "Indításkor egy rögzített címről tölti be a kódot"
+  },
+  "modgradeSidebar.reason.matchesSecurityReport": {
+    "defaultMessage": "Egy közbiztonsági jelentéssel egyezik"
+  },
+  "modgradeSidebar.reason.miner": {
+    "defaultMessage": "Egy rejtett kriptovaluta-bányászprogramot futtat"
+  },
+  "modgradeSidebar.reason.namesStartupPlaces": {
+    "defaultMessage": "Azokra a helyekre utal, amelyek a bejelentkezéskor elindítják a programokat"
+  },
+  "modgradeSidebar.reason.readsBrowserHistory": {
+    "defaultMessage": "Beolvassa a böngészőelőzményeket"
+  },
+  "modgradeSidebar.reason.readsClipboardCrypto": {
+    "defaultMessage": "Beolvassa a vágólapról a kriptovaluta-címeket"
+  },
+  "modgradeSidebar.reason.readsLoginData": {
+    "defaultMessage": "Beolvassa más programok bejelentkezési adatait"
+  },
+  "modgradeSidebar.reason.recordsAndClipboard": {
+    "defaultMessage": "Felveszi a mikrofon hangját vagy a képernyőt, és felülírja a vágólapot"
+  },
+  "modgradeSidebar.reason.remoteControl": {
+    "defaultMessage": "Lehetővé teszi mások számára, hogy parancsokat futtassanak a számítógépen vagy a szerveren"
+  },
+  "modgradeSidebar.reason.replacedProgram": {
+    "defaultMessage": "A legújabb fájl egy másik program, amely elrejti a címeit"
+  },
+  "modgradeSidebar.reason.runsDownloadedCode": {
+    "defaultMessage": "Rejtett kódot tölt le és futtat"
+  },
+  "modgradeSidebar.reason.sendsClipboard": {
+    "defaultMessage": "Elküldi a vágólap tartalmát"
+  },
+  "modgradeSidebar.reason.sendsComputerId": {
+    "defaultMessage": "Egy számítógép-azonosítót küld"
+  },
+  "modgradeSidebar.reason.sendsIpAddress": {
+    "defaultMessage": "Elküldi az IP-címet és a helyszínt a Discordnak"
+  },
+  "modgradeSidebar.reason.sendsScreenshots": {
+    "defaultMessage": "Képernyőképeket küld"
+  },
+  "modgradeSidebar.reason.sendsSessionToken": {
+    "defaultMessage": "A Minecraft bejelentkezési tokenjét a Mojangon kívülre továbbítja"
+  },
+  "modgradeSidebar.reason.startsAtLogin": {
+    "defaultMessage": "Úgy telepíti magát, hogy a bejelentkezéskor elinduljon"
+  },
+  "modgradeSidebar.reason.stealsLogins": {
+    "defaultMessage": "Ellopja a bejelentkezési adatokat, a tokeneket vagy a játékmunkamenetet"
+  },
+  "modgradeSidebar.reason.swapsCryptoAddresses": {
+    "defaultMessage": "Kicseréli a vágólapra másolt kriptovaluta-címeket"
+  },
+  "modgradeSidebar.someFiles": {
+    "defaultMessage": "Csak néhány fájl érintett"
+  },
+  "modgradeSidebar.unknownMalwareReason": {
+    "defaultMessage": "Egyéb rosszindulatú viselkedés"
+  },
+  "modgradeSidebar.unknownWarningReason": {
+    "defaultMessage": "Egyéb gyanús viselkedés"
+  },
+  "modgradeSidebar.viewReport": {
+    "defaultMessage": "Megtekintés a Modgrade-en"
+  },
+  "modgradeSidebar.warning": {
+    "defaultMessage": "Gyanús kódot találtak"
+  },
+  "modpacksSidebar.title": {
+    "defaultMessage": "Modcsomagok"
+  },
+  "monetizationBadge.demonetized": {
+    "defaultMessage": "Nem bevételszerző"
+  },
+  "monetizationBadge.forceDemonetized": {
+    "defaultMessage": "Bevételszerzés kikapcsolva"
+  },
+  "monetizationBadge.forceDemonetizedTitle": {
+    "defaultMessage": "A Modrinth munkatársai letiltották a projekt bevételszerzését"
+  },
+  "monetizationBadge.monetized": {
+    "defaultMessage": "Bevételszerző"
+  },
+  "notificationsIndicator.acceptInvite": {
+    "defaultMessage": "Meghívó elfogadása"
+  },
+  "notificationsIndicator.declineInvite": {
+    "defaultMessage": "Meghívó elutasítása"
+  },
+  "notificationsIndicator.label": {
+    "defaultMessage": "Értesítések"
+  },
+  "notificationsIndicator.markAllAsRead": {
+    "defaultMessage": "Összes megjelölése olvasottként"
+  },
+  "notificationsIndicator.markAsRead": {
+    "defaultMessage": "Megjelölés olvasottként"
+  },
+  "notificationsIndicator.noUnread": {
+    "defaultMessage": "Nincsenek olvasatlan értesítések"
+  },
+  "notificationsIndicator.projectUpdated": {
+    "defaultMessage": "{title} frissítve lett"
+  },
+  "notificationsIndicator.viewAll": {
+    "defaultMessage": "Összes megtekintése"
+  },
+  "notificationsIndicator.viewHistory": {
+    "defaultMessage": "Előzmények megtekintése"
+  },
+  "platformsSidebar.downloads": {
+    "defaultMessage": "{count, plural, one {# letöltés} other {# letöltés}}"
+  },
+  "platformsSidebar.loadError": {
+    "defaultMessage": "Nem sikerült betölteni az egyéb platformokat"
+  },
+  "platformsSidebar.loading": {
+    "defaultMessage": "Betöltés..."
+  },
+  "platformsSidebar.title": {
+    "defaultMessage": "Egyéb platformok"
+  },
+  "projectReviews.loading": {
+    "defaultMessage": "Értékelések betöltése…"
+  },
+  "projectReviews.notFoundDescription": {
+    "defaultMessage": "Ez a projekt nem található meg a {sources} oldalán."
+  },
+  "projectReviews.notFoundTitle": {
+    "defaultMessage": "Nem található meg az értékelő oldalakon"
+  },
+  "projectReviews.source": {
+    "defaultMessage": "Értékelés forrása"
+  },
+  "projectReviews.tab": {
+    "defaultMessage": "Értékelések"
+  },
+  "quickActions.checkingDownload": {
+    "defaultMessage": "Elérhető verzió ellenőrzése..."
+  },
+  "quickActions.copied": {
+    "defaultMessage": "Másolva!"
+  },
+  "quickActions.copyLink": {
+    "defaultMessage": "Hivatkozás másolása"
+  },
+  "quickActions.download": {
+    "defaultMessage": "Letöltés"
+  },
+  "quickActions.downloadUnavailable": {
+    "defaultMessage": "{loader, select, none {Nincs elérhető verzió a(z) {version} verzióhoz} other {Nincs elérhető verzió ehhez: {loader} {version}}}"
+  },
+  "quickActions.follow": {
+    "defaultMessage": "Követés"
+  },
+  "quickActions.newCollection": {
+    "defaultMessage": "Új gyűjtemény létrehozása"
+  },
+  "quickActions.noCollections": {
+    "defaultMessage": "Nem találhatók gyűjtemények."
+  },
+  "quickActions.save": {
+    "defaultMessage": "Mentés"
+  },
+  "quickActions.saved": {
+    "defaultMessage": "Mentve"
+  },
+  "quickActions.searchPlaceholder": {
+    "defaultMessage": "Keresés..."
+  },
+  "quickActions.unfollow": {
+    "defaultMessage": "Követés törlése"
+  },
+  "quickSearch.clearRecent": {
+    "defaultMessage": "Előzmények törlése"
+  },
+  "quickSearch.examples": {
+    "defaultMessage": "Példák"
+  },
+  "quickSearch.recent": {
+    "defaultMessage": "Előzmények"
+  },
+  "quickSearch.search": {
+    "defaultMessage": "Keresés"
+  },
+  "quickSearch.searchFor": {
+    "defaultMessage": "Keresési kifejezés: „{query}”"
+  },
+  "repositorySidebar.forks": {
+    "defaultMessage": "{count, plural, one {# elágazás} other {# elágazás}}"
+  },
+  "repositorySidebar.loadError": {
+    "defaultMessage": "Nem sikerült betölteni az adattár adatait"
+  },
+  "repositorySidebar.loading": {
+    "defaultMessage": "Betöltés..."
+  },
+  "repositorySidebar.openIssues": {
+    "defaultMessage": "{count, plural, one {# nyitott probléma} other {# nyitott probléma}}"
+  },
+  "repositorySidebar.openPRs": {
+    "defaultMessage": "{count, plural, one {# nyitott egyesítési kérelem} other {# nyitott egyesítési kérelem}}"
+  },
+  "repositorySidebar.stars": {
+    "defaultMessage": "{count, plural, one {# csillag} other {# csillag}}"
+  },
+  "repositorySidebar.title": {
+    "defaultMessage": "Adattár"
+  },
+  "reviewEstimate.days": {
+    "defaultMessage": "{count, plural, one {# nap} other {# nap}}"
+  },
+  "reviewEstimate.disclaimer": {
+    "defaultMessage": "Ne feledd, hogy ez csupán becslés. A tényleges felülvizsgálati idő projektenként eltérő lehet, és attól is függ, hogy a moderátorok mennyire elfoglaltak."
+  },
+  "reviewEstimate.estimate": {
+    "defaultMessage": "A hozzád hasonló, nemrég jóváhagyott projektek felülvizsgálata átlagosan <emphasis>{typical}</emphasis>ig tartott, a legtöbb esetben {low} és {high} között."
+  },
+  "reviewEstimate.estimateNoRange": {
+    "defaultMessage": "A hozzád hasonló, nemrég jóváhagyott projektek felülvizsgálata átlagosan <emphasis>{typical}</emphasis>ig tartott."
+  },
+  "reviewEstimate.expected": {
+    "defaultMessage": "A jelenlegi ütem alapján a projekted felülvizsgálata várhatóan <emphasis>{expected}</emphasis> történik meg."
+  },
+  "reviewEstimate.hours": {
+    "defaultMessage": "{count, plural, one {# óra} other {# óra}}"
+  },
+  "reviewEstimate.soon": {
+    "defaultMessage": "A jelenlegi ütem alapján a projekted felülvizsgálatára várhatóan <emphasis>hamarosan</emphasis> sor kerül."
+  },
+  "reviewEstimate.title": {
+    "defaultMessage": "Becsült felülvizsgálati idő"
+  },
+  "reviewStars.rating": {
+    "defaultMessage": "Értékelés: {rating} az 5-ből"
+  },
+  "sidebarLayout.customize": {
+    "defaultMessage": "Oldalsáv testreszabása"
+  },
+  "sidebarLayout.done": {
+    "defaultMessage": "Kész"
+  },
+  "sidebarLayout.drag": {
+    "defaultMessage": "Húzd az átrendezéshez"
+  },
+  "sidebarLayout.hide": {
+    "defaultMessage": "Elrejtés"
+  },
+  "sidebarLayout.resetOrder": {
+    "defaultMessage": "Sorrend visszaállítása"
+  },
+  "sidebarLayout.revert": {
+    "defaultMessage": "Visszaállítás"
+  },
+  "sidebarLayout.show": {
+    "defaultMessage": "Megjelenítés"
+  },
+  "snow.hat.label": {
+    "defaultMessage": "Legyen hó!"
+  },
+  "snow.started.text": {
+    "defaultMessage": "A kurzoroddal söpörd le a havat, vagy kattints valamire, hogy lerázd róla! A havazás leállításához írd be újra, hogy „snow”."
+  },
+  "snow.started.title": {
+    "defaultMessage": "Legyen hó!"
+  },
+  "snow.stopped.title": {
+    "defaultMessage": "Elállt a havazás"
+  },
+  "spigotReviews.authorResponse": {
+    "defaultMessage": "A szerző válasza:"
+  },
+  "spigotReviews.credit": {
+    "defaultMessage": "A <link>SpigotMC</link>-ről való értékelések, amelyeket a közössége tagjai írtak."
+  },
+  "spigotReviews.empty": {
+    "defaultMessage": "Még nincsenek értékelések"
+  },
+  "spigotReviews.loadError": {
+    "defaultMessage": "Nem sikerült betölteni a SpigotMC-ből származó értékeléseket"
+  },
+  "spigotReviews.loading": {
+    "defaultMessage": "Értékelések betöltése…"
+  },
+  "spigotReviews.notFound": {
+    "defaultMessage": "Ez a bővítmény nem található meg a SpigotMC-n."
+  },
+  "spigotReviews.posted": {
+    "defaultMessage": "Közzétéve {time}"
+  },
+  "spigotReviews.ratingsCount": {
+    "defaultMessage": "{count, plural, one {# értékelés} other {# értékelés}}"
+  },
+  "spigotReviews.sortBy": {
+    "defaultMessage": "Rendezés:"
+  },
+  "spigotReviews.sortLabel": {
+    "defaultMessage": "Értékelések rendezése"
+  },
+  "spigotReviews.sortLowestRating": {
+    "defaultMessage": "Legalacsonyabb értékelésű"
+  },
+  "spigotReviews.sortNewest": {
+    "defaultMessage": "Legújabb"
+  },
+  "spigotReviews.sortOldest": {
+    "defaultMessage": "Legrégebbi"
+  },
+  "spigotReviews.sortRating": {
+    "defaultMessage": "Legmagasabb értékelésű"
+  },
+  "spigotReviews.title": {
+    "defaultMessage": "Közösségi értékelések"
+  },
+  "spigotReviews.unknownAuthor": {
+    "defaultMessage": "SpigotMC-tag"
+  },
+  "spigotReviews.version": {
+    "defaultMessage": "{version} verzió"
+  },
+  "spigotReviews.writeReview": {
+    "defaultMessage": "Értékelés írása"
+  },
+  "themes.create": {
+    "defaultMessage": "Téma létrehozása"
+  },
+  "themes.delete": {
+    "defaultMessage": "Téma törlése"
+  },
+  "themes.edit": {
+    "defaultMessage": "Téma szerkesztése"
+  },
+  "themes.import": {
+    "defaultMessage": "Importálás"
+  },
+  "themes.importFailed": {
+    "defaultMessage": "Nem sikerült importálni a(z) {file} fájlt"
+  },
+  "themes.importInvalid": {
+    "defaultMessage": "Ez a fájl nem egy érvényes téma."
+  },
+  "themes.importNewer": {
+    "defaultMessage": "Ez a téma a Modrinth Extras egy újabb verziójával készült. A bővítmény frissítésével importálhatod."
+  },
+  "themes.limit": {
+    "defaultMessage": "Legfeljebb {max, plural, one {# egyéni témád} other {# egyéni témád}} lehet."
+  },
+  "themes.newTheme": {
+    "defaultMessage": "A témám"
+  },
+  "themes.section.classics": {
+    "defaultMessage": "Klasszikusok"
+  },
+  "themes.section.cursed": {
+    "defaultMessage": "Elátkozott"
+  },
+  "themes.section.custom": {
+    "defaultMessage": "Egyéni"
+  },
+  "themes.section.minecraft": {
+    "defaultMessage": "Minecraft"
+  },
+  "toolsSidebar.copied": {
+    "defaultMessage": "Másolva!"
+  },
+  "toolsSidebar.copyInstallCommand": {
+    "defaultMessage": "A „ {manager}” parancs másolása"
+  },
+  "toolsSidebar.decompileWith": {
+    "defaultMessage": "Visszafordítás ezzel: {tool}"
+  },
+  "toolsSidebar.generateEmbed": {
+    "defaultMessage": "Beágyazás létrehozása"
+  },
+  "toolsSidebar.title": {
+    "defaultMessage": "Eszközök"
+  },
+  "translateDescription.showOriginal": {
+    "defaultMessage": "Eredeti megjelenítése"
+  },
+  "translateDescription.translate": {
+    "defaultMessage": "Leírás fordítása"
+  },
+  "translateDescription.translating": {
+    "defaultMessage": "Fordítás..."
+  },
+  "updateNotice.description": {
+    "defaultMessage": "Nézd meg, milyen újdonságokat hozott ez a verzió!"
+  },
+  "updateNotice.title": {
+    "defaultMessage": "A Modrinth Extras frissült a {version} verzióra"
+  },
+  "updateNotice.turnOff": {
+    "defaultMessage": "Ne jelenjenek meg frissítési értesítések."
+  },
+  "updateNotice.whatsNew": {
+    "defaultMessage": "Újdonságok"
+  },
+  "wrapped.archetype.builder.description": {
+    "defaultMessage": "{downloads, plural, one {# letöltés} other {# letöltés}} ebben az évben. Nem is rossz!"
+  },
+  "wrapped.archetype.builder.fact": {
+    "defaultMessage": "{downloads, plural, one {# letöltés} other {# letöltés}} ebben az évben"
+  },
+  "wrapped.archetype.builder.title": {
+    "defaultMessage": "Az Építő"
+  },
+  "wrapped.archetype.explorer.description": {
+    "defaultMessage": "Még a legtöbb letöltést hozó országod is csak a letöltéseid {percent}%-áért felelt. A többi szinte a világ minden tájáról érkezett."
+  },
+  "wrapped.archetype.explorer.fact": {
+    "defaultMessage": "Letöltések a világ minden tájáról"
+  },
+  "wrapped.archetype.explorer.title": {
+    "defaultMessage": "A Felfedező"
+  },
+  "wrapped.archetype.eyebrow": {
+    "defaultMessage": "Idén te voltál"
+  },
+  "wrapped.archetype.loyalist.description": {
+    "defaultMessage": "A letöltéseid {percent}%-a a(z) {loader} betöltőhöz tartozott. Egyértelmű, hogy megvan a kedvenced."
+  },
+  "wrapped.archetype.loyalist.fact": {
+    "defaultMessage": "A letöltések {percent}%-a a(z) {loader} betöltőhöz tartozott"
+  },
+  "wrapped.archetype.loyalist.title": {
+    "defaultMessage": "A Hűséges"
+  },
+  "wrapped.archetype.modpack.description": {
+    "defaultMessage": "A letöltéseid {percent}%-a modcsomagokból érkezett. Rengeteg játékos használja a munkádat anélkül, hogy tudna róla."
+  },
+  "wrapped.archetype.modpack.fact": {
+    "defaultMessage": "A letöltések {percent}%-a modcsomagokból érkezett"
+  },
+  "wrapped.archetype.modpack.title": {
+    "defaultMessage": "A Modcsomagok Alapköve"
+  },
+  "wrapped.archetype.rising.description": {
+    "defaultMessage": "Júliustól kezdve havonta {times, number}-szer annyi letöltésed volt, mint az év első felében. Bármit is csináltál a nyáron, bevált!"
+  },
+  "wrapped.archetype.rising.fact": {
+    "defaultMessage": "Július óta {times, number}-szer annyi havi letöltés"
+  },
+  "wrapped.archetype.rising.title": {
+    "defaultMessage": "A Feltörekvő Csillag"
+  },
+  "wrapped.archetype.specialist.description": {
+    "defaultMessage": "A letöltéseid {percent}%-át a(z) {project} hozta. A legtöbben erről ismernek téged."
+  },
+  "wrapped.archetype.specialist.fact": {
+    "defaultMessage": "A(z) {project} hozta a letöltéseid {percent}%-át"
+  },
+  "wrapped.archetype.specialist.title": {
+    "defaultMessage": "A Specialista"
+  },
+  "wrapped.archetype.viral.description": {
+    "defaultMessage": "{date} napján a szokásos napi letöltésszámod {times, number}-szeresét érted el. Valaki valahol megosztott egy hivatkozást a projektedhez."
+  },
+  "wrapped.archetype.viral.fact": {
+    "defaultMessage": "A szokásos letöltésszám {times, number}-szerese {date} napján"
+  },
+  "wrapped.archetype.viral.title": {
+    "defaultMessage": "A Váratlan Siker"
+  },
+  "wrapped.archetype.workshop.description": {
+    "defaultMessage": "A letöltéseid {count, plural, one {# projekt között oszlottak meg} other {# projekt között oszlottak meg}}, egyik sem emelkedett ki igazán a többi közül."
+  },
+  "wrapped.archetype.workshop.fact": {
+    "defaultMessage": "A letöltések {count, plural, one {# projekt között oszlottak meg} other {# projekt között oszlottak meg}}"
+  },
+  "wrapped.archetype.workshop.title": {
+    "defaultMessage": "A Műhely"
+  },
+  "wrapped.banner.description": {
+    "defaultMessage": "A Modrinth Extras visszatekintett az alkotóként töltött évedre: a letöltésekre, a legsikeresebb projektjeidre, a játékosaid származási helyére és még sok másra."
+  },
+  "wrapped.banner.open": {
+    "defaultMessage": "Saját évösszefoglalóm megnyitása"
+  },
+  "wrapped.banner.title": {
+    "defaultMessage": "Megérkezett a {year}. évi évösszefoglalód!"
+  },
+  "wrapped.bestDay.caption": {
+    "defaultMessage": "letöltés egyetlen nap alatt. Ez a napi átlagod {times, number}-szerese."
+  },
+  "wrapped.bestDay.eyebrow": {
+    "defaultMessage": "A legsikeresebb napod: {date}"
+  },
+  "wrapped.card.archetype": {
+    "defaultMessage": "Idén én voltam"
+  },
+  "wrapped.card.bestDay": {
+    "defaultMessage": "Legsikeresebb nap"
+  },
+  "wrapped.card.country": {
+    "defaultMessage": "Legtöbb letöltést hozó ország"
+  },
+  "wrapped.card.downloads": {
+    "defaultMessage": "Letöltések"
+  },
+  "wrapped.card.hours": {
+    "defaultMessage": "{count, plural, one {{hours} óra} other {{hours} óra}}"
+  },
+  "wrapped.card.name": {
+    "defaultMessage": "Évösszefoglaló"
+  },
+  "wrapped.card.playtime": {
+    "defaultMessage": "Mások játékideje"
+  },
+  "wrapped.card.topProject": {
+    "defaultMessage": "Legnépszerűbb projekt"
+  },
+  "wrapped.card.twin": {
+    "defaultMessage": "Alkotói hasonmásom"
+  },
+  "wrapped.card.views": {
+    "defaultMessage": "Oldalmegtekintések"
+  },
+  "wrapped.countries.caption": {
+    "defaultMessage": "A letöltéseid {percent}%-a. A projektjeid bejárták a világot:"
+  },
+  "wrapped.countries.eyebrow": {
+    "defaultMessage": "A letöltéseid többsége innen érkezett:"
+  },
+  "wrapped.done": {
+    "defaultMessage": "Kész"
+  },
+  "wrapped.downloads.caption": {
+    "defaultMessage": "alkalommal, {count, plural, one {# projektből} other {# projektből}}, és {views, plural, one {# megtekintést} other {# megtekintést}} értek el."
+  },
+  "wrapped.downloads.eyebrow": {
+    "defaultMessage": "{year} során ennyiszer töltötték le a projektjeidet:"
+  },
+  "wrapped.downloads.monthTooltip": {
+    "defaultMessage": "{month}: {downloads, plural, one {# letöltés} other {# letöltés}}"
+  },
+  "wrapped.empty.description": {
+    "defaultMessage": "Az évösszefoglaló az alkotóknak szól. Tegyél közzé egy projektet, és látogass vissza jövő decemberben!"
+  },
+  "wrapped.empty.title": {
+    "defaultMessage": "Idén még nem volt letöltésed"
+  },
+  "wrapped.failed.description": {
+    "defaultMessage": "A Modrinth jelenleg leterhelt lehet. Próbáld újra egy kis idő múlva."
+  },
+  "wrapped.failed.title": {
+    "defaultMessage": "Nem sikerült betölteni az évösszefoglalódat"
+  },
+  "wrapped.gameVersions.caption": {
+    "defaultMessage": "A letöltéseid {percent}%-a ehhez a Minecraft-verzióhoz tartozott."
+  },
+  "wrapped.gameVersions.eyebrow": {
+    "defaultMessage": "A verzió, amellyel mindenki játszott"
+  },
+  "wrapped.goTo": {
+    "defaultMessage": "Ugrás a(z) {number}. diára"
+  },
+  "wrapped.intro.description": {
+    "defaultMessage": "Nézzük meg, mi mindent értek el a projektjeid {year} során!"
+  },
+  "wrapped.intro.greeting": {
+    "defaultMessage": "Üdvözlünk!"
+  },
+  "wrapped.intro.heading": {
+    "defaultMessage": "Évösszefoglaló"
+  },
+  "wrapped.loaders.caption": {
+    "defaultMessage": "A letöltéseid {percent}%-a ehhez a betöltőhöz tartozott."
+  },
+  "wrapped.loaders.eyebrow": {
+    "defaultMessage": "A játékosaid kedvence:"
+  },
+  "wrapped.loading": {
+    "defaultMessage": "Az évösszefoglalód összeállítása..."
+  },
+  "wrapped.modpacks.caption": {
+    "defaultMessage": "letöltés olyan játékosoktól, akik a munkádat tartalmazó modcsomagot telepítették."
+  },
+  "wrapped.modpacks.captionWithList": {
+    "defaultMessage": "letöltés modcsomagokból. A munkád {count, plural, one {# nyilvános modcsomagban szerepel} other {# nyilvános modcsomagban szerepel}}, például ezekben:"
+  },
+  "wrapped.modpacks.eyebrow": {
+    "defaultMessage": "A modcsomagok ennyi letöltést hoztak neked:"
+  },
+  "wrapped.modpacks.includedCaption": {
+    "defaultMessage": "{count, plural, one {nyilvános modcsomagban szerepel. Íme:} other {nyilvános modcsomagban szerepel. Íme a legnépszerűbbek:}}"
+  },
+  "wrapped.modpacks.includedEyebrow": {
+    "defaultMessage": "A munkád"
+  },
+  "wrapped.mute": {
+    "defaultMessage": "Zene némítása"
+  },
+  "wrapped.next": {
+    "defaultMessage": "Következő"
+  },
+  "wrapped.playtime.caption": {
+    "defaultMessage": "órát töltöttek a Modrinth Appan a projektjeiddel. Ez több mint {days, plural, one {# nap} other {# nap}}."
+  },
+  "wrapped.playtime.eyebrow": {
+    "defaultMessage": "A játékosok"
+  },
+  "wrapped.previous": {
+    "defaultMessage": "Előző"
+  },
+  "wrapped.promo.description": {
+    "defaultMessage": "Tekints vissza az alkotóként töltött évedre: a letöltésekre, a legsikeresebb projektjeidre, a játékosaid származási helyére és még sok másra."
+  },
+  "wrapped.promo.open": {
+    "defaultMessage": "Saját évösszefoglalóm megnyitása"
+  },
+  "wrapped.promo.pageDescription": {
+    "defaultMessage": "A Modrinth Extras visszatekintett az alkotóként töltött évedre: a letöltésekre, a legsikeresebb projektjeidre, a játékosaid származási helyére és még sok másra."
+  },
+  "wrapped.promo.title": {
+    "defaultMessage": "Megérkezett a {year}. évi évösszefoglalód!"
+  },
+  "wrapped.retry": {
+    "defaultMessage": "Újrapróbálás"
+  },
+  "wrapped.revenue.caption": {
+    "defaultMessage": "a projektoldalaidon megjelenő hirdetésekből."
+  },
+  "wrapped.revenue.coffee": {
+    "defaultMessage": "{count, plural, one {csésze kávé} other {csésze kávé}}"
+  },
+  "wrapped.revenue.coffeeShare": {
+    "defaultMessage": "egy csésze kávé ára. Kezdetnek nem rossz."
+  },
+  "wrapped.revenue.eyebrow": {
+    "defaultMessage": "A projektjeid ennyit kerestek:"
+  },
+  "wrapped.revenue.gpu": {
+    "defaultMessage": "{count, plural, one {felsőkategóriás videokártya} other {felsőkategóriás videokártya}}"
+  },
+  "wrapped.revenue.keyboard": {
+    "defaultMessage": "{count, plural, one {mechanikus billentyűzet} other {mechanikus billentyűzet}}"
+  },
+  "wrapped.revenue.minecraft": {
+    "defaultMessage": "{count, plural, one {Minecraft-példány} other {Minecraft-példány}}"
+  },
+  "wrapped.revenue.pc": {
+    "defaultMessage": "{count, plural, one {gamer számítógép} other {gamer számítógép}}"
+  },
+  "wrapped.revenue.realms": {
+    "defaultMessage": "{count, plural, one {hónap Minecraft Realms-előfizetés} other {hónap Minecraft Realms-előfizetés}}"
+  },
+  "wrapped.revenue.reveal": {
+    "defaultMessage": "Bevételem megtekintése"
+  },
+  "wrapped.share.copied": {
+    "defaultMessage": "Másolva"
+  },
+  "wrapped.share.copy": {
+    "defaultMessage": "Kép másolása"
+  },
+  "wrapped.share.copyFailed": {
+    "defaultMessage": "A másolás nem sikerült, ezért a kép letöltődött."
+  },
+  "wrapped.share.download": {
+    "defaultMessage": "Letöltés"
+  },
+  "wrapped.share.more": {
+    "defaultMessage": "Továbbiak"
+  },
+  "wrapped.share.pasteHint": {
+    "defaultMessage": "A kép a vágólapra került. Illeszd be a bejegyzésedbe!"
+  },
+  "wrapped.share.postOn": {
+    "defaultMessage": "Közzététel itt:"
+  },
+  "wrapped.share.postText": {
+    "defaultMessage": "Az én {year}. évem a Modrinthon. Készítsd el a saját évösszefoglalódat a Modrinth Extras-al:"
+  },
+  "wrapped.share.previewAlt": {
+    "defaultMessage": "Az évösszefoglaló kártyád"
+  },
+  "wrapped.share.title": {
+    "defaultMessage": "Oszd meg az évedet!"
+  },
+  "wrapped.signedOut.description": {
+    "defaultMessage": "Az évösszefoglaló megmutatja, hogyan teljesítettek a projektjeid, ezért először jelentkezz be a Modrinthba!"
+  },
+  "wrapped.signedOut.title": {
+    "defaultMessage": "Jelentkezz be az évösszefoglalód megtekintéséhez"
+  },
+  "wrapped.start": {
+    "defaultMessage": "Kezdjük!"
+  },
+  "wrapped.title": {
+    "defaultMessage": "Évösszefoglaló"
+  },
+  "wrapped.topProjects.caption": {
+    "defaultMessage": "Az összes idei letöltésed {percent}%-át ez a projekt hozta."
+  },
+  "wrapped.topProjects.eyebrow": {
+    "defaultMessage": "A legtöbbet letöltött projekted"
+  },
+  "wrapped.topProjects.only": {
+    "defaultMessage": "Idén {count, plural, one {{downloads} alkalommal töltötték le} other {{downloads} alkalommal töltötték le}}."
+  },
+  "wrapped.twin.caption": {
+    "defaultMessage": "Az ő {project} projektje hasonlít leginkább a te {ownProject} projektedhez."
+  },
+  "wrapped.twin.eyebrow": {
+    "defaultMessage": "Az alkotói hasonmásod"
+  },
+  "wrapped.unmute": {
+    "defaultMessage": "Zene bekapcsolása"
   }
 }
 
