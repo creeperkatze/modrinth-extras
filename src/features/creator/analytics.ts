@@ -12,6 +12,7 @@ export interface CreatorProject {
 	id: string
 	name: string
 	downloads: number
+	organizationId: string | null
 }
 
 type MetricValues = Record<MetricKind, number>
@@ -33,15 +34,14 @@ export interface AnalyticsSeries {
 // The website sends at most this many projects per analytics request
 const PROJECT_IDS_PER_REQUEST = 40
 
+// Includes the projects of every organization the user is in, like the website's analytics
 export async function fetchCreatorProjects(userId: string): Promise<CreatorProject[]> {
-	const projects = await modrinthClient.request<Labrinth.Projects.v3.Project[]>(
-		`/user/${userId}/projects`,
-		{ api: 'labrinth', version: 3 },
-	)
+	const { projects } = await modrinthClient.labrinth.users_v3.getAllProjects(userId)
 	return projects.map((project) => ({
 		id: project.id,
 		name: project.name,
 		downloads: project.downloads,
+		organizationId: project.organization ?? null,
 	}))
 }
 

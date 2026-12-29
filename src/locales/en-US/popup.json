@@ -314,6 +314,9 @@
   "popup.about.website.description": {
     "defaultMessage": "Learn more about Modrinth Extras"
   },
+  "popup.creator.allProjects": {
+    "defaultMessage": "All projects"
+  },
   "popup.creator.analytics": {
     "defaultMessage": "Analytics"
   },
@@ -370,6 +373,9 @@
   },
   "popup.creator.views": {
     "defaultMessage": "Views"
+  },
+  "popup.creator.yourProjects": {
+    "defaultMessage": "Your projects"
   },
   "popup.data.description": {
     "defaultMessage": "Export, import or reset your settings, custom themes and profiles."

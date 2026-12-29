@@ -89,6 +89,7 @@ export default defineConfig({
 		define: {
 			'import.meta.env.MOCK_HOSTING': JSON.stringify(!!process.env.MOCK_HOSTING),
 			'import.meta.env.MOCK_NOTIFICATIONS': JSON.stringify(!!process.env.MOCK_NOTIFICATIONS),
+			'import.meta.env.MOCK_ORGANIZATIONS': JSON.stringify(process.env.MOCK_ORGANIZATIONS ?? ''),
 		},
 		plugins: [
 			svgLoader({

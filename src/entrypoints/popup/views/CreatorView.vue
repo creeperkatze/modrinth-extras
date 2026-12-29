@@ -36,7 +36,7 @@
 
 				<PopupSection v-else :title="formatMessage(messages['popup.creator.analytics'])" bare>
 					<template #actions>
-						<Tabs v-model:value="days" :tabs="rangeTabs" class="shrink-0" />
+						<Tabs v-if="!canPickScope" v-model:value="days" :tabs="rangeTabs" class="shrink-0" />
 						<IconButton
 							v-tooltip="formatMessage(messages['popup.creator.fullAnalytics'])"
 							size="sm"
@@ -47,6 +47,19 @@
 							<ArrowUpRightIcon aria-hidden="true" />
 						</IconButton>
 					</template>
+
+					<!-- Both don't fit next to the title -->
+					<div v-if="canPickScope" class="flex items-center justify-between gap-2">
+						<Combobox
+							v-model="scope"
+							class="min-w-0 !w-auto"
+							:options="scopeOptions"
+							:dropdown-min-width="200"
+							show-icon-in-selected
+							trigger-class="!h-[38px] !px-3"
+						/>
+						<Tabs v-model:value="days" :tabs="rangeTabs" class="shrink-0" />
+					</div>
 
 					<div class="grid grid-cols-3 gap-2">
 						<StatCard
@@ -131,11 +144,14 @@ import {
 	CurrencyIcon,
 	DownloadIcon,
 	EyeIcon,
+	LayersIcon,
 	PlusIcon,
 	SpinnerIcon,
+	UserIcon,
 } from '@modrinth/assets'
 import {
 	Button,
+	Combobox,
 	defineMessages,
 	IconButton,
 	Tabs,
@@ -177,6 +193,7 @@ import { openModrinth, openWrappedOnModrinth } from '../utils/tabs'
 
 const CACHE_MAX_AGE = 15 * 60_000
 const RANGE_STORAGE_KEY = 'popup-creator-range'
+const SCOPE_STORAGE_KEY = 'popup-creator-scope'
 const RANGES = [7, 30, 90]
 const CHART_PROJECT_LIMIT = 8
 // Above this the website shows the raw difference instead of a percentage
@@ -244,6 +261,14 @@ const messages = defineMessages({
 		id: 'popup.creator.fullRevenue',
 		defaultMessage: 'Open full revenue',
 	},
+	'popup.creator.yourProjects': {
+		id: 'popup.creator.yourProjects',
+		defaultMessage: 'Your projects',
+	},
+	'popup.creator.allProjects': {
+		id: 'popup.creator.allProjects',
+		defaultMessage: 'All projects',
+	},
 	'popup.creator.views': {
 		id: 'popup.creator.views',
 		defaultMessage: 'Views',
@@ -292,6 +317,28 @@ watch(days, (value) => {
 	}
 })
 
+function savedScope(): string {
+	try {
+		return localStorage.getItem(SCOPE_STORAGE_KEY) === 'all' ? 'all' : 'own'
+	} catch {
+		return 'own'
+	}
+}
+
+const scope = ref(savedScope())
+watch(scope, (value) => {
+	try {
+		localStorage.setItem(SCOPE_STORAGE_KEY, value)
+	} catch {
+		// Remembering the scope is optional
+	}
+})
+
+const scopeOptions = computed(() => [
+	{ value: 'own', label: formatMessage(messages['popup.creator.yourProjects']), icon: UserIcon },
+	{ value: 'all', label: formatMessage(messages['popup.creator.allProjects']), icon: LayersIcon },
+])
+
 const metric = ref<MetricKind>('downloads')
 
 const rangeTabs = computed(() =>
@@ -301,16 +348,27 @@ const rangeTabs = computed(() =>
 	})),
 )
 
-const { data: projects, loading: projectsLoading } = useCachedResource<CreatorProject[]>(
+const { data: allProjects, loading: projectsLoading } = useCachedResource<CreatorProject[]>(
 	() => (account.value ? `creator-projects:${account.value.id}` : null),
 	() => fetchCreatorProjects(account.value!.id),
 	CACHE_MAX_AGE,
 )
 
+const ownProjects = computed(() => allProjects.value?.filter((project) => !project.organizationId))
+
+// Like the website, there is only a choice with both personal and organization projects
+const canPickScope = computed(
+	() => !!ownProjects.value?.length && ownProjects.value.length < allProjects.value!.length,
+)
+const activeScope = computed(() => (canPickScope.value ? scope.value : 'all'))
+const projects = computed(() =>
+	activeScope.value === 'own' ? ownProjects.value : allProjects.value,
+)
+
 const projectIds = computed(() => projects.value?.map((project) => project.id) ?? [])
 const hasProjects = computed(() => projectIds.value.length > 0)
 
-// Wrapped also counts projects of owned organizations, which the list above leaves out
+// Wrapped leaves out organizations the user is only a member of, so it needs its own check
 const { data: hasWrapped } = useCachedResource(
 	() =>
 		account.value && settings.wrapped.enabled && wrappedYear()
@@ -322,7 +380,9 @@ const { data: hasWrapped } = useCachedResource(
 
 const { data: range, failed: rangeFailed } = useCachedResource(
 	() =>
-		account.value && hasProjects.value ? `analytics-range:${account.value.id}:${days.value}` : null,
+		account.value && hasProjects.value
+			? `analytics-range:${account.value.id}:${activeScope.value}:${days.value}`
+			: null,
 	() => fetchAnalyticsRange(projectIds.value, days.value),
 	CACHE_MAX_AGE,
 )
