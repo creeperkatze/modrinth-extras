@@ -17,9 +17,6 @@
   "collectionDownload.compatibleDescription": {
     "defaultMessage": "One game version and loader."
   },
-  "collectionDownload.datapack": {
-    "defaultMessage": "Data pack"
-  },
   "collectionDownload.dependencies": {
     "defaultMessage": "Include dependencies"
   },
@@ -86,9 +83,6 @@
   "collectionDownload.missing": {
     "defaultMessage": "Missing"
   },
-  "collectionDownload.mod": {
-    "defaultMessage": "Mod"
-  },
   "collectionDownload.mode": {
     "defaultMessage": "Download"
   },
@@ -113,9 +107,6 @@
   "collectionDownload.nothing": {
     "defaultMessage": "None of the projects in this collection can be downloaded together."
   },
-  "collectionDownload.plugin": {
-    "defaultMessage": "Plugin"
-  },
   "collectionDownload.pluginLoader": {
     "defaultMessage": "Server software"
   },
@@ -128,17 +119,11 @@
   "collectionDownload.resolving": {
     "defaultMessage": "Finding the right versions…"
   },
-  "collectionDownload.resourcepack": {
-    "defaultMessage": "Resource pack"
-  },
   "collectionDownload.retry": {
     "defaultMessage": "Retry"
   },
   "collectionDownload.saveIncomplete": {
     "defaultMessage": "Save without them"
-  },
-  "collectionDownload.shader": {
-    "defaultMessage": "Shader"
   },
   "collectionDownload.size": {
     "defaultMessage": "{loaded} of {total}"

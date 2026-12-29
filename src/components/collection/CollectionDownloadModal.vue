@@ -265,7 +265,6 @@ import { reportError } from '../../core/telemetry'
 import {
 	bestSelection,
 	type CollectionProject,
-	type ContentKind,
 	fetchReleaseVersions,
 	loadCollection,
 	MOD_LOADERS,
@@ -366,7 +365,6 @@ const messages = defineMessages({
 		id: 'collectionDownload.zipOnlyDescription',
 		defaultMessage: "A modpack can't contain plugins.",
 	},
-	'collectionDownload.plugin': { id: 'collectionDownload.plugin', defaultMessage: 'Plugin' },
 	'collectionDownload.projectCount': {
 		id: 'collectionDownload.projectCount',
 		defaultMessage: '{count, plural, one {# compatible project} other {# compatible projects}}',
@@ -427,14 +425,8 @@ const messages = defineMessages({
 		id: 'collectionDownload.unsupportedDescription',
 		defaultMessage: "Modpacks and servers can't be combined with other projects.",
 	},
-	'collectionDownload.mod': { id: 'collectionDownload.mod', defaultMessage: 'Mod' },
-	'collectionDownload.resourcepack': {
-		id: 'collectionDownload.resourcepack',
-		defaultMessage: 'Resource pack',
-	},
-	'collectionDownload.shader': { id: 'collectionDownload.shader', defaultMessage: 'Shader' },
-	'collectionDownload.datapack': { id: 'collectionDownload.datapack', defaultMessage: 'Data pack' },
 	'collectionDownload.cancel': { id: 'collectionDownload.cancel', defaultMessage: 'Cancel' },
+	'collectionDownload.button': { id: 'collectionDownload.button', defaultMessage: 'Download' },
 	'collectionDownload.download': {
 		id: 'collectionDownload.download',
 		defaultMessage: 'Download {count, plural, one {# project} other {# projects}}',
@@ -500,32 +492,30 @@ function modeLabel(item: Mode): string {
 // Files for different versions and loaders can't make up a modpack
 const exportFormat = computed(() => (mode.value === 'everything' ? 'zip' : format.value))
 
-function entryDetails({ kind, version, loaders }: ResolvedEntry): string {
-	if (mode.value === 'compatible') return `${kindLabel(kind)} · ${version.version_number}`
-	const details = [kindLabel(kind)]
-	if (kind === 'mod' || kind === 'plugin') {
-		details.push(loaders.map((name) => formatLoader(formatMessage, name)).join(', '))
-	}
-	const gameVersion = version.game_versions?.at(-1)
-	if (gameVersion) details.push(gameVersion)
-	return details.join(' · ')
-}
-
 // A project that is both a mod and a plugin has two files
 function entryKey(entry: ResolvedEntry): string {
 	return `${entry.project.id}-${entry.kind}`
 }
 
 function projectItem(project: CollectionProject): ProjectListItem {
-	return { key: project.id, name: project.name, iconUrl: project.iconUrl }
+	return { key: project.id, project, kind: project.kind }
 }
 
 function entryItem(entry: ResolvedEntry): ProjectListItem {
+	const { project, kind, version, loaders } = entry
 	const key = entryKey(entry)
 	return {
-		...projectItem(entry.project),
 		key,
-		details: entryDetails(entry),
+		project,
+		kind,
+		versionNumber: version.version_number,
+		tags:
+			mode.value === 'everything'
+				? {
+						gameVersion: version.game_versions?.at(-1),
+						loaders: kind === 'mod' || kind === 'plugin' ? loaders : [],
+					}
+				: undefined,
 		badge: entry.dependency ? formatMessage(messages['collectionDownload.dependency']) : undefined,
 		status: statuses.get(key),
 	}
@@ -626,15 +616,13 @@ const notIncludedDescription = computed(() => {
 		: formatMessage(messages['collectionDownload.incompatibleVersionDescription'], { gameVersion })
 })
 
-const downloadLabel = computed(() =>
-	formatMessage(messages['collectionDownload.download'], {
-		count: new Set(included.value.map((entry) => entry.project.id)).size,
-	}),
-)
-
-function kindLabel(kind: ContentKind): string {
-	return formatMessage(messages[`collectionDownload.${kind}`])
-}
+const downloadLabel = computed(() => {
+	const count = new Set(included.value.map((entry) => entry.project.id)).size
+	// The count isn't known yet, or still the one of the previous pick
+	return resolving.value || count === 0
+		? formatMessage(messages['collectionDownload.button'])
+		: formatMessage(messages['collectionDownload.download'], { count })
+})
 
 // API errors can contain the collection's projects, so only their status is reported
 function report(action: string, err: unknown) {
