@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Added
+
+- Hungarian is now available as a language, thanks to [Szabó Andris](https://crowdin.com/profile/SzabAndris1001) and [dani](https://crowdin.com/profile/daniyt_th).
+- Japanese is now available as a language, thanks to [あれい](https://crowdin.com/profile/AZer0) and [Finity 2010](https://crowdin.com/profile/Finity2010).
+
+### Changed
+
+- Updated translations.
+
 ### Fixed
 
 - The scrollbar in the popup no longer fades out along with the content.
