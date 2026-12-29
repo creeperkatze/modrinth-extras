@@ -5,11 +5,20 @@
   "collectionDownload.cancel": {
     "defaultMessage": "取消"
   },
+  "collectionDownload.compatible": {
+    "defaultMessage": "兼容"
+  },
+  "collectionDownload.compatibleDescription": {
+    "defaultMessage": "一个游戏版本和一个加载器。"
+  },
   "collectionDownload.datapack": {
     "defaultMessage": "数据包"
   },
   "collectionDownload.dependencies": {
     "defaultMessage": "包含依赖项"
+  },
+  "collectionDownload.dependenciesDescription": {
+    "defaultMessage": "添加了所包含的模组和插件运行所需的内容。"
   },
   "collectionDownload.dependency": {
     "defaultMessage": "依赖项"
@@ -20,6 +29,12 @@
   "collectionDownload.downloading": {
     "defaultMessage": "正在下载，已完成 {done} / {total}"
   },
+  "collectionDownload.everything": {
+    "defaultMessage": "一切"
+  },
+  "collectionDownload.everythingDescription": {
+    "defaultMessage": "每个项目的最新版本。"
+  },
   "collectionDownload.exportFailed": {
     "defaultMessage": "无法下载该收藏夹"
   },
@@ -28,6 +43,9 @@
   },
   "collectionDownload.failed": {
     "defaultMessage": "无法加载此收藏夹中的项目。"
+  },
+  "collectionDownload.format": {
+    "defaultMessage": "格式"
   },
   "collectionDownload.gameVersion": {
     "defaultMessage": "游戏版本"
@@ -53,17 +71,35 @@
   "collectionDownload.mod": {
     "defaultMessage": "模组"
   },
+  "collectionDownload.mode": {
+    "defaultMessage": "下载"
+  },
   "collectionDownload.mrpack": {
     "defaultMessage": "整合包"
+  },
+  "collectionDownload.mrpackDescription": {
+    "defaultMessage": "适用于 Modrinth App 及其他启动器。"
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "目前尚无适用于 {gameVersion} 的 {loader} 版本。"
   },
+  "collectionDownload.noVersion": {
+    "defaultMessage": "找不到文件。"
+  },
   "collectionDownload.noneIncluded": {
     "defaultMessage": "目前尚无任何项目支持此游戏版本和加载器。"
   },
+  "collectionDownload.notIncluded": {
+    "defaultMessage": "不包含"
+  },
   "collectionDownload.nothing": {
     "defaultMessage": "此合集中没有任何项目可共同兼容并打包下载。"
+  },
+  "collectionDownload.plugin": {
+    "defaultMessage": "插件"
+  },
+  "collectionDownload.pluginLoader": {
+    "defaultMessage": "服务器软件"
   },
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, other {# 兼容项目}}"
@@ -86,8 +122,20 @@
   "collectionDownload.unsupported": {
     "defaultMessage": "不可包含"
   },
+  "collectionDownload.unsupportedDescription": {
+    "defaultMessage": "整合包和服务器不能与其他项目结合使用。"
+  },
   "collectionDownload.zip": {
     "defaultMessage": "Zip 文件"
+  },
+  "collectionDownload.zipDescription": {
+    "defaultMessage": "文件已分类到文件夹中。"
+  },
+  "collectionDownload.zipOnly": {
+    "defaultMessage": "仅在 zip 文件中"
+  },
+  "collectionDownload.zipOnlyDescription": {
+    "defaultMessage": "整合包中不能包含插件。"
   },
   "compareVersions.compareWith": {
     "defaultMessage": "与...比较"
@@ -631,6 +679,9 @@
   },
   "quickSearch.search": {
     "defaultMessage": "搜索"
+  },
+  "quickSearch.searchFor": {
+    "defaultMessage": "搜索“{query}”"
   },
   "repositorySidebar.forks": {
     "defaultMessage": "{count, plural, one {# 个fork} other {# 个fork}}"

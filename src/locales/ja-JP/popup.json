@@ -1,18 +1,156 @@
 {
+  "feature.activitySparkline.days": {
+    "defaultMessage": "{count, plural, other {# 日}}"
+  },
+  "feature.activitySparkline.timeRange": {
+    "defaultMessage": "時間範囲"
+  },
+  "feature.browserNotifications.exampleMessage": {
+    "defaultMessage": "これはModrinth Extrasからの通知例です！"
+  },
+  "feature.browserNotifications.exampleTitle": {
+    "defaultMessage": "通知の例"
+  },
+  "feature.browserNotifications.sendTest": {
+    "defaultMessage": "テストを送信"
+  },
   "feature.browserNotifications.title": {
     "defaultMessage": "ブラウザーの通知"
+  },
+  "feature.collectionDownload.title": {
+    "defaultMessage": "コレクションのダウンロード"
+  },
+  "feature.compareVersions.title": {
+    "defaultMessage": "バージョンを比較"
+  },
+  "feature.curseforgeIntegration.description": {
+    "defaultMessage": "CurseForgeのプロジェクトページに「Modrinthで開く」ボタンを追加する。"
+  },
+  "feature.curseforgeIntegration.openIn.current": {
+    "defaultMessage": "現在のタブ"
+  },
+  "feature.curseforgeIntegration.openIn.new": {
+    "defaultMessage": "新しいタブ"
+  },
+  "feature.dependencyExplorer.description": {
+    "defaultMessage": "依存関係ツリー全体を探索するためのインタラクティブなグラフ。"
+  },
+  "feature.dependencyExplorer.disabledTooltip": {
+    "defaultMessage": "依存関係を有効にする必要があります"
+  },
+  "feature.dependencyExplorer.title": {
+    "defaultMessage": "依存関係エクスプローラー"
+  },
+  "feature.dependencySidebar.title": {
+    "defaultMessage": "依存関係"
+  },
+  "feature.discordSidebar.description": {
+    "defaultMessage": "リンクされたDiscordサーバーのサーバー名、説明、メンバー数、オンライン数。"
+  },
+  "feature.discordSidebar.title": {
+    "defaultMessage": "Discord"
+  },
+  "feature.galleryBackground.description": {
+    "defaultMessage": "プロジェクトページで、注目のギャラリー画像を背景バナーとして表示する。"
   },
   "feature.galleryBackground.title": {
     "defaultMessage": "ギャラリーの背景"
   },
+  "feature.githubSidebar.description": {
+    "defaultMessage": "リンク先のGitHub、GitLab、Forgejo、Tangled、Bitbucketのリポジトリに関するスター、issue、プルリクエスト、およびフォーク。"
+  },
+  "feature.githubSidebar.title": {
+    "defaultMessage": "リポジトリ"
+  },
+  "feature.modgradeSidebar.description": {
+    "defaultMessage": "プロジェクトのModgradeセキュリティチェックの結果を表示する。"
+  },
+  "feature.modgradeSidebar.title": {
+    "defaultMessage": "Modgrade"
+  },
+  "feature.modpacksSidebar.description": {
+    "defaultMessage": "そのMODが収録されているすべてのMODパックを表示する。"
+  },
+  "feature.modpacksSidebar.title": {
+    "defaultMessage": "Modパック"
+  },
+  "feature.monetizationBadge.description": {
+    "defaultMessage": "サイドバーにプロジェクトの収益化状況を表示する。"
+  },
   "feature.monetizationBadge.title": {
     "defaultMessage": "モネタイズのバッジ"
+  },
+  "feature.notificationBadge.description": {
+    "defaultMessage": "拡張機能のアイコン上に、最新の未読通知数をバッジとして表示する。"
   },
   "feature.notificationBadge.title": {
     "defaultMessage": "通知のバッジ"
   },
+  "feature.notifications.description": {
+    "defaultMessage": "現在のページを離れることなく、ヘッダー上で未読通知を確認・管理・消去する。"
+  },
   "feature.notifications.title": {
     "defaultMessage": "通知"
+  },
+  "feature.platformsSidebar.description": {
+    "defaultMessage": "CurseForge、Hangar、SpigotMC、Smithedで、同じプロジェクトや作者を見つける。"
+  },
+  "feature.platformsSidebar.title": {
+    "defaultMessage": "他のプラットフォーム"
+  },
+  "feature.quickActions.description": {
+    "defaultMessage": "プロジェクトカードから直接、プロジェクトをダウンロード、フォロー、保存する。"
+  },
+  "feature.quickActions.downloadDependencies": {
+    "defaultMessage": "依存関係をダウンロード"
+  },
+  "feature.quickActions.gameVersion": {
+    "defaultMessage": "ゲームバージョン"
+  },
+  "feature.quickActions.modLoader": {
+    "defaultMessage": "Modローダー"
+  },
+  "feature.quickActions.pluginLoader": {
+    "defaultMessage": "プラグインローダー"
+  },
+  "feature.quickActions.shaderLoader": {
+    "defaultMessage": "シェーダーローダー"
+  },
+  "feature.quickActions.title": {
+    "defaultMessage": "クイックアクション"
+  },
+  "feature.quickActions.useSearchFilters": {
+    "defaultMessage": "検索ページフィルタに一致"
+  },
+  "feature.quickSearch.title": {
+    "defaultMessage": "クイック検索"
+  },
+  "feature.reviewEstimate.description": {
+    "defaultMessage": "最近承認されたプロジェクトがどれくらいかかったかに基づいて、プロジェクトがレビューを待つ時間を推定する。"
+  },
+  "feature.reviewEstimate.title": {
+    "defaultMessage": "レビュー時間の見積もり"
+  },
+  "feature.reviews.curseforge": {
+    "defaultMessage": "CurseForgeのコメント"
+  },
+  "feature.reviews.description": {
+    "defaultMessage": "ModDex、CurseForge、SpigotMCのコミュニティレビューがあるプロジェクトにレビュータブを追加する。"
+  },
+  "feature.reviews.moddex": {
+    "defaultMessage": "ModDexのレビュー"
+  },
+  "feature.reviews.spigot": {
+    "defaultMessage": "SpigotMCのレビュー"
+  },
+  "feature.reviews.title": {
+    "defaultMessage": "レビュー"
+  },
+  "feature.snow.description": {
+    "defaultMessage": "Modrinthに雪を降らせます。雪はカードやボタンに積もり、カーソルで払い落とすことができます。"
+  },
+  "feature.snow.title": {
+    "defaultMessage": "雪"
   },
   "feature.telemetry.disabledTooltip": {
     "defaultMessage": "Firefoxのデータ収集設定で制御しています"
@@ -20,14 +158,458 @@
   "feature.telemetry.title": {
     "defaultMessage": "テレメンタラリー"
   },
+  "feature.themes.accentColor": {
+    "defaultMessage": "アクセントカラー"
+  },
+  "feature.themes.customAccent": {
+    "defaultMessage": "カスタムアクセントカラー"
+  },
+  "feature.themes.description": {
+    "defaultMessage": "Modrinthに加えて独自のカラーテーマを追加します。"
+  },
+  "feature.themes.presets": {
+    "defaultMessage": "プリセットテーマを含める"
+  },
+  "feature.themes.title": {
+    "defaultMessage": "テーマ"
+  },
+  "feature.toolsSidebar.decompiler": {
+    "defaultMessage": "逆コンパイラ"
+  },
+  "feature.toolsSidebar.description": {
+    "defaultMessage": "埋め込みの生成、Modマネージャのインストールコマンドのコピー、modの逆コンパイル。"
+  },
+  "feature.toolsSidebar.modManager": {
+    "defaultMessage": "Modマネージャー"
+  },
+  "feature.toolsSidebar.title": {
+    "defaultMessage": "ツール"
+  },
+  "feature.translateDescription.description": {
+    "defaultMessage": "プロジェクトの説明が異なる場合、プロジェクトの説明をあなたの言語に翻訳します。"
+  },
+  "feature.translateDescription.disabledTooltip": {
+    "defaultMessage": "このブラウザでサポートされていない API が必要です"
+  },
   "feature.translateDescription.title": {
     "defaultMessage": "概要を翻訳"
+  },
+  "feature.updateNotice.description": {
+    "defaultMessage": "拡張機能の更新後、Modrinthにバナーが表示され、変更点のリンクが表示されます。"
+  },
+  "feature.updateNotice.title": {
+    "defaultMessage": "更新通知"
+  },
+  "popup.about.bug": {
+    "defaultMessage": "バグを報告"
+  },
+  "popup.about.changelog": {
+    "defaultMessage": "変更履歴"
+  },
+  "popup.about.changelog.description": {
+    "defaultMessage": "各バージョンの新機能を見る"
+  },
+  "popup.about.checking": {
+    "defaultMessage": "アップデートの確認"
+  },
+  "popup.about.discord": {
+    "defaultMessage": "Discord サーバー"
+  },
+  "popup.about.donate": {
+    "defaultMessage": "寄付"
+  },
+  "popup.about.feature": {
+    "defaultMessage": "機能のリクエスト"
+  },
+  "popup.about.feature.description": {
+    "defaultMessage": "拡張機能のアイデアを提案する"
+  },
+  "popup.about.license": {
+    "defaultMessage": "ライセンス"
+  },
+  "popup.about.notAffiliated": {
+    "defaultMessage": "Modrinth とは提携していません"
+  },
+  "popup.about.privacy": {
+    "defaultMessage": "プライバシー"
+  },
+  "popup.about.review": {
+    "defaultMessage": "レビューを残す"
+  },
+  "popup.about.review.description": {
+    "defaultMessage": "{store} で拡張機能を評価する"
+  },
+  "popup.about.star": {
+    "defaultMessage": "GitHubでスターを付ける"
+  },
+  "popup.about.translate": {
+    "defaultMessage": "翻訳に協力"
+  },
+  "popup.about.upToDate": {
+    "defaultMessage": "最新です"
+  },
+  "popup.about.updateAvailable": {
+    "defaultMessage": "v{version} が利用可能です"
+  },
+  "popup.about.website": {
+    "defaultMessage": "ウェブサイト"
+  },
+  "popup.about.website.description": {
+    "defaultMessage": "Modrinth Extrasの詳細はこちら"
+  },
+  "popup.creator.analytics": {
+    "defaultMessage": "分析"
+  },
+  "popup.creator.availableNow": {
+    "defaultMessage": "今すぐ利用可能"
+  },
+  "popup.creator.createProject": {
+    "defaultMessage": "プロジェクトを作成"
+  },
+  "popup.creator.downloads": {
+    "defaultMessage": "ダウンロード"
+  },
+  "popup.creator.loading": {
+    "defaultMessage": "プロジェクトを読み込み中…"
+  },
+  "popup.creator.noProjectsDescription": {
+    "defaultMessage": "プロジェクトを公開すると、その閲覧数、ダウンロード数、収益がここに表示されます。"
+  },
+  "popup.creator.rangeDays": {
+    "defaultMessage": "{days}日"
+  },
+  "popup.creator.total": {
+    "defaultMessage": "合計"
+  },
+  "popup.creator.views": {
+    "defaultMessage": "閲覧数"
+  },
+  "popup.data.description": {
+    "defaultMessage": "設定、カスタムテーマやプロファイルのエクスポート、インポート、リセットを行います。"
+  },
+  "popup.data.export": {
+    "defaultMessage": "エクスポート"
+  },
+  "popup.data.exportLabel": {
+    "defaultMessage": "設定をエクスポート"
+  },
+  "popup.data.failed": {
+    "defaultMessage": "設定を保存できませんでした。もう一度やり直してください。"
+  },
+  "popup.data.import": {
+    "defaultMessage": "インポート"
+  },
+  "popup.data.importLabel": {
+    "defaultMessage": "設定をインポート"
+  },
+  "popup.data.importMessage": {
+    "defaultMessage": "現在の設定、カスタムテーマ、プロファイルを置き換えます。元に戻すことはできません。"
+  },
+  "popup.data.importTitle": {
+    "defaultMessage": "設定をインポートしますか？"
+  },
+  "popup.data.invalid": {
+    "defaultMessage": "このファイルにはModrinth Extras の設定は含まれていません。"
+  },
+  "popup.data.newer": {
+    "defaultMessage": "このファイルは新しいバージョンのものです。まず拡張機能を更新してください。"
+  },
+  "popup.data.resetLabel": {
+    "defaultMessage": "設定をリセット"
+  },
+  "popup.data.title": {
+    "defaultMessage": "データ"
+  },
+  "popup.discordPrompt.join": {
+    "defaultMessage": "サーバーに参加"
   },
   "popup.discordPrompt.title": {
     "defaultMessage": "Discordを参加する"
   },
+  "popup.donatePrompt.donate": {
+    "defaultMessage": "寄付"
+  },
+  "popup.donatePrompt.message": {
+    "defaultMessage": "Modrinth Extrasは常に無料で、オープンソースであり、広告もありません。 もし役に立ったと思ったら、少しでよいので、寄付で開発を支援することを検討してください。"
+  },
+  "popup.donatePrompt.title": {
+    "defaultMessage": "拡張機能を支援"
+  },
+  "popup.group.extension": {
+    "defaultMessage": "拡張機能"
+  },
   "popup.group.general": {
     "defaultMessage": "一般"
+  },
+  "popup.group.sidebar": {
+    "defaultMessage": "サイドバー"
+  },
+  "popup.hosting.actionFailed": {
+    "defaultMessage": "サーバーを {action, select, Start {起動} Stop {停止} other {再起動}} できませんでした。"
+  },
+  "popup.hosting.allServers": {
+    "defaultMessage": "すべてのサーバーを開く"
+  },
+  "popup.hosting.broken": {
+    "defaultMessage": "このサーバーに問題が発生しました。ダッシュボードを開いてください。"
+  },
+  "popup.hosting.copyAddress": {
+    "defaultMessage": "アドレスをコピー"
+  },
+  "popup.hosting.cpu": {
+    "defaultMessage": "CPU"
+  },
+  "popup.hosting.crashed": {
+    "defaultMessage": "サーバーがクラッシュしました。ダッシュボードを開いて確認してください。"
+  },
+  "popup.hosting.emptyTitle": {
+    "defaultMessage": "サーバーはまだありません"
+  },
+  "popup.hosting.failed": {
+    "defaultMessage": "あなたのサーバーを読み込めませんでした"
+  },
+  "popup.hosting.installing": {
+    "defaultMessage": "インストール中…"
+  },
+  "popup.hosting.loading": {
+    "defaultMessage": "サーバーを読み込み中…"
+  },
+  "popup.hosting.manageBilling": {
+    "defaultMessage": "請求の管理"
+  },
+  "popup.hosting.memory": {
+    "defaultMessage": "メモリ"
+  },
+  "popup.hosting.noPermission": {
+    "defaultMessage": "この操作を行う権限がありません"
+  },
+  "popup.hosting.restart": {
+    "defaultMessage": "再起動"
+  },
+  "popup.hosting.servers": {
+    "defaultMessage": "サーバー"
+  },
+  "popup.hosting.start": {
+    "defaultMessage": "起動"
+  },
+  "popup.hosting.startingServer": {
+    "defaultMessage": "サーバーを起動中…"
+  },
+  "popup.hosting.stop": {
+    "defaultMessage": "停止"
+  },
+  "popup.hosting.stopping": {
+    "defaultMessage": "停止中"
+  },
+  "popup.hosting.storage": {
+    "defaultMessage": "ストレージ"
+  },
+  "popup.hosting.upgrade": {
+    "defaultMessage": "アップグレード"
+  },
+  "popup.introductionTour.creator.title": {
+    "defaultMessage": "作者"
+  },
+  "popup.introductionTour.hosting.description": {
+    "defaultMessage": "Modrinth Hostingのサーバーを確認し、起動、停止、または再起動を行います。"
+  },
+  "popup.introductionTour.hosting.title": {
+    "defaultMessage": "ホスティング"
+  },
+  "popup.introductionTour.notifications.title": {
+    "defaultMessage": "通知"
+  },
+  "popup.introductionTour.search.description": {
+    "defaultMessage": "Modrinthを開かずにMod、Modパック、サーバーなどを検索します。"
+  },
+  "popup.introductionTour.search.title": {
+    "defaultMessage": "検索"
+  },
+  "popup.introductionTour.settings.description": {
+    "defaultMessage": "Modrinth Extrasが提供するすべての機能をカスタマイズします。"
+  },
+  "popup.introductionTour.settings.title": {
+    "defaultMessage": "設定"
+  },
+  "popup.introductionTour.skip": {
+    "defaultMessage": "スキップ"
+  },
+  "popup.nav.about": {
+    "defaultMessage": "概要"
+  },
+  "popup.nav.back": {
+    "defaultMessage": "戻る"
+  },
+  "popup.nav.creator": {
+    "defaultMessage": "作者"
+  },
+  "popup.nav.hosting": {
+    "defaultMessage": "ホスティング"
+  },
+  "popup.nav.notifications": {
+    "defaultMessage": "通知"
+  },
+  "popup.nav.search": {
+    "defaultMessage": "検索"
+  },
+  "popup.nav.settings": {
+    "defaultMessage": "設定"
+  },
+  "popup.notifications.emptyDescription": {
+    "defaultMessage": "プロジェクトの最新情報、招待、モデレーターからのメッセージがここに表示されます。"
+  },
+  "popup.notifications.emptyTitle": {
+    "defaultMessage": "未読の通知はありません"
+  },
+  "popup.notifications.failed": {
+    "defaultMessage": "通知を読み込めませんでした"
+  },
+  "popup.notifications.loading": {
+    "defaultMessage": "通知を読み込み中…"
+  },
+  "popup.notifications.markAllAsRead": {
+    "defaultMessage": "すべて既読にする"
+  },
+  "popup.notifications.signIn": {
+    "defaultMessage": "ここに通知を表示するにはサインインしてください。"
+  },
+  "popup.notifications.unread": {
+    "defaultMessage": "未読"
+  },
+  "popup.notifications.viewAll": {
+    "defaultMessage": "すべて表示"
+  },
+  "popup.notifications.viewHistory": {
+    "defaultMessage": "履歴を表示"
+  },
+  "popup.project.by": {
+    "defaultMessage": "by {author}"
+  },
+  "popup.project.environment.client": {
+    "defaultMessage": "クライアント"
+  },
+  "popup.project.environment.clientAndServer": {
+    "defaultMessage": "クライアントとサーバー"
+  },
+  "popup.project.environment.clientOrServer": {
+    "defaultMessage": "クライアントまたはサーバー"
+  },
+  "popup.project.environment.dedicatedServer": {
+    "defaultMessage": "専用サーバー"
+  },
+  "popup.project.environment.server": {
+    "defaultMessage": "サーバー"
+  },
+  "popup.project.environment.singleplayer": {
+    "defaultMessage": "シングルプレイヤー"
+  },
+  "popup.resetSettings.button": {
+    "defaultMessage": "リセット"
+  },
+  "popup.resetSettings.cancel": {
+    "defaultMessage": "キャンセル"
+  },
+  "popup.resetSettings.confirmMessage": {
+    "defaultMessage": "言語とサイドバーのレイアウトを含むすべての設定がデフォルトに戻り、カスタムテーマとクイックアクションプロファイルが削除されます。 この操作は元に戻せません。"
+  },
+  "popup.resetSettings.confirmTitle": {
+    "defaultMessage": "すべての設定をリセットしますか？"
+  },
+  "popup.search.clear": {
+    "defaultMessage": "検索をクリア"
+  },
+  "popup.search.failedHeading": {
+    "defaultMessage": "検索に失敗しました"
+  },
+  "popup.search.noResults": {
+    "defaultMessage": "プロジェクトが見つかりません"
+  },
+  "popup.search.placeholder": {
+    "defaultMessage": "Modrinth を検索"
+  },
+  "popup.search.placeholder.datapack": {
+    "defaultMessage": "データパックを検索"
+  },
+  "popup.search.placeholder.mod": {
+    "defaultMessage": "Modを検索"
+  },
+  "popup.search.placeholder.modpack": {
+    "defaultMessage": "Modパックを検索"
+  },
+  "popup.search.placeholder.plugin": {
+    "defaultMessage": "プラグインを検索"
+  },
+  "popup.search.placeholder.resourcepack": {
+    "defaultMessage": "リソースパックを検索"
+  },
+  "popup.search.placeholder.server": {
+    "defaultMessage": "サーバを検索"
+  },
+  "popup.search.placeholder.shader": {
+    "defaultMessage": "シェーダーを検索"
+  },
+  "popup.search.searching": {
+    "defaultMessage": "検索中…"
+  },
+  "popup.search.type.all": {
+    "defaultMessage": "すべて"
+  },
+  "popup.search.type.datapack": {
+    "defaultMessage": "データパック"
+  },
+  "popup.search.type.mod": {
+    "defaultMessage": "Mod"
+  },
+  "popup.search.type.modpack": {
+    "defaultMessage": "Modパック"
+  },
+  "popup.search.type.plugin": {
+    "defaultMessage": "プラグイン"
+  },
+  "popup.search.type.resourcepack": {
+    "defaultMessage": "リソースパック"
+  },
+  "popup.search.type.server": {
+    "defaultMessage": "サーバー"
+  },
+  "popup.search.type.shader": {
+    "defaultMessage": "シェーダー"
+  },
+  "popup.signIn.button": {
+    "defaultMessage": "サインイン"
+  },
+  "popup.signIn.title": {
+    "defaultMessage": "Modrinth にサインイン"
+  },
+  "popup.tab.projects": {
+    "defaultMessage": "プロジェクト"
+  },
+  "quickActionProfiles.choose": {
+    "defaultMessage": "プロファイルを選択"
+  },
+  "quickActionProfiles.defaultName": {
+    "defaultMessage": "プロファイル"
+  },
+  "quickActionProfiles.delete": {
+    "defaultMessage": "プロファイルを削除"
+  },
+  "quickActionProfiles.limit": {
+    "defaultMessage": "最大で {max, plural, other {# プロファイル}}を保存できます。"
+  },
+  "quickActionProfiles.name": {
+    "defaultMessage": "プロファイル名"
+  },
+  "quickActionProfiles.new": {
+    "defaultMessage": "新しいプロファイル"
+  },
+  "quickActionProfiles.profile": {
+    "defaultMessage": "プロファイル"
+  },
+  "quickActionProfiles.rename": {
+    "defaultMessage": "プロファイル名を変更"
+  },
+  "quickActionProfiles.save": {
+    "defaultMessage": "プロファイルとして保存"
   },
   "search.any": {
     "defaultMessage": "任意"

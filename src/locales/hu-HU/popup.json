@@ -69,7 +69,7 @@
     "defaultMessage": "Függőségek"
   },
   "feature.discordSidebar.description": {
-    "defaultMessage": "Szervernév, leírás, tagok száma és online száma a kapcsolt Discord szervereknél."
+    "defaultMessage": "Az összekapcsolt Discord-szerver neve, leírása, tagjainak száma és az éppen online lévő felhasználók száma."
   },
   "feature.discordSidebar.title": {
     "defaultMessage": "Discord"
@@ -80,26 +80,23 @@
   "feature.galleryBackground.title": {
     "defaultMessage": "Galéria háttér"
   },
-  "feature.githubSidebar.description": {
-    "defaultMessage": "Csillagok, problémák, pull requestek és forkok a kapcsolt GitHub, GitLab, Codeberg és Bitbucket tárolókhoz."
-  },
   "feature.githubSidebar.title": {
-    "defaultMessage": "Repository"
+    "defaultMessage": "Adattár"
   },
   "feature.modgradeSidebar.description": {
     "defaultMessage": "A projekt Modgrade biztonsági ellenőrzés eredményeinek megjelenítése."
   },
   "feature.modgradeSidebar.title": {
-    "defaultMessage": "Mod értékelés"
+    "defaultMessage": "Modgrade"
   },
   "feature.modpacksSidebar.description": {
     "defaultMessage": "Mutasd az összes modpackot, amelyben a mod szerepel."
   },
   "feature.modpacksSidebar.title": {
-    "defaultMessage": "Modpackek"
+    "defaultMessage": "Modcsomagok"
   },
   "feature.monetizationBadge.description": {
-    "defaultMessage": "A projekt monetizációs állapotának megjelenítése az oldalsávban."
+    "defaultMessage": "A projekt monetizációs állapotának megjelenítése az oldalsávon."
   },
   "feature.monetizationBadge.title": {
     "defaultMessage": "Monetizációs jelvény"
@@ -207,7 +204,7 @@
     "defaultMessage": "Dekompiláló"
   },
   "feature.toolsSidebar.description": {
-    "defaultMessage": "Beágyazások generálása, modkezelő telepítési parancsok másolása és modok dekompilálása."
+    "defaultMessage": "Beágyazások létrehozása, modkezelői telepítési parancsok másolása és modok visszafordítása."
   },
   "feature.toolsSidebar.modManager": {
     "defaultMessage": "Modkezelő"

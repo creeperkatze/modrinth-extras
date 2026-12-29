@@ -81,7 +81,7 @@
     "defaultMessage": "Galerie-Hintergrund"
   },
   "feature.githubSidebar.description": {
-    "defaultMessage": "Sterne, Issues, Pull-Requests und Forks für verknüpfte Repos auf GitHub, GitLab, Codeberg und Bitbucket."
+    "defaultMessage": "Sterne, Issues, Pull-Requests und Forks für verknüpfte Repos auf GitHub, GitLab, Forgejo, Tangled und Bitbucket."
   },
   "feature.githubSidebar.title": {
     "defaultMessage": "Repository"
@@ -238,6 +238,9 @@
   },
   "feature.wrapped.description": {
     "defaultMessage": "Dein Jahr als Ersteller auf ein paar Folien, dazu eine Karte zum Teilen. Im Dezember und Januar kannst du es jederzeit im Dashboard bei deinen Projekten öffnen."
+  },
+  "feature.wrapped.title": {
+    "defaultMessage": "Wrapped"
   },
   "popup.about.bug": {
     "defaultMessage": "Fehler melden"

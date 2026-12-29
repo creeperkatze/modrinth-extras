@@ -455,8 +455,143 @@
   "modgradeSidebar.notChecked": {
     "defaultMessage": "Not checked yet"
   },
+  "modgradeSidebar.partlyChecked": {
+    "defaultMessage": "Parzialmente verificato"
+  },
+  "modgradeSidebar.passed": {
+    "defaultMessage": "Nessun problema trovato"
+  },
+  "modgradeSidebar.possibleMalware": {
+    "defaultMessage": "Possibile malware incluso nel progetto"
+  },
+  "modgradeSidebar.readInPart": {
+    "defaultMessage": "{count, plural, one {# file solo parzialmente leggibile} other {# file solo parzialmente leggibili}}"
+  },
+  "modgradeSidebar.reason.discordWebhook": {
+    "defaultMessage": "Invia dati a un webhook Discord"
+  },
+  "modgradeSidebar.reason.disguisedFile": {
+    "defaultMessage": "Contiene un file che non corrisponde a ciò che indica il suo nome"
+  },
+  "modgradeSidebar.reason.downloadsAndRunsCode": {
+    "defaultMessage": "Scarica ed esegue codice senza verificarlo"
+  },
+  "modgradeSidebar.reason.downloadsCodeHttp": {
+    "defaultMessage": "Scarica codice senza crittografia"
+  },
+  "modgradeSidebar.reason.hiddenAddress": {
+    "defaultMessage": "Nasconde un indirizzo web nel suo codice"
+  },
+  "modgradeSidebar.reason.installsProgram": {
+    "defaultMessage": "Scarica o porta un programma e lo avvia"
+  },
+  "modgradeSidebar.reason.knownMalware": {
+    "defaultMessage": "Corrisponde a un malware noto"
+  },
+  "modgradeSidebar.reason.licenceUnlockedCode": {
+    "defaultMessage": "Scarica ed esegue codice sbloccato da una chiave di licenza"
+  },
+  "modgradeSidebar.reason.loadsCodeAtStart": {
+    "defaultMessage": "Carica codice da un indirizzo fisso all'avvio"
+  },
+  "modgradeSidebar.reason.matchesSecurityReport": {
+    "defaultMessage": "Corrisponde a una pubblica segnalazione sulla sicurezza"
+  },
+  "modgradeSidebar.reason.miner": {
+    "defaultMessage": "Esegue un miner di criptovalute nascosto"
+  },
+  "modgradeSidebar.reason.namesStartupPlaces": {
+    "defaultMessage": "Si riferisce a luoghi che si avviano all'accesso al sistema"
+  },
+  "modgradeSidebar.reason.readsBrowserHistory": {
+    "defaultMessage": "Legge la cronologia del browser"
+  },
+  "modgradeSidebar.reason.readsClipboardCrypto": {
+    "defaultMessage": "Legge indirizzi cripto dagli appunti"
+  },
+  "modgradeSidebar.reason.readsLoginData": {
+    "defaultMessage": "Legge dati di login da altri programmi"
+  },
+  "modgradeSidebar.reason.recordsAndClipboard": {
+    "defaultMessage": "Registra il microfono o lo schermo e sostituisce il contenuto degli appunti"
+  },
+  "modgradeSidebar.reason.remoteControl": {
+    "defaultMessage": "Permette ad altri di eseguire comandi sul computer o sul server"
+  },
+  "modgradeSidebar.reason.replacedProgram": {
+    "defaultMessage": "Il file più recente è un programma diverso che nasconde i suoi indirizzi"
+  },
+  "modgradeSidebar.reason.runsDownloadedCode": {
+    "defaultMessage": "Scarica codice nascosto e lo esegue"
+  },
+  "modgradeSidebar.reason.sendsClipboard": {
+    "defaultMessage": "Invia il contenuto degli appunti"
+  },
+  "modgradeSidebar.reason.sendsComputerId": {
+    "defaultMessage": "Invia un'identificatore del computer"
+  },
+  "modgradeSidebar.reason.sendsIpAddress": {
+    "defaultMessage": "Invia l'indirizzo IP e la posizione a Discord"
+  },
+  "modgradeSidebar.reason.sendsScreenshots": {
+    "defaultMessage": "Invia screenshot"
+  },
+  "modgradeSidebar.reason.sendsSessionToken": {
+    "defaultMessage": "Invia il token dell'login di Minecraft da qualche parte diversa da Mojang"
+  },
+  "modgradeSidebar.reason.startsAtLogin": {
+    "defaultMessage": "Si installa da solo per avviarsi all'login"
+  },
+  "modgradeSidebar.reason.stealsLogins": {
+    "defaultMessage": "Ruba credenziali di login, token o la sessione di gioco"
+  },
+  "modgradeSidebar.reason.swapsCryptoAddresses": {
+    "defaultMessage": "Sostituisce gli indirizzi crittografici copiati negli appunti"
+  },
+  "modgradeSidebar.someFiles": {
+    "defaultMessage": "Solo alcuni file sono influenzati"
+  },
+  "modgradeSidebar.unknownMalwareReason": {
+    "defaultMessage": "Altri comportamenti dannosi"
+  },
+  "modgradeSidebar.unknownWarningReason": {
+    "defaultMessage": "Altri comportamenti sospetti"
+  },
+  "modgradeSidebar.viewReport": {
+    "defaultMessage": "Visualizza su Modgrade"
+  },
+  "modgradeSidebar.warning": {
+    "defaultMessage": "Codice sospetto trovato"
+  },
+  "modpacksSidebar.title": {
+    "defaultMessage": "Pacchetti di mod"
+  },
+  "monetizationBadge.demonetized": {
+    "defaultMessage": "Non monetizzato"
+  },
+  "monetizationBadge.forceDemonetized": {
+    "defaultMessage": "Monetizzazione disattivata"
+  },
+  "monetizationBadge.forceDemonetizedTitle": {
+    "defaultMessage": "La monetizzazione di questo progetto è stata disattivata dallo staff di Modrinth"
+  },
+  "monetizationBadge.monetized": {
+    "defaultMessage": "Monetizzato"
+  },
+  "notificationsIndicator.acceptInvite": {
+    "defaultMessage": "Accetta invito"
+  },
+  "notificationsIndicator.declineInvite": {
+    "defaultMessage": "Rifiuta invito"
+  },
+  "notificationsIndicator.label": {
+    "defaultMessage": "Notifiche"
+  },
   "notificationsIndicator.markAllAsRead": {
     "defaultMessage": "Segna tutti come già letti"
+  },
+  "notificationsIndicator.markAsRead": {
+    "defaultMessage": "Segna come letto"
   },
   "notificationsIndicator.noUnread": {
     "defaultMessage": "Nessuna notifica non letta"
@@ -470,6 +605,72 @@
   "notificationsIndicator.viewHistory": {
     "defaultMessage": "Visualizza la cronologia"
   },
+  "platformsSidebar.downloads": {
+    "defaultMessage": "{count, plural, one {# download} other {# download}}"
+  },
+  "platformsSidebar.loadError": {
+    "defaultMessage": "Impossibile caricare le altre piattaforme"
+  },
+  "platformsSidebar.loading": {
+    "defaultMessage": "Caricamento"
+  },
+  "platformsSidebar.title": {
+    "defaultMessage": "Altre piattaforme"
+  },
+  "projectReviews.loading": {
+    "defaultMessage": "Caricamento delle recensioni..."
+  },
+  "projectReviews.notFoundDescription": {
+    "defaultMessage": "Questo progetto non è stato trovato su {sources}."
+  },
+  "projectReviews.notFoundTitle": {
+    "defaultMessage": "Non trovato sul sito delle recensioni"
+  },
+  "projectReviews.source": {
+    "defaultMessage": "Verifica le fonti"
+  },
+  "projectReviews.tab": {
+    "defaultMessage": "Recensioni"
+  },
+  "quickActions.checkingDownload": {
+    "defaultMessage": "Verifica della versione disponibile..."
+  },
+  "quickActions.copied": {
+    "defaultMessage": "Copiato!"
+  },
+  "quickActions.copyLink": {
+    "defaultMessage": "Copia link"
+  },
+  "quickActions.download": {
+    "defaultMessage": "Scarica"
+  },
+  "quickActions.downloadUnavailable": {
+    "defaultMessage": "{loader, select, none {Nessuna versione disponibile per {version}} other {Nessuna versione disponibile per {loader} {version}}}"
+  },
+  "quickActions.follow": {
+    "defaultMessage": "Segui"
+  },
+  "quickActions.newCollection": {
+    "defaultMessage": "Crea una nuova raccolta"
+  },
+  "quickActions.noCollections": {
+    "defaultMessage": "Nessuna raccolta trovata."
+  },
+  "quickActions.save": {
+    "defaultMessage": "Salva"
+  },
+  "quickActions.saved": {
+    "defaultMessage": "Salvato"
+  },
+  "quickActions.searchPlaceholder": {
+    "defaultMessage": "Cerca..."
+  },
+  "quickActions.unfollow": {
+    "defaultMessage": "Non seguire più"
+  },
+  "quickSearch.clearRecent": {
+    "defaultMessage": "Cancella recenti"
+  },
   "quickSearch.examples": {
     "defaultMessage": "Esempi"
   },
@@ -479,14 +680,224 @@
   "quickSearch.search": {
     "defaultMessage": "Cerca"
   },
+  "quickSearch.searchFor": {
+    "defaultMessage": "Cerca per \"{query}\""
+  },
+  "repositorySidebar.forks": {
+    "defaultMessage": "{count, plural, one {# fork} other {# fork}}"
+  },
+  "repositorySidebar.loadError": {
+    "defaultMessage": "Impossibile caricare i dati del repository"
+  },
+  "repositorySidebar.loading": {
+    "defaultMessage": "Caricamento"
+  },
+  "repositorySidebar.openIssues": {
+    "defaultMessage": "{count, plural, one {# problemi aperto} other {# problemi aperti}}"
+  },
+  "repositorySidebar.openPRs": {
+    "defaultMessage": "{count, plural, one {# pull request aperta} other {# pull request aperte}}"
+  },
+  "repositorySidebar.stars": {
+    "defaultMessage": "{count, plural, one {# star} other {# stars}}"
+  },
+  "repositorySidebar.title": {
+    "defaultMessage": "Repository"
+  },
+  "reviewEstimate.days": {
+    "defaultMessage": "{count, plural, one {# giorno} other {# giorni}}"
+  },
+  "reviewEstimate.disclaimer": {
+    "defaultMessage": "Tieni a mente che questa è solo una stima. I tempi effettivi di revisione variano da progetto a progetto e dipendono da quanto sono occupati i moderatori."
+  },
+  "reviewEstimate.estimate": {
+    "defaultMessage": "Progetti approvati di recente come il tuo hanno dovuto aspettare circa <emphasis>{typical}</emphasis> per essere revisionati, la maggior parte tra {low} e {high}."
+  },
+  "reviewEstimate.estimateNoRange": {
+    "defaultMessage": "Progetti approvati di recente come il tuo hanno dovuto aspettare circa <emphasis>{typical}</emphasis> per essere revisionati."
+  },
+  "reviewEstimate.expected": {
+    "defaultMessage": "A quel ritmo, il tuo dovrebbe essere revisionato <emphasis>{expected}</emphasis>"
+  },
+  "reviewEstimate.hours": {
+    "defaultMessage": "{count, plural, one {# ora} other {# ore}}"
+  },
+  "reviewEstimate.soon": {
+    "defaultMessage": "A quel ritmo, il tuo dovrebbe essere revisionato <emphasis>soon</emphasis>"
+  },
+  "reviewEstimate.title": {
+    "defaultMessage": "Tempo di revisione stimato"
+  },
+  "reviewStars.rating": {
+    "defaultMessage": "Valutato {rating} out of 5"
+  },
+  "sidebarLayout.customize": {
+    "defaultMessage": "Personalizza barra laterale"
+  },
+  "sidebarLayout.done": {
+    "defaultMessage": "Fatto"
+  },
+  "sidebarLayout.drag": {
+    "defaultMessage": "Trascina per riodinare"
+  },
+  "sidebarLayout.hide": {
+    "defaultMessage": "Nascondi"
+  },
+  "sidebarLayout.resetOrder": {
+    "defaultMessage": "Ripristina ordine"
+  },
+  "sidebarLayout.revert": {
+    "defaultMessage": "Annulla modifiche"
+  },
+  "sidebarLayout.show": {
+    "defaultMessage": "Mostra"
+  },
+  "snow.hat.label": {
+    "defaultMessage": "Fai nevicare"
+  },
+  "snow.started.text": {
+    "defaultMessage": "Spazza via la neve con il tuo cursore, o clicca su qualcosa per scuoterla di dosso. Scrivi neve di nuovo per farla fermare"
+  },
+  "snow.started.title": {
+    "defaultMessage": "Fai nevicare!"
+  },
+  "snow.stopped.title": {
+    "defaultMessage": "La neve si è fermata"
+  },
+  "spigotReviews.authorResponse": {
+    "defaultMessage": "Risposta dell'autore:"
+  },
+  "spigotReviews.credit": {
+    "defaultMessage": "Recensioni da <link>SpigotMC</link>, scritte dalla sua community."
+  },
+  "spigotReviews.empty": {
+    "defaultMessage": "Ancora nessuna recensione"
+  },
+  "spigotReviews.loadError": {
+    "defaultMessage": "Impossibile caricare le recensioni da SpigotMC"
+  },
+  "spigotReviews.loading": {
+    "defaultMessage": "Caricamento recensioni..."
+  },
+  "spigotReviews.notFound": {
+    "defaultMessage": "Questo plugin non è stato trovato su SpigotMC."
+  },
+  "spigotReviews.posted": {
+    "defaultMessage": "Pubblicato {time}"
+  },
+  "spigotReviews.ratingsCount": {
+    "defaultMessage": "{count, plural, one {# recensione} other {# recensioni}}"
+  },
+  "spigotReviews.sortBy": {
+    "defaultMessage": "Ordina per:"
+  },
+  "spigotReviews.sortLabel": {
+    "defaultMessage": "Ordina recensioni"
+  },
+  "spigotReviews.sortLowestRating": {
+    "defaultMessage": "Meno votato"
+  },
+  "spigotReviews.sortNewest": {
+    "defaultMessage": "Più recente"
+  },
+  "spigotReviews.sortOldest": {
+    "defaultMessage": "Meno recente"
+  },
+  "spigotReviews.sortRating": {
+    "defaultMessage": "Più votato"
+  },
+  "spigotReviews.title": {
+    "defaultMessage": "Recensioni della community"
+  },
+  "spigotReviews.unknownAuthor": {
+    "defaultMessage": "Membro di SpigotMC"
+  },
+  "spigotReviews.version": {
+    "defaultMessage": "Versione {version}"
+  },
+  "spigotReviews.writeReview": {
+    "defaultMessage": "Scrivi una recensione"
+  },
+  "themes.create": {
+    "defaultMessage": "Crea un tema"
+  },
+  "themes.delete": {
+    "defaultMessage": "Elimina tema"
+  },
+  "themes.edit": {
+    "defaultMessage": "Modifica tema"
+  },
+  "themes.import": {
+    "defaultMessage": "Importa"
+  },
+  "themes.importFailed": {
+    "defaultMessage": "Impossibile importare {file}"
+  },
+  "themes.importInvalid": {
+    "defaultMessage": "Questo file non è un valido tema."
+  },
+  "themes.importNewer": {
+    "defaultMessage": "Questo tema è stato fatto per una versione più recente di Modrinth Extras. Aggiorna l'estensione per importarlo."
+  },
+  "themes.limit": {
+    "defaultMessage": "{max, plural, one {# tema personalizzato} other {# temi personalizzati}}"
+  },
+  "themes.newTheme": {
+    "defaultMessage": "Il mio tema"
+  },
+  "themes.section.classics": {
+    "defaultMessage": "Classici"
+  },
+  "themes.section.cursed": {
+    "defaultMessage": "Maledetti"
+  },
+  "themes.section.custom": {
+    "defaultMessage": "Personalizzato"
+  },
+  "themes.section.minecraft": {
+    "defaultMessage": "Minecraft"
+  },
   "toolsSidebar.copied": {
     "defaultMessage": "Copiato!"
+  },
+  "toolsSidebar.copyInstallCommand": {
+    "defaultMessage": "Copia il comando {manager}"
+  },
+  "toolsSidebar.decompileWith": {
+    "defaultMessage": "Decompila con {tool}"
   },
   "toolsSidebar.generateEmbed": {
     "defaultMessage": "Genera incorporamento"
   },
   "toolsSidebar.title": {
     "defaultMessage": "Strumenti"
+  },
+  "translateDescription.showOriginal": {
+    "defaultMessage": "Mostra originale"
+  },
+  "translateDescription.translate": {
+    "defaultMessage": "Traduci descrizione"
+  },
+  "translateDescription.translating": {
+    "defaultMessage": "Traducendo..."
+  },
+  "updateNotice.description": {
+    "defaultMessage": "Scopri cosa è cambiato in questa versione."
+  },
+  "updateNotice.title": {
+    "defaultMessage": "Modrinth Extras è stato aggiornato alla v{version}"
+  },
+  "updateNotice.turnOff": {
+    "defaultMessage": "Non mostrare gli avvisi di aggiornamento"
+  },
+  "updateNotice.whatsNew": {
+    "defaultMessage": "Cosa c'è di nuovo"
+  },
+  "wrapped.archetype.builder.description": {
+    "defaultMessage": "{downloads, plural, one {# download} other {# download}}"
+  },
+  "wrapped.archetype.builder.title": {
+    "defaultMessage": "Il costruttore"
   }
 }
 

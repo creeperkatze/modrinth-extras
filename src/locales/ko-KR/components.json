@@ -1,4 +1,49 @@
 {
+  "collectionDownload.button": {
+    "defaultMessage": "다운로드"
+  },
+  "collectionDownload.cancel": {
+    "defaultMessage": "취소"
+  },
+  "collectionDownload.datapack": {
+    "defaultMessage": "데이터 팩"
+  },
+  "collectionDownload.gameVersion": {
+    "defaultMessage": "게임 버전"
+  },
+  "collectionDownload.included": {
+    "defaultMessage": "포함"
+  },
+  "collectionDownload.loader": {
+    "defaultMessage": "모드로더"
+  },
+  "collectionDownload.mod": {
+    "defaultMessage": "모드"
+  },
+  "collectionDownload.mode": {
+    "defaultMessage": "다운로드"
+  },
+  "collectionDownload.mrpack": {
+    "defaultMessage": "모드팩"
+  },
+  "collectionDownload.plugin": {
+    "defaultMessage": "플러그인"
+  },
+  "collectionDownload.resourcepack": {
+    "defaultMessage": "리소스 팩"
+  },
+  "collectionDownload.shader": {
+    "defaultMessage": "셰이더"
+  },
+  "curseforgeComments.author": {
+    "defaultMessage": "제작자"
+  },
+  "customTheme.cancel": {
+    "defaultMessage": "취소"
+  },
+  "customTheme.previewButton": {
+    "defaultMessage": "다운로드"
+  },
   "notificationsIndicator.viewAll": {
     "defaultMessage": "모두 보기"
   }

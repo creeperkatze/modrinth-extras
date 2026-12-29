@@ -80,9 +80,6 @@
   "feature.galleryBackground.title": {
     "defaultMessage": "图库背景"
   },
-  "feature.githubSidebar.description": {
-    "defaultMessage": "显示已关联的 GitHub、GitLab、Codeberg 和 Bitbucket 仓库的 Star、Issue、Pull Request 及 Fork 数量。"
-  },
   "feature.githubSidebar.title": {
     "defaultMessage": "代码仓库"
   },
@@ -172,6 +169,12 @@
   },
   "feature.reviews.title": {
     "defaultMessage": "评论"
+  },
+  "feature.snow.description": {
+    "defaultMessage": "让雪在 Modrinth 飘落。雪会堆积在卡片和按钮上，直到你用光标将它们拂去。"
+  },
+  "feature.snow.title": {
+    "defaultMessage": "雪"
   },
   "feature.telemetry.description": {
     "defaultMessage": "通过匿名分享扩展程序版本及已启用功能等统计信息，帮助改进该扩展程序。我们绝不会收集任何 Modrinth 数据、活动记录或个人信息。"
@@ -364,6 +367,42 @@
   },
   "popup.creator.views": {
     "defaultMessage": "浏览量"
+  },
+  "popup.data.description": {
+    "defaultMessage": "导出、导入或重置您的设置、自定义主题和配置方案。"
+  },
+  "popup.data.export": {
+    "defaultMessage": "导出"
+  },
+  "popup.data.exportLabel": {
+    "defaultMessage": "导出设置"
+  },
+  "popup.data.failed": {
+    "defaultMessage": "无法保存设置。请重试。"
+  },
+  "popup.data.import": {
+    "defaultMessage": "导入"
+  },
+  "popup.data.importLabel": {
+    "defaultMessage": "导入设置"
+  },
+  "popup.data.importMessage": {
+    "defaultMessage": "此操作将覆盖您当前的设置、自定义主题和配置方案。此操作无法撤销。"
+  },
+  "popup.data.importTitle": {
+    "defaultMessage": "导入设置？"
+  },
+  "popup.data.invalid": {
+    "defaultMessage": "该文件不包含 Modrinth Extras 的设置。"
+  },
+  "popup.data.newer": {
+    "defaultMessage": "此文件来自较新版本。请先更新扩展。"
+  },
+  "popup.data.resetLabel": {
+    "defaultMessage": "重置设置"
+  },
+  "popup.data.title": {
+    "defaultMessage": "数据"
   },
   "popup.discordPrompt.dismiss": {
     "defaultMessage": "忽略"
@@ -613,6 +652,9 @@
   },
   "popup.resetSettings.cancel": {
     "defaultMessage": "取消"
+  },
+  "popup.resetSettings.confirmMessage": {
+    "defaultMessage": "所有设置都将恢复为默认值，包括语言和侧边栏布局，且您的自定义主题和快捷操作配置方案将被删除。此操作无法撤销。"
   },
   "popup.resetSettings.confirmTitle": {
     "defaultMessage": "重置所有设置？"

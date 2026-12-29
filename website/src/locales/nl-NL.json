@@ -1,5 +1,53 @@
 {
 	"meta": {
-		"summary": "Een browserextensie die Modrinth op de website en daarbuiten nog beter maakt."
+		"summary": "Een browserextensie die Modrinth op de website en daarbuiten nog beter maakt.",
+		"feature": {
+			"galleryBackground": {
+				"title": "Een pagina die overeenkomt met het project",
+				"description": "Laat de uitgelichte galerijafbeelding van een project als volledige bannerachtergrond zien, zodat shaders en resource packs er goed bij passen."
+			},
+			"reviews": {
+				"title": "Ontdek wat anderen ervan vinden",
+				"description": "Op het nieuwe tabblad ‘Recensies’ op de projectpagina’s vind je beoordelingen en recensies van ModDex en SpigotMC, samen met opmerkingen van CurseForge, zodat je echte meningen kunt lezen voordat je iets downloadt."
+			},
+			"wrapped": {
+				"title": "Jouw jaar als mod maker",
+				"description": "Elk jaar in december en januari blikt Wrappen terug op je downloads, je populairste projecten en waar je spelers vandaan komen. Ontdek wat voor soort maker je was, en deel het allemaal op een kaartje."
+			},
+			"dependencyExplorer": {
+				"title": "Bekijk de volledige dependance tree",
+				"description": "Met een interactieve grafiek kun je de vereiste, optionele en ingebedde afhankelijkheden van een project zo diep als je wilt doorgronden."
+			},
+			"popupTabs": {
+				"title": "Modrinth, vanaf elk tabblad",
+				"description": "Zoek naar projecten en servers, max., bekijk je meldingen, accepteer uitnodigingen en bekijk je inkomsten en statistieken als maker, allemaal vanuit het pop-upvenster van de extensie."
+			},
+			"quickSearch": {
+				"title": "Vind alles binnen enkele seconden",
+				"description": "Druk op Ctrl+K of / om een zoekfunctie in de stijl van een opdrachtpalet te openen, waarbij de tags voor loaders, versies, categorieën en typen al in je zoekopdracht zijn ingebouwd."
+			},
+			"quickActions": {
+				"title": "Rechtstreeks uit de zoekresultaten",
+				"description": "Download, volg en bewaar projecten rechtstreeks vanaf hun kaarten. Sla je spelversie en loaders op als profielen en schakel tussen ze via het pop-upvenster."
+			},
+			"collectionDownload": {
+				"title": "Een hele collectie in één download",
+				"description": "Maak van elke verzameling een modpack of zip-bestand met alle projecten die je gameversie en loader ondersteunen, inclusief de benodigde afhankelijkheden."
+			},
+			"notifications": {
+				"title": "Meldingen, direct in de koptekst",
+				"description": "Bekijk, beheer en wis ongelezen meldingen zonder de pagina te verlaten waarop je nu zit, met optionele browsermeldingen en een ongelezen-badge op het pictogram van de extensie."
+			}
+		}
+	},
+	"nav": {
+		"translate": "Vertaal"
+	},
+	"stats": {
+		"users": "{browser} Gebruikers"
+	},
+	"footer": {
+		"notAffiliated": "Niet geaffilieerd met Modrinth",
+		"privacy": "Privacy"
 	}
 }

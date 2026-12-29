@@ -1,0 +1,303 @@
+{
+  "collectionDownload.button": {
+    "defaultMessage": "Downloaden"
+  },
+  "collectionDownload.cancel": {
+    "defaultMessage": "Annuleren"
+  },
+  "collectionDownload.compatible": {
+    "defaultMessage": "Compatibiliteit"
+  },
+  "collectionDownload.compatibleDescription": {
+    "defaultMessage": "Eén spelversie en één loader."
+  },
+  "collectionDownload.datapack": {
+    "defaultMessage": "Data Pack"
+  },
+  "collectionDownload.dependencies": {
+    "defaultMessage": "Voeg afhankelijkheden toe"
+  },
+  "collectionDownload.dependenciesDescription": {
+    "defaultMessage": "Voegt toe wat de meegeleverde mods en plug-ins nodig hebben om te werken."
+  },
+  "collectionDownload.dependency": {
+    "defaultMessage": "Afhankelijkheid"
+  },
+  "collectionDownload.download": {
+    "defaultMessage": "Download {count, plural, one {# project} other {# projecten}}"
+  },
+  "collectionDownload.downloading": {
+    "defaultMessage": "{done} Downloaden van {total}"
+  },
+  "collectionDownload.everything": {
+    "defaultMessage": "Alles"
+  },
+  "collectionDownload.everythingDescription": {
+    "defaultMessage": "De nieuwste versie van elk project."
+  },
+  "collectionDownload.exportFailed": {
+    "defaultMessage": "Ik kon de collectie niet downloaden"
+  },
+  "collectionDownload.exportFailedText": {
+    "defaultMessage": "Sommige bestanden konden niet worden gedownload. Probeer het straks nog eens."
+  },
+  "collectionDownload.failed": {
+    "defaultMessage": "De projecten van deze collectie konden niet worden geladen."
+  },
+  "collectionDownload.format": {
+    "defaultMessage": "Formaat"
+  },
+  "collectionDownload.gameVersion": {
+    "defaultMessage": "Spel versie"
+  },
+  "collectionDownload.included": {
+    "defaultMessage": "Inbegrepen"
+  },
+  "collectionDownload.incompatible": {
+    "defaultMessage": "Niet compatibel"
+  },
+  "collectionDownload.incompatibleDescription": {
+    "defaultMessage": "Er is geen versie voor {loader} {gameVersion}."
+  },
+  "collectionDownload.incompatibleVersionDescription": {
+    "defaultMessage": "Er is geen versie voor {gameVersion}."
+  },
+  "collectionDownload.loader": {
+    "defaultMessage": "Loader"
+  },
+  "collectionDownload.loading": {
+    "defaultMessage": "Projecten laden…"
+  },
+  "collectionDownload.mod": {
+    "defaultMessage": "Mod"
+  },
+  "collectionDownload.mode": {
+    "defaultMessage": "Downloaden"
+  },
+  "collectionDownload.mrpack": {
+    "defaultMessage": "Modpack"
+  },
+  "collectionDownload.mrpackDescription": {
+    "defaultMessage": "Voor de Modrinth-app en andere launchers."
+  },
+  "collectionDownload.noLoaderVersion": {
+    "defaultMessage": "Er is nog geen {loader} versie beschikbaar voor {gameVersion}."
+  },
+  "collectionDownload.noVersion": {
+    "defaultMessage": "Geen bestanden gevonden."
+  },
+  "collectionDownload.noneIncluded": {
+    "defaultMessage": "Er is geen enkel project met een versie voor deze gameversie en loader."
+  },
+  "collectionDownload.notIncluded": {
+    "defaultMessage": "Niet inbegrepen"
+  },
+  "collectionDownload.nothing": {
+    "defaultMessage": "Geen van de projecten in deze collectie kan in één keer worden gedownload."
+  },
+  "collectionDownload.plugin": {
+    "defaultMessage": "Plugin"
+  },
+  "collectionDownload.pluginLoader": {
+    "defaultMessage": "Serversoftware"
+  },
+  "collectionDownload.projectCount": {
+    "defaultMessage": "{count, plural, one {# compatibel project} other {# compatibele projecten}}"
+  },
+  "collectionDownload.resolvingProgress": {
+    "defaultMessage": "De juiste versies vinden… {done, number} van {total, number}"
+  },
+  "collectionDownload.resourcepack": {
+    "defaultMessage": "Bronpakket"
+  },
+  "collectionDownload.retry": {
+    "defaultMessage": "Probeer het opnieuw"
+  },
+  "collectionDownload.shader": {
+    "defaultMessage": "Shader"
+  },
+  "collectionDownload.title": {
+    "defaultMessage": "Collectie downloaden"
+  },
+  "collectionDownload.unsupported": {
+    "defaultMessage": "Kan niet worden opgenomen"
+  },
+  "collectionDownload.unsupportedDescription": {
+    "defaultMessage": "Modpacks en servers kunnen niet worden gecombineerd met andere projecten."
+  },
+  "collectionDownload.zip": {
+    "defaultMessage": "Zip bestand"
+  },
+  "collectionDownload.zipDescription": {
+    "defaultMessage": "Bestanden gesorteerd in mappen."
+  },
+  "collectionDownload.zipOnly": {
+    "defaultMessage": "Alleen in het zip-bestand"
+  },
+  "collectionDownload.zipOnlyDescription": {
+    "defaultMessage": "Een modpack kan geen plugins bevatten."
+  },
+  "compareVersions.compareWith": {
+    "defaultMessage": "Vergelijk met"
+  },
+  "compareVersions.label": {
+    "defaultMessage": "Vergelijk met vorige"
+  },
+  "compareVersions.tooltip": {
+    "defaultMessage": "Vergelijk met {version} in modsrc"
+  },
+  "curseforgeComments.author": {
+    "defaultMessage": "Spreker"
+  },
+  "curseforgeComments.commentCount": {
+    "defaultMessage": "{count, plural, one {# opmerking} other {# opmerkingen}}"
+  },
+  "curseforgeComments.credit": {
+    "defaultMessage": "Opmerkingen van <link>CurseForge</link>, geschreven door haar gemeenschap."
+  },
+  "curseforgeComments.edited": {
+    "defaultMessage": "Bewerkt"
+  },
+  "curseforgeComments.empty": {
+    "defaultMessage": "Nog geen opmerkingen"
+  },
+  "curseforgeComments.hideReplies": {
+    "defaultMessage": "{count, plural, one {Hide # antwoord} other {Hide # reacties}}"
+  },
+  "curseforgeComments.loadError": {
+    "defaultMessage": "Kon reacties van CurseForge niet laden"
+  },
+  "curseforgeComments.loading": {
+    "defaultMessage": "Reacties laden…"
+  },
+  "curseforgeComments.notFound": {
+    "defaultMessage": "Dit project kon niet worden gevonden op CurseForge."
+  },
+  "curseforgeComments.pinned": {
+    "defaultMessage": "Vastgezet"
+  },
+  "curseforgeComments.posted": {
+    "defaultMessage": "Geplaatst {time}"
+  },
+  "curseforgeComments.showReplies": {
+    "defaultMessage": "{count, plural, one {# reactie weergeven} other {# reacties weergeven}}"
+  },
+  "curseforgeComments.title": {
+    "defaultMessage": "Reacties van de community"
+  },
+  "curseforgeComments.writeComment": {
+    "defaultMessage": "Schrijf een opmerking"
+  },
+  "curseforgeIntegrationButton.open": {
+    "defaultMessage": "Open op Modrinth"
+  },
+  "customTheme.accent": {
+    "defaultMessage": "Accent"
+  },
+  "customTheme.accentColor": {
+    "defaultMessage": "Accent kleur"
+  },
+  "customTheme.accentText": {
+    "defaultMessage": "Tekst met accentkleuren"
+  },
+  "customTheme.base": {
+    "defaultMessage": "Basis"
+  },
+  "customTheme.blue": {
+    "defaultMessage": "blauw"
+  },
+  "customTheme.body": {
+    "defaultMessage": "Hoofdtekst"
+  },
+  "customTheme.cancel": {
+    "defaultMessage": "Annuleren"
+  },
+  "customTheme.colors": {
+    "defaultMessage": "Kleuren"
+  },
+  "customTheme.createTitle": {
+    "defaultMessage": "Thema creëren"
+  },
+  "customTheme.dark": {
+    "defaultMessage": "Dark"
+  },
+  "customTheme.delete": {
+    "defaultMessage": "Verwijderen"
+  },
+  "customTheme.divider": {
+    "defaultMessage": "Dividers"
+  },
+  "customTheme.editTitle": {
+    "defaultMessage": "Editeer thema"
+  },
+  "customTheme.export": {
+    "defaultMessage": "Exporteer"
+  },
+  "customTheme.headings": {
+    "defaultMessage": "Koppen"
+  },
+  "customTheme.light": {
+    "defaultMessage": "Licht"
+  },
+  "customTheme.name": {
+    "defaultMessage": "Naam"
+  },
+  "customTheme.namePlaceholder": {
+    "defaultMessage": "Mijn thema"
+  },
+  "customTheme.orange": {
+    "defaultMessage": "Oranje"
+  },
+  "customTheme.previewButton": {
+    "defaultMessage": "Downloaden"
+  },
+  "customTheme.previewDescription": {
+    "defaultMessage": "Zo ziet uw thema er uit op Modrinth."
+  },
+  "customTheme.previewTitle": {
+    "defaultMessage": "Voorbeeldprojecten"
+  },
+  "customTheme.purple": {
+    "defaultMessage": "Paars"
+  },
+  "customTheme.red": {
+    "defaultMessage": "Rood"
+  },
+  "customTheme.save": {
+    "defaultMessage": "Opslaan"
+  },
+  "customTheme.secondary": {
+    "defaultMessage": "Secundaire tekst"
+  },
+  "customTheme.startFrom": {
+    "defaultMessage": "Start vanaf"
+  },
+  "customTheme.startFromPlaceholder": {
+    "defaultMessage": "Een thema kiezen"
+  },
+  "customTheme.surfaces": {
+    "defaultMessage": "Oppervlakten"
+  },
+  "customTheme.surfacesDescription": {
+    "defaultMessage": "Van de achtergrond van de pagina aan de linkerkant tot de randen aan de rechterkant."
+  },
+  "customTheme.text": {
+    "defaultMessage": "Tekst"
+  },
+  "dependencyExplorer.centerView": {
+    "defaultMessage": "Weergave centreren"
+  },
+  "dependencyExplorer.depth": {
+    "defaultMessage": "Diepte"
+  },
+  "dependencyExplorer.loading": {
+    "defaultMessage": "Laden"
+  },
+  "dependencyExplorer.noDependencies": {
+    "defaultMessage": "Dit project heeft geen afhankelijkheden"
+  },
+  "dependencyExplorer.reset": {
+    "defaultMessage": "Reset"
+  }
+}
+

@@ -80,9 +80,6 @@
   "feature.galleryBackground.title": {
     "defaultMessage": "Фон галереї"
   },
-  "feature.githubSidebar.description": {
-    "defaultMessage": "Зірки, проблеми, запити на злиття та форки для пов’язаних репозиторіїв GitHub, GitLab, Codeberg та Bitbucket."
-  },
   "feature.githubSidebar.title": {
     "defaultMessage": "Репозиторій"
   },

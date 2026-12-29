@@ -80,9 +80,6 @@
   "feature.galleryBackground.title": {
     "defaultMessage": "Fundo da galeria"
   },
-  "feature.githubSidebar.description": {
-    "defaultMessage": "Estrelas, issues, pull requests e forks dos repositórios vinculados do GitHub, GitLab, Codeberg e Bitbucket."
-  },
   "feature.githubSidebar.title": {
     "defaultMessage": "Repositório"
   },

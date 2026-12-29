@@ -992,8 +992,14 @@
   "wrapped.card.country": {
     "defaultMessage": "Top-Land"
   },
+  "wrapped.card.downloads": {
+    "defaultMessage": "Downloads"
+  },
   "wrapped.card.hours": {
     "defaultMessage": "{count, plural, one {{hours} Stunde} other {{hours} Stunden}}"
+  },
+  "wrapped.card.name": {
+    "defaultMessage": "Wrapped"
   },
   "wrapped.card.playtime": {
     "defaultMessage": "Von anderen gespielt"
@@ -1051,6 +1057,9 @@
   },
   "wrapped.intro.greeting": {
     "defaultMessage": "Willkommen"
+  },
+  "wrapped.intro.heading": {
+    "defaultMessage": "Wrapped"
   },
   "wrapped.loaders.caption": {
     "defaultMessage": "{percent}% deiner Downloads waren für diesen Loader."
@@ -1174,6 +1183,9 @@
   },
   "wrapped.start": {
     "defaultMessage": "Los geht’s"
+  },
+  "wrapped.title": {
+    "defaultMessage": "Wrapped"
   },
   "wrapped.topProjects.caption": {
     "defaultMessage": "{percent}% all deiner Downloads in diesem Jahr kamen von diesem Projekt."
