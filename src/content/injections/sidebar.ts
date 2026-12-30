@@ -19,7 +19,7 @@ import { createExtensionApp, createInjection, type SettingsGetter } from '../inj
 import { attachToSidebar, currentPageUrl } from '../page'
 
 const PROJECT_DEP_PATTERN =
-	/^\/(mod|plugin|datapack|shader|resourcepack|modpack)\/([^/?#]+)(?:\/version\/([^/?#]+))?/
+	/^\/(mod|plugin|datapack|shader|resourcepack|modpack|server)\/([^/?#]+)(?:\/version\/([^/?#]+))?/
 
 // getProjectSlug() is null on user pages, so the scope key has to cover both page kinds.
 const PLATFORM_SUBJECT_PATTERN =
