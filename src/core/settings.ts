@@ -4,7 +4,7 @@ type DeepPartial<T> = {
 	[P in keyof T]?: T[P] extends object ? DeepPartial<T[P]> : T[P]
 }
 
-function isPlainObject(value: unknown): value is object {
+export function isObject(value: unknown): value is Record<string, unknown> {
 	return value != null && typeof value === 'object' && !Array.isArray(value)
 }
 
@@ -17,7 +17,7 @@ function deepMerge<T extends object>(base: T, override: DeepPartial<T>): T {
 		if (!(key in base)) continue
 		const baseVal = base[key]
 		const overrideVal = override[key]
-		if (isPlainObject(baseVal) && overrideVal != null && typeof overrideVal === 'object') {
+		if (isObject(baseVal) && overrideVal != null && typeof overrideVal === 'object') {
 			result[key] = deepMerge(baseVal as object, overrideVal as object) as T[typeof key]
 		} else if (overrideVal !== undefined) {
 			result[key] = overrideVal as T[typeof key]
@@ -132,7 +132,7 @@ function keepUnknown(stored: object, value: object): object {
 	const result = { ...stored } as Record<string, unknown>
 	for (const [key, val] of Object.entries(value)) {
 		const prev = result[key]
-		result[key] = isPlainObject(prev) && isPlainObject(val) ? keepUnknown(prev, val) : val
+		result[key] = isObject(prev) && isObject(val) ? keepUnknown(prev, val) : val
 	}
 	return result
 }
@@ -153,9 +153,9 @@ function split(settings: object): { synced: StoredSettings; local: StoredSetting
 }
 
 // Older versions and other devices may still have the CurseForge redirect key
-function withRenamedKeys(value: StoredSettings): StoredSettings {
+export function withRenamedKeys<T extends Record<string, unknown>>(value: T): T {
 	const redirect = value.curseforgeRedirect
-	if (!redirect || value.curseforgeIntegration) return value
+	if (!isObject(redirect) || value.curseforgeIntegration) return value
 	return { ...value, curseforgeIntegration: { enabled: redirect.enabled } }
 }
 
