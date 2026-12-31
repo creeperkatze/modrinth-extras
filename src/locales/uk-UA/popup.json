@@ -80,6 +80,9 @@
   "feature.galleryBackground.title": {
     "defaultMessage": "Фон галереї"
   },
+  "feature.githubSidebar.description": {
+    "defaultMessage": "Зірки, проблеми, запити на злиття та форки для пов’язаних репозиторіїв GitHub, GitLab, Forgejo, Tangled та Bitbucket."
+  },
   "feature.githubSidebar.title": {
     "defaultMessage": "Репозиторій"
   },
@@ -311,6 +314,9 @@
   "popup.about.website.description": {
     "defaultMessage": "Дізнайтеся більше про Modrinth Extras"
   },
+  "popup.creator.allProjects": {
+    "defaultMessage": "Усі проєкти"
+  },
   "popup.creator.analytics": {
     "defaultMessage": "Аналітика"
   },
@@ -367,6 +373,9 @@
   },
   "popup.creator.views": {
     "defaultMessage": "Переглядів"
+  },
+  "popup.creator.yourProjects": {
+    "defaultMessage": "Ваші проєкти"
   },
   "popup.data.description": {
     "defaultMessage": "Експортуйте, імпортуйте або скиньте свої налаштування, власні теми та профілі."
@@ -668,6 +677,9 @@
   "popup.search.noResults": {
     "defaultMessage": "Проєктів не знайдено"
   },
+  "popup.search.noUsers": {
+    "defaultMessage": "Користувачів не знайдено"
+  },
   "popup.search.placeholder": {
     "defaultMessage": "Пошук у Modrinth"
   },
@@ -691,6 +703,9 @@
   },
   "popup.search.placeholder.shader": {
     "defaultMessage": "Пошук шейдерів"
+  },
+  "popup.search.placeholder.user": {
+    "defaultMessage": "Пошук користувачів"
   },
   "popup.search.searching": {
     "defaultMessage": "Пошук…"
@@ -719,6 +734,12 @@
   "popup.search.type.shader": {
     "defaultMessage": "Шейдери"
   },
+  "popup.search.type.user": {
+    "defaultMessage": "Користувачі"
+  },
+  "popup.search.usersHeading": {
+    "defaultMessage": "Пошук за іменем користувача"
+  },
   "popup.signIn.button": {
     "defaultMessage": "Увійти"
   },
@@ -727,6 +748,12 @@
   },
   "popup.tab.projects": {
     "defaultMessage": "Проєкти"
+  },
+  "popup.user.joined": {
+    "defaultMessage": "Приєднався {time}"
+  },
+  "popup.user.projects": {
+    "defaultMessage": "{count, number} {count, plural, one {проєкт} few {проєкти} many {проєктів} other {проєктів}}"
   },
   "quickActionProfiles.choose": {
     "defaultMessage": "Виберіть профіль"

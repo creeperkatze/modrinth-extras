@@ -314,6 +314,9 @@
   "popup.about.website.description": {
     "defaultMessage": "Erfahre mehr über Modrinth Extras"
   },
+  "popup.creator.allProjects": {
+    "defaultMessage": "Alle Projekte"
+  },
   "popup.creator.analytics": {
     "defaultMessage": "Analysen"
   },
@@ -370,6 +373,9 @@
   },
   "popup.creator.views": {
     "defaultMessage": "Ansichten"
+  },
+  "popup.creator.yourProjects": {
+    "defaultMessage": "Deine Projekte"
   },
   "popup.data.description": {
     "defaultMessage": "Einstellungen, eigene Farbschemas und Profile exportieren, importieren oder zurücksetzen."
@@ -671,6 +677,9 @@
   "popup.search.noResults": {
     "defaultMessage": "Keine Projekte gefunden"
   },
+  "popup.search.noUsers": {
+    "defaultMessage": "Keine Benutzer gefunden"
+  },
   "popup.search.placeholder": {
     "defaultMessage": "Modrinth durchsuchen"
   },
@@ -694,6 +703,9 @@
   },
   "popup.search.placeholder.shader": {
     "defaultMessage": "Shader durchsuchen"
+  },
+  "popup.search.placeholder.user": {
+    "defaultMessage": "Benutzer durchsuchen"
   },
   "popup.search.searching": {
     "defaultMessage": "Wird gesucht..."
@@ -722,6 +734,12 @@
   "popup.search.type.shader": {
     "defaultMessage": "Shader"
   },
+  "popup.search.type.user": {
+    "defaultMessage": "Benutzer"
+  },
+  "popup.search.usersHeading": {
+    "defaultMessage": "Nach Benutzernamen suchen"
+  },
   "popup.signIn.button": {
     "defaultMessage": "Anmelden"
   },
@@ -730,6 +748,12 @@
   },
   "popup.tab.projects": {
     "defaultMessage": "Projekte"
+  },
+  "popup.user.joined": {
+    "defaultMessage": "Beigetreten {time}"
+  },
+  "popup.user.projects": {
+    "defaultMessage": "{count, number} {count, plural, one {Projekt} other {Projekte}}"
   },
   "quickActionProfiles.choose": {
     "defaultMessage": "Profil auswählen"

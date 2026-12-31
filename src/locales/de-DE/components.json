@@ -1,6 +1,12 @@
 {
+  "collectionDownload.background": {
+    "defaultMessage": "Du kannst dieses Fenster während des Downloads schließen."
+  },
   "collectionDownload.button": {
     "defaultMessage": "Herunterladen"
+  },
+  "collectionDownload.buttonDownloading": {
+    "defaultMessage": "Wird heruntergeladen…"
   },
   "collectionDownload.cancel": {
     "defaultMessage": "Abbrechen"
@@ -10,6 +16,9 @@
   },
   "collectionDownload.compatibleDescription": {
     "defaultMessage": "Für eine Spielversion und einen Loader."
+  },
+  "collectionDownload.createModpack": {
+    "defaultMessage": "Modpack erstellen"
   },
   "collectionDownload.dependencies": {
     "defaultMessage": "Abhängigkeiten einbeziehen"
@@ -23,6 +32,9 @@
   "collectionDownload.download": {
     "defaultMessage": "{count, plural, one {# Projekt} other {# Projekte}} herunterladen"
   },
+  "collectionDownload.downloadingFiles": {
+    "defaultMessage": "{done, number} von {count, plural, one {# Datei} other {# Dateien}} heruntergeladen"
+  },
   "collectionDownload.everything": {
     "defaultMessage": "Alles"
   },
@@ -31,6 +43,15 @@
   },
   "collectionDownload.exportFailed": {
     "defaultMessage": "Die Kollektion konnte nicht heruntergeladen werden"
+  },
+  "collectionDownload.exportFailedText": {
+    "defaultMessage": "Etwas ist schiefgelaufen. Versuche es gleich noch einmal."
+  },
+  "collectionDownload.failed": {
+    "defaultMessage": "Die Projekte dieser Kollektion konnten nicht geladen werden. Warte einen Moment und versuche es erneut."
+  },
+  "collectionDownload.files": {
+    "defaultMessage": "Dateien"
   },
   "collectionDownload.format": {
     "defaultMessage": "Format"
@@ -50,17 +71,29 @@
   "collectionDownload.incompatibleVersionDescription": {
     "defaultMessage": "Keine Version für {gameVersion}."
   },
+  "collectionDownload.incomplete": {
+    "defaultMessage": "{count, plural, one {# Datei konnte} other {# Dateien konnten}} nicht heruntergeladen werden"
+  },
+  "collectionDownload.incompleteDescription": {
+    "defaultMessage": "„Erneut versuchen“ lädt nur die fehlenden Dateien herunter."
+  },
   "collectionDownload.loader": {
     "defaultMessage": "Loader"
   },
   "collectionDownload.loading": {
     "defaultMessage": "Projekte werden geladen…"
   },
+  "collectionDownload.missing": {
+    "defaultMessage": "Fehlend"
+  },
   "collectionDownload.mode": {
     "defaultMessage": "Herunterladen"
   },
   "collectionDownload.mrpack": {
     "defaultMessage": "Modpack"
+  },
+  "collectionDownload.mrpackDescription": {
+    "defaultMessage": "Eine kleine Datei für die Modrinth App und andere Launcher, die die Projekte beim Importieren herunterladen."
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "Für {gameVersion} gibt es noch keine Version von {loader}."
@@ -83,8 +116,26 @@
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# kompatibles Projekt} other {# kompatible Projekte}}"
   },
+  "collectionDownload.resolveFailed": {
+    "defaultMessage": "Die passenden Versionen konnten nicht gefunden werden. Warte einen Moment und versuche es erneut."
+  },
+  "collectionDownload.resolving": {
+    "defaultMessage": "Passende Versionen werden gesucht…"
+  },
   "collectionDownload.retry": {
     "defaultMessage": "Erneut versuchen"
+  },
+  "collectionDownload.saveIncomplete": {
+    "defaultMessage": "Ohne fehlende Dateien speichern"
+  },
+  "collectionDownload.size": {
+    "defaultMessage": "{loaded} von {total}"
+  },
+  "collectionDownload.sizeWithSpeed": {
+    "defaultMessage": "{loaded} von {total} · {speed}/s"
+  },
+  "collectionDownload.timeLeft": {
+    "defaultMessage": "Noch {time}"
   },
   "collectionDownload.title": {
     "defaultMessage": "Kollektion herunterladen"
