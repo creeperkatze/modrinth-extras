@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-31
+
 ### Added
 
 - Hungarian is now available as a language, thanks to [Szabó Andris](https://crowdin.com/profile/SzabAndris1001) and [dani](https://crowdin.com/profile/daniyt_th).
@@ -912,7 +914,8 @@ Thanks for using Modrinth Extras, and a big thank you to everyone helping transl
 
 Initial release
 
-[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.3...HEAD
+[Unreleased]: https://github.com/creeperkatze/modrinth-extras/compare/v2.8.0...HEAD
+[2.8.0]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.3...v2.8.0
 [2.7.3]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.2...v2.7.3
 [2.7.2]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.1...v2.7.2
 [2.7.1]: https://github.com/creeperkatze/modrinth-extras/compare/v2.7.0...v2.7.1
