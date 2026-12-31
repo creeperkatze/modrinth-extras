@@ -1,4 +1,10 @@
-import { DEFAULTS, type ExtensionSettings, withoutSecrets } from '../../core/settings'
+import {
+	DEFAULTS,
+	type ExtensionSettings,
+	withoutSecrets,
+	withRenamedKeys,
+	isObject,
+} from '../../core/settings'
 import type { SyncedListState } from '../../core/synced-list'
 import { MAX_QUICK_ACTION_PROFILES, type QuickActionProfile } from '../quick-actions/profiles'
 import { MAX_CUSTOM_THEMES, type NamedTheme } from '../themes/library'
@@ -21,10 +27,6 @@ export function exportBackup({ settings, themes, profiles }: Backup): string {
 		null,
 		'\t',
 	)
-}
-
-function isObject(value: unknown): value is Record<string, unknown> {
-	return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 function hasSameType(value: unknown, fallback: unknown): boolean {
@@ -110,7 +112,7 @@ export function importBackup(contents: string, current: ExtensionSettings): Back
 
 	return {
 		backup: {
-			settings: readSettings(value.settings, current),
+			settings: readSettings(withRenamedKeys(value.settings), current),
 			themes: readList(value.themes, MAX_CUSTOM_THEMES, readTheme),
 			profiles: readList(value.profiles, MAX_QUICK_ACTION_PROFILES, readProfile),
 		},
