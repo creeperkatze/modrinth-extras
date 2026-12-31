@@ -68,6 +68,12 @@
   "feature.dependencySidebar.title": {
     "defaultMessage": "Dependencies"
   },
+  "feature.dependentsSidebar.description": {
+    "defaultMessage": "Show all the projects that depend on the mod."
+  },
+  "feature.dependentsSidebar.title": {
+    "defaultMessage": "Dependents"
+  },
   "feature.discordSidebar.description": {
     "defaultMessage": "Server name, description, member count, and online count for linked Discord servers."
   },
@@ -91,12 +97,6 @@
   },
   "feature.modgradeSidebar.title": {
     "defaultMessage": "Modgrade"
-  },
-  "feature.modpacksSidebar.description": {
-    "defaultMessage": "Show all the modpacks the mod is featured in."
-  },
-  "feature.modpacksSidebar.title": {
-    "defaultMessage": "Modpacks"
   },
   "feature.monetizationBadge.description": {
     "defaultMessage": "Show the monetization status of a project in the sidebar."

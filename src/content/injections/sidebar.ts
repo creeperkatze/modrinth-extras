@@ -1,10 +1,10 @@
 import { watch } from 'vue'
 
 import DependencySidebar from '../../components/sidebar/dependencies/DependencySidebar.vue'
+import DependentsSidebar from '../../components/sidebar/DependentsSidebar.vue'
 import DiscordSidebar from '../../components/sidebar/DiscordSidebar.vue'
 import SidebarLayoutControls from '../../components/sidebar/layout/SidebarLayoutControls.vue'
 import ModgradeSidebar from '../../components/sidebar/ModgradeSidebar.vue'
-import ModpacksSidebar from '../../components/sidebar/ModpacksSidebar.vue'
 import PlatformsSidebar from '../../components/sidebar/PlatformsSidebar.vue'
 import RepositorySidebar from '../../components/sidebar/RepositorySidebar.vue'
 import ToolsSidebar from '../../components/sidebar/ToolsSidebar.vue'
@@ -63,13 +63,13 @@ export function sidebarInjections(settings: SettingsGetter) {
 		},
 	})
 
-	const modpacksSidebar = createInjection({
-		id: SIDEBAR_CARD_IDS.modpacksSidebar,
-		isEnabled: () => shown('modpacksSidebar'),
+	const dependentsSidebar = createInjection({
+		id: SIDEBAR_CARD_IDS.dependentsSidebar,
+		isEnabled: () => shown('dependentsSidebar'),
 		persistent: false,
 		projectScoped: true,
 		attach: attachInOrder,
-		createApp: () => createExtensionApp(ModpacksSidebar, { pageUrl: currentPageUrl() }),
+		createApp: () => createExtensionApp(DependentsSidebar, { pageUrl: currentPageUrl() }),
 	})
 
 	const platformsSidebar = createInjection({
@@ -122,7 +122,7 @@ export function sidebarInjections(settings: SettingsGetter) {
 	const cards = [
 		toolsSidebar,
 		dependencySidebar,
-		modpacksSidebar,
+		dependentsSidebar,
 		platformsSidebar,
 		repositorySidebar,
 		discordSidebar,

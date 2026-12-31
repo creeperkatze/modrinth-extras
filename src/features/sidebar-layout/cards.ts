@@ -4,12 +4,19 @@ import type { ExtensionSettings } from '../../core/settings'
 export const SIDEBAR_CARD_IDS = {
 	toolsSidebar: 'modrinth-extras-tools-sidebar',
 	dependencySidebar: 'modrinth-extras-dependency-sidebar',
-	modpacksSidebar: 'modrinth-extras-modpacks-sidebar',
+	dependentsSidebar: 'modrinth-extras-dependents-sidebar',
 	platformsSidebar: 'modrinth-extras-platforms-sidebar',
 	githubSidebar: 'modrinth-extras-repository-sidebar',
 	discordSidebar: 'modrinth-extras-discord-sidebar',
 	modgradeSidebar: 'modrinth-extras-modgrade-sidebar',
 } as const satisfies Partial<Record<keyof ExtensionSettings, string>>
+
+export const RENAMED_CARD_IDS: Record<
+	string,
+	(typeof SIDEBAR_CARD_IDS)[keyof typeof SIDEBAR_CARD_IDS]
+> = {
+	'modrinth-extras-modpacks-sidebar': SIDEBAR_CARD_IDS.dependentsSidebar,
+}
 
 export type SidebarCardSetting = keyof typeof SIDEBAR_CARD_IDS
 

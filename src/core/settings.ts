@@ -1,5 +1,7 @@
 import { storage } from '@wxt-dev/storage'
 
+import { RENAMED_CARD_IDS } from '../features/sidebar-layout/cards'
+
 type DeepPartial<T> = {
 	[P in keyof T]?: T[P] extends object ? DeepPartial<T[P]> : T[P]
 }
@@ -48,7 +50,7 @@ export interface ExtensionSettings {
 	dependencyExplorer: { enabled: boolean }
 	githubSidebar: { enabled: boolean }
 	discordSidebar: { enabled: boolean }
-	modpacksSidebar: { enabled: boolean }
+	dependentsSidebar: { enabled: boolean }
 	platformsSidebar: { enabled: boolean }
 	modgradeSidebar: { enabled: boolean }
 	galleryBackground: { enabled: boolean }
@@ -88,7 +90,7 @@ export const DEFAULTS: ExtensionSettings = {
 	dependencyExplorer: { enabled: true },
 	githubSidebar: { enabled: true },
 	discordSidebar: { enabled: true },
-	modpacksSidebar: { enabled: true },
+	dependentsSidebar: { enabled: true },
 	platformsSidebar: { enabled: false },
 	modgradeSidebar: { enabled: false },
 	galleryBackground: { enabled: true },
@@ -152,11 +154,29 @@ function split(settings: object): { synced: StoredSettings; local: StoredSetting
 	return { synced, local }
 }
 
-// Older versions and other devices may still have the CurseForge redirect key
+// Older versions and other devices may still have outdated keys
 function withRenamedKeys(value: StoredSettings): StoredSettings {
-	const redirect = value.curseforgeRedirect
-	if (!redirect || value.curseforgeIntegration) return value
-	return { ...value, curseforgeIntegration: { enabled: redirect.enabled } }
+	const renamed = { ...value }
+
+	if (!renamed.curseforgeIntegration && renamed.curseforgeRedirect) {
+		renamed.curseforgeIntegration = {
+			enabled: renamed.curseforgeRedirect.enabled,
+		}
+	}
+
+	if (!renamed.dependentsSidebar && renamed.modpacksSidebar) {
+		renamed.dependentsSidebar = {
+			enabled: renamed.modpacksSidebar.enabled,
+		}
+	}
+
+	if (renamed.sidebarLayout && Array.isArray(renamed.sidebarLayout.order)) {
+		renamed.sidebarLayout.order = renamed.sidebarLayout.order.map(
+			(id) => RENAMED_CARD_IDS[id] ?? id,
+		)
+	}
+
+	return renamed
 }
 
 const syncedItem = storage.defineItem<StoredSettings>('sync:settings')

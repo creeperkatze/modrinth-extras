@@ -359,6 +359,24 @@
   "dependencySidebar.title": {
     "defaultMessage": "Dependencies"
   },
+  "dependentsSidebar.loadError": {
+    "defaultMessage": "Failed to load dependents"
+  },
+  "dependentsSidebar.loading": {
+    "defaultMessage": "Loading"
+  },
+  "dependentsSidebar.noneFound": {
+    "defaultMessage": "No dependents found"
+  },
+  "dependentsSidebar.select": {
+    "defaultMessage": "Select project types"
+  },
+  "dependentsSidebar.title": {
+    "defaultMessage": "Dependents"
+  },
+  "dependentsSidebar.types": {
+    "defaultMessage": "Project Types"
+  },
   "discordSidebar.loadError": {
     "defaultMessage": "Failed to load Discord data"
   },
@@ -583,9 +601,6 @@
   },
   "modgradeSidebar.warning": {
     "defaultMessage": "Suspicious code found"
-  },
-  "modpacksSidebar.title": {
-    "defaultMessage": "Modpacks"
   },
   "monetizationBadge.demonetized": {
     "defaultMessage": "Not monetized"
