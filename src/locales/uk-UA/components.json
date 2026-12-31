@@ -116,8 +116,26 @@
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# сумісний проєкт} few {# сумісних проєктів} many {# сумісних проєктів} other {# сумісних проєктів}}"
   },
+  "collectionDownload.resolveFailed": {
+    "defaultMessage": "Не вдалося знайти потрібні версії. Спробуйте ще раз за мить."
+  },
+  "collectionDownload.resolving": {
+    "defaultMessage": "Пошук правильних версій…"
+  },
   "collectionDownload.retry": {
     "defaultMessage": "Спробувати ще раз"
+  },
+  "collectionDownload.saveIncomplete": {
+    "defaultMessage": "Зберегти без них"
+  },
+  "collectionDownload.size": {
+    "defaultMessage": "{loaded} з {total}"
+  },
+  "collectionDownload.sizeWithSpeed": {
+    "defaultMessage": "{loaded} з {total} · {speed}/с"
+  },
+  "collectionDownload.timeLeft": {
+    "defaultMessage": "Залишилося {time}"
   },
   "collectionDownload.title": {
     "defaultMessage": "Завантажити колекцію"
