@@ -11,9 +11,6 @@
   "collectionDownload.compatibleDescription": {
     "defaultMessage": "Eén spelversie en één loader."
   },
-  "collectionDownload.datapack": {
-    "defaultMessage": "Data Pack"
-  },
   "collectionDownload.dependencies": {
     "defaultMessage": "Voeg afhankelijkheden toe"
   },
@@ -26,9 +23,6 @@
   "collectionDownload.download": {
     "defaultMessage": "Download {count, plural, one {# project} other {# projecten}}"
   },
-  "collectionDownload.downloading": {
-    "defaultMessage": "{done} Downloaden van {total}"
-  },
   "collectionDownload.everything": {
     "defaultMessage": "Alles"
   },
@@ -37,12 +31,6 @@
   },
   "collectionDownload.exportFailed": {
     "defaultMessage": "Ik kon de collectie niet downloaden"
-  },
-  "collectionDownload.exportFailedText": {
-    "defaultMessage": "Sommige bestanden konden niet worden gedownload. Probeer het straks nog eens."
-  },
-  "collectionDownload.failed": {
-    "defaultMessage": "De projecten van deze collectie konden niet worden geladen."
   },
   "collectionDownload.format": {
     "defaultMessage": "Formaat"
@@ -68,17 +56,11 @@
   "collectionDownload.loading": {
     "defaultMessage": "Projecten laden…"
   },
-  "collectionDownload.mod": {
-    "defaultMessage": "Mod"
-  },
   "collectionDownload.mode": {
     "defaultMessage": "Downloaden"
   },
   "collectionDownload.mrpack": {
     "defaultMessage": "Modpack"
-  },
-  "collectionDownload.mrpackDescription": {
-    "defaultMessage": "Voor de Modrinth-app en andere launchers."
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "Er is nog geen {loader} versie beschikbaar voor {gameVersion}."
@@ -95,26 +77,14 @@
   "collectionDownload.nothing": {
     "defaultMessage": "Geen van de projecten in deze collectie kan in één keer worden gedownload."
   },
-  "collectionDownload.plugin": {
-    "defaultMessage": "Plugin"
-  },
   "collectionDownload.pluginLoader": {
     "defaultMessage": "Serversoftware"
   },
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# compatibel project} other {# compatibele projecten}}"
   },
-  "collectionDownload.resolvingProgress": {
-    "defaultMessage": "De juiste versies vinden… {done, number} van {total, number}"
-  },
-  "collectionDownload.resourcepack": {
-    "defaultMessage": "Bronpakket"
-  },
   "collectionDownload.retry": {
     "defaultMessage": "Probeer het opnieuw"
-  },
-  "collectionDownload.shader": {
-    "defaultMessage": "Shader"
   },
   "collectionDownload.title": {
     "defaultMessage": "Collectie downloaden"

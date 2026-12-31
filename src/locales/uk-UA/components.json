@@ -1,6 +1,12 @@
 {
+  "collectionDownload.background": {
+    "defaultMessage": "Ви можете закрити це вікно — завантаження продовжиться у тлі."
+  },
   "collectionDownload.button": {
     "defaultMessage": "Завантажити"
+  },
+  "collectionDownload.buttonDownloading": {
+    "defaultMessage": "Завантаження…"
   },
   "collectionDownload.cancel": {
     "defaultMessage": "Скасувати"
@@ -11,8 +17,8 @@
   "collectionDownload.compatibleDescription": {
     "defaultMessage": "Одна версія гри та завантажувач."
   },
-  "collectionDownload.datapack": {
-    "defaultMessage": "Пакет даних"
+  "collectionDownload.createModpack": {
+    "defaultMessage": "Створити збірку"
   },
   "collectionDownload.dependencies": {
     "defaultMessage": "Включити залежності"
@@ -26,8 +32,8 @@
   "collectionDownload.download": {
     "defaultMessage": "Завантажити {count, plural, one {# проєкт} few {# проєкти} many {# проєктів} other {# проєктів}}"
   },
-  "collectionDownload.downloading": {
-    "defaultMessage": "Завантаження {done} з {total}"
+  "collectionDownload.downloadingFiles": {
+    "defaultMessage": "Завантажено {done, number} із {count, plural, one {# файлу} few {# файлів} many {# файлів} other {# файлів}}"
   },
   "collectionDownload.everything": {
     "defaultMessage": "Усе"
@@ -39,10 +45,13 @@
     "defaultMessage": "Не вдалося завантажити колекцію"
   },
   "collectionDownload.exportFailedText": {
-    "defaultMessage": "Деякі файли не вдалося завантажити. Спробуйте ще раз через деякий час."
+    "defaultMessage": "Щось пішло не так. Спробуйте ще раз за мить."
   },
   "collectionDownload.failed": {
-    "defaultMessage": "Не вдалося завантажити проекти з цієї колекції."
+    "defaultMessage": "Не вдалося завантажити проекти з цієї колекції. Спробуйте ще раз за мить."
+  },
+  "collectionDownload.files": {
+    "defaultMessage": "Файли"
   },
   "collectionDownload.format": {
     "defaultMessage": "Формат"
@@ -62,14 +71,20 @@
   "collectionDownload.incompatibleVersionDescription": {
     "defaultMessage": "Для {gameVersion} доступної версії немає."
   },
+  "collectionDownload.incomplete": {
+    "defaultMessage": "{count, plural, one {# файл} few {# файли} many {# файлів} other {# файлів}} не вдалося завантажити"
+  },
+  "collectionDownload.incompleteDescription": {
+    "defaultMessage": "При повторній спробі завантажуються лише ті файли, яких бракує."
+  },
   "collectionDownload.loader": {
     "defaultMessage": "Завантажувач"
   },
   "collectionDownload.loading": {
     "defaultMessage": "Завантаження проєктів…"
   },
-  "collectionDownload.mod": {
-    "defaultMessage": "Мод"
+  "collectionDownload.missing": {
+    "defaultMessage": "Відсутні"
   },
   "collectionDownload.mode": {
     "defaultMessage": "Завантаження"
@@ -78,7 +93,7 @@
     "defaultMessage": "Збірка"
   },
   "collectionDownload.mrpackDescription": {
-    "defaultMessage": "Для Modrinth App та інших запускачів."
+    "defaultMessage": "Невеликий файл для Modrinth App та інших запускачів, який завантажує проєкти у разі його імпортування."
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "Наразі ще немає версії {loader} для {gameVersion}."
@@ -95,26 +110,14 @@
   "collectionDownload.nothing": {
     "defaultMessage": "Жоден із проектів у цій колекції не можна завантажити всіма разом."
   },
-  "collectionDownload.plugin": {
-    "defaultMessage": "Плаґін"
-  },
   "collectionDownload.pluginLoader": {
     "defaultMessage": "Серверне програмне забезпечення"
   },
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# сумісний проєкт} few {# сумісних проєктів} many {# сумісних проєктів} other {# сумісних проєктів}}"
   },
-  "collectionDownload.resolvingProgress": {
-    "defaultMessage": "Пошук потрібних версій… {done, number} з {total, number}"
-  },
-  "collectionDownload.resourcepack": {
-    "defaultMessage": "Пакет ресурсів"
-  },
   "collectionDownload.retry": {
     "defaultMessage": "Спробувати ще раз"
-  },
-  "collectionDownload.shader": {
-    "defaultMessage": "Шейдер"
   },
   "collectionDownload.title": {
     "defaultMessage": "Завантажити колекцію"

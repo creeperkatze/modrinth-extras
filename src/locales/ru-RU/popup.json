@@ -314,6 +314,9 @@
   "popup.about.website.description": {
     "defaultMessage": "Подробнее о Modrinth Extras"
   },
+  "popup.creator.allProjects": {
+    "defaultMessage": "Все проекты"
+  },
   "popup.creator.analytics": {
     "defaultMessage": "Аналитика"
   },
@@ -370,6 +373,9 @@
   },
   "popup.creator.views": {
     "defaultMessage": "Просмотры"
+  },
+  "popup.creator.yourProjects": {
+    "defaultMessage": "Ваши проекты"
   },
   "popup.data.description": {
     "defaultMessage": "Экспорт, импорт или сброс настроек, своих тем и профилей."
@@ -671,6 +677,9 @@
   "popup.search.noResults": {
     "defaultMessage": "Проекты не найдены"
   },
+  "popup.search.noUsers": {
+    "defaultMessage": "Пользователи не найдены"
+  },
   "popup.search.placeholder": {
     "defaultMessage": "Поиск на Modrinth"
   },
@@ -694,6 +703,9 @@
   },
   "popup.search.placeholder.shader": {
     "defaultMessage": "Поиск шейдеров"
+  },
+  "popup.search.placeholder.user": {
+    "defaultMessage": "Поиск пользователей"
   },
   "popup.search.searching": {
     "defaultMessage": "Поиск..."
@@ -722,6 +734,12 @@
   "popup.search.type.shader": {
     "defaultMessage": "Шейдеры"
   },
+  "popup.search.type.user": {
+    "defaultMessage": "Пользователи"
+  },
+  "popup.search.usersHeading": {
+    "defaultMessage": "Поиск по имени пользователя"
+  },
   "popup.signIn.button": {
     "defaultMessage": "Войти"
   },
@@ -730,6 +748,12 @@
   },
   "popup.tab.projects": {
     "defaultMessage": "Проекты"
+  },
+  "popup.user.joined": {
+    "defaultMessage": "Регистрация: {time}"
+  },
+  "popup.user.projects": {
+    "defaultMessage": "{count, number} {count, plural, one {проект} few {проекта} other {проектов}}"
   },
   "quickActionProfiles.choose": {
     "defaultMessage": "Выберите профиль"

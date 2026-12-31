@@ -279,7 +279,7 @@
     "defaultMessage": "szeretettel"
   },
   "popup.about.madeBy": {
-    "defaultMessage": "Készült {heart}el <author>Creeperkatze</author> által"
+    "defaultMessage": "Készült {heart}tel <author>Creeperkatze</author> által"
   },
   "popup.about.notAffiliated": {
     "defaultMessage": "Nem áll kapcsolatban a Modrinthtal"
@@ -291,31 +291,34 @@
     "defaultMessage": "Írj véleményt"
   },
   "popup.about.review.description": {
-    "defaultMessage": "A bővímény értékelése a következő helyen {store}"
+    "defaultMessage": "Értékeld a bővétményt a {store}-ban!"
   },
   "popup.about.star": {
-    "defaultMessage": "Csillagozás a GitHubon"
+    "defaultMessage": "Csillag a GitHubon"
   },
   "popup.about.translate": {
     "defaultMessage": "Segíts a fordításban"
   },
   "popup.about.translate.description": {
-    "defaultMessage": "Hozd el a bővítményt a saját nyelvedre a Crowdinon"
+    "defaultMessage": "Segíts lefordítani a bővítményt a saját nyelvedre a Crowdinon!"
   },
   "popup.about.upToDate": {
     "defaultMessage": "Legfrissebb"
   },
   "popup.about.updateAvailable": {
-    "defaultMessage": "v{version} elérhető"
+    "defaultMessage": "A {version} verzió! elérhető"
   },
   "popup.about.website": {
     "defaultMessage": "Weboldal"
   },
   "popup.about.website.description": {
-    "defaultMessage": "További információk a Modrinth Extrasról"
+    "defaultMessage": "További információk a Modrinth Extras-ról"
+  },
+  "popup.creator.allProjects": {
+    "defaultMessage": "Összes projekt"
   },
   "popup.creator.analytics": {
-    "defaultMessage": "Analitika"
+    "defaultMessage": "Statisztika"
   },
   "popup.creator.availableNow": {
     "defaultMessage": "Elérhető most"
@@ -333,43 +336,82 @@
     "defaultMessage": "Becsült {date}"
   },
   "popup.creator.failed": {
-    "defaultMessage": "Az Analytics nem tölthetőbe"
+    "defaultMessage": "A statisztika nem tölthető be"
   },
   "popup.creator.fullAnalytics": {
-    "defaultMessage": "Teljes körű elemzések megnyitása"
+    "defaultMessage": "A teljes statisztika oldal megnyitása"
   },
   "popup.creator.fullRevenue": {
-    "defaultMessage": "Teljes bevétel nyitása"
+    "defaultMessage": "A teljes bevétel oldal megnyitása"
   },
   "popup.creator.loading": {
     "defaultMessage": "Projektek betöltése..."
   },
   "popup.creator.noProjectsDescription": {
-    "defaultMessage": "Miután közzétesz egy projektet, a megtekintések, letöltések és bevételek itt jelennek meg."
+    "defaultMessage": "Miután közzéteszel egy projektet, a megtekintések, letöltések és bevételek itt jelennek meg."
   },
   "popup.creator.noProjectsTitle": {
-    "defaultMessage": "Nincs még projekt"
+    "defaultMessage": "Még nincsenek projektek"
   },
   "popup.creator.previousPeriod": {
-    "defaultMessage": "Korábbi időszak"
+    "defaultMessage": "Előző időszak"
   },
   "popup.creator.processing": {
     "defaultMessage": "Feldolgozás"
   },
   "popup.creator.rangeDays": {
-    "defaultMessage": "{days}n"
+    "defaultMessage": "{days} n"
   },
   "popup.creator.revenue": {
     "defaultMessage": "Bevétel"
   },
   "popup.creator.signIn": {
-    "defaultMessage": "Jelentkezz be, hogy lásd az elemzéseidet és bevételeidet itt."
+    "defaultMessage": "Jelentkezz be, hogy láthasd itt a statisztikáidat és a bevételeidet!"
   },
   "popup.creator.total": {
     "defaultMessage": "Összesen"
   },
   "popup.creator.views": {
-    "defaultMessage": "Nézetek"
+    "defaultMessage": "Megtekintések"
+  },
+  "popup.creator.yourProjects": {
+    "defaultMessage": "A projektjeid"
+  },
+  "popup.data.description": {
+    "defaultMessage": "A beállítások, egyedi témák és profilok exportálása, importálása vagy visszaállítása."
+  },
+  "popup.data.export": {
+    "defaultMessage": "Exportálás"
+  },
+  "popup.data.exportLabel": {
+    "defaultMessage": "Beállítások exportálása"
+  },
+  "popup.data.failed": {
+    "defaultMessage": "Nem sikerült menteni a beállításokat. Kérlek próbáld újra."
+  },
+  "popup.data.import": {
+    "defaultMessage": "Importálás"
+  },
+  "popup.data.importLabel": {
+    "defaultMessage": "Beállítások importálása"
+  },
+  "popup.data.importMessage": {
+    "defaultMessage": "Ez felülírja a jelenlegi beállításokat, egyéni témákat és profilokat. Ez a művelet visszafordíthatatlan."
+  },
+  "popup.data.importTitle": {
+    "defaultMessage": "Beállítások importálása?"
+  },
+  "popup.data.invalid": {
+    "defaultMessage": "Ez a fájl nem tartalmaz Modrinth Extras beállításokat."
+  },
+  "popup.data.newer": {
+    "defaultMessage": "Ez a fájl egy újabb verzióból származik. Először frissítsd a bővítményt!"
+  },
+  "popup.data.resetLabel": {
+    "defaultMessage": "Beállítások visszaállítása"
+  },
+  "popup.data.title": {
+    "defaultMessage": "Adatok"
   },
   "popup.discordPrompt.dismiss": {
     "defaultMessage": "Elvetés"
@@ -378,7 +420,7 @@
     "defaultMessage": "Csatlakozás a szerverhez"
   },
   "popup.discordPrompt.message": {
-    "defaultMessage": "Kérjen segítséget, osszon visszajelzéseket, és kövesse a Discord szerver frissítéseit."
+    "defaultMessage": "Kérj segítséget, oszd meg véleményedet, és kövesd a frissítéseket a Discord-szerveren."
   },
   "popup.discordPrompt.title": {
     "defaultMessage": "Csatlakozz a Discordhoz"
@@ -390,10 +432,10 @@
     "defaultMessage": "Adományozás"
   },
   "popup.donatePrompt.message": {
-    "defaultMessage": "A Modrinth Extras mindig ingyenes, nyílt forráskódú és reklámmentes marad. Ha hasznosnak találod, fontold meg, hogy egy kis adománnyal támogassod a fejlesztését."
+    "defaultMessage": "A Modrinth Extras mindig ingyenes, nyílt forráskódú és hirdetésmentes marad. Ha hasznosnak találod, fontold meg, hogy egy kis adománnyal támogasd a fejlesztését."
   },
   "popup.donatePrompt.title": {
-    "defaultMessage": "Támogassa a bővítményt"
+    "defaultMessage": "Támogasd a bővítményt"
   },
   "popup.group.extension": {
     "defaultMessage": "Bővítmény"
@@ -405,16 +447,16 @@
     "defaultMessage": "Oldalsáv"
   },
   "popup.hosting.actionFailed": {
-    "defaultMessage": "A szerver nem lehetett {action, select, Start {elindítani} Stop {megállítani} other {újraindítani}}."
+    "defaultMessage": "A szervert nem lehetett {action, select, Start {elindítani} Stop {megállítani} other {újraindítani}}."
   },
   "popup.hosting.allServers": {
     "defaultMessage": "Az összes szerver megnyitása"
   },
   "popup.hosting.broken": {
-    "defaultMessage": "Valami elromlott ezzel a szerverrel. Nyisd meg a vezérlőpultot, hogy megnézd, miért."
+    "defaultMessage": "Valami probléma adódott ezzel a szerverrel. Nyisd meg az irányítópultot, hogy megtudd, mi történt."
   },
   "popup.hosting.connectionFailed": {
-    "defaultMessage": "Az élő állapot nem betölthető."
+    "defaultMessage": "Az élő állapot nem tölthető be."
   },
   "popup.hosting.copyAddress": {
     "defaultMessage": "Cím másolása"
@@ -423,7 +465,7 @@
     "defaultMessage": "CPU"
   },
   "popup.hosting.crashed": {
-    "defaultMessage": "A szerver összeomlott. Nyissa meg a vezérlőpultot, hogy megtudja, miért."
+    "defaultMessage": "A szerver összeomlott. Nyisd meg az irányítópultot, hogy megtudja, miért."
   },
   "popup.hosting.emptyDescription": {
     "defaultMessage": "Ha már van Modrinth Hosting szervered, annak állapota és vezérlői itt jelennek meg."
@@ -435,10 +477,10 @@
     "defaultMessage": "A szervereid nem töltődtek be"
   },
   "popup.hosting.getServer": {
-    "defaultMessage": "Szerezz szervert"
+    "defaultMessage": "Szerezz egy szervert"
   },
   "popup.hosting.installing": {
-    "defaultMessage": "Telepítés folyamatban..."
+    "defaultMessage": "Telepítés..."
   },
   "popup.hosting.loading": {
     "defaultMessage": "Szerverek betöltése..."
@@ -462,13 +504,13 @@
     "defaultMessage": "Ezt a szervert a moderátorok felfüggesztették. További információért lépj kapcsolatba az ügyfélszolgálattal."
   },
   "popup.hosting.notice.other": {
-    "defaultMessage": "Ez a szerver felfüggesztve van."
+    "defaultMessage": "Ez a szerver felfüggesztésre került."
   },
   "popup.hosting.notice.paymentfailed": {
-    "defaultMessage": "Ennek a szervernek az előfizetését törölték, mert egy fizetés sikertelen volt."
+    "defaultMessage": "A szerver előfizetését törölték, mert a fizetés nem sikerült."
   },
   "popup.hosting.notice.upgrading": {
-    "defaultMessage": "Ennek a szervernek a hardverét frissítik, és hamarosan visszatérünk."
+    "defaultMessage": "A szerver hardverét jelenleg frissítik, de hamarosan újra elérhető lesz."
   },
   "popup.hosting.resourceUsage": {
     "defaultMessage": "{resource}: {used} / {total}"
@@ -495,7 +537,7 @@
     "defaultMessage": "Leállítás"
   },
   "popup.hosting.stopping": {
-    "defaultMessage": "Leállítás folyamatban"
+    "defaultMessage": "Szerver leállítása..."
   },
   "popup.hosting.storage": {
     "defaultMessage": "Tárhely"
@@ -504,10 +546,10 @@
     "defaultMessage": "Fejlesztés"
   },
   "popup.hosting.uptime": {
-    "defaultMessage": "Elérhető {duration} óta"
+    "defaultMessage": "Online {duration}"
   },
   "popup.introductionTour.creator.description": {
-    "defaultMessage": "Figyeld a projektjeid megtekintéseit, letöltéseit és bevételeit."
+    "defaultMessage": "Kövesd nyomon a projektjeid megtekintéseinek számát, letöltéseit és bevételeit."
   },
   "popup.introductionTour.creator.title": {
     "defaultMessage": "Készítő"
@@ -519,7 +561,7 @@
     "defaultMessage": "Hosting"
   },
   "popup.introductionTour.notifications.description": {
-    "defaultMessage": "Olvassa el az értesítéseit, és fogadja el a meghívókat közvetlenül itt."
+    "defaultMessage": "Olvasd el az értesítéseidet, és fogadd el a meghívókat közvetlenül itt."
   },
   "popup.introductionTour.notifications.title": {
     "defaultMessage": "Értesítések"
@@ -528,13 +570,13 @@
     "defaultMessage": "{current}/{total}"
   },
   "popup.introductionTour.search.description": {
-    "defaultMessage": "Találj modokat, modpackokat, szervereket és még sok mást anélkül, hogy megnyitnád a Modrinth-et."
+    "defaultMessage": "Keress modokat, modcsomagokat, szervereket és egyebeket anélkül, hogy megnyitnád a Modrinthot."
   },
   "popup.introductionTour.search.title": {
     "defaultMessage": "Keresés"
   },
   "popup.introductionTour.settings.description": {
-    "defaultMessage": "Testreszabhatsz mindent, amit a Modrinth Extra kínál."
+    "defaultMessage": "Testreszabhatsz mindent, amit a Modrinth Extras kínál."
   },
   "popup.introductionTour.settings.title": {
     "defaultMessage": "Beállítások"
@@ -567,7 +609,7 @@
     "defaultMessage": "Beállítások"
   },
   "popup.notifications.emptyDescription": {
-    "defaultMessage": "Projektfrissítések, meghívók és moderátorok üzenetei itt találhatók."
+    "defaultMessage": "A projektfrissítések, a meghívók és a moderátorok üzenetei itt találhatók."
   },
   "popup.notifications.emptyTitle": {
     "defaultMessage": "Nincs olvasatlan értesítés"
@@ -579,10 +621,10 @@
     "defaultMessage": "Értesítések betöltése..."
   },
   "popup.notifications.markAllAsRead": {
-    "defaultMessage": "Mindegyik megjelölése olvasottként"
+    "defaultMessage": "Összes megjelölése olvasottként"
   },
   "popup.notifications.signIn": {
-    "defaultMessage": "Jelentkezzen be, hogy itt láthassa az értesítéseit."
+    "defaultMessage": "Jelentkezz be, hogy láthasd itt az értesítéseidet."
   },
   "popup.notifications.unread": {
     "defaultMessage": "Olvasatlan"
@@ -633,7 +675,10 @@
     "defaultMessage": "A keresés nem sikerült"
   },
   "popup.search.noResults": {
-    "defaultMessage": "Nincsenek még projektek"
+    "defaultMessage": "Még nincsenek projektek"
+  },
+  "popup.search.noUsers": {
+    "defaultMessage": "Nem található felhasználót"
   },
   "popup.search.placeholder": {
     "defaultMessage": "Keresés a Modrinthon"
@@ -645,10 +690,10 @@
     "defaultMessage": "Modok keresése"
   },
   "popup.search.placeholder.modpack": {
-    "defaultMessage": "Modpackek keresése"
+    "defaultMessage": "Modcsomagok keresése"
   },
   "popup.search.placeholder.plugin": {
-    "defaultMessage": "Pluginok keresése"
+    "defaultMessage": "Bővítmények keresése"
   },
   "popup.search.placeholder.resourcepack": {
     "defaultMessage": "Forráscsomagok keresése"
@@ -658,6 +703,9 @@
   },
   "popup.search.placeholder.shader": {
     "defaultMessage": "Shaderek keresése"
+  },
+  "popup.search.placeholder.user": {
+    "defaultMessage": "Felhasználók keresése"
   },
   "popup.search.searching": {
     "defaultMessage": "Keresés..."
@@ -672,10 +720,10 @@
     "defaultMessage": "Modok"
   },
   "popup.search.type.modpack": {
-    "defaultMessage": "Modpackek"
+    "defaultMessage": "Modcsomagok"
   },
   "popup.search.type.plugin": {
-    "defaultMessage": "Plugin-ok"
+    "defaultMessage": "Bővítmények"
   },
   "popup.search.type.resourcepack": {
     "defaultMessage": "Forráscsomagok"
@@ -686,6 +734,12 @@
   "popup.search.type.shader": {
     "defaultMessage": "Shaderek"
   },
+  "popup.search.type.user": {
+    "defaultMessage": "Felhasználók"
+  },
+  "popup.search.usersHeading": {
+    "defaultMessage": "Keresés felhasználónév alapján"
+  },
   "popup.signIn.button": {
     "defaultMessage": "Bejelentkezés"
   },
@@ -694,6 +748,12 @@
   },
   "popup.tab.projects": {
     "defaultMessage": "Projektek"
+  },
+  "popup.user.joined": {
+    "defaultMessage": "Csatlakozott {time}"
+  },
+  "popup.user.projects": {
+    "defaultMessage": "{count, number} {count, plural, one {projekt} other {projekt}}"
   },
   "quickActionProfiles.choose": {
     "defaultMessage": "Válasz profilt"
@@ -705,7 +765,7 @@
     "defaultMessage": "Profil törlése"
   },
   "quickActionProfiles.limit": {
-    "defaultMessage": "Legfeljebb {max, plural, one {# profilt} other {# profilokat}} menthetsz el."
+    "defaultMessage": "Legfeljebb {max, plural, one {# profilt} other {# profilt}} menthetsz el."
   },
   "quickActionProfiles.name": {
     "defaultMessage": "Profil neve"

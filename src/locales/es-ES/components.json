@@ -26,12 +26,6 @@
   "collectionDownload.exportFailed": {
     "defaultMessage": "No se pudo descargar la colección"
   },
-  "collectionDownload.exportFailedText": {
-    "defaultMessage": "Algunos archivos no se pudieron descargar. Inténtalo de nuevo en un momento."
-  },
-  "collectionDownload.failed": {
-    "defaultMessage": "No pudieron cargarse los proyectos de esta colección."
-  },
   "collectionDownload.format": {
     "defaultMessage": "Formato"
   },
@@ -46,9 +40,6 @@
   },
   "collectionDownload.loading": {
     "defaultMessage": "Cargando proyectos..."
-  },
-  "collectionDownload.mod": {
-    "defaultMessage": "Mod"
   },
   "collectionDownload.mrpack": {
     "defaultMessage": "Modpack"
@@ -65,17 +56,11 @@
   "collectionDownload.nothing": {
     "defaultMessage": "Ninguno de los proyectos en esta colección se pudieron descargar juntos."
   },
-  "collectionDownload.plugin": {
-    "defaultMessage": "Plugin"
-  },
   "collectionDownload.pluginLoader": {
     "defaultMessage": "Software del servidor"
   },
   "collectionDownload.retry": {
     "defaultMessage": "Reintentar"
-  },
-  "collectionDownload.shader": {
-    "defaultMessage": "Shader"
   },
   "collectionDownload.title": {
     "defaultMessage": "Colección de descargas"

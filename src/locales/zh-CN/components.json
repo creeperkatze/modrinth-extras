@@ -11,9 +11,6 @@
   "collectionDownload.compatibleDescription": {
     "defaultMessage": "一个游戏版本和一个加载器。"
   },
-  "collectionDownload.datapack": {
-    "defaultMessage": "数据包"
-  },
   "collectionDownload.dependencies": {
     "defaultMessage": "包含依赖项"
   },
@@ -26,9 +23,6 @@
   "collectionDownload.download": {
     "defaultMessage": "下载 {count, plural, other {# 项目}}"
   },
-  "collectionDownload.downloading": {
-    "defaultMessage": "正在下载，已完成 {done} / {total}"
-  },
   "collectionDownload.everything": {
     "defaultMessage": "一切"
   },
@@ -37,12 +31,6 @@
   },
   "collectionDownload.exportFailed": {
     "defaultMessage": "无法下载该收藏夹"
-  },
-  "collectionDownload.exportFailedText": {
-    "defaultMessage": "某些文件无法下载。请稍后再试。"
-  },
-  "collectionDownload.failed": {
-    "defaultMessage": "无法加载此收藏夹中的项目。"
   },
   "collectionDownload.format": {
     "defaultMessage": "格式"
@@ -68,17 +56,11 @@
   "collectionDownload.loading": {
     "defaultMessage": "正在加载项目……"
   },
-  "collectionDownload.mod": {
-    "defaultMessage": "模组"
-  },
   "collectionDownload.mode": {
     "defaultMessage": "下载"
   },
   "collectionDownload.mrpack": {
     "defaultMessage": "整合包"
-  },
-  "collectionDownload.mrpackDescription": {
-    "defaultMessage": "适用于 Modrinth App 及其他启动器。"
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "目前尚无适用于 {gameVersion} 的 {loader} 版本。"
@@ -95,26 +77,14 @@
   "collectionDownload.nothing": {
     "defaultMessage": "此合集中没有任何项目可共同兼容并打包下载。"
   },
-  "collectionDownload.plugin": {
-    "defaultMessage": "插件"
-  },
   "collectionDownload.pluginLoader": {
     "defaultMessage": "服务器软件"
   },
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, other {# 兼容项目}}"
   },
-  "collectionDownload.resolvingProgress": {
-    "defaultMessage": "正在查找适配的版本…… {done, number}/{total, number}"
-  },
-  "collectionDownload.resourcepack": {
-    "defaultMessage": "资源包"
-  },
   "collectionDownload.retry": {
     "defaultMessage": "重试"
-  },
-  "collectionDownload.shader": {
-    "defaultMessage": "光影包"
   },
   "collectionDownload.title": {
     "defaultMessage": "下载收藏夹"

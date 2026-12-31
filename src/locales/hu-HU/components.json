@@ -1,6 +1,12 @@
 {
+  "collectionDownload.background": {
+    "defaultMessage": "Ezt az ablakot bezárhatod letöltés közben."
+  },
   "collectionDownload.button": {
     "defaultMessage": "Letöltés"
+  },
+  "collectionDownload.buttonDownloading": {
+    "defaultMessage": "Letöltés…"
   },
   "collectionDownload.cancel": {
     "defaultMessage": "Mégse"
@@ -11,8 +17,8 @@
   "collectionDownload.compatibleDescription": {
     "defaultMessage": "Egy megadott játékverzió és betöltő."
   },
-  "collectionDownload.datapack": {
-    "defaultMessage": "Adatcsomag"
+  "collectionDownload.createModpack": {
+    "defaultMessage": "Modcsomag létrehozása"
   },
   "collectionDownload.dependencies": {
     "defaultMessage": "Függőségek hozzáadása"
@@ -26,8 +32,8 @@
   "collectionDownload.download": {
     "defaultMessage": "{count, plural, one {# projekt} other {# projekt}} letöltése"
   },
-  "collectionDownload.downloading": {
-    "defaultMessage": "{done} / {total} letöltése"
+  "collectionDownload.downloadingFiles": {
+    "defaultMessage": "{done, number} / {count, plural, one {# fájl} other {# fájl}} letöltve"
   },
   "collectionDownload.everything": {
     "defaultMessage": "Az összeset"
@@ -39,10 +45,13 @@
     "defaultMessage": "Nem sikerült letölteni a gyűjteményt"
   },
   "collectionDownload.exportFailedText": {
-    "defaultMessage": "Néhány fájl nem lett letöltve. Próbáld meg újra egy pillanat múlva."
+    "defaultMessage": "Hiba történt. Próbáld újra egy kicsit később."
   },
   "collectionDownload.failed": {
-    "defaultMessage": "Nem sikerült betölteni a gyűjtemény projektjeit."
+    "defaultMessage": "Nem sikerült betölteni a gyűjtemény projektjeit. Kérlek várj egy pillanatot, majd próbáld újra."
+  },
+  "collectionDownload.files": {
+    "defaultMessage": "Fájlok"
   },
   "collectionDownload.format": {
     "defaultMessage": "Formátum"
@@ -62,14 +71,20 @@
   "collectionDownload.incompatibleVersionDescription": {
     "defaultMessage": "Nincs verzió "
   },
+  "collectionDownload.incomplete": {
+    "defaultMessage": "{count, plural, one {# fájlt} other {# fájlt}} nem sikerült letölteni"
+  },
+  "collectionDownload.incompleteDescription": {
+    "defaultMessage": "Az újrapróbálás során csak a hiányzó fájlok töltődnek le."
+  },
   "collectionDownload.loader": {
     "defaultMessage": "Betöltő"
   },
   "collectionDownload.loading": {
     "defaultMessage": "Projektek betöltése…"
   },
-  "collectionDownload.mod": {
-    "defaultMessage": "Mod"
+  "collectionDownload.missing": {
+    "defaultMessage": "Hiányzó"
   },
   "collectionDownload.mode": {
     "defaultMessage": "Letölt:"
@@ -78,7 +93,7 @@
     "defaultMessage": "Modcsomag"
   },
   "collectionDownload.mrpackDescription": {
-    "defaultMessage": "A Modrinth Apphoz és egyéb indítókhoz."
+    "defaultMessage": "Egy kis fájl a Modrinth Apphoz és más indítókhoz, amely az importáláskor letölti a projekteket."
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "Nincs {loader} verzió a(z) {gameVersion} játékverzióhoz."
@@ -95,23 +110,32 @@
   "collectionDownload.nothing": {
     "defaultMessage": "A gyűjtemény egyik projektje sem tölthető le együtt."
   },
-  "collectionDownload.plugin": {
-    "defaultMessage": "Bővítmény"
+  "collectionDownload.pluginLoader": {
+    "defaultMessage": "Szerver szoftver"
   },
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# kompatibilis projekt} other {# kompatibilis projekt}}"
   },
-  "collectionDownload.resolvingProgress": {
-    "defaultMessage": "A megfelelő verziók keresése… {done, number} / {total, number}"
+  "collectionDownload.resolveFailed": {
+    "defaultMessage": "Nem sikerült megtalálni a megfelelő verziókat. Kérlek várj egy pillanatot, majd próbáld újra."
   },
-  "collectionDownload.resourcepack": {
-    "defaultMessage": "Forráscsomag"
+  "collectionDownload.resolving": {
+    "defaultMessage": "A megfelelő verziók keresése…"
   },
   "collectionDownload.retry": {
     "defaultMessage": "Újra"
   },
-  "collectionDownload.shader": {
-    "defaultMessage": "Shader"
+  "collectionDownload.saveIncomplete": {
+    "defaultMessage": "Mentés nélkülük"
+  },
+  "collectionDownload.size": {
+    "defaultMessage": "{loaded}/{total}"
+  },
+  "collectionDownload.sizeWithSpeed": {
+    "defaultMessage": "{loaded}/{total} · {speed}/mp"
+  },
+  "collectionDownload.timeLeft": {
+    "defaultMessage": "{time} van hátra"
   },
   "collectionDownload.title": {
     "defaultMessage": "Gyűjtemény letöltése"

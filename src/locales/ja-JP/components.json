@@ -8,9 +8,6 @@
   "collectionDownload.compatible": {
     "defaultMessage": "互換性あり"
   },
-  "collectionDownload.datapack": {
-    "defaultMessage": "データパック"
-  },
   "collectionDownload.dependencies": {
     "defaultMessage": "依存関係を含める"
   },
@@ -23,9 +20,6 @@
   "collectionDownload.download": {
     "defaultMessage": "ダウンロード {count, plural, other {# プロジェクト}}"
   },
-  "collectionDownload.downloading": {
-    "defaultMessage": "{done} / {total} をダウンロード中"
-  },
   "collectionDownload.everything": {
     "defaultMessage": "全て"
   },
@@ -34,12 +28,6 @@
   },
   "collectionDownload.exportFailed": {
     "defaultMessage": "コレクションをダウンロードできませんでした"
-  },
-  "collectionDownload.exportFailedText": {
-    "defaultMessage": "一部のファイルをダウンロードできませんでした。しばらくしてからもう一度お試しください。"
-  },
-  "collectionDownload.failed": {
-    "defaultMessage": "このコレクションのプロジェクトを読み込むことができませんでした。"
   },
   "collectionDownload.format": {
     "defaultMessage": "フォーマット"
@@ -65,17 +53,11 @@
   "collectionDownload.loading": {
     "defaultMessage": "プロジェクトを読み込み中…"
   },
-  "collectionDownload.mod": {
-    "defaultMessage": "Mod"
-  },
   "collectionDownload.mode": {
     "defaultMessage": "ダウンロード"
   },
   "collectionDownload.mrpack": {
     "defaultMessage": "Modパック"
-  },
-  "collectionDownload.mrpackDescription": {
-    "defaultMessage": "Modrinth Appや他のランチャー用。"
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "{loader} の {gameVersion} リリースはまだありません。"
@@ -89,23 +71,14 @@
   "collectionDownload.notIncluded": {
     "defaultMessage": "含まれていません"
   },
-  "collectionDownload.plugin": {
-    "defaultMessage": "プラグイン"
-  },
   "collectionDownload.pluginLoader": {
     "defaultMessage": "サーバーソフトウェア"
   },
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, other {# 互換性のあるプロジェクト}}"
   },
-  "collectionDownload.resourcepack": {
-    "defaultMessage": "リソースパック"
-  },
   "collectionDownload.retry": {
     "defaultMessage": "再試行"
-  },
-  "collectionDownload.shader": {
-    "defaultMessage": "シェーダー"
   },
   "collectionDownload.title": {
     "defaultMessage": "コレクションをダウンロード"
