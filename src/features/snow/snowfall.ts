@@ -184,7 +184,8 @@ function createPile(
 	const ceiling = new Float32Array(count)
 	for (let i = 0; i < count; i++) {
 		const x = (i + 0.5) * COLUMN
-		const taper = Math.min(1, x / (radii[0] + 6), (width - x) / (radii[1] + 6)) ** 0.7
+		// The middle of the last column can be past the edge
+		const taper = clamp(Math.min(x / (radii[0] + 6), (width - x) / (radii[1] + 6)), 0, 1) ** 0.7
 		const lumps = 0.8 + 0.12 * Math.sin(x / 23 + waves[0]) + 0.08 * Math.sin(x / 9 + waves[1])
 		ceiling[i] = maxHeight * taper * lumps
 		heights[i] = ceiling[i]! * fill

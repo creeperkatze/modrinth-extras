@@ -22,6 +22,7 @@
 - Large collection downloads use less memory.
 - Projects in a collection that use the same file name no longer overwrite each other in the download.
 - Snow on the search filters now stays in place while you scroll ([#144](https://github.com/creeperkatze/modrinth-extras/issues/144)).
+- Snow no longer disappears from cards and buttons at certain window sizes ([#143](https://github.com/creeperkatze/modrinth-extras/issues/143)).
 
 ## [2.7.3] - 2026-12-25
 
