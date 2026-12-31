@@ -1,38 +1,42 @@
 {
 	"meta": {
-		"summary": "Egy böngészőbővítmény, amely kiegészíti a Modrinth szolgáltatásait a weboldalon és azon túl is. A függőségek beépítése.",
+		"summary": "Egy böngészőbővítmény, amely a weboldalon és azon túl is továbbfejleszti a Modrinthot.",
 		"feature": {
 			"galleryBackground": {
 				"title": "A projekthez tartozó oldal",
-				"description": "Jelenítse meg a projekt kiemelt galériaképét teljes méretű banner-háttérként, hogy a shader-ek és az erőforráscsomagok is jól mutassanak."
+				"description": "Megjeleníti a projekt kiemelt galériaképét teljes méretű háttérként, hogy a shaderek és a forráscsomagok is jól mutassanak."
 			},
 			"reviews": {
 				"title": "Tudd meg, mit gondolnak mások",
 				"description": "Az új „Értékelések” fülön egy helyen találod a ModDex és a SpigotMC értékeléseit és véleményeit, valamint a CurseForge hozzászólásait, így már letöltés előtt elolvashatod mások tapasztalatait."
+			},
+			"wrapped": {
+				"title": "Az alkotóként töltött éved",
+				"description": "Az évösszefoglaló minden év decemberében és januárjában visszatekint a letöltéseidre, a legsikeresebb projektjeidre és arra, hogy honnan érkeznek a játékosaid. Megtudhatod, milyen alkotó voltál az év során, és mindezt megoszthatod egy kártyán."
 			},
 			"dependencyExplorer": {
 				"title": "A teljes függőségi fa áttekintése",
 				"description": "Egy interaktív gráf segítségével feltérképezheted a projekt kötelező, opcionális és beágyazott függőségeit, tetszőleges mélységig."
 			},
 			"popupTabs": {
-				"title": "Modrinth, bármelyik fülről",
+				"title": "A Modrinth, bármelyik lapról",
 				"description": "Kereshetsz projekteket és szervereket, elolvashatod az értesítéseidet, elfogadhatod a meghívásokat, valamint ellenőrizheted az alkotói bevételeidet és statisztikáidat – mindezt a bővítmény felugró ablakából."
 			},
 			"quickSearch": {
-				"title": "Bármit találj másodpercek alatt",
-				"description": "Nyomja meg a Ctrl+K vagy a / billentyűkombinációt, hogy megnyissa a parancspaletta-stílusú keresőt, amelyben a keresési lekérdezésbe közvetlenül beépítve vannak a betöltők, verziók, kategóriák és típusok szerinti szűrőcímkék."
+				"title": "Találj meg bármit másodpercek alatt",
+				"description": "Nyomd meg a Ctrl+K billentyűkombinációt vagy a / billentyűt a parancspalettaszerű gyorskeresés megnyitásához, amelyben a keresés részeként betöltők, verziók, kategóriák és típusok szerint is szűrhetsz."
 			},
 			"quickActions": {
 				"title": "Közvetlenül a keresési eredményekből",
 				"description": "Töltsd le, kövesd és mentsd el a projekteket közvetlenül a kártyáikról. Mentsd el a játékverziódat és a betöltőidet profilként, és válts közöttük a felugró ablakból."
 			},
 			"collectionDownload": {
-				"title": "Egy teljes gyűjtemény egyetlen letöltésben",
-				"description": "Alakíts bármilyen gyűjteményt modpack-gé vagy zip fájlba, minden olyan projekttel, ami támogatja a játékverziódat és loaderedet, beleértve a szükséges függőségeket is."
+				"title": "Egy teljes gyűjtemény egyetlen letöltéssel",
+				"description": "Alakíts bármely gyűjteményt modcsomaggá vagy ZIP-fájllá, amely tartalmazza a játékverzióddal és a betöltőddel kompatibilis összes projektet, a kötelező függőségekkel együtt."
 			},
 			"notifications": {
-				"title": "Értesítések, közvetlenül a fejlécben",
-				"description": "Nézd meg, kezeld és töröld az olvasatlan értesítéseket anélkül, hogy elhagynád az oldalt, amin vagy, opcionális böngészőértesítésekkel és egy olvasatlan jelvénylel a bővítmény ikonján."
+				"title": "Értesítések, közvetlenül a felső sorban",
+				"description": "Nézd meg, kezeld és töröld az olvasatlan értesítéseket anélkül, hogy elhagynád az oldalt, amin vagy, opcionális böngészőértesítésekkel és egy olvasatlan jelvénnyel a bővítmény ikonján."
 			}
 		}
 	},

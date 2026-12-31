@@ -1,15 +1,15 @@
 {
   "meta.summary": {
-    "defaultMessage": "Extra funkciók Modrinth játékosok és alkotók számára, a weboldalon és azon túl is."
+    "defaultMessage": "Extra funkciók a Modrinth játékosai és fejlesztői számára, a weboldalon és azon túl is."
   },
   "meta.description.more": {
-    "defaultMessage": "És még sok más funkció, túl sok ahhoz, hogy itt felsoroljam."
+    "defaultMessage": "És még rengeteg más funkció – túl sok ahhoz, hogy mindet felsoroljuk."
   },
   "meta.description.footer": {
-    "defaultMessage": "Minden funkció opcionális, és egyenként is bekapcsolható a bővítmény felugró ablakából.\n\nA Modrinth Extrák <link>nyílt forráskódú</link>."
+    "defaultMessage": "Minden funkció opcionális, és külön-külön be- vagy kikapcsolható a bővítmény felugró menüjében.\n\nA Modrinth Extras <link>nyílt forráskódú</link>."
   },
   "meta.description.disclaimer": {
-    "defaultMessage": "A nővítmény nem kapcsolódik Modrinthhoz, és nem is támogatta azt."
+    "defaultMessage": "A bővítmény nem áll kapcsolatban a Modrinthal, és a Modrinth nem támogatja azt."
   }
 }
 

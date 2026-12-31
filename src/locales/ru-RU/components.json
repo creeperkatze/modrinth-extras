@@ -1,6 +1,12 @@
 {
+  "collectionDownload.background": {
+    "defaultMessage": "Окно можно закрыть во время скачивания."
+  },
   "collectionDownload.button": {
     "defaultMessage": "Скачать"
+  },
+  "collectionDownload.buttonDownloading": {
+    "defaultMessage": "Скачивание..."
   },
   "collectionDownload.cancel": {
     "defaultMessage": "Отмена"
@@ -11,8 +17,8 @@
   "collectionDownload.compatibleDescription": {
     "defaultMessage": "Одна версия игры и загрузчик."
   },
-  "collectionDownload.datapack": {
-    "defaultMessage": "Набор данных"
+  "collectionDownload.createModpack": {
+    "defaultMessage": "Создать сборку"
   },
   "collectionDownload.dependencies": {
     "defaultMessage": "Включить зависимости"
@@ -26,8 +32,8 @@
   "collectionDownload.download": {
     "defaultMessage": "Скачать {count, plural, one {# проект} few {# проекта} other {# проектов}}"
   },
-  "collectionDownload.downloading": {
-    "defaultMessage": "Скачивание: {done}/{total}"
+  "collectionDownload.downloadingFiles": {
+    "defaultMessage": "Скачано {done, number} из {count, plural, one {# файла} other {# файлов}}"
   },
   "collectionDownload.everything": {
     "defaultMessage": "Всё"
@@ -39,10 +45,13 @@
     "defaultMessage": "Не удалось скачать коллекцию"
   },
   "collectionDownload.exportFailedText": {
-    "defaultMessage": "Не удалось скачать некоторые файлы. Повторите попытку позже."
+    "defaultMessage": "Что-то пошло не так. Попровите попытку позже."
   },
   "collectionDownload.failed": {
-    "defaultMessage": "Не удалось загрузить проекты из этой коллекции."
+    "defaultMessage": "Не удалось загрузить проекты коллекции. Повторите попытку позже."
+  },
+  "collectionDownload.files": {
+    "defaultMessage": "Файлы"
   },
   "collectionDownload.format": {
     "defaultMessage": "Формат"
@@ -62,14 +71,20 @@
   "collectionDownload.incompatibleVersionDescription": {
     "defaultMessage": "Нет версии для {gameVersion}."
   },
+  "collectionDownload.incomplete": {
+    "defaultMessage": "Не удалось скачать {count, plural, one {# файл} few {# файла} other {# файлов}}"
+  },
+  "collectionDownload.incompleteDescription": {
+    "defaultMessage": "Повтор скачает недостающее."
+  },
   "collectionDownload.loader": {
     "defaultMessage": "Загрузчик"
   },
   "collectionDownload.loading": {
     "defaultMessage": "Загрузка проектов..."
   },
-  "collectionDownload.mod": {
-    "defaultMessage": "Мод"
+  "collectionDownload.missing": {
+    "defaultMessage": "Отсутствует"
   },
   "collectionDownload.mode": {
     "defaultMessage": "Скачать"
@@ -78,7 +93,7 @@
     "defaultMessage": "Сборка"
   },
   "collectionDownload.mrpackDescription": {
-    "defaultMessage": "Для Modrinth App и других лаунчеров."
+    "defaultMessage": "Небольшой файл для Modrinth App и других лаунчеров, скачивающий проект при импорте."
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "Нет версии {loader} для {gameVersion}."
@@ -95,26 +110,32 @@
   "collectionDownload.nothing": {
     "defaultMessage": "Проекты из коллекции нельзя скачать вместе."
   },
-  "collectionDownload.plugin": {
-    "defaultMessage": "Плагин"
-  },
   "collectionDownload.pluginLoader": {
     "defaultMessage": "Серверное ПО"
   },
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# совместимый проект} few {# совместимых проекта} other {# совместимых проектов}}"
   },
-  "collectionDownload.resolvingProgress": {
-    "defaultMessage": "Поиск нужных версий... {done, number}/{total, number}"
+  "collectionDownload.resolveFailed": {
+    "defaultMessage": "Не удалось найти нужные версии. Повторие попытку позже."
   },
-  "collectionDownload.resourcepack": {
-    "defaultMessage": "Набор ресурсов"
+  "collectionDownload.resolving": {
+    "defaultMessage": "Поиск нужных версий..."
   },
   "collectionDownload.retry": {
     "defaultMessage": "Повторить"
   },
-  "collectionDownload.shader": {
-    "defaultMessage": "Шейдер"
+  "collectionDownload.saveIncomplete": {
+    "defaultMessage": "Сохранить без них"
+  },
+  "collectionDownload.size": {
+    "defaultMessage": "{loaded}/{total}"
+  },
+  "collectionDownload.sizeWithSpeed": {
+    "defaultMessage": "{loaded}/{total} · {speed}/с"
+  },
+  "collectionDownload.timeLeft": {
+    "defaultMessage": "Осталось {time}"
   },
   "collectionDownload.title": {
     "defaultMessage": "Скачивание коллекции"

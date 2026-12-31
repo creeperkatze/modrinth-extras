@@ -5,9 +5,6 @@
   "collectionDownload.cancel": {
     "defaultMessage": "取消"
   },
-  "collectionDownload.datapack": {
-    "defaultMessage": "數據包"
-  },
   "collectionDownload.dependencies": {
     "defaultMessage": "包含依賴項"
   },

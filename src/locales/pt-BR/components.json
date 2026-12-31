@@ -11,9 +11,6 @@
   "collectionDownload.compatibleDescription": {
     "defaultMessage": "Uma versão de jogo e um carregador."
   },
-  "collectionDownload.datapack": {
-    "defaultMessage": "Pacote de dados"
-  },
   "collectionDownload.dependencies": {
     "defaultMessage": "Incluir dependências"
   },
@@ -26,9 +23,6 @@
   "collectionDownload.download": {
     "defaultMessage": "Baixar {count, plural, one {# projeto} other {# projetos}}"
   },
-  "collectionDownload.downloading": {
-    "defaultMessage": "Baixando {done} de {total}"
-  },
   "collectionDownload.everything": {
     "defaultMessage": "Tudo"
   },
@@ -37,12 +31,6 @@
   },
   "collectionDownload.exportFailed": {
     "defaultMessage": "Não foi possível baixar a coleção"
-  },
-  "collectionDownload.exportFailedText": {
-    "defaultMessage": "Alguns arquivos não puderam ser baixados. Tente novamente em alguns instantes."
-  },
-  "collectionDownload.failed": {
-    "defaultMessage": "Não foi possível baixar os projetos dessa coleção."
   },
   "collectionDownload.format": {
     "defaultMessage": "Formato"
@@ -68,17 +56,11 @@
   "collectionDownload.loading": {
     "defaultMessage": "Carregando projetos…"
   },
-  "collectionDownload.mod": {
-    "defaultMessage": "Mod"
-  },
   "collectionDownload.mode": {
     "defaultMessage": "Baixar"
   },
   "collectionDownload.mrpack": {
     "defaultMessage": "Pacote de mods"
-  },
-  "collectionDownload.mrpackDescription": {
-    "defaultMessage": "Para o aplicativo do Modrinth e outros launchers."
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "Não existe uma versão de {loader} para {gameVersion} ainda."
@@ -95,26 +77,14 @@
   "collectionDownload.nothing": {
     "defaultMessage": "Nenhum dos projetos nessa coleção podem ser baixados juntos."
   },
-  "collectionDownload.plugin": {
-    "defaultMessage": "Plugin"
-  },
   "collectionDownload.pluginLoader": {
     "defaultMessage": "Software de servidor"
   },
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# projeto compatível} other {# projetos compatíveis}}"
   },
-  "collectionDownload.resolvingProgress": {
-    "defaultMessage": "Encontrando as versões certas… {done, number} de {total, number}"
-  },
-  "collectionDownload.resourcepack": {
-    "defaultMessage": "Pacote de recursos"
-  },
   "collectionDownload.retry": {
     "defaultMessage": "Tentar novamente"
-  },
-  "collectionDownload.shader": {
-    "defaultMessage": "Sombreador"
   },
   "collectionDownload.title": {
     "defaultMessage": "Baixar coleção"

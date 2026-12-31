@@ -11,9 +11,6 @@
   "collectionDownload.compatibleDescription": {
     "defaultMessage": "Für eine Spielversion und einen Loader."
   },
-  "collectionDownload.datapack": {
-    "defaultMessage": "Datenpaket"
-  },
   "collectionDownload.dependencies": {
     "defaultMessage": "Abhängigkeiten einbeziehen"
   },
@@ -26,9 +23,6 @@
   "collectionDownload.download": {
     "defaultMessage": "{count, plural, one {# Projekt} other {# Projekte}} herunterladen"
   },
-  "collectionDownload.downloading": {
-    "defaultMessage": "Wird heruntergeladen: {done} von {total}"
-  },
   "collectionDownload.everything": {
     "defaultMessage": "Alles"
   },
@@ -37,12 +31,6 @@
   },
   "collectionDownload.exportFailed": {
     "defaultMessage": "Die Kollektion konnte nicht heruntergeladen werden"
-  },
-  "collectionDownload.exportFailedText": {
-    "defaultMessage": "Einige Dateien konnten nicht heruntergeladen werden. Versuche es gleich noch einmal."
-  },
-  "collectionDownload.failed": {
-    "defaultMessage": "Die Projekte dieser Kollektion konnten nicht geladen werden."
   },
   "collectionDownload.format": {
     "defaultMessage": "Format"
@@ -68,17 +56,11 @@
   "collectionDownload.loading": {
     "defaultMessage": "Projekte werden geladen…"
   },
-  "collectionDownload.mod": {
-    "defaultMessage": "Mod"
-  },
   "collectionDownload.mode": {
     "defaultMessage": "Herunterladen"
   },
   "collectionDownload.mrpack": {
     "defaultMessage": "Modpack"
-  },
-  "collectionDownload.mrpackDescription": {
-    "defaultMessage": "Für die Modrinth App und andere Launcher."
   },
   "collectionDownload.noLoaderVersion": {
     "defaultMessage": "Für {gameVersion} gibt es noch keine Version von {loader}."
@@ -95,26 +77,14 @@
   "collectionDownload.nothing": {
     "defaultMessage": "Keines der Projekte in dieser Kollektion kann zusammen heruntergeladen werden."
   },
-  "collectionDownload.plugin": {
-    "defaultMessage": "Plugin"
-  },
   "collectionDownload.pluginLoader": {
     "defaultMessage": "Serversoftware"
   },
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# kompatibles Projekt} other {# kompatible Projekte}}"
   },
-  "collectionDownload.resolvingProgress": {
-    "defaultMessage": "Passende Versionen werden gesucht… {done, number} von {total, number}"
-  },
-  "collectionDownload.resourcepack": {
-    "defaultMessage": "Ressourcenpaket"
-  },
   "collectionDownload.retry": {
     "defaultMessage": "Erneut versuchen"
-  },
-  "collectionDownload.shader": {
-    "defaultMessage": "Shader"
   },
   "collectionDownload.title": {
     "defaultMessage": "Kollektion herunterladen"

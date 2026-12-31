@@ -5,9 +5,6 @@
   "collectionDownload.cancel": {
     "defaultMessage": "İptal"
   },
-  "collectionDownload.datapack": {
-    "defaultMessage": "Veri paketi"
-  },
   "collectionDownload.dependencies": {
     "defaultMessage": "Bağımlılıkları dahil et"
   },
@@ -17,17 +14,8 @@
   "collectionDownload.download": {
     "defaultMessage": "{count, plural, one {# projeyi} other {# projeyi}} indir"
   },
-  "collectionDownload.downloading": {
-    "defaultMessage": "{total} öğeden {done} tanesi indiriliyor"
-  },
   "collectionDownload.exportFailed": {
     "defaultMessage": "Koleksiyon indirilemedi"
-  },
-  "collectionDownload.exportFailedText": {
-    "defaultMessage": "Bazı dosyalar indirilemedi. Bir süre sonra tekrar deneyin."
-  },
-  "collectionDownload.failed": {
-    "defaultMessage": "Bu koleksyondaki projeler yüklenemedi."
   },
   "collectionDownload.gameVersion": {
     "defaultMessage": "Oyun sürümü"
@@ -50,9 +38,6 @@
   "collectionDownload.loading": {
     "defaultMessage": "Projeler yükleniyor..."
   },
-  "collectionDownload.mod": {
-    "defaultMessage": "Mod"
-  },
   "collectionDownload.mrpack": {
     "defaultMessage": "Mod Paketi"
   },
@@ -68,17 +53,8 @@
   "collectionDownload.projectCount": {
     "defaultMessage": "{count, plural, one {# uyumlu proje} other {# uyumlu proje}}"
   },
-  "collectionDownload.resolvingProgress": {
-    "defaultMessage": "Doğru sürümler bulunuyor... {total, number} öğeden {done, number} öğe tamamlandı"
-  },
-  "collectionDownload.resourcepack": {
-    "defaultMessage": "Kaynak paketi"
-  },
   "collectionDownload.retry": {
     "defaultMessage": "Tekrar dene"
-  },
-  "collectionDownload.shader": {
-    "defaultMessage": "Shader"
   },
   "collectionDownload.title": {
     "defaultMessage": "Koleksiyonu indir"

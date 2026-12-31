@@ -5,26 +5,14 @@
   "collectionDownload.cancel": {
     "defaultMessage": "Anuluj"
   },
-  "collectionDownload.datapack": {
-    "defaultMessage": "Paczka danych"
-  },
   "collectionDownload.dependencies": {
     "defaultMessage": "Dodaj zależności"
   },
   "collectionDownload.dependency": {
     "defaultMessage": "Zależność"
   },
-  "collectionDownload.downloading": {
-    "defaultMessage": "Pobieranie {done} z {total}"
-  },
   "collectionDownload.exportFailed": {
     "defaultMessage": "Nie udało się pobrać kolekcji"
-  },
-  "collectionDownload.exportFailedText": {
-    "defaultMessage": "Niektóre pliki nie mogły zostać pobrane. Spróbuj ponownie za chwilę."
-  },
-  "collectionDownload.failed": {
-    "defaultMessage": "Nie udało się załadować projektów z tej kolekcji."
   },
   "collectionDownload.gameVersion": {
     "defaultMessage": "Wersja gry"
@@ -47,9 +35,6 @@
   "collectionDownload.loading": {
     "defaultMessage": "Ładowanie projektów..."
   },
-  "collectionDownload.mod": {
-    "defaultMessage": "Modyfikacja"
-  },
   "collectionDownload.mrpack": {
     "defaultMessage": "Paczka modów"
   },
@@ -62,17 +47,8 @@
   "collectionDownload.nothing": {
     "defaultMessage": "Żadnych projektów z tej kolekcji nie można pobrać razem."
   },
-  "collectionDownload.resolvingProgress": {
-    "defaultMessage": "Znajdywanie poprawnych wersji... {done, number} z {total, number}"
-  },
-  "collectionDownload.resourcepack": {
-    "defaultMessage": "Paczka zasobów"
-  },
   "collectionDownload.retry": {
     "defaultMessage": "Spróbuj ponownie"
-  },
-  "collectionDownload.shader": {
-    "defaultMessage": "Shader"
   },
   "collectionDownload.title": {
     "defaultMessage": "Pobierz kolekcję"
