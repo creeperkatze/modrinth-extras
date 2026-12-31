@@ -152,7 +152,7 @@ const LIGHT: Palette = {
 }
 
 // Holds the piles, whose canvases come and go all the time
-export const SNOW_LAYER_ID = 'modrinth-extras-snow-layer'
+export const SNOW_LAYER_CLASS = 'modrinth-extras-snow-layer'
 
 export interface Snowfall {
 	stop: () => Promise<void>
@@ -253,6 +253,20 @@ function createAncestorFinder(position: 'fixed' | 'sticky') {
 	}
 }
 
+// Clipped sideways so piles on full width elements can't make the page wider
+function createLayer(): HTMLElement {
+	const layer = document.createElement('div')
+	layer.className = SNOW_LAYER_CLASS
+	layer.setAttribute('aria-hidden', 'true')
+	layer.style.cssText =
+		'position:absolute;top:0;left:0;width:100%;height:0;overflow-x:clip;pointer-events:none'
+	return layer
+}
+
+function isLayer(node: Node): boolean {
+	return node instanceof Element && node.classList.contains(SNOW_LAYER_CLASS)
+}
+
 function isLightPage(): boolean {
 	for (const el of [document.body, document.documentElement]) {
 		const color = colord(getComputedStyle(el).backgroundColor)
@@ -287,14 +301,11 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	let sprite = createSprite(palette.flake)
 
 	// Piles live on canvases in a layer that scrolls with the page, so they never trail behind
-	// Clipped sideways so piles on full width elements can't make the page wider
-	const layer = document.createElement('div')
-	layer.id = SNOW_LAYER_ID
-	layer.setAttribute('aria-hidden', 'true')
-	layer.style.cssText =
-		'position:absolute;top:0;left:0;width:100%;height:0;overflow-x:clip;pointer-events:none'
+	const layer = createLayer()
 	// Shares its level with the falling flakes, which come after it and so end up on top
 	canvas.before(layer)
+	// Sticky elements don't scroll with the page, so their piles go in a layer inside of them
+	const stickyLayers = new Map<HTMLElement, HTMLElement>()
 
 	const piles = new WeakMap<HTMLElement, Pile>()
 	let surfaces: Surface[] = []
@@ -378,6 +389,18 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 
 	function stackLevel(el: Element): number {
 		return outerLevel(el) ?? 0
+	}
+
+	function layerFor(sticky: HTMLElement | null): HTMLElement {
+		if (!sticky) return layer
+		let stickyLayer = stickyLayers.get(sticky)
+		if (!stickyLayer) {
+			stickyLayer = createLayer()
+			stickyLayer.style.zIndex = '1'
+			stickyLayers.set(sticky, stickyLayer)
+		}
+		if (stickyLayer.parentElement !== sticky) sticky.append(stickyLayer)
+		return stickyLayer
 	}
 
 	function updateLevel() {
@@ -560,7 +583,6 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	function createSurface(el: HTMLElement, rect: DOMRect, radii: Radii, pile: Pile): Surface {
 		const pileCanvas = document.createElement('canvas')
 		pileCanvas.style.cssText = 'position:absolute;top:0;left:0;display:none'
-		layer.append(pileCanvas)
 		return {
 			el,
 			pile,
@@ -701,6 +723,15 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		}
 		for (const surface of surfaces) {
 			if (!found.includes(surface)) surface.canvas.remove()
+		}
+		for (const surface of found) {
+			const target = layerFor(stickyAncestor(surface.el))
+			if (surface.canvas.parentElement !== target) target.append(surface.canvas)
+		}
+		for (const [sticky, stickyLayer] of stickyLayers) {
+			if (stickyLayer.childElementCount > 0) continue
+			stickyLayer.remove()
+			stickyLayers.delete(sticky)
 		}
 		surfaces = found
 		pinned = [...nextPinned]
@@ -1078,10 +1109,13 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		cutOutContent()
 		cutOut(ctx, floating, 0, 0)
 
-		const layerRect = layer.getBoundingClientRect()
+		const layerRects = new Map<Element | null, DOMRect>()
+		for (const el of [layer, ...stickyLayers.values()]) {
+			layerRects.set(el, el.getBoundingClientRect())
+		}
 		for (const surface of surfaces) {
 			if (stopping) surface.dirty = true
-			placePile(surface, layerRect)
+			placePile(surface, layerRects.get(surface.canvas.parentElement)!)
 		}
 	}
 
@@ -1107,7 +1141,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 	}
 
 	const pageObserver = new MutationObserver((records) => {
-		if (records.some((record) => !layer.contains(record.target))) pageChanged = true
+		if (records.some((record) => !isLayer(record.target))) pageChanged = true
 	})
 	pageObserver.observe(document.body, { childList: true, subtree: true })
 	window.addEventListener('resize', resize)
@@ -1131,6 +1165,7 @@ export function startSnowfall(canvas: HTMLCanvasElement): Snowfall {
 		document.documentElement.removeEventListener('pointerleave', onPointerLeave)
 		ctx.clearRect(0, 0, width, height)
 		layer.remove()
+		for (const stickyLayer of stickyLayers.values()) stickyLayer.remove()
 		finish?.()
 		finish = null
 	}

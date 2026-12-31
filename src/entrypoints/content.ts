@@ -20,7 +20,7 @@ import { reportUncaughtErrors } from '../core/telemetry'
 import { applyAccentColor } from '../features/accent-color/apply'
 import { recolorBrandImages } from '../features/accent-color/images'
 import { sidebarOrder } from '../features/sidebar-layout/order'
-import { SNOW_LAYER_ID } from '../features/snow/snowfall'
+import { SNOW_LAYER_CLASS } from '../features/snow/snowfall'
 import { themeLibrary } from '../features/themes/library'
 import { applyThemeSettings } from '../features/themes/themes'
 import { openWrapped } from '../features/wrapped/state'
@@ -133,7 +133,11 @@ export default defineContentScript({
 
 		const domObserver = new MutationObserver((records) => {
 			// The snow's piles change all the time and never need the injections redone
-			if (records.every((record) => (record.target as Element).id === SNOW_LAYER_ID)) return
+			if (
+				records.every((record) => (record.target as Element).classList.contains(SNOW_LAYER_CLASS))
+			) {
+				return
+			}
 			recolorBrandImages()
 			for (const inj of injections) {
 				inj.checkDetached()
